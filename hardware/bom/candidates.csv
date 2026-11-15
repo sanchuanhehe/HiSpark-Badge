@@ -1,0 +1,16 @@
+functional_id,description,quantity_target,scope,mpn,footprint,status,notes
+MCU,WS53 平台,1,baseline,,,not_selected,精确芯片或模组待选
+EPD,1.54 英寸 200×200 黑白电子纸,1,proposed,,,not_selected,料号/控制器/波形待选
+JOYSTICK,五向摇杆,1,proposed,,,not_selected,封装/高度/寿命待选
+KEY,A/B 按键,2,proposed,,,not_selected,红 A、深色 B
+LED,RGB 状态灯,1,proposed,,,not_selected,电流与驱动待设计
+USB,USB-C 插座,1,proposed,,,not_selected,封装与机械固定待选
+UART,USB-UART,1,proposed,,,not_selected,下载接口与静态功耗待验证
+POWER,充电/电源路径/稳压/保护,,proposed,,,not_selected,功能模块，器件数量未定
+BATTERY,受保护锂电池 400–600mAh,1,proposed,,,not_selected,尺寸/连接器/充电倍率待选
+SWITCH,电源滑动开关,1,proposed,,,not_selected,额定与装配待选
+SAO,SAO 2×3,1,proposed,,,not_selected,方向、供电与引脚映射待核对
+I2C,JST-SH 4pin,1,proposed,,,not_selected,接口兼容性及限流待设计
+BUZZER,蜂鸣器,1,optional,,,not_selected,DNP 候选
+ACCEL,加速度计,1,optional,,,not_selected,DNP 候选
+NFC,独立 NFC 标签及线圈,1,optional,,,not_selected,不假定 WS53 原生 NFC

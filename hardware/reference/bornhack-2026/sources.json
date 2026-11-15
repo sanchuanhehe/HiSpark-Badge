@@ -1,0 +1,18 @@
+{
+  "imported_at": "2026-11-16",
+  "research_date": "2026-11-15",
+  "files": [
+    {
+      "path": "badge-front.png",
+      "url": "https://badge.team/docs/badges/bornhack-2026/badge-front.png",
+      "sha256": "0ecbcc5225852c8254bd3243085e4636e9e8a157e58175a0aa5755e591db42f9",
+      "license_status": "not_reverified_for_redistribution"
+    },
+    {
+      "path": "badge-back.png",
+      "url": "https://badge.team/docs/badges/bornhack-2026/badge-back.png",
+      "sha256": "59515120a33eb604dd7104e133ab0275dd88329c4f9093b02f27eab374d76eed",
+      "license_status": "not_reverified_for_redistribution"
+    }
+  ]
+}

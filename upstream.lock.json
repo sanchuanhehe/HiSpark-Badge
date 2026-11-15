@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-16",
+  "dependencies": {},
+  "pending_dependencies": [
+    {
+      "id": "ws53-sdk",
+      "path": "firmware/sdk",
+      "url": null,
+      "ref": null,
+      "status": "not_selected_or_fetched"
+    },
+    {
+      "id": "ws53-hardware-reference",
+      "path": "hardware/reference",
+      "url": null,
+      "ref": null,
+      "status": "exact_part_pending"
+    }
+  ],
+  "organization_reference": {
+    "name": "HSLink-LP",
+    "local_path_at_initialization": "/Users/sanchuanhehe/Documents/HSLink-LP",
+    "revision": "24bed6b4fb9e44ee2f56c3dee35949f8d1f2457a",
+    "usage": "directory_and_workflow_reference_only"
+  },
+  "web_references": [
+    {
+      "title": "BornHack 2026",
+      "url": "https://badge.team/docs/badges/bornhack-2026/",
+      "status": "documentation_reference_not_a_pinned_source_dependency"
+    },
+    {
+      "title": "BornHack hardware",
+      "url": "https://badge.team/docs/badges/bornhack-2026/hardware/",
+      "status": "documentation_reference_not_a_pinned_source_dependency"
+    },
+    {
+      "title": "SAO",
+      "url": "https://badge.team/docs/standards/sao/",
+      "status": "documentation_reference_not_a_pinned_source_dependency"
+    },
+    {
+      "title": "WS53 docs",
+      "url": "https://docs.hisilicon.com/projects/fbb_ws53/master/",
+      "status": "documentation_reference_not_a_pinned_source_dependency"
+    },
+    {
+      "title": "WS53 chip",
+      "url": "https://docs.hisilicon.com/projects/fbb_ws53/master/hardware/chip-introduction/",
+      "status": "documentation_reference_not_a_pinned_source_dependency"
+    },
+    {
+      "title": "WS53 SLE",
+      "url": "https://docs.hisilicon.com/projects/fbb_ws53/master/samples/connectivity/sle/basics/hello-connect/",
+      "status": "documentation_reference_not_a_pinned_source_dependency"
+    },
+    {
+      "title": "WS53 power",
+      "url": "https://docs.hisilicon.com/projects/fbb_ws53/master/guides/system/power-management/",
+      "status": "documentation_reference_not_a_pinned_source_dependency"
+    },
+    {
+      "title": "E-paper candidate",
+      "url": "https://www.waveshare.com/1.54inch-e-paper.htm",
+      "status": "documentation_reference_not_a_pinned_source_dependency"
+    },
+    {
+      "title": "HiSilicon",
+      "url": "https://www.hisilicon.com/cn",
+      "status": "documentation_reference_not_a_pinned_source_dependency"
+    }
+  ],
+  "toolchain": {
+    "status": "not_selected_or_installed"
+  }
+}

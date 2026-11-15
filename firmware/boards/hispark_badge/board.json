@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "board_id": "hispark_badge",
+  "platform": "WS53",
+  "status": "unimplemented",
+  "visual_direction": "CORE",
+  "display_target": {
+    "width_px": 200,
+    "height_px": 200,
+    "bits_per_pixel": 1,
+    "diagonal_inch": 1.54,
+    "mpn": null
+  },
+  "gpio_status": "unassigned_pending_schematic",
+  "gpio": {
+    "epd_clk": null,
+    "epd_mosi": null,
+    "epd_cs": null,
+    "epd_dc": null,
+    "epd_rst": null,
+    "epd_busy": null,
+    "joystick_up": null,
+    "joystick_down": null,
+    "joystick_left": null,
+    "joystick_right": null,
+    "joystick_press": null,
+    "key_a": null,
+    "key_b": null,
+    "led_r": null,
+    "led_g": null,
+    "led_b": null,
+    "i2c_sda": null,
+    "i2c_scl": null,
+    "accessory_power_enable": null,
+    "battery_sense": null,
+    "uart_tx": null,
+    "uart_rx": null
+  },
+  "sdk_revision": null,
+  "hardware_verified": false
+}

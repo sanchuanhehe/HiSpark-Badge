@@ -1,0 +1,36 @@
+(kicad_sch
+	(version 20260101)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid f029a0e8-c0c4-4fcf-bac6-9c81d0ddb29f)
+	(paper "A4")
+	(lib_symbols)
+	(text "HiSpark-Badge / WS53"
+		(exclude_from_sim no)
+		(at 25.4 25.4 0)
+		(effects
+			(font
+				(size 3.81 3.81)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d129fb36-34d3-44e7-a4de-e2e7204d8e2e")
+	)
+	(text "ENGINEERING SCAFFOLD - NO CIRCUIT IMPLEMENTED\n\nSelected visual direction: CORE (ivory exposed PCB)\nMCU platform: WS53 | Display target: 1.54-inch monochrome e-paper\n\nPlanned blocks:\nPower / charging / battery protection\nWS53 / RF / clocks / programming\nE-paper / joystick / A-B keys / status LED\nSAO / I2C / switched accessory power\n\nPart numbers, pin map, board outline and electrical constraints: TBD\nSee docs/requirements.md and hardware/design/README.md.\n\nNOT FOR FABRICATION"
+		(exclude_from_sim no)
+		(at 25.4 86.36 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "f97ac471-3ce2-4af7-983a-3808fcd18ea2")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)
