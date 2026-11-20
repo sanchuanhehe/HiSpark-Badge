@@ -8,7 +8,8 @@ KiCad coordinates are in mm. The PCB front surface is Z=0.
 from pathlib import Path
 import json, math, os
 import FreeCAD as App
-import Part, MeshPart
+import Part, MeshPart, Mesh
+from collections import Counter
 V=App.Vector
 target=Path(os.environ['BADGE_MECH_DIR']) if 'BADGE_MECH_DIR' in os.environ else Path(__file__).resolve().parent
 spec=json.loads((target/'assembly-data.json').read_text())
@@ -35,7 +36,22 @@ def body(name,shape,g,color):
  return o
 ivory=(0.90,0.86,0.72);smoke=(0.23,0.28,0.29);black=(0.12,0.14,0.15);red=(0.73,0.12,0.10);silver=(0.66,0.69,0.67)
 lanyards=spec['lanyards'];screws=spec['screws'];outline=spec['outline']
-pcb=cut(poly(outline,-1.6,1.6),[cyl(x,y,-2,2.7,3) for x,y in lanyards]+[cyl(x,y,-2,1.15,3) for x,y in screws]+[capsule(132.2,143.8,126.3,-2,2.4,3)])
+profile=json.loads((target/spec['profile_file']).read_text())
+def master_wire(z):
+ curves=[]
+ for e in profile['edges']:
+  start=v(*e['start'],z);end=v(*e['end'],z)
+  curves.append(Part.Arc(start,v(*e['mid'],z),end).toShape() if e['type']=='arc' else Part.makeLine(start,end))
+ return Part.Wire(curves)
+def profile_solid(z,h,inset=0):
+ wire=master_wire(z)
+ if inset:
+  choices=[wire.makeOffset2D(d) for d in (inset,-inset)]
+  wire=min(choices,key=lambda q:abs(Part.Face(q).Area))
+ solid=Part.Face(wire).extrude(V(0,0,h))
+ if solid.Volume<0:solid.reverse()
+ return solid
+pcb=cut(profile_solid(-1.6,1.6),[cyl(x,y,-2,spec['lanyard_diameter_mm']/2,3) for x,y in lanyards]+[cyl(x,y,-2,1.15,3) for x,y in screws]+[capsule(132.2,143.8,126.3,-2,2.4,3)])
 body('PCB_FR4',pcb,board_group,ivory)
 # Polarized film, glass edge and active area have different perimeters.
 body('EPD_glass',box(122.1,85.9,.6,31.8,37.32,1.05),display_group,(.73,.74,.70))
@@ -70,9 +86,11 @@ body('Display_seat',seat,shell_group,black)
 lid=cut(box(120.5,84.3,1.95,35,40.6,.8),[box(124.1,87.9,1.8,27.8,27.8,1.2)])
 body('Display_bezel',lid,shell_group,black)
 # Rear shell and blind bosses. Screws enter from the front with 4.4 mm of thread engagement.
-outer=[(107.8,80.8),(167.7,80.8),(174.8,87.9),(174.8,132.6),(162.6,144.8),(113.4,144.8),(101.2,132.6),(101.2,87.4)]
-inner=[(108.4,82.2),(167.1,82.2),(173.4,88.5),(173.4,132.0),(162.0,143.4),(114.0,143.4),(102.6,132.0),(102.6,88)]
-cover=poly(outer,-10.0,8.4).cut(poly(inner,-8.5,7.15))
+# Rim follows the same tangential arcs as the PCB. Only the top of the rear cover is cropped to leave the RF head open.
+outer=profile_solid(-10,8.4,1.2).common(box(88,80.8,-10.1,100,68,9))
+inner=profile_solid(-8.5,7.15,2.6).common(box(88,82.2,-8.55,100,68,8))
+cover=outer.cut(inner,1e-5)
+assert not cover.isInside(v(135,101,-5),1e-6,True)
 # Reset probe and cable overmold setbacks.
 cover=cover.cut(cyl(157.5,83.5,-10.5,1.45,10));cover=cover.cut(box(131.2,142.2,-4,13.6,4,3))
 for x,y in screws:cover=cover.fuse(cyl(x,y,-8.51,2.48,6.91))
@@ -148,6 +166,17 @@ Part.export(list(bodies.values()),str(target/'CORE-assembly.step'))
 for key,file in [('Rear_cover','rear-cover'),('Display_seat','display-seat'),('Display_bezel','display-bezel'),('Cap_A','action-cap'),('Guide_A','action-guide'),('Keeper_A','action-keeper'),('Joystick_cap','joystick-cap')]:
  t=bodies[key].Shape.copy();bb=t.BoundBox;t.translate(V(-bb.XMin,-bb.YMin,-bb.ZMin))
  mesh=MeshPart.meshFromShape(Shape=t,LinearDeflection=.035,AngularDeflection=.16,Relative=False)
+ if not mesh.isSolid():
+  verts,faces=mesh.Topology
+  for tol in (.0001,.001,.005,.01):
+   keys=[tuple(round(v/tol) for v in (pt.x,pt.y,pt.z)) for pt in verts]
+   faces2={tuple(sorted((keys[a],keys[b],keys[c]))):(keys[a],keys[b],keys[c]) for a,b,c in faces if len({keys[a],keys[b],keys[c]})==3}
+   counts=Counter(tuple(sorted((a,b))) for face in faces2.values() for a,b in zip(face,face[1:]+face[:1]))
+   boundary=[(a,b) for (a,b),n in counts.items() if n!=2]
+   print('mesh edges',key,tol,len(boundary),[([round(i*tol,3) for i in a],[round(i*tol,3) for i in b]) for a,b in boundary[:3]],flush=True)
+   if not boundary:
+    mesh=Mesh.Mesh([[V(*[t*tol for t in p]) for p in tri] for tri in faces2.values()]);mesh.harmonizeNormals()
+    if mesh.isSolid():break
  assert mesh.isSolid() and len(t.Solids)==1,key
  mesh.write(str(target/(file+'.stl')))
 mesh_scene={}

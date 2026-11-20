@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>hardware/design/HiSpark-Badge.kicad_sch</source>
-    <date>2026-11-20T01:24:04</date>
+    <source>/Users/sanchuanhehe/Documents/Codex/2026-11-15/sanchuans-mac-mini-codex-threads-01a133e8/work/r1/cad/HiSpark-Badge.kicad_sch</source>
+    <date>2026-11-21T03:12:37</date>
     <tool>Eeschema 10.0.7</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1502,13 +1502,13 @@
     </comp>
     <comp ref="J501">
       <value>USB4105</value>
-      <footprint>Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</footprint>
+      <footprint>Badge:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</footprint>
       <description>USB4105 | HiSpark Badge</description>
       <fields>
         <field name="MPN">USB4105-GF-A</field>
         <field name="Manufacturer">GCT</field>
         <field name="LCSC">C3020560</field>
-        <field name="Footprint">Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Footprint">Badge:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
         <field name="Datasheet"/>
         <field name="Description">USB4105 | HiSpark Badge</field>
       </fields>

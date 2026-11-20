@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-20",
-  "stage": "full_schematic_and_printed_antenna",
+  "updated_at": "2026-11-21",
+  "stage": "routed_prototype_with_reference_profile",
   "selected_visual": "CORE",
   "design_book_version": "0.2",
   "firmware": "unimplemented",
   "host": "local_ux_simulation",
   "sdk": "not_integrated",
   "schematic": "full_badge_11_pages",
-  "pcb": "preliminary_placement_display_and_rf_routed",
-  "production_ready": false
+  "pcb": "four_layer_routed_drc_clear",
+  "production_ready": false,
+  "mechanical": "native_step_and_print_meshes_static_fit_passed"
 }

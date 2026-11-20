@@ -10,8 +10,14 @@
 | 8–9 | 电子纸逻辑电平和面板偏压 | 可关断屏电源、五路缓冲、FPC、正升压和负电荷泵 |
 | 10–11 | 按键、RGB 和附件 | 摇杆方向和实体脚号、限流开关、I²C 隔离和接口顺序 |
 
-PCB 保留 76 × 86 mm CORE 板框和已有显示布线。110 个封装已经放入板内。板顶右侧是 AE301 顶层铜箔、馈线、π 匹配和全铜层辐射区净空；模组、其余器件和接口为初步布局。布线进度和规则检查见[验证摘要](../validation.json)。[天线铜形与匹配详图](reports/pcb-antenna.pdf) · [当前顶层铜箔](reports/top-copper.pdf)
+## 主板与装配
 
-原生网表含 110 个位号，379 个有效引脚端点已逐项核对。 PCB 目前有 218 处待布线连接。J501 的四个外侧地焊盘到定位孔的铜间距为 0.1944 mm，当前工程规则为 0.2500 mm，需和板厂及 GCT 推荐焊盘图复核。PCB 已将 AE301 排除采购、将 C310/C311 标为 DNP。原理图用 Population 字段表达这三项装配意图，KiCad 的原生装配属性一致性检查仍报 3 项差异。
+板框从 CORE 正视图等比提取。以 86.00 mm 高为基准，宽 85.00 mm；双挂孔 Ø7.40 mm，中心距 52.31 mm。PCB、STEP 和后盖引用相同的十段直线与十段圆弧。器件位置与装配数据逐个比对，110 个位置、转角、面别均一致。细小器件、连接器以装配包络表示。[轮廓对照](../../docs/design/core-outline-overlay.png) · [装配说明与源模型](mechanical/README.md) · [双面器件布局](reports/assembly-placement.pdf) · [逐位号坐标](reports/layout-register.csv)
 
-当前原生导出为 [ERC](reports/full-erc.json)、[DRC](reports/full-drc.json)、[网表](reports/badge-netlist.xml)。reports 里原有的 display 系列文件、pcb-drc.json 和 sch-erc.json 是旧版显示支路的独立检查快照。
+四层板厚 1.60 mm。L1、L4 用于器件与局部布线并铺地，L2 主要作参考地，在下半部有局部信号穿越，L3 用于信号与电源。无线区四层净空，天线位置、短接臂和匹配焊盘按 TI 参考铜形。U201 靠近升降压电感和输入/输出电容，背面下部的升压和电荷泵直连屏座。USB 电池域、PH 线束和充电器在底部。电源主干以 0.43 mm 为主；USB 与 QFN 引脚处保留局部收窄。USB 为 CP2102N 全速链路，走线包含换层，尚未验证差分阻抗与信号质量。[四层铜图](reports/routed-layers.pdf) · [射频参考与匹配](reports/pcb-antenna.pdf)
+
+GCT USB4105 的四个外侧地焊盘保留 0.60 mm 宽，长度改为 1.105 mm，中心沿 Y 外移 0.043 mm，铜到定位孔满足工程 0.25 mm 规则。一般线距 0.20 mm，U511、U101、J401、D501 的焊盘到过孔局部允许 0.15 mm。最小过孔为 0.40/0.20 mm；U101.6、U101.17、U201.15 焊盘内有过孔，试制注明树脂填孔、电镀盖铜。外观选白阻焊、黑丝印、沉金。[GCT 焊盘图](https://gct.co/files/drawings/usb4105.pdf) · [嘉立创填孔与盖铜工艺](https://jlcpcb.com/help/article/pcb-via-covering)
+
+原生 DRC 板级 0 违规、0 未连接。一致性另列 3 项：两颗匹配电容 C310/C311 的 DNP 和印制天线 AE301 的 BOM 排除，原理图以 Population 字段记录、PCB 以原生属性记录。98 项贴装表按 BOM 装配状态过滤。ERC 保留 U401 QOD 与 OUT 按 TI 直接放电接法连接的引脚类型提示。首件仍需试装真实面板、电池和附件，测电源热耗、USB 枚举/传输及天线装壳后的 S11。[ERC](reports/full-erc.json) · [DRC](reports/full-drc.json) · [网表](reports/badge-netlist.xml) · [验证摘要](../validation.json)
+
+[制造评审包](reports/HiSpark-Badge-fabrication-review.zip) 含 11 个 Gerber、PTH/NPTH 钻孔、工艺说明、BOM 和 98 项装配坐标。KiCad 装配坐标使用 Y 向上；人工审核表 layout-register.csv 使用正视工程坐标、Y 向下。双挂孔、四个壳螺孔与排线铣槽位于 Edge.Cuts。以上为首版样机工程数据。

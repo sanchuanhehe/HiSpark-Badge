@@ -46,7 +46,7 @@ D501,1,首版贴装,USBLC6-2SC6,USBLC6-2SC6,ST,C7519,Package_TO_SOT_SMD:SOT-23-6
 D601,1,首版贴装,Everlight RGB,19-137/R6GHBHC-A01/2T,Everlight,C2922369,Badge:RGB-19137,Front-panel controls
 J101,1,首版贴装,PH 2.0 / 3P,S3B-PH-SM4-TB(LF)(SN),JST,C265101,Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal,USB charging and power path
 J401,1,首版贴装,FH12-24S-0.5SH(55),FH12-24S-0.5SH(55),Hirose,C202112,Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal,SSD1681 panel and bias supply
-J501,1,首版贴装,USB4105,USB4105-GF-A,GCT,C3020560,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,USB-C and interface protection
+J501,1,首版贴装,USB4105,USB4105-GF-A,GCT,C3020560,Badge:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,USB-C and interface protection
 J701,1,首版贴装,SAO v1.69bis,SSW-103-01-F-D-003,Samtec,C6236140,Connector_PinSocket_2.54mm:PinSocket_2x03_P2.54mm_Vertical,Accessory power and data
 J702,1,首版贴装,JST-SH / 4P,SM04B-SRSS-TB(LF)(SN),JST,C160404,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,Accessory power and data
 L201,1,首版贴装,1.5uH,SRP5030TA-1R5M,Bourns,C6824575,Inductor_SMD:L_Bourns_SRP5030T,System power and battery gauge

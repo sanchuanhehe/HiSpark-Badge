@@ -2,7 +2,7 @@
 
 基于 WS53 的墨水屏开发者胸牌，选定米白 CORE 芯片轮廓，突出 HiSpark 与 HiSilicon 海思元素。
 
-**整机原理图及板载天线初版已完成。** [11 页原理图](hardware/design/reports/HiSpark-Badge-schematic.pdf)、[PCB 天线详图](hardware/design/reports/pcb-antenna.pdf)、[整体框图](hardware/core/hardware-block-diagram.pdf)和[逐位号 BOM](hardware/bom/schematic-bom.csv)可直接评审。板上已接通显示和射频支路，其余布线、射频调谐和样机验证待完成。已有 34 个屏幕状态资源和本地交互演示。
+**CORE 首版结构和四层 PCB 已完成，KiCad 板级检查零违规、零飞线。** [原图轮廓对照](docs/design/core-outline-overlay.png) · [结构与实尺图](hardware/design/mechanical/CORE-assembly-drawing.pdf) · [KiCad 主板](hardware/design/HiSpark-Badge.kicad_pcb) · [四层铜图](hardware/design/reports/routed-layers.pdf) · [11 页原理图](hardware/design/reports/HiSpark-Badge-schematic.pdf) · [系统框图](hardware/core/hardware-block-diagram.pdf)。首件插合、电源、USB 和装壳射频待实测。已有 34 个屏幕状态资源和本地交互演示。
 
 工程组织参考本机 HSLink-LP；硬件、代码及验证结果独立维护。当前设计只保留一份，使用 Git 追踪历史。
 
@@ -21,7 +21,7 @@
 | --- | --- |
 | `docs/` | 需求、架构、设计决策、验证计划与资料出处 |
 | `docs/design/` | 已选定外观、完整设计书、屏幕位图与提示词 |
-| `hardware/design/` | 唯一当前 KiCad 工程；后续加入项目库与结构源 |
+| `hardware/design/` | 唯一当前 KiCad 工程；含项目器件库、结构源与检查输出 |
 | `hardware/reference/` | 外部参考图及来源，不直接改为本板电路 |
 | `hardware/bom/` | 核心元器件完整料号、立创编码与装配状态 |
 | `hardware/validation.json` | 文件检查及电气、RF、整板验证状态 |
