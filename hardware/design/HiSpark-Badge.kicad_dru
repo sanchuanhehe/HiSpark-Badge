@@ -1,0 +1,4 @@
+(version 1)
+(rule "Fine-pitch pad to filled breakout via"
+  (condition "A.Type == 'Via' && (B.memberOfFootprint('U511') || B.memberOfFootprint('U101') || B.memberOfFootprint('J401') || B.memberOfFootprint('D501'))")
+  (constraint clearance (min 0.15mm)))
