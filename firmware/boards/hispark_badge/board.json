@@ -9,9 +9,9 @@
     "height_px": 200,
     "bits_per_pixel": 1,
     "diagonal_inch": 1.54,
-    "mpn": null
+    "mpn": "Waveshare SKU 12561, monochrome V2 / SSD1681"
   },
-  "gpio_status": "unassigned_pending_schematic",
+  "gpio_status": "hardware_candidate_map_pending_firmware_and_board_test",
   "gpio": {
     "epd_clk": null,
     "epd_mosi": null,
@@ -37,5 +37,9 @@
     "uart_rx": null
   },
   "sdk_revision": null,
-  "hardware_verified": false
+  "hardware_verified": false,
+  "module_mpn": "BL-M353233XT1",
+  "module_chipset": "Q353233N1100",
+  "sdk_compatibility": "pending_on_module",
+  "hardware_pinmap": "hardware/core/module-pinmap.csv"
 }

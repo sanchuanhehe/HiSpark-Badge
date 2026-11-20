@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Badge")(type "KiCad")(uri "${KIPRJMOD}/libraries/Badge.kicad_sym")(options "")(descr ""))
+)

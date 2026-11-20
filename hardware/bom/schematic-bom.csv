@@ -1,0 +1,111 @@
+﻿位号,数量,装配,数值/器件,制造商料号,制造商,立创编码,KiCad 封装,原理图分区
+AE301,0,PCB 铜箔,Printed MIFA,,,,RF_Antenna:Texas_SWRA117D_2.4GHz_Right,2.4 GHz printed antenna
+C101,1,首版贴装,1u,CL10A105KA8NNNC,Samsung,C5673,Capacitor_SMD:C_0603_1608Metric,USB charging and power path
+C102,1,首版贴装,10u,GRM21BR71A106KE51L,Murata,,Capacitor_SMD:C_0805_2012Metric,USB charging and power path
+C103,1,首版贴装,4.7u,GRM21BR71A475KA73L,Murata,,Capacitor_SMD:C_0805_2012Metric,USB charging and power path
+C201,1,首版贴装,100n,CC0603KRX7R9BB104,Yageo,C14663,Capacitor_SMD:C_0603_1608Metric,System power and battery gauge
+C202,1,首版贴装,10u / 10V,GRM21BR71A106KE51L,Murata,,Capacitor_SMD:C_0805_2012Metric,System power and battery gauge
+C203,1,首版贴装,10u / 10V,GRM21BR71A106KE51L,Murata,,Capacitor_SMD:C_0805_2012Metric,System power and battery gauge
+C204,1,首版贴装,22u / 10V,GRM31CR71A226KE15L,Murata,,Capacitor_SMD:C_1206_3216Metric,System power and battery gauge
+C205,1,首版贴装,22u / 10V,GRM31CR71A226KE15L,Murata,,Capacitor_SMD:C_1206_3216Metric,System power and battery gauge
+C206,1,首版贴装,22u / 10V,GRM31CR71A226KE15L,Murata,,Capacitor_SMD:C_1206_3216Metric,System power and battery gauge
+C207,1,首版贴装,100n,CC0603KRX7R9BB104,Yageo,C14663,Capacitor_SMD:C_0603_1608Metric,System power and battery gauge
+C301,1,首版贴装,10p,GRM1885C1H100JA01D,Murata,,Capacitor_SMD:C_0603_1608Metric,Wireless module and timebase
+C302,1,首版贴装,10p,GRM1885C1H100JA01D,Murata,,Capacitor_SMD:C_0603_1608Metric,Wireless module and timebase
+C303,1,首版贴装,100n,CC0603KRX7R9BB104,Yageo,C14663,Capacitor_SMD:C_0603_1608Metric,Wireless module and timebase
+C304,1,首版贴装,100n,CC0603KRX7R9BB104,Yageo,C14663,Capacitor_SMD:C_0603_1608Metric,Wireless module and timebase
+C305,1,首版贴装,10u,GRM21BR71A106KE51L,Murata,,Capacitor_SMD:C_0805_2012Metric,Wireless module and timebase
+C306,1,首版贴装,22u,GRM31CR71A226KE15L,Murata,,Capacitor_SMD:C_1206_3216Metric,Wireless module and timebase
+C310,0,DNP，匹配调试位,DNP,,,,Capacitor_SMD:C_0402_1005Metric,2.4 GHz printed antenna
+C311,0,DNP，匹配调试位,DNP,,,,Capacitor_SMD:C_0402_1005Metric,2.4 GHz printed antenna
+C402,1,首版贴装,1u 50V,GRM21BR71H105KA12L,Murata,C77083,Capacitor_SMD:C_0805_2012Metric,SSD1681 panel and bias supply
+C403,1,首版贴装,4.7u 50V,GRM31CR71H475KA12L,Murata,C77096,Capacitor_SMD:C_1206_3216Metric,SSD1681 panel and bias supply
+C404,1,首版贴装,4.7u 50V,GRM31CR71H475KA12L,Murata,C77096,Capacitor_SMD:C_1206_3216Metric,SSD1681 panel and bias supply
+C405,1,首版贴装,1u 50V,GRM21BR71H105KA12L,Murata,C77083,Capacitor_SMD:C_0805_2012Metric,SSD1681 panel and bias supply
+C406,1,首版贴装,1u 50V,GRM21BR71H105KA12L,Murata,C77083,Capacitor_SMD:C_0805_2012Metric,SSD1681 panel and bias supply
+C407,1,首版贴装,1u 50V,GRM21BR71H105KA12L,Murata,C77083,Capacitor_SMD:C_0805_2012Metric,SSD1681 panel and bias supply
+C409,1,首版贴装,1u 50V,GRM21BR71H105KA12L,Murata,C77083,Capacitor_SMD:C_0805_2012Metric,SSD1681 panel and bias supply
+C410,1,首版贴装,1u 50V,GRM21BR71H105KA12L,Murata,C77083,Capacitor_SMD:C_0805_2012Metric,SSD1681 panel and bias supply
+C411,1,首版贴装,1u 50V,GRM21BR71H105KA12L,Murata,C77083,Capacitor_SMD:C_0805_2012Metric,SSD1681 panel and bias supply
+C412,1,首版贴装,1u 50V,GRM21BR71H105KA12L,Murata,C77083,Capacitor_SMD:C_0805_2012Metric,SSD1681 panel and bias supply
+C420,1,首版贴装,1u,CL10A105KA8NNNC,Samsung,C5673,Capacitor_SMD:C_0603_1608Metric,Electronic paper interface
+C421,1,首版贴装,1u,CL10A105KA8NNNC,Samsung,C5673,Capacitor_SMD:C_0603_1608Metric,Electronic paper interface
+C422,1,首版贴装,100n,CC0603KRX7R9BB104,Yageo,C14663,Capacitor_SMD:C_0603_1608Metric,Electronic paper interface
+C511,1,首版贴装,1u,CL10A105KA8NNNC,Samsung,C5673,Capacitor_SMD:C_0603_1608Metric,USB serial and power isolation
+C512,1,首版贴装,4.7u,GRM188R61A475KE15D,Murata,,Capacitor_SMD:C_0603_1608Metric,USB serial and power isolation
+C513,1,首版贴装,100n,CC0603KRX7R9BB104,Yageo,C14663,Capacitor_SMD:C_0603_1608Metric,USB serial and power isolation
+C514,1,首版贴装,100n,CC0603KRX7R9BB104,Yageo,C14663,Capacitor_SMD:C_0603_1608Metric,USB serial and power isolation
+C515,1,首版贴装,100n,CC0603KRX7R9BB104,Yageo,C14663,Capacitor_SMD:C_0603_1608Metric,USB serial and power isolation
+C701,1,首版贴装,100n,CC0603KRX7R9BB104,Yageo,C14663,Capacitor_SMD:C_0603_1608Metric,Accessory power and data
+C702,1,首版贴装,22u,GRM31CR71A226KE15L,Murata,,Capacitor_SMD:C_1206_3216Metric,Accessory power and data
+C703,1,首版贴装,100n,CC0603KRX7R9BB104,Yageo,C14663,Capacitor_SMD:C_0603_1608Metric,Accessory power and data
+D401,1,首版贴装,MBR0530T1G,MBR0530T1G,onsemi,C82046,Diode_SMD:D_SOD-123,SSD1681 panel and bias supply
+D402,1,首版贴装,MBR0530T1G,MBR0530T1G,onsemi,C82046,Diode_SMD:D_SOD-123,SSD1681 panel and bias supply
+D403,1,首版贴装,MBR0530T1G,MBR0530T1G,onsemi,C82046,Diode_SMD:D_SOD-123,SSD1681 panel and bias supply
+D501,1,首版贴装,USBLC6-2SC6,USBLC6-2SC6,ST,C7519,Package_TO_SOT_SMD:SOT-23-6,USB-C and interface protection
+D601,1,首版贴装,Everlight RGB,19-137/R6GHBHC-A01/2T,Everlight,C2922369,Badge:RGB-19137,Front-panel controls
+J101,1,首版贴装,PH 2.0 / 3P,S3B-PH-SM4-TB(LF)(SN),JST,C265101,Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal,USB charging and power path
+J401,1,首版贴装,FH12-24S-0.5SH(55),FH12-24S-0.5SH(55),Hirose,C202112,Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal,SSD1681 panel and bias supply
+J501,1,首版贴装,USB4105,USB4105-GF-A,GCT,C3020560,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,USB-C and interface protection
+J701,1,首版贴装,SAO v1.69bis,SSW-103-01-F-D-003,Samtec,C6236140,Connector_PinSocket_2.54mm:PinSocket_2x03_P2.54mm_Vertical,Accessory power and data
+J702,1,首版贴装,JST-SH / 4P,SM04B-SRSS-TB(LF)(SN),JST,C160404,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,Accessory power and data
+L201,1,首版贴装,1.5uH,SRP5030TA-1R5M,Bourns,C6824575,Inductor_SMD:L_Bourns_SRP5030T,System power and battery gauge
+L401,1,首版贴装,10uH,SRN4018-100M,Bourns,C503307,Inductor_SMD:L_Bourns-SRN4018,SSD1681 panel and bias supply
+Q101,1,首版贴装,2N7002,"2N7002,215",Nexperia,C65189,Package_TO_SOT_SMD:SOT-23,USB charging and power path
+Q401,1,首版贴装,Si1308EDL,Si1308EDL-T1-GE3,Vishay,C469327,Package_TO_SOT_SMD:SOT-323_SC-70,SSD1681 panel and bias supply
+R101,1,首版贴装,47k,0603WAF4702T5E,UNI-ROYAL,C25819,Resistor_SMD:R_0603_1608Metric,USB charging and power path
+R102,1,首版贴装,10k,0603WAF1002T5E,UNI-ROYAL,C25804,Resistor_SMD:R_0603_1608Metric,USB charging and power path
+R103,1,首版贴装,4.12k,RC0603FR-074K12L,Yageo,,Resistor_SMD:R_0603_1608Metric,USB charging and power path
+R104,1,首版贴装,4.42k,RC0603FR-074K42L,Yageo,,Resistor_SMD:R_0603_1608Metric,USB charging and power path
+R201,1,首版贴装,100k,0603WAF1003T5E,UNI-ROYAL,C25803,Resistor_SMD:R_0603_1608Metric,System power and battery gauge
+R202,1,首版贴装,1R,RC0603FR-071RL,Yageo,,Resistor_SMD:R_0603_1608Metric,System power and battery gauge
+R203,1,首版贴装,10k,0603WAF1002T5E,UNI-ROYAL,C25804,Resistor_SMD:R_0603_1608Metric,System power and battery gauge
+R301,1,首版贴装,10k,0603WAF1002T5E,UNI-ROYAL,C25804,Resistor_SMD:R_0603_1608Metric,Wireless module and timebase
+R302,1,首版贴装,10k,0603WAF1002T5E,UNI-ROYAL,C25804,Resistor_SMD:R_0603_1608Metric,Wireless module and timebase
+R303,1,首版贴装,10k,0603WAF1002T5E,UNI-ROYAL,C25804,Resistor_SMD:R_0603_1608Metric,Wireless module and timebase
+R310,1,首版贴装,0R,RC0402JR-070RL,Yageo,,Resistor_SMD:R_0402_1005Metric,2.4 GHz printed antenna
+R401,1,首版贴装,10k,0603WAF1002T5E,UNI-ROYAL,C25804,Resistor_SMD:R_0603_1608Metric,SSD1681 panel and bias supply
+R402,1,首版贴装,3R 1%,RC1206FR-073RL,Yageo,C137279,Resistor_SMD:R_1206_3216Metric,SSD1681 panel and bias supply
+R403,1,首版贴装,100k,0603WAF1003T5E,UNI-ROYAL,C25803,Resistor_SMD:R_0603_1608Metric,Electronic paper interface
+R404,1,首版贴装,47k,0603WAF4702T5E,UNI-ROYAL,C25819,Resistor_SMD:R_0603_1608Metric,Electronic paper interface
+R405,1,首版贴装,47k,0603WAF4702T5E,UNI-ROYAL,C25819,Resistor_SMD:R_0603_1608Metric,Electronic paper interface
+R501,1,首版贴装,5.1k,RC0603FR-075K1L,Yageo,,Resistor_SMD:R_0603_1608Metric,USB-C and interface protection
+R502,1,首版贴装,5.1k,RC0603FR-075K1L,Yageo,,Resistor_SMD:R_0603_1608Metric,USB-C and interface protection
+R511,1,首版贴装,22.1k,RC0603FR-0722K1L,Yageo,,Resistor_SMD:R_0603_1608Metric,USB serial and power isolation
+R512,1,首版贴装,47.5k,RC0603FR-0747K5L,Yageo,,Resistor_SMD:R_0603_1608Metric,USB serial and power isolation
+R513,1,首版贴装,1k,RC0603FR-071KL,Yageo,,Resistor_SMD:R_0603_1608Metric,USB serial and power isolation
+R601,1,首版贴装,680R,RC0603FR-07680RL,Yageo,,Resistor_SMD:R_0603_1608Metric,Front-panel controls
+R602,1,首版贴装,330R,RC0603FR-07330RL,Yageo,,Resistor_SMD:R_0603_1608Metric,Front-panel controls
+R603,1,首版贴装,330R,RC0603FR-07330RL,Yageo,,Resistor_SMD:R_0603_1608Metric,Front-panel controls
+R701,1,首版贴装,100k,0603WAF1003T5E,UNI-ROYAL,C25803,Resistor_SMD:R_0603_1608Metric,Accessory power and data
+R702,1,首版贴装,133k,RC0603FR-07133KL,Yageo,,Resistor_SMD:R_0603_1608Metric,Accessory power and data
+R703,1,首版贴装,10k,0603WAF1002T5E,UNI-ROYAL,C25804,Resistor_SMD:R_0603_1608Metric,Accessory power and data
+R704,1,首版贴装,4.7k,RC0603FR-074K7L,Yageo,,Resistor_SMD:R_0603_1608Metric,Accessory power and data
+R705,1,首版贴装,4.7k,RC0603FR-074K7L,Yageo,,Resistor_SMD:R_0603_1608Metric,Accessory power and data
+R706,1,首版贴装,10k,0603WAF1002T5E,UNI-ROYAL,C25804,Resistor_SMD:R_0603_1608Metric,Accessory power and data
+R707,1,首版贴装,10k,0603WAF1002T5E,UNI-ROYAL,C25804,Resistor_SMD:R_0603_1608Metric,Accessory power and data
+SW201,1,首版贴装,Power slide,SSSS810701,Alps Alpine,C97433,Badge:SSSS810701,System power and battery gauge
+SW301,1,首版贴装,Reset,SKRPACE010,Alps Alpine,C139797,Badge:SKRPACE010,Wireless module and timebase
+SW601,1,首版贴装,SKRHABE010,SKRHABE010,Alps Alpine,C139794,Badge:SKRHABE010,Front-panel controls
+SW602,1,首版贴装,A / red,SKRPACE010,Alps Alpine,C139797,Badge:SKRPACE010,Front-panel controls
+SW603,1,首版贴装,B / black,SKRPACE010,Alps Alpine,C139797,Badge:SKRPACE010,Front-panel controls
+TP401,0,PCB 铜箔,SYS_3V3,,,,TestPoint:TestPoint_Pad_D1.0mm,Electronic paper interface
+TP402,0,PCB 铜箔,GND,,,,TestPoint:TestPoint_Pad_D1.0mm,Electronic paper interface
+TP403,0,PCB 铜箔,MCU_EPD_EN,,,,TestPoint:TestPoint_Pad_D1.0mm,Electronic paper interface
+TP404,0,PCB 铜箔,MCU_CLK,,,,TestPoint:TestPoint_Pad_D1.0mm,Electronic paper interface
+TP405,0,PCB 铜箔,MCU_DIN,,,,TestPoint:TestPoint_Pad_D1.0mm,Electronic paper interface
+TP406,0,PCB 铜箔,MCU_CS_N,,,,TestPoint:TestPoint_Pad_D1.0mm,Electronic paper interface
+TP407,0,PCB 铜箔,MCU_DC,,,,TestPoint:TestPoint_Pad_D1.0mm,Electronic paper interface
+TP408,0,PCB 铜箔,MCU_RST_N,,,,TestPoint:TestPoint_Pad_D1.0mm,Electronic paper interface
+TP409,0,PCB 铜箔,DSP_BUSY,,,,TestPoint:TestPoint_Pad_D1.0mm,Electronic paper interface
+U101,1,首版贴装,BQ24074,BQ24074RGTR,TI,C54313,Badge:BQ24074,USB charging and power path
+U201,1,首版贴装,TPS63021,TPS63021DSJR,TI,C202140,Badge:TPS63021,System power and battery gauge
+U202,1,首版贴装,MAX17048,MAX17048G+T10,Analog Devices,C2682616,Badge:MAX17048,System power and battery gauge
+U301,1,首版贴装,BL-M353233XT1,BL-M353233XT1,LB-LINK,,Badge:BL-M353233XT1,Wireless module and timebase
+U401,1,首版贴装,TPS22919DCKR,TPS22919DCKR,TI,C2149796,Package_TO_SOT_SMD:SOT-363_SC-70-6,Electronic paper interface
+U402,1,首版贴装,SN74LVC244APWR,SN74LVC244APWR,TI,C7668,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,Electronic paper interface
+U511,1,首版贴装,CP2102N-A02 / QFN28,CP2102N-A02-GQFN28R,Silicon Labs,C964632,Badge:CP2102N-QFN28,USB serial and power isolation
+U512,1,首版贴装,TXU0202,TXU0202DCUR,TI,C5186957,Badge:TXU0202,USB serial and power isolation
+U701,1,首版贴装,TPS2553,TPS2553DBVR,TI,C55266,Package_TO_SOT_SMD:SOT-23-6,Accessory power and data
+U702,1,首版贴装,SN74LVC2G66,SN74LVC2G66DCUR,TI,C181970,Badge:SN74LVC2G66,Accessory power and data
+Y301,1,首版贴装,32.768 kHz,ABS07-32.768KHZ-7-T,Abracon,C276424,Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm,Wireless module and timebase

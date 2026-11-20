@@ -1,0 +1,45 @@
+﻿模组焊盘,手册引脚名,建议网络,复用 / 角色,上电或装配约束
+1,GND,GND,专用,低阻接地，1/3 为 RF 参考地
+2,ANT,RF_ANT,专用,经 R310 接板顶印制倒 F 天线 AE301，C310/C311 为并联调试位
+3,GND,GND,专用,低阻接地，1/3 为 RF 参考地
+4,MIO_08,I2C1_SCL,Function 3 / I2C1,参考手册及主板接口分配
+5,MIO_11,DSP_BUSY,Function 0 / GPIO,屏幕输出，高有效；47 kΩ 下拉
+6,MIO_12,MCU_DC,Function 0 / GPIO,参考手册及主板接口分配
+7,MIO_13,MCU_RST_N,Function 0 / GPIO,参考手册及主板接口分配
+8,MIO_10,MCU_CS_N,Function 0 / GPIO,参考手册及主板接口分配
+9,VDD33,SYS_3V3,专用,两路共用 3.3 V，分别就近去耦
+10,MIO_14,STRAP14,Function 0 / GPIO,10 kΩ 下拉，启动时保持低，留示波器测点
+11,MIO_09,I2C1_SDA,Function 3 / I2C1,参考手册及主板接口分配
+12,RST_N,RST_N,专用,参考手册及主板接口分配
+13,MIO_15,STRAP15,Function 0 / GPIO,10 kΩ 下拉，启动时保持低，留示波器测点
+14,MIO_00,JOY_UP,Function 0 / GPIO,参考手册及主板接口分配
+15,MIO_01,JOY_DOWN,Function 0 / GPIO,参考手册及主板接口分配
+16,MIO_02,JOY_LEFT,Function 0 / GPIO,参考手册及主板接口分配
+17,MIO_03,MCU_CLK,Function 2 / SPI0,参考手册及主板接口分配
+18,MIO_04,MCU_DIN,Function 2 / SPI0,参考手册及主板接口分配
+19,AIO_05,MCU_EPD_EN,Function 0 / GPIO,上电默认低
+20,GND,GND,专用,低阻接地，1/3 为 RF 参考地
+21,MIO_06,JOY_CENTER,Function 0 / GPIO,低有效，可作唤醒输入
+22,VDDIO,SYS_3V3,专用,两路共用 3.3 V，分别就近去耦
+23,MIO_22,SAO_IO2,Function 0 / GPIO,参考手册及主板接口分配
+24,32K_XIN,RTC_XIN,专用,参考手册及主板接口分配
+25,32K_XOUT,RTC_XOUT,专用,参考手册及主板接口分配
+26,MIO_21,SAO_IO1,Function 0 / GPIO,参考手册及主板接口分配
+27,MIO_17,LED_R,Function 0 / GPIO,参考手册及主板接口分配
+28,MIO_18,LED_G,Function 0 / GPIO,参考手册及主板接口分配
+29,MIO_19,LED_B,Function 0 / GPIO,参考手册及主板接口分配
+30,MIO_20,ACC_EN,Function 0 / GPIO,上电默认低
+31,GND,GND,专用,低阻接地，1/3 为 RF 参考地
+32,MIO_07,ACC_FAULT_N,Function 0 / GPIO,参考手册及主板接口分配
+33,GND,GND,专用,低阻接地，1/3 为 RF 参考地
+34,MIO_16,BAT_ALERT_N,Function 0 / GPIO,MAX17048 低有效中断，外部 10 kΩ 上拉到 SYS_3V3
+35,NC,NC,专用,悬空
+36,GND,GND,专用,低阻接地，1/3 为 RF 参考地
+37,UART_L0_TXD,UART0_TX,默认 UART_L0,参考手册及主板接口分配
+38,UART_L0_RXD,UART0_RX,默认 UART_L0,参考手册及主板接口分配
+39,AIO_03,KEY_A,Function 0 / GPIO,低有效，可作唤醒输入
+40,AIO_04,KEY_B,Function 0 / GPIO,低有效，可作唤醒输入
+41,MIO_05,JOY_RIGHT,Function 0 / GPIO,参考手册及主板接口分配
+42,NC,NC,专用,悬空
+43,GND,GND,专用,低阻接地，1/3 为 RF 参考地
+44,NC,NC,专用,悬空

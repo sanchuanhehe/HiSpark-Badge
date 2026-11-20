@@ -1,0 +1,79 @@
+(footprint "SSSS810701"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Land pattern for SSSS810701 / C97433")
+
+  (property "Reference" "REF**" (at 0 -3.5029 0)
+    (layer "F.SilkS")
+    (uuid "5ec803ce-990b-4b22-8508-9a18ffae3129")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "SSSS810701" (at 0 3.5029 0)
+    (layer "F.Fab")
+    (uuid "b0c59aea-81a4-42b8-9c32-2801c32dc6fc")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "52560ac7-cea2-4bfd-9bf9-188d583c7aa9")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -3.6 -2.7029)
+    (end 3.6 2.7029)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "c07997d4-81ab-413e-858f-91ed0f387ba7")
+  )
+
+  (fp_rect
+    (start -3.35 -1.3)
+    (end 3.35 1.3)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "83093835-a7db-4a61-b92c-649d52afa4bc")
+  )
+
+  (pad "1" smd rect
+    (at -2.2499 0 0)
+    (size 0.8 2)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "fbca934b-a12f-49cf-9b83-fa4b065bd3e6")
+  )
+
+  (pad "2" smd rect
+    (at 0.7501 0 0)
+    (size 0.8 2)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "ec2b0af5-703d-432f-b8ed-348d42ddb2a9")
+  )
+
+  (pad "3" smd rect
+    (at 2.2499 0 0)
+    (size 0.8 2)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "6b492641-7d7e-468a-8050-e250e451428f")
+  )
+
+  (pad "" np_thru_hole circle
+    (at 1.5523 2.0029 0)
+    (size 0.9 0.9)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "1481fd02-f981-4dc3-b7cd-bb7370600257")
+  )
+
+  (pad "" np_thru_hole circle
+    (at -1.45 2 0)
+    (size 0.9 0.9)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "c40b4776-d59f-4eec-af5b-1e5e993ac5db")
+  )
+
+)

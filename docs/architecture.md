@@ -4,7 +4,7 @@
 
 USB-C 输入接充电/电源路径与 USB-UART；受保护电池经电源管理供 WS53、电子纸和交互器件。附件通过可关断、限流的电源支路供电。主控、射频、屏幕、电池与人体之间的净空由实际器件和天线要求确定。
 
-功能分区为 Power、Core/RF、Display/Input、Expansion/Debug。当前仅建立 KiCad 主文件，未填写器件、网络或 PCB 板框；不提前冻结 GPIO 和未验证的电压域。
+功能分区为 Power、Core/RF、Display/Input、Expansion/Debug。整机 KiCad 原理图分为 11 页，显示与印制天线支路已接入 PCB。整机电源域以及模组 44 脚分配见[核心设计](../hardware/core/README.md)。
 
 ## 固件分层（规划）
 

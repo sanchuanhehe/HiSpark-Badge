@@ -1,0 +1,38 @@
+﻿位号或功能,制造商完整料号 / 订货标识,厂商,立创编码,每板数量,封装与额定,状态,采购或验证条件,商品页
+主控模组,BL-M353233XT1,LB-LINK,,1,12×12×1.8 mm，44 个半孔,已入 CAD,供应商直供，手册对应 Q353233N1100,
+裸屏,1.54inch e-Paper V2 / SKU 12561,Waveshare,C5374685,1,200×200，24P FPC，SSD1681,装配件,商城描述可能省略版本，订单明确裸屏 V2，要求背标及 FPC 照片,https://www.lcsc.com/product-detail/C5374685.html
+J401,FH12-24S-0.5SH(55),Hirose,C202112,1,24P，0.5 mm，下接触卧式,已入 CAD,按面板引线折回路径核对插向，两个 MP 为固定脚,https://www.lcsc.com/product-detail/C202112.html
+Q401,Si1308EDL-T1-GE3,Vishay,C469327,1,SOT-323 / SC-70,已入 CAD,1=G，2=S，3=D，布局靠近 L401 与 R402,https://www.lcsc.com/product-detail/C469327.html
+L401,SRN4018-100M,Bourns,C503307,1,10 µH，4×4×1.8 mm,已入 CAD,绕线电感，面板要求额定电流至少 1 A,https://www.lcsc.com/product-detail/C503307.html
+D401 D402 D403,MBR0530T1G,onsemi,C82046,3,SOD-123，30 V / 0.5 A,已入 CAD,肖特基，1=K，2=A，三只方向见电路图,https://www.lcsc.com/product-detail/C82046.html
+R402,RC1206FR-073RL,Yageo,C137279,1,3 Ω，1%，1206,已入 CAD,RESE 采样，示波器测峰值和脉冲功耗,https://www.lcsc.com/product-detail/C137279.html
+C402 C405 C406 C407 C409 C410 C411 C412,GRM21BR71H105KA12L,Murata,C77083,8,1 µF，50 V，X7R，0805,已入 CAD,偏压储能与逻辑去耦，偏压下有效容值需核,https://www.lcsc.com/product-detail/C77083.html
+C403 C404,GRM31CR71H475KA12L,Murata,C77096,2,4.7 µF，50 V，X7R，1206,已入 CAD,C403 飞跨，C404 屏电源输入储能,https://www.lcsc.com/product-detail/C77096.html
+R401,0603WAF1002T5E,UNI-ROYAL,C25804,1,10 kΩ，1%，0603,已入 CAD,栅极对地,https://www.lcsc.com/product-detail/C25804.html
+U401,TPS22919DCKR,TI,C2149796,1,SC70-6,已入 CAD,默认关屏，QOD 接 OUT,https://www.lcsc.com/product-detail/C2149796.html
+U402,SN74LVC244APWR,TI,C7668,1,TSSOP-20，4.4 mm,已入 CAD,5 路单向 SPI / 控制，Ioff，未用输入接地,https://www.lcsc.com/product-detail/C7668.html
+R403,0603WAF1003T5E,UNI-ROYAL,C25803,1,100 kΩ，1%，0603,已入 CAD,EPD_EN 默认下拉,https://www.lcsc.com/product-detail/C25803.html
+R404 R405,0603WAF4702T5E,UNI-ROYAL,C25819,2,47 kΩ，1%，0603,已入 CAD,BUSY 下拉，MCU_CS_N 上拉,https://www.lcsc.com/product-detail/C25819.html
+C420 C421,CL10A105KA8NNNC,Samsung,C5673,2,1 µF，25 V，X5R，0603,已入 CAD,屏电源开关两侧,https://www.lcsc.com/product-detail/C5673.html
+C422,CC0603KRX7R9BB104,Yageo,C14663,1,100 nF，50 V，X7R，0603,已入 CAD,缓冲器电源去耦,https://www.lcsc.com/product-detail/C14663.html
+USB-C,USB4105-GF-A,GCT,C3020560,1,USB 2.0 Type-C,已入 CAD,CC1 与 CC2 各接独立 5.1 kΩ Rd,https://www.lcsc.com/product-detail/C3020560.html
+USB ESD,USBLC6-2SC6,ST,C7519,1,SOT-23-6,已入 CAD,贴近 D+/D− 入口,https://www.lcsc.com/product-detail/C7519.html
+充电与电源路径,BQ24074RGTR,TI,C54313,1,VQFN-16，3×3 mm,已入 CAD,充电 200 mA 起步，USB 限流独立计算,https://www.lcsc.com/product-detail/C54313.html
+USB 限流选择,"2N7002,215",Nexperia,C65189,1,SOT-23,已入 CAD,受 CP2102N CHR0 控制，默认 USB 充电路径挂起,https://www.lcsc.com/product-detail/C65189.html
+主稳压,TPS63021DSJR,TI,C202140,1,VSON-14，4×3 mm,已入 CAD,固定 3.3 V 升降压，休眠 PFM,https://www.lcsc.com/product-detail/C202140.html
+主稳压电感,SRP5030TA-1R5M,Bourns,C6824575,1,1.5 µH，屏蔽功率电感,已入 CAD,需核最小 VIN、峰值电流与温升,https://www.lcsc.com/product-detail/C6824575.html
+电源拨动开关,SSSS810701,Alps Alpine,C97433,1,SMD 滑动开关,已入 CAD,控制稳压器 EN，关机时可充电,https://www.lcsc.com/product-detail/C97433.html
+电池插座,S3B-PH-SM4-TB(LF)(SN),JST,C265101,1,PH 2.0 mm，3P,已入 CAD,线序拟定 1 BAT+ / 2 TS / 3 GND，逐条核线,https://www.lcsc.com/product-detail/C265101.html
+电池包,1S 带保护板与 10 kΩ NTC，4.2 V,待电芯厂确认,,1,500 mAh 目标，峰值至少 1.5 A,待实物定型,必须同时匹配放电曲线、温感、插头和后罩,
+USB-UART,CP2102N-A02-GQFN28R,Silicon Labs,C964632,1,QFN-28，5×5 mm,已入 CAD,仅 USB 供电，出厂配置充电识别,https://www.lcsc.com/product-detail/C964632.html
+UART 电源域隔离,TXU0202DCUR,TI,C5186957,1,VSSOP-8,已入 CAD,两线反向，支持 Ioff 和断电隔离,https://www.lcsc.com/product-detail/C5186957.html
+RTC 晶体,ABS07-32.768KHZ-7-T,Abracon,C276424,1,3.2×1.5 mm，CL 7 pF,已入 CAD,32.768 kHz，负载电容初取 10 pF，上板调校,https://www.lcsc.com/product-detail/C276424.html
+AE301,Texas SWRA117D 2.4 GHz MIFA,PCB 铜箔,,1,F.Cu 印制倒 F 天线,PCB 图形,免采购，R310 首装 0 Ω，C310/C311 空贴，按佩戴状态实测匹配,https://www.ti.com/lit/an/swra117d/swra117d.pdf
+附件限流开关,TPS2553DBVR,TI,C55266,1,SOT-23-6,已入 CAD,133 kΩ 编程，两个插座共享约 200 mA,https://www.lcsc.com/product-detail/C55266.html
+SAO 母座,SSW-103-01-F-D-003,Samtec,C6236140,1,2×3，2.54 mm 母座,已入 CAD,确认 003 尾长、键位与正反面,https://www.lcsc.com/product-detail/C6236140.html
+I²C 扩展插座,SM04B-SRSS-TB(LF)(SN),JST,C160404,1,SH 1.0 mm，4P,已入 CAD,按 Qwiic 顺序核插接视图,https://www.lcsc.com/product-detail/C160404.html
+五向摇杆,SKRHABE010,Alps Alpine,C139794,1,SMD 五向,已入 CAD,四方向与中心触点分别读取,https://www.lcsc.com/product-detail/C139794.html
+A / B / 复位,SKRPACE010,Alps Alpine,C139797,3,SMD 轻触,已入 CAD,A/B 配独立键帽，复位放背面,https://www.lcsc.com/product-detail/C139797.html
+状态灯,19-137/R6GHBHC-A01/2T,Everlight,C2922369,1,SMD RGB,已入 CAD,4 为共阳端，1/2/3 为 R/G/B 阴极；实测低压亮度,https://www.lcsc.com/product-detail/C2922369.html
+U202,MAX17048G+T10,Analog Devices,C2682616,1,TDFN-8-EP,已入 CAD,1S 包供电，ALRT 至模组 34 脚,https://www.lcsc.com/product-detail/C2682616.html
+U702,SN74LVC2G66DCUR,TI,C181970,1,DCU VSSOP-8,已入 CAD,ACC_EN 开关附件 SDA/SCL，表头与电量计分域,https://www.lcsc.com/product-detail/C181970.html

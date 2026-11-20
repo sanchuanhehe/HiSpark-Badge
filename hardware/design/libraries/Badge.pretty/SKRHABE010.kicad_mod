@@ -1,0 +1,114 @@
+(footprint "SKRHABE010"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Land pattern for SKRHABE010 / C139794")
+
+  (property "Reference" "REF**" (at 0 -5.9999 0)
+    (layer "F.SilkS")
+    (uuid "588afc8a-77cd-4a48-974f-49f1f81d62fe")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "SKRHABE010" (at 0 5.9999 0)
+    (layer "F.Fab")
+    (uuid "b6781cab-6d37-4c8d-b6a9-7b07210922c7")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "6fdf8cf2-8204-4312-bf2f-f8c270e68a4f")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -4.5502 -5.1999)
+    (end 4.5502 5.1999)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "6a609939-ee09-4f0a-aa52-1e9ca58c9472")
+  )
+
+  (fp_rect
+    (start -3.725 -3.625)
+    (end 3.725 3.625)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "074710a8-e112-4ad3-bf12-16443ca09e81")
+  )
+
+  (pad "1" smd rect
+    (at -3.6002 -1.4299 0)
+    (size 1.4 1)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "ac124f84-1a3c-462d-b539-895306dfc8e1")
+  )
+
+  (pad "2" smd rect
+    (at -3.6002 0.0001 0)
+    (size 1.4 1)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "f6053771-5479-4dcc-a2e9-6c427b0a46f2")
+  )
+
+  (pad "3" smd rect
+    (at -3.6002 1.4299 0)
+    (size 1.4 1)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "b6f377e0-e68a-44ab-8f81-246ef3dbeaef")
+  )
+
+  (pad "6" smd rect
+    (at 3.6002 1.4299 0)
+    (size 1.4 1)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "3c0421bf-f9e6-4b32-adaa-ac9e06a04ee5")
+  )
+
+  (pad "5" smd rect
+    (at 3.5997 0.0001 0)
+    (size 1.4 1)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "8b62666e-e54c-4e5d-8a1c-eb9476ba034d")
+  )
+
+  (pad "4" smd rect
+    (at 3.6002 -1.4301 0)
+    (size 1.4 1)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "3fc5a5e7-5404-4cb5-994a-a8cd2c9f7293")
+  )
+
+  (pad "" smd rect
+    (at -0.0003 -4.0499 0)
+    (size 2 1.8)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "2f425aa3-e6c0-4561-8db3-b57a9760e9fd")
+  )
+
+  (pad "" smd rect
+    (at -0.0003 4.0499 0)
+    (size 2 1.8)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "3145f48f-4191-4891-8d28-b2a4bb3e7d56")
+  )
+
+  (pad "" np_thru_hole circle
+    (at -0.0003 1.8998 0)
+    (size 1.05 1.05)
+    (drill 1.05)
+    (layers "*.Cu" "*.Mask")
+    (uuid "005341f3-e398-457f-b689-06cbb5bd953d")
+  )
+
+  (pad "" np_thru_hole circle
+    (at -0.0003 -1.9 0)
+    (size 0.75 0.75)
+    (drill 0.75)
+    (layers "*.Cu" "*.Mask")
+    (uuid "2812f6c1-9cfa-4b5d-b692-4745fd9fac6d")
+  )
+
+)

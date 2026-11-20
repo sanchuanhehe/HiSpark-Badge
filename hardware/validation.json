@@ -1,17 +1,48 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-16",
-  "stage": "initialization",
+  "updated_at": "2026-11-20",
+  "stage": "full_schematic_and_printed_antenna",
   "schematic": {
-    "status": "notes_only",
-    "components": 0,
-    "electrical_validation": "not_applicable_no_circuit"
+    "status": "full_badge_review",
+    "sheets": 11,
+    "components": 110,
+    "functional_pin_endpoints_verified": 379,
+    "erc_open": 1,
+    "erc_detail": "U401 QOD tied to OUT per TPS22919 datasheet; stock symbol open-collector / power-output warning."
   },
   "pcb": {
-    "status": "empty",
-    "footprints": 0,
-    "board_outline": "not_created",
-    "manufacturing_rules": "tool_defaults_not_reviewed"
+    "status": "preliminary_placement_display_and_rf_routed",
+    "outline_mm": [
+      76,
+      86
+    ],
+    "manufacturing_rules": "KiCad project rules; fab stackup and badge mechanics pending",
+    "footprints": 110,
+    "purchased_board_parts": 98,
+    "copper_testpads": 9,
+    "copper_layers": 4,
+    "track_segments": 912,
+    "vias": 102,
+    "zones": 5,
+    "violations": 4,
+    "unconnected": 218,
+    "schematic_parity": 3,
+    "printed_antenna": 1,
+    "unpopulated_matching_pads": 2,
+    "parity_detail": "C310/C311 PCB DNP flags and AE301 PCB BOM exclusion; schematic uses Population fields.",
+    "drc_detail": "4 pad-to-NPTH clearances inside stock GCT USB4105 footprint. No shorts or RF-specific violations.",
+    "rf_layout": {
+      "source": "TI SWRA117D / Texas_SWRA117D_2.4GHz_Right",
+      "feed": "U301.2 -> R310 -> AE301.1",
+      "return": "AE301.2 to In1 GND",
+      "keep_clear_layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "tuned": false
+    }
   },
   "firmware": {
     "status": "unimplemented",
@@ -46,9 +77,36 @@
     "prototype": "existing UX logic preserved; no new real-device or browser test claimed"
   },
   "source_sha256": {
-    "hardware/design/HiSpark-Badge.kicad_pcb": "1ba3e0ba3afc7b6cd935ffdd7df94191b6a86ab5b60f60dddb4105dfa113e9da",
-    "hardware/design/HiSpark-Badge.kicad_prl": "3fe3d197dbe9014f52124976d3c26e16608dfffc8183d9c409266ba7c722c272",
-    "hardware/design/HiSpark-Badge.kicad_pro": "33d4925519e2a917d2c25bd3e38a92099b2626ce4155c2ecf693579277d86328",
-    "hardware/design/HiSpark-Badge.kicad_sch": "aef5f0b290ad1e6290d0518d9b89c2e4b9281fdd0765e4c61d46f97990daa8f6"
+    "hardware/design/Charge.kicad_sch": "feb03722a1c8f7c5380a34b333ee81a59f70fff4306ebf582bd0969b503803b6",
+    "hardware/design/Controls.kicad_sch": "75eb303bdd35144997c6233f1d1f5fcb444b0d3063298e15c18d7c0cf603db92",
+    "hardware/design/Core.kicad_sch": "6b140c048235668014f738e1611235bae64174fd36e8ea969bfaeefac3b8f1f5",
+    "hardware/design/Display.kicad_sch": "73cf50659319e64cc73be43eea8ddfecf5ee1be53d67561747ab93428220b7e1",
+    "hardware/design/EPD.kicad_sch": "8af3c1a7967e9b327a609eb781b252c2f97853392ecde659bec98c454237a454",
+    "hardware/design/Expansion.kicad_sch": "97adb73abc380fbf52495f08c9f155fc6a41a4b79e5326f9fa7006b331886338",
+    "hardware/design/HiSpark-Badge.kicad_pcb": "b32ca7d3272e1e3cc2351e0219e4e6c74e2157ec14b0305b934b2b7475cb22ba",
+    "hardware/design/HiSpark-Badge.kicad_sch": "1823648a271c89cade58562812a2e16d8bcfc5e776ac6a3af2012d08fc006be4",
+    "hardware/design/Power.kicad_sch": "b1726d77eabc741ad106075c641b694fe6a5f8a35b6e8cc205e238c0d6217622",
+    "hardware/design/Radio.kicad_sch": "38a3c84b8390091c7d16c48154eb0606875dcba5212c954956cdb5bdafe3d7e9",
+    "hardware/design/UART.kicad_sch": "169d7ffd105b5720a08616517793b5f59bc0f5ea9adb2182847b4ae3bc547066",
+    "hardware/design/USB.kicad_sch": "bf705e1d36063a00bf16962d845c314b53e361a6f16a3a95c279173c1f8d58ba",
+    "hardware/design/libraries/Badge.kicad_sym": "d45bbdcc2369e37982108f3fca0d49fe3e03731154d8b38b0d8b3250cf9297b0",
+    "hardware/design/libraries/Badge.pretty/BL-M353233XT1.kicad_mod": "3ba180d7e84cb007362dc7f96b06141bf416bb7b4eec48ed37c1f09cd4a5b0a5",
+    "hardware/design/libraries/Badge.pretty/BQ24074.kicad_mod": "3847ecf6ad3ca5b2e3e2eff9e87cb3afcfb71ebd1a75818a3410a25094154673",
+    "hardware/design/libraries/Badge.pretty/CP2102N-QFN28.kicad_mod": "26dce1337422e02ca228be29535df27de2ea8124f6d09eee6e4663caf2ce7e79",
+    "hardware/design/libraries/Badge.pretty/MAX17048.kicad_mod": "a6a33e0e40f7e5c495ebfa3a84204107b34c16eceac6045ae6ee972ae25e82df",
+    "hardware/design/libraries/Badge.pretty/RGB-19137.kicad_mod": "9fdd8c5ef59fd59b972d3e00ee912c4d86c193a44faa0279ef8afb8aea5981cb",
+    "hardware/design/libraries/Badge.pretty/SKRHABE010.kicad_mod": "552ef3236cfa6f79db04dc389eba4b83171e87a7582174d2a0f263bb0db1531f",
+    "hardware/design/libraries/Badge.pretty/SKRPACE010.kicad_mod": "4a3280b9590ca19cee93db4213d3c2e42d9b723b2dc1ffc538f7e41c00c7a96c",
+    "hardware/design/libraries/Badge.pretty/SN74LVC2G66.kicad_mod": "856eeaf04b283487f9b19c2003f844a2a6f6099bf3b4b6679e7258dc7b1e50df",
+    "hardware/design/libraries/Badge.pretty/SSSS810701.kicad_mod": "214a2ee4322f88e68ba8c625f664b508da26c5e3e75e053eabdb8aa8e85a2661",
+    "hardware/design/libraries/Badge.pretty/TPS63021.kicad_mod": "56457ebeacf5a7b157f647cc55e77e88af6c10f51268fd263af72244c0b2c4cb",
+    "hardware/design/libraries/Badge.pretty/TXU0202.kicad_mod": "ae529e0af3aa6b19cf9324a7fb289b967b06386501d22973df6dede8e00394b9",
+    "hardware/design/reports/badge-netlist.xml": "9f261c8dc81439998b6e0a30538c0c124997b4c9d8b2a481ce79a2966318f3f9",
+    "hardware/design/reports/full-drc.json": "e6581da890f11e22b9a8f3fa3d9386f9fa1613359e548fa870409f73ea52b6dc",
+    "hardware/design/reports/full-erc.json": "6d785d237b59db4230caa4aa7f533bfbfc7c5df306ca410705c3372b25d3d4e4",
+    "hardware/design/HiSpark-Badge.kicad_pro": "fb94b7cc33ff6563197306a0d99664d69e51ab5d5907625409db02b5433f7ffc",
+    "hardware/bom/core-parts.csv": "88ff9324724a19e41f60e84eb23905e77be9cf2544c6693262444c6dd15e786c",
+    "hardware/bom/schematic-bom.csv": "e1ca8c2d4ddaf36ab52b0c19304080e16069bebf017562e1637e74d509b783fe",
+    "hardware/core/module-pinmap.csv": "2a69e9b7c671c90f39cda639d9c8e46e55bb7d4ba6509a56e89da32ef6ef3bc6"
   }
 }

@@ -1,0 +1,70 @@
+(footprint "SKRPACE010"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Land pattern for SKRPACE010 / C139797")
+
+  (property "Reference" "REF**" (at 0 -2.65 0)
+    (layer "F.SilkS")
+    (uuid "a332609e-b02f-4c82-9f25-57b229ec89e3")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "SKRPACE010" (at 0 2.65 0)
+    (layer "F.Fab")
+    (uuid "c55568bc-89da-4307-b596-624b367e261f")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "fed52608-0868-4284-a6b3-af1e0a974272")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -2.8751 -1.85)
+    (end 2.8751 1.85)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "ada4305f-71a3-4f75-a107-0101d77fadb0")
+  )
+
+  (fp_rect
+    (start -2.1 -1.6)
+    (end 2.1 1.6)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "c633d3e5-fd23-4b19-82c6-d8c96827b313")
+  )
+
+  (pad "1" smd rect
+    (at -2.1001 -1.0749 0)
+    (size 1.05 0.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "8402624f-4f68-478e-b9f7-2dc7c2be2021")
+  )
+
+  (pad "2" smd rect
+    (at 2.1001 -1.0749 0)
+    (size 1.05 0.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "a3090b8f-4cf4-4881-8a45-2682e4baacca")
+  )
+
+  (pad "3" smd rect
+    (at -2.1001 1.0749 0)
+    (size 1.05 0.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "87c95cd6-0ddf-4fe4-99ef-ca6bc0725130")
+  )
+
+  (pad "4" smd rect
+    (at 2.1001 1.0749 0)
+    (size 1.05 0.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "298a77d3-d4f6-418c-8ce5-ddae03daaa01")
+  )
+
+)

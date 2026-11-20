@@ -1,0 +1,110 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-20T01:24:06",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/8303901e-0ccf-456c-baf0-444ab296422b",
+            "violations": []
+        },
+        {
+            "path": "/USB charging and power path/",
+            "uuid_path": "/8303901e-0ccf-456c-baf0-444ab296422b/899a9728-6413-485a-90b0-ce440f91fc6e",
+            "violations": []
+        },
+        {
+            "path": "/System power and battery gauge/",
+            "uuid_path": "/8303901e-0ccf-456c-baf0-444ab296422b/2773e99c-f7ac-4638-9980-d6cfddb0e8b9",
+            "violations": []
+        },
+        {
+            "path": "/Wireless module and timebase/",
+            "uuid_path": "/8303901e-0ccf-456c-baf0-444ab296422b/04053ade-483d-4829-a16b-7894c1687bba",
+            "violations": []
+        },
+        {
+            "path": "/2.4 GHz printed antenna/",
+            "uuid_path": "/8303901e-0ccf-456c-baf0-444ab296422b/2a343d12-fe19-42ce-a01b-8f5130682806",
+            "violations": []
+        },
+        {
+            "path": "/USB-C and interface protection/",
+            "uuid_path": "/8303901e-0ccf-456c-baf0-444ab296422b/6239a1db-ddaf-4b86-9c5b-83c54d732335",
+            "violations": []
+        },
+        {
+            "path": "/USB serial and power isolation/",
+            "uuid_path": "/8303901e-0ccf-456c-baf0-444ab296422b/3186cdfd-f61c-4953-848e-e9f61828cd09",
+            "violations": []
+        },
+        {
+            "path": "/Electronic paper interface/",
+            "uuid_path": "/8303901e-0ccf-456c-baf0-444ab296422b/3a52f937-2ad8-467e-b298-ee5786245030",
+            "violations": [
+                {
+                    "description": "类型为 集电极开路 和 电源输出 的引脚已连接",
+                    "items": [
+                        {
+                            "description": "Symbol U401 引脚 5 [QOD, 集电极开路, 图线]",
+                            "pos": {
+                                "x": 81.28,
+                                "y": 73.66
+                            },
+                            "uuid": "389ff334-c58c-4787-a317-8e40b5dd48f8"
+                        },
+                        {
+                            "description": "Symbol U401 引脚 6 [OUT, 电源输出, 图线]",
+                            "pos": {
+                                "x": 81.28,
+                                "y": 68.58
+                            },
+                            "uuid": "b47ce91a-0df3-421b-a06f-56085bdceab2"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                }
+            ]
+        },
+        {
+            "path": "/SSD1681 panel and bias supply/",
+            "uuid_path": "/8303901e-0ccf-456c-baf0-444ab296422b/1dcd7bbf-e8a5-4ba7-b371-768b7f506e40",
+            "violations": []
+        },
+        {
+            "path": "/Front-panel controls/",
+            "uuid_path": "/8303901e-0ccf-456c-baf0-444ab296422b/a7f699e6-4119-4573-b36b-984ad50f9e17",
+            "violations": []
+        },
+        {
+            "path": "/Accessory power and data/",
+            "uuid_path": "/8303901e-0ccf-456c-baf0-444ab296422b/63314008-ff6b-4a48-966a-577ce696b425",
+            "violations": []
+        }
+    ],
+    "source": "HiSpark-Badge.kicad_sch"
+}

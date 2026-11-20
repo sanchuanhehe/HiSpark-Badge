@@ -2,7 +2,7 @@
 
 基于 WS53 的墨水屏开发者胸牌，选定米白 CORE 芯片轮廓，突出 HiSpark 与 HiSilicon 海思元素。
 
-**当前阶段：工程初始化与概念设计归档。** 已有外观、UI/UX 设计、28 个主要屏幕状态（含菜单变体共 34 张）和可操作的本地交互演示。KiCad 原理图只有工程说明，PCB 为空板；固件和真实设备通信尚未实现。
+**整机原理图及板载天线初版已完成。** [11 页原理图](hardware/design/reports/HiSpark-Badge-schematic.pdf)、[PCB 天线详图](hardware/design/reports/pcb-antenna.pdf)、[整体框图](hardware/core/hardware-block-diagram.pdf)和[逐位号 BOM](hardware/bom/schematic-bom.csv)可直接评审。板上已接通显示和射频支路，其余布线、射频调谐和样机验证待完成。已有 34 个屏幕状态资源和本地交互演示。
 
 工程组织参考本机 HSLink-LP；硬件、代码及验证结果独立维护。当前设计只保留一份，使用 Git 追踪历史。
 
@@ -23,7 +23,7 @@
 | `docs/design/` | 已选定外观、完整设计书、屏幕位图与提示词 |
 | `hardware/design/` | 唯一当前 KiCad 工程；后续加入项目库与结构源 |
 | `hardware/reference/` | 外部参考图及来源，不直接改为本板电路 |
-| `hardware/bom/` | 功能级候选清单；当前未定具体料号和价格 |
+| `hardware/bom/` | 核心元器件完整料号、立创编码与装配状态 |
 | `hardware/validation.json` | 文件检查及电气、RF、整板验证状态 |
 | `firmware/` | 独立板型配置、应用分层与 SDK 接入位置 |
 | `host/` | 交互原型及未来手机/桌面配套工具 |

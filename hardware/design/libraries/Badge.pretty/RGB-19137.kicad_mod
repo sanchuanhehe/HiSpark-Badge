@@ -1,0 +1,70 @@
+(footprint "RGB-19137"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Land pattern for RGB-19137 / C2922369")
+
+  (property "Reference" "REF**" (at 0 -1.85 0)
+    (layer "F.SilkS")
+    (uuid "0232f194-ad9e-4902-9a8e-a1e0c4fbca9f")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "RGB-19137" (at 0 1.85 0)
+    (layer "F.Fab")
+    (uuid "e872bff2-da9b-44c3-9bfd-6db5daad287f")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "8c85bde9-494e-44cc-98ef-d89f79b98b6d")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -1.25 -1.05)
+    (end 1.25 1.05)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "e12aedc6-d547-4871-9293-5ef458986534")
+  )
+
+  (fp_rect
+    (start -0.8 -0.8)
+    (end 0.8 0.8)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "55d649f8-a10d-4fba-ae29-d492d4f9032d")
+  )
+
+  (pad "1" smd rect
+    (at -0.7 0.475 0)
+    (size 0.6 0.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "3b984907-ceac-4faa-a1a8-9140672d2fd1")
+  )
+
+  (pad "2" smd rect
+    (at -0.7 -0.475 0)
+    (size 0.6 0.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "df4e7e57-df1d-40a3-b0a0-2357c692ee5c")
+  )
+
+  (pad "3" smd rect
+    (at 0.7 -0.475 0)
+    (size 0.6 0.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "dc854faf-ff72-4059-a25d-022341cafb0e")
+  )
+
+  (pad "4" smd rect
+    (at 0.7 0.475 0)
+    (size 0.6 0.6)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "d9681550-8dae-4545-9f27-f87cef7cf4a6")
+  )
+
+)
