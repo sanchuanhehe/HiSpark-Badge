@@ -199,7 +199,7 @@
 		)
 		(uuid "c75e9fbb-9c6f-478c-b623-5de93c440adc")
 	)
-	(text "TPS63021 buck-boost  /  3.3 V  /  MAX17048"
+	(text "TPS631000 buck-boost  /  3.3 V  /  MAX17048"
 		(exclude_from_sim no)
 		(at 158.75 51.308 0)
 		(effects

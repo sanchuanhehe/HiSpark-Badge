@@ -26,16 +26,16 @@
 3. 用非导电薄软垫支承玻璃边缘（座面到玻璃 0.12），弯折从玻璃胶口后的柔性段起。把未补强段顺过铣槽，补强端平插并锁定。测试满屏边框，确认 200×200 画面四边可见，再固定前圈。胶只粘前圈与托架配合面，避免玻璃受压。
 4. 核对电池外形与 PH-3 线序 1 BAT+、2 TS、3 GND，量极性和 NTC 后入壳。留电池线活动弯、避开螺柱和排线。先手紧四颗螺钉，逐项试按两键、五向、复位，试插 USB-C 和 SH，做佩戴及挂绳拉力验证。
 
-屏框顶 Z＝+2.75，后壳底 Z＝−10.00，屏区总厚 12.75。按 SAO 标准系列本体高 8.51 预算，整机最大 18.51。原概念 9–10 厚度目标在保留当前直立 SAO、电池与后盖时不能达到。−003 专用尾针、连接器插头护套、实际电池保护板和线束弯曲均需首件核样；实物高度会改变最大厚度。静态检查使用实体相交体积，包含壳体和元件避让、玻璃与托架、FPC 与板槽/插座、电池与元件。结果不涵盖插拔力、动态弯折、温升、跌落或 RF 实测。
+屏框顶 Z＝+2.75，后壳底 Z＝−10.00，屏区总厚 12.75。按 XFCN 本体高 8.50 ±0.15 预算，SAO 处名义厚 18.50，上限 18.65。焊后针脚、实际护套、电池和线束均需首件核样。静态检查使用实体相交体积，包含壳体和元件避让、玻璃与托架、FPC 与板槽/插座、电池与元件。结果不涵盖插拔力、动态弯折、温升、跌落或 RF 实测。
 
 ## 手册索引
 
 - 模组 BL-M353233XT1 手册第 16–18 页、44 半孔、模组方向及 RF 馈点。[工程内用户手册](../../reference/datasheets/BL-M353233XT1-v1.0.2.pdf)
 - 面板尺寸及 FPC 的 A 向视图，按尾部朝下旋转读图。[工程内微雪面板手册](../../reference/datasheets/Waveshare-1.54-EPD-V2.pdf)
 - FH12 底接 24P，0.5 间距，2.0 高。[Hirose 产品与二维图](https://www.hirose.com/product/p/CL0586-0521-0-55)
-- USB4105 厂图给出外壳、板边、定位柱和推荐焊盘。[GCT 机械图](https://gct.co/files/drawings/usb4105.pdf)
+- HRO 口面、后壳及插头护套的量规尺寸与最小净空见[首件记录](../first-article.md)。
 - PH 侧插与 SH 侧插的插口和高度。[JST PH 厂图](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf) · [JST SH 厂图](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf)
 - 五向摇杆看杆顶和倾转，按钮看 2.5 高度与 0.2 行程，拨动开关看 1.5 行程。[SKRHABE010](https://tech.alpsalpine.com/e/products/detail/SKRHABE010/) · [SKRPACE010](https://tech.alpsalpine.com/e/products/detail/SKRPACE010/) · [SSSS810701](https://tech.alpsalpine.com/e/products/detail/SSSS810701/)
-- SAO 用 SSW 系列标准本体高做预算；−003 尾长尚待精确图纸或来料确认。[Samtec SSW](https://suddendocs.samtec.com/catalog_english/ssw_th.pdf)
+- SAO 采用 2×3 XFCN，针脚按背面外伸最多 1.85 mm 检查。[XFCN C541853](https://www.lcsc.com/product-detail/C541853.html)
 - LP503040 的标准包仅作 503040 尺寸参照；图中 560 mA 持续放电与 51021 插头不满足本项目电池采购条件。采购包需确认 ≥1.5 A 持续能力和 PH-3 引出。[LiPol 电池包图](https://www.lipolbattery.com/LiPo-Battery-Datahseet/LiPo_Battery_LP503040_3.7V_560mAh.pdf)
 - 板载 MIFA 铜形和净空按 TI 参考尺寸建立，最终板材、装壳、挂绳和人体会改变匹配。[TI SWRA117D](https://www.ti.com/lit/an/swra117d/swra117d.pdf)

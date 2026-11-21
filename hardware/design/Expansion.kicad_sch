@@ -2217,7 +2217,7 @@
 				)
 			)
 		)
-		(property "MPN" "SSW-103-01-F-D-003"
+		(property "MPN" "PM254V-12-06-H85"
 			(at 190.5 147.32 0)
 			(effects
 				(font
@@ -2226,7 +2226,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samtec"
+		(property "Manufacturer" "XFCN"
 			(at 190.5 147.32 0)
 			(effects
 				(font
@@ -2235,7 +2235,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C6236140"
+		(property "LCSC" "C541853"
 			(at 190.5 147.32 0)
 			(effects
 				(font

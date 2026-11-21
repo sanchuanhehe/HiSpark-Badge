@@ -1,7 +1,17 @@
 {
-  "checks": 306,
+  "usb_gauge_min_clearance_mm": {
+    "usb_boot_pcb_1.28": 0.275,
+    "usb_nose_pcb_1.28": 0.08,
+    "usb_boot_rear_cover_1.28": 1.678,
+    "usb_nose_rear_cover_1.28": 3.367,
+    "usb_boot_pcb_1.98": 0.275,
+    "usb_nose_pcb_1.98": 0.78,
+    "usb_boot_rear_cover_1.98": 1.71,
+    "usb_nose_rear_cover_1.98": 3.765
+  },
+  "checks": 308,
   "clashes_mm3": {},
-  "objects": 119,
+  "objects": 117,
   "tail_tip_y": 135.669,
   "arc_radius_mm": 1.35,
   "rear_inner_height_mm": 6.9,

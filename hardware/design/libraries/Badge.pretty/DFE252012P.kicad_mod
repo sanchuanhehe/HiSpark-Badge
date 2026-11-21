@@ -1,0 +1,56 @@
+(footprint "DFE252012P"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Murata DFE252012P, outer span 2.8 mm, inner gap 1.2 mm, width 2.0 mm")
+
+  (property "Reference" "REF**" (at 0 -2.2 0)
+    (layer "F.SilkS")
+    (uuid "7ff8aa8d-6836-4e40-8b5a-c60ee4396291")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "DFE252012P" (at 0 2.2 0)
+    (layer "F.Fab")
+    (uuid "a8359131-199a-451a-9a51-acdf78241a10")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "3a51e10b-a133-4aca-ace0-68280d645857")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -1.65 -1.35)
+    (end 1.65 1.35)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "513ae61b-84fd-4516-8bc5-01c89b14a31a")
+  )
+
+  (fp_rect
+    (start -1.25 -1)
+    (end 1.25 1)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "71682774-5d61-419f-a92f-8d40878a4f10")
+  )
+
+  (pad "1" smd rect
+    (at -1 0 0)
+    (size 0.8 2)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "8245bfed-d5ca-4d43-9db4-a0de624731dd")
+  )
+
+  (pad "2" smd rect
+    (at 1 0 0)
+    (size 0.8 2)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "5754b049-755c-4cb7-a3d9-b5216b198c40")
+  )
+
+)

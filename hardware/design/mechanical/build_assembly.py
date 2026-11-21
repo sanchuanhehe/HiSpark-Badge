@@ -132,6 +132,10 @@ for r,rec in components.items():
   # Keep the rectangular slot free for the stiffener. Housing/outside terminals are checked separately.
   sh=box(a[0],a[1],z,a[2]-a[0],a[3]-a[1],2)
   sh=sh.cut(box(131.49,128.2,-2.80,13.02,7.75,.57))
+ elif r=='J501':
+  # HRO datum is the locating-peg row. Model the mouth and board contact plane.
+  sh=box(x-4.47,y-1.07,0,8.94,7.35,3.26)
+  sh=sh.cut(box(x-4.17,y+2.4,.35,8.34,4.1,2.56))
  elif r in ('SW602','SW603'):
   sh=box(x-2.1,y-1.6,0,4.2,3.2,1.4).fuse(cyl(x,y,1.4,.85,1.10))
  elif r=='SW601':
@@ -142,7 +146,7 @@ for r,rec in components.items():
  else:sh=box(a[0],a[1],z,a[2]-a[0],a[3]-a[1],rec['height'])
  envelopes.append((r,sh));body(r,sh,board_group,black if r[0] in 'URQD' else silver)
  if r=='J701':
-  pins=Part.makeCompound([box(px-.33,py-.33,-1.15-1.6,.66,.66,1.15) for px in [105.66,108.2] for py in [98,100.54,103.08]])
+  pins=Part.makeCompound([box(px-.33,py-.33,-1.85-1.6,.66,.66,1.85) for px in [105.66,108.2] for py in [98,100.54,103.08]])
   body('SAO_tail_allowance',pins,board_group,silver)
 # Static CAD interference checks use maximum cell envelope and conservative courtyard extrusions.
 tests=[('flex_vs_pcb',flex,pcb),('cell_vs_cover',battery,cover),('flex_vs_cover',flex,cover),('glass_vs_seat',bodies['EPD_glass'].Shape,seat),('glass_vs_bezel',bodies['EPD_glass'].Shape,lid)]
@@ -157,8 +161,22 @@ for name,a,b in tests:
  if a.BoundBox.intersect(b.BoundBox):
   volume=a.common(b).Volume
   if volume>1e-4:clashes[name]=round(volume,5)
+# The cable boot starts 0.50 mm beyond the connector mouth at full insertion.
+# Sweep the conservative vertical centre bounds allowed by the HRO front view.
+port_x,peg_y=components['J501']['xy']
+mouth=peg_y+6.28
+usb_checks={}
+for axis in (1.28,1.98):
+ boot=box(port_x-6,mouth+.5,axis-3.25,12,8,6.5)
+ nose=box(port_x-4.05,mouth,axis-1.2,8.1,.51,2.4)
+ for key,fixed in [('pcb',pcb),('rear_cover',cover)]:
+  for name,gauge in [('boot',boot),('nose',nose)]:
+   label=f'usb_{name}_{key}_{axis}'
+   volume=gauge.common(fixed).Volume
+   if volume>1e-4:clashes[label]=round(volume,5)
+   usb_checks[label]=round(gauge.distToShape(fixed)[0],3)
 doc.recompute()
-reports={'checks':len(tests),'clashes_mm3':clashes,'objects':len(bodies),'tail_tip_y':round(end,3),'arc_radius_mm':radius,'rear_inner_height_mm':6.9,'max_cell_thickness_mm':5.3}
+reports={'usb_gauge_min_clearance_mm':usb_checks,'checks':len(tests)+len(usb_checks),'clashes_mm3':clashes,'objects':len(bodies),'tail_tip_y':round(end,3),'arc_radius_mm':radius,'rear_inner_height_mm':6.9,'max_cell_thickness_mm':5.3}
 (target/'fit-report.json').write_text(json.dumps(reports,indent=2)+'\n')
 assert not clashes,clashes
 doc.saveAs(str(target/'CORE-assembly.FCStd'))

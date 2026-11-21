@@ -6,6 +6,8 @@
 
 工程组织参考本机 HSLink-LP；硬件、代码及验证结果独立维护。当前设计只保留一份，使用 Git 追踪历史。
 
+[当前成本与逐项价差](hardware/bom/cost-estimate.md) · [连接器与电源首件验收](hardware/design/first-article.md)
+
 ## 从这里开始
 
 - [完整 UI/UX 设计稿](docs/design/HiSpark-WS53-UIUX-Design.html)

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/sanchuanhehe/Documents/Codex/2026-11-15/sanchuans-mac-mini-codex-threads-01a133e8/work/r1/cad/HiSpark-Badge.kicad_sch</source>
-    <date>2026-11-21T03:12:37</date>
+    <source>hardware/design/HiSpark-Badge.kicad_sch</source>
+    <date>2026-11-21T16:18:58</date>
     <tool>Eeschema 10.0.7</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -265,19 +265,21 @@
       </units>
     </comp>
     <comp ref="C103">
-      <value>4.7u</value>
+      <value>10u</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <description>Unpolarized capacitor</description>
       <fields>
-        <field name="MPN">GRM21BR71A475KA73L</field>
+        <field name="MPN">GRM21BR71A106KE51L</field>
         <field name="Manufacturer">Murata</field>
+        <field name="LCSC">C86038</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value="GRM21BR71A475KA73L"/>
+      <property name="MPN" value="GRM21BR71A106KE51L"/>
       <property name="Manufacturer" value="Murata"/>
+      <property name="LCSC" value="C86038"/>
       <property name="Sheetname" value="USB charging and power path"/>
       <property name="Sheetfile" value="Charge.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -518,86 +520,28 @@
         </unit>
       </units>
     </comp>
-    <comp ref="C201">
-      <value>100n</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <description>Unpolarized capacitor</description>
-      <fields>
-        <field name="MPN">CC0603KRX7R9BB104</field>
-        <field name="Manufacturer">Yageo</field>
-        <field name="LCSC">C14663</field>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description">Unpolarized capacitor</field>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value="CC0603KRX7R9BB104"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="LCSC" value="C14663"/>
-      <property name="Sheetname" value="System power and battery gauge"/>
-      <property name="Sheetfile" value="Power.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>0f5dc8a3-5e78-4a21-ad46-be484e768123</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
     <comp ref="C202">
-      <value>10u / 10V</value>
-      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <value>22u / 10V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
       <description>Unpolarized capacitor</description>
       <fields>
-        <field name="MPN">GRM21BR71A106KE51L</field>
+        <field name="MPN">GRM31CR71A226KE15L</field>
         <field name="Manufacturer">Murata</field>
-        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="LCSC">C91604</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value="GRM21BR71A106KE51L"/>
+      <property name="MPN" value="GRM31CR71A226KE15L"/>
       <property name="Manufacturer" value="Murata"/>
+      <property name="LCSC" value="C91604"/>
       <property name="Sheetname" value="System power and battery gauge"/>
       <property name="Sheetfile" value="Power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>30cb33ed-1edf-4ef4-b7a2-7ec470089518</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C203">
-      <value>10u / 10V</value>
-      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
-      <description>Unpolarized capacitor</description>
-      <fields>
-        <field name="MPN">GRM21BR71A106KE51L</field>
-        <field name="Manufacturer">Murata</field>
-        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description">Unpolarized capacitor</field>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value="GRM21BR71A106KE51L"/>
-      <property name="Manufacturer" value="Murata"/>
-      <property name="Sheetname" value="System power and battery gauge"/>
-      <property name="Sheetfile" value="Power.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>8f98c0f7-2767-41d2-a38e-e96870d2c5ba</tstamps>
+      <tstamps>87ebad55-22a0-4b91-9a37-637a0e9432cc</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -614,6 +558,7 @@
       <fields>
         <field name="MPN">GRM31CR71A226KE15L</field>
         <field name="Manufacturer">Murata</field>
+        <field name="LCSC">C91604</field>
         <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor</field>
@@ -621,12 +566,13 @@
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value="GRM31CR71A226KE15L"/>
       <property name="Manufacturer" value="Murata"/>
+      <property name="LCSC" value="C91604"/>
       <property name="Sheetname" value="System power and battery gauge"/>
       <property name="Sheetfile" value="Power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>8a2a4bff-3302-4120-b530-8d445fe9d0a5</tstamps>
+      <tstamps>1982d297-6a47-485c-88e9-1ca23b052c5c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -643,6 +589,7 @@
       <fields>
         <field name="MPN">GRM31CR71A226KE15L</field>
         <field name="Manufacturer">Murata</field>
+        <field name="LCSC">C91604</field>
         <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Unpolarized capacitor</field>
@@ -650,41 +597,13 @@
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value="GRM31CR71A226KE15L"/>
       <property name="Manufacturer" value="Murata"/>
+      <property name="LCSC" value="C91604"/>
       <property name="Sheetname" value="System power and battery gauge"/>
       <property name="Sheetfile" value="Power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>e2f7cf59-12b5-4005-b020-6dec545e9910</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="C206">
-      <value>22u / 10V</value>
-      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
-      <description>Unpolarized capacitor</description>
-      <fields>
-        <field name="MPN">GRM31CR71A226KE15L</field>
-        <field name="Manufacturer">Murata</field>
-        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description">Unpolarized capacitor</field>
-      </fields>
-      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value="GRM31CR71A226KE15L"/>
-      <property name="Manufacturer" value="Murata"/>
-      <property name="Sheetname" value="System power and battery gauge"/>
-      <property name="Sheetfile" value="Power.kicad_sch"/>
-      <property name="ki_keywords" value="cap capacitor"/>
-      <property name="ki_fp_filters" value="C_*"/>
-      <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>e29f5e93-a319-4500-a0eb-f17add661c4f</tstamps>
+      <tstamps>edb7590c-7214-4959-a3d9-0cdeca3321d4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -715,7 +634,7 @@
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>3122bfe4-ce7b-43bf-aad9-c1127bb7209d</tstamps>
+      <tstamps>44b65097-3023-48a3-96b8-d55db5aaaab8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -726,27 +645,28 @@
       </units>
     </comp>
     <comp ref="L201">
-      <value>1.5uH</value>
-      <footprint>Inductor_SMD:L_Bourns_SRP5030T</footprint>
-      <description>Inductor</description>
+      <value>1uH</value>
+      <footprint>Badge:DFE252012P</footprint>
+      <datasheet>https://search.murata.co.jp/Ceramy/image/img/P02/J%28E%29TE243A-0024.pdf</datasheet>
+      <description>Murata 1 uH shielded power inductor</description>
       <fields>
-        <field name="MPN">SRP5030TA-1R5M</field>
-        <field name="Manufacturer">Bourns</field>
-        <field name="LCSC">C6824575</field>
-        <field name="Footprint">Inductor_SMD:L_Bourns_SRP5030T</field>
-        <field name="Datasheet"/>
-        <field name="Description">Inductor</field>
+        <field name="MPN">DFE252012P-1R0M=P2</field>
+        <field name="Manufacturer">Murata</field>
+        <field name="LCSC">C882955</field>
+        <field name="Footprint">Badge:DFE252012P</field>
+        <field name="Datasheet">https://search.murata.co.jp/Ceramy/image/img/P02/J%28E%29TE243A-0024.pdf</field>
+        <field name="Description">Murata 1 uH shielded power inductor</field>
       </fields>
       <libsource lib="Device" part="L" description="Inductor"/>
-      <property name="MPN" value="SRP5030TA-1R5M"/>
-      <property name="Manufacturer" value="Bourns"/>
-      <property name="LCSC" value="C6824575"/>
+      <property name="MPN" value="DFE252012P-1R0M=P2"/>
+      <property name="Manufacturer" value="Murata"/>
+      <property name="LCSC" value="C882955"/>
       <property name="Sheetname" value="System power and battery gauge"/>
       <property name="Sheetfile" value="Power.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <property name="ki_fp_filters" value="Choke_* *Coil* Inductor_* L_*"/>
       <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>e2ef51ef-05a0-4db5-bfdb-e80292a351ed</tstamps>
+      <tstamps>d27c132c-d3de-43c7-8d92-f9b40f4a4a79</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -777,7 +697,7 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>97851733-5c9e-4d69-b06f-a4b821e939ac</tstamps>
+      <tstamps>e7010567-00ac-4307-8324-b46053cdaecd</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -788,25 +708,27 @@
       </units>
     </comp>
     <comp ref="R202">
-      <value>1R</value>
+      <value>511k</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <description>Resistor</description>
       <fields>
-        <field name="MPN">RC0603FR-071RL</field>
+        <field name="MPN">RC0603FR-07511KL</field>
         <field name="Manufacturer">Yageo</field>
+        <field name="LCSC">C188257</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description">Resistor</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="RC0603FR-071RL"/>
+      <property name="MPN" value="RC0603FR-07511KL"/>
       <property name="Manufacturer" value="Yageo"/>
+      <property name="LCSC" value="C188257"/>
       <property name="Sheetname" value="System power and battery gauge"/>
       <property name="Sheetfile" value="Power.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>400c8798-9964-48e2-b27e-f2d77657968a</tstamps>
+      <tstamps>8fb1e6da-bce1-41bf-9259-c6b14e0f2614</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -837,7 +759,38 @@
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>1923ad1f-7b11-4a33-8497-f21f892d4d5d</tstamps>
+      <tstamps>0db9ef4e-ec04-4141-9177-c6fc42d33a77</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R204">
+      <value>91k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="MPN">0603WAF9102T5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C23265</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="0603WAF9102T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C23265"/>
+      <property name="Sheetname" value="System power and battery gauge"/>
+      <property name="Sheetfile" value="Power.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
+      <tstamps>7f0659d6-d85f-4055-8237-1f431eb7ba2a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -866,7 +819,7 @@
       <property name="Sheetname" value="System power and battery gauge"/>
       <property name="Sheetfile" value="Power.kicad_sch"/>
       <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>0ff0b40f-f6f4-48c8-9daa-e72f3667f7b7</tstamps>
+      <tstamps>7e7f013f-105c-4a21-96ae-10e6b46823c8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -878,43 +831,37 @@
       </units>
     </comp>
     <comp ref="U201">
-      <value>TPS63021</value>
-      <footprint>Badge:TPS63021</footprint>
-      <description>TPS63021 | HiSpark Badge</description>
+      <value>TPS631000</value>
+      <footprint>Package_TO_SOT_SMD:SOT-583-8</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps631000.pdf</datasheet>
+      <description>TI TPS631000 adjustable buck-boost, DRL-8</description>
       <fields>
-        <field name="MPN">TPS63021DSJR</field>
-        <field name="Manufacturer">TI</field>
-        <field name="LCSC">C202140</field>
-        <field name="Footprint">Badge:TPS63021</field>
-        <field name="Datasheet"/>
-        <field name="Description">TPS63021 | HiSpark Badge</field>
+        <field name="MPN">TPS631000DRLR</field>
+        <field name="Manufacturer">Texas Instruments</field>
+        <field name="LCSC">C5219190</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-583-8</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps631000.pdf</field>
+        <field name="Description">TI TPS631000 adjustable buck-boost, DRL-8</field>
       </fields>
-      <libsource lib="Badge" part="TPS63021" description="TPS63021 | HiSpark Badge"/>
-      <property name="MPN" value="TPS63021DSJR"/>
-      <property name="Manufacturer" value="TI"/>
-      <property name="LCSC" value="C202140"/>
+      <libsource lib="Badge" part="TPS631000" description="TI TPS631000DRLR. DRL-8, top view. No exposed pad."/>
+      <property name="MPN" value="TPS631000DRLR"/>
+      <property name="Manufacturer" value="Texas Instruments"/>
+      <property name="LCSC" value="C5219190"/>
       <property name="Sheetname" value="System power and battery gauge"/>
       <property name="Sheetfile" value="Power.kicad_sch"/>
       <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>3a996293-e783-4366-80bf-434efec88891</tstamps>
+      <tstamps>a0b35dd0-f03e-474e-8acf-2dfd73b727da</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="10"/>
-            <pin num="11"/>
-            <pin num="1"/>
-            <pin num="12"/>
-            <pin num="13"/>
-            <pin num="2"/>
-            <pin num="15"/>
-            <pin num="9"/>
-            <pin num="8"/>
-            <pin num="7"/>
-            <pin num="6"/>
             <pin num="4"/>
             <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
             <pin num="3"/>
-            <pin num="14"/>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="8"/>
           </pins>
         </unit>
       </units>
@@ -938,7 +885,7 @@
       <property name="Sheetname" value="System power and battery gauge"/>
       <property name="Sheetfile" value="Power.kicad_sch"/>
       <sheetpath names="/System power and battery gauge/" tstamps="/2773e99c-f7ac-4638-9980-d6cfddb0e8b9/"/>
-      <tstamps>00058183-bc44-4a04-bbcb-998471645ad7</tstamps>
+      <tstamps>9ba19408-8f96-4c84-9760-dc8911d7444a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1333,17 +1280,17 @@
       <footprint>Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm</footprint>
       <description>Two pin crystal</description>
       <fields>
-        <field name="MPN">ABS07-32.768KHZ-7-T</field>
-        <field name="Manufacturer">Abracon</field>
-        <field name="LCSC">C276424</field>
+        <field name="MPN">SXTF321532768C20F</field>
+        <field name="Manufacturer">SCTF</field>
+        <field name="LCSC">C22386772</field>
         <field name="Footprint">Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm</field>
         <field name="Datasheet"/>
         <field name="Description">Two pin crystal</field>
       </fields>
       <libsource lib="Device" part="Crystal" description="Two pin crystal"/>
-      <property name="MPN" value="ABS07-32.768KHZ-7-T"/>
-      <property name="Manufacturer" value="Abracon"/>
-      <property name="LCSC" value="C276424"/>
+      <property name="MPN" value="SXTF321532768C20F"/>
+      <property name="Manufacturer" value="SCTF"/>
+      <property name="LCSC" value="C22386772"/>
       <property name="Sheetname" value="Wireless module and timebase"/>
       <property name="Sheetfile" value="Core.kicad_sch"/>
       <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
@@ -1501,21 +1448,22 @@
       </units>
     </comp>
     <comp ref="J501">
-      <value>USB4105</value>
-      <footprint>Badge:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</footprint>
-      <description>USB4105 | HiSpark Badge</description>
+      <value>TYPE-C-31-M-12</value>
+      <footprint>Badge:HRO_TYPE-C-31-M-12</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf</datasheet>
+      <description>HRO TYPE-C-31-M-12, top-mount USB 2.0 Type-C</description>
       <fields>
-        <field name="MPN">USB4105-GF-A</field>
-        <field name="Manufacturer">GCT</field>
-        <field name="LCSC">C3020560</field>
-        <field name="Footprint">Badge:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
-        <field name="Datasheet"/>
-        <field name="Description">USB4105 | HiSpark Badge</field>
+        <field name="MPN">TYPE-C-31-M-12</field>
+        <field name="Manufacturer">HRO</field>
+        <field name="LCSC">C165948</field>
+        <field name="Footprint">Badge:HRO_TYPE-C-31-M-12</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf</field>
+        <field name="Description">HRO TYPE-C-31-M-12, top-mount USB 2.0 Type-C</field>
       </fields>
       <libsource lib="Badge" part="USB4105" description="USB4105 | HiSpark Badge"/>
-      <property name="MPN" value="USB4105-GF-A"/>
-      <property name="Manufacturer" value="GCT"/>
-      <property name="LCSC" value="C3020560"/>
+      <property name="MPN" value="TYPE-C-31-M-12"/>
+      <property name="Manufacturer" value="HRO"/>
+      <property name="LCSC" value="C165948"/>
       <property name="Sheetname" value="USB-C and interface protection"/>
       <property name="Sheetfile" value="USB.kicad_sch"/>
       <sheetpath names="/USB-C and interface protection/" tstamps="/6239a1db-ddaf-4b86-9c5b-83c54d732335/"/>
@@ -3305,17 +3253,17 @@
       <footprint>Connector_PinSocket_2.54mm:PinSocket_2x03_P2.54mm_Vertical</footprint>
       <description>SAO | HiSpark Badge</description>
       <fields>
-        <field name="MPN">SSW-103-01-F-D-003</field>
-        <field name="Manufacturer">Samtec</field>
-        <field name="LCSC">C6236140</field>
+        <field name="MPN">PM254V-12-06-H85</field>
+        <field name="Manufacturer">XFCN</field>
+        <field name="LCSC">C541853</field>
         <field name="Footprint">Connector_PinSocket_2.54mm:PinSocket_2x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description">SAO | HiSpark Badge</field>
       </fields>
       <libsource lib="Badge" part="SAO" description="SAO | HiSpark Badge"/>
-      <property name="MPN" value="SSW-103-01-F-D-003"/>
-      <property name="Manufacturer" value="Samtec"/>
-      <property name="LCSC" value="C6236140"/>
+      <property name="MPN" value="PM254V-12-06-H85"/>
+      <property name="Manufacturer" value="XFCN"/>
+      <property name="LCSC" value="C541853"/>
       <property name="Sheetname" value="Accessory power and data"/>
       <property name="Sheetfile" value="Expansion.kicad_sch"/>
       <sheetpath names="/Accessory power and data/" tstamps="/63314008-ff6b-4a48-966a-577ce696b425/"/>
@@ -4026,31 +3974,25 @@
         <pin num="6" name="OUT" type="power_out"/>
       </pins>
     </libpart>
-    <libpart lib="Badge" part="TPS63021">
-      <description>TPS63021 | HiSpark Badge</description>
+    <libpart lib="Badge" part="TPS631000">
+      <description>TI TPS631000DRLR. DRL-8, top view. No exposed pad.</description>
+      <docs>~</docs>
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">TPS63021</field>
-        <field name="Footprint">Badge:TPS63021</field>
-        <field name="Datasheet"/>
-        <field name="Description">TPS63021 | HiSpark Badge</field>
+        <field name="Value">TPS631000</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-583-8</field>
+        <field name="Datasheet">~</field>
+        <field name="Description">TI TPS631000DRLR. DRL-8, top view. No exposed pad.</field>
       </fields>
       <pins>
-        <pin num="1" name="VINA" type="power_in"/>
-        <pin num="2" name="GND" type="passive"/>
-        <pin num="3" name="FB" type="input"/>
-        <pin num="4" name="VOUT" type="power_out"/>
-        <pin num="5" name="VOUT" type="passive"/>
-        <pin num="6" name="L2" type="passive"/>
-        <pin num="7" name="L2" type="passive"/>
-        <pin num="8" name="L1" type="passive"/>
-        <pin num="9" name="L1" type="passive"/>
-        <pin num="10" name="VIN" type="power_in"/>
-        <pin num="11" name="VIN" type="passive"/>
-        <pin num="12" name="EN" type="input"/>
-        <pin num="13" name="PS/SYNC" type="passive"/>
-        <pin num="14" name="PG" type="open_collector"/>
-        <pin num="15" name="PGND" type="passive"/>
+        <pin num="1" name="VOUT" type="power_out"/>
+        <pin num="2" name="LX2" type="passive"/>
+        <pin num="3" name="LX1" type="passive"/>
+        <pin num="4" name="VIN" type="power_in"/>
+        <pin num="5" name="EN" type="input"/>
+        <pin num="6" name="MODE" type="input"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="FB" type="input"/>
       </pins>
     </libpart>
     <libpart lib="Badge" part="TXU0202">
@@ -4376,25 +4318,23 @@
       <node ref="C410" pin="1" pintype="passive"/>
       <node ref="J401" pin="22" pinfunction="VSL_22" pintype="passive"/>
     </net>
-    <net code="20" name="/System power and battery gauge/REG_EN" class="Default">
+    <net code="20" name="/System power and battery gauge/FB_3V3" class="Default">
+      <node ref="R202" pin="2" pintype="passive"/>
+      <node ref="R204" pin="1" pintype="passive"/>
+      <node ref="U201" pin="8" pinfunction="FB_8" pintype="input"/>
+    </net>
+    <net code="21" name="/System power and battery gauge/REG_EN" class="Default">
       <node ref="R201" pin="1" pintype="passive"/>
       <node ref="SW201" pin="2" pinfunction="COM_2" pintype="passive"/>
-      <node ref="U201" pin="12" pinfunction="EN_12" pintype="input"/>
+      <node ref="U201" pin="5" pinfunction="EN_5" pintype="input"/>
     </net>
-    <net code="21" name="/System power and battery gauge/SW_L1" class="Default">
+    <net code="22" name="/System power and battery gauge/SW_L1" class="Default">
       <node ref="L201" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U201" pin="8" pinfunction="L1_8" pintype="passive"/>
-      <node ref="U201" pin="9" pinfunction="L1_9" pintype="passive"/>
+      <node ref="U201" pin="3" pinfunction="LX1_3" pintype="passive"/>
     </net>
-    <net code="22" name="/System power and battery gauge/SW_L2" class="Default">
+    <net code="23" name="/System power and battery gauge/SW_L2" class="Default">
       <node ref="L201" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="U201" pin="6" pinfunction="L2_6" pintype="passive"/>
-      <node ref="U201" pin="7" pinfunction="L2_7" pintype="passive"/>
-    </net>
-    <net code="23" name="/System power and battery gauge/VINA" class="Default">
-      <node ref="C201" pin="1" pintype="passive"/>
-      <node ref="R202" pin="2" pintype="passive"/>
-      <node ref="U201" pin="1" pinfunction="VINA_1" pintype="power_in"/>
+      <node ref="U201" pin="2" pinfunction="LX2_2" pintype="passive"/>
     </net>
     <net code="24" name="/USB charging and power path/CHG_EN1" class="Default">
       <node ref="Q101" pin="3" pinfunction="D_3" pintype="passive"/>
@@ -4540,12 +4480,9 @@
       <node ref="C101" pin="2" pintype="passive"/>
       <node ref="C102" pin="2" pintype="passive"/>
       <node ref="C103" pin="2" pintype="passive"/>
-      <node ref="C201" pin="2" pintype="passive"/>
       <node ref="C202" pin="2" pintype="passive"/>
-      <node ref="C203" pin="2" pintype="passive"/>
       <node ref="C204" pin="2" pintype="passive"/>
       <node ref="C205" pin="2" pintype="passive"/>
-      <node ref="C206" pin="2" pintype="passive"/>
       <node ref="C207" pin="2" pintype="passive"/>
       <node ref="C301" pin="2" pintype="passive"/>
       <node ref="C302" pin="2" pintype="passive"/>
@@ -4592,6 +4529,7 @@
       <node ref="R103" pin="2" pintype="passive"/>
       <node ref="R104" pin="2" pintype="passive"/>
       <node ref="R201" pin="2" pintype="passive"/>
+      <node ref="R204" pin="2" pintype="passive"/>
       <node ref="R301" pin="2" pintype="passive"/>
       <node ref="R302" pin="2" pintype="passive"/>
       <node ref="R401" pin="2" pintype="passive"/>
@@ -4615,9 +4553,8 @@
       <node ref="U101" pin="17" pinfunction="EP_17" pintype="passive"/>
       <node ref="U101" pin="4" pinfunction="CE#_4" pintype="passive"/>
       <node ref="U101" pin="8" pinfunction="VSS_8" pintype="passive"/>
-      <node ref="U201" pin="13" pinfunction="PS/SYNC_13" pintype="passive"/>
-      <node ref="U201" pin="15" pinfunction="PGND_15" pintype="passive"/>
-      <node ref="U201" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U201" pin="6" pinfunction="MODE_6" pintype="input"/>
+      <node ref="U201" pin="7" pinfunction="GND_7" pintype="power_in"/>
       <node ref="U202" pin="1" pinfunction="CTG_1" pintype="passive"/>
       <node ref="U202" pin="4" pinfunction="GND_4" pintype="passive"/>
       <node ref="U202" pin="6" pinfunction="QSTRT_6" pintype="passive"/>
@@ -4744,7 +4681,6 @@
     <net code="73" name="SYS_3V3" class="Default">
       <node ref="C204" pin="1" pintype="passive"/>
       <node ref="C205" pin="1" pintype="passive"/>
-      <node ref="C206" pin="1" pintype="passive"/>
       <node ref="C303" pin="1" pintype="passive"/>
       <node ref="C304" pin="1" pintype="passive"/>
       <node ref="C305" pin="1" pintype="passive"/>
@@ -4754,6 +4690,7 @@
       <node ref="C701" pin="1" pintype="passive"/>
       <node ref="C703" pin="1" pintype="passive"/>
       <node ref="D601" pin="4" pinfunction="A_4" pintype="passive"/>
+      <node ref="R202" pin="1" pintype="passive"/>
       <node ref="R203" pin="1" pintype="passive"/>
       <node ref="R303" pin="1" pintype="passive"/>
       <node ref="R405" pin="2" pintype="passive"/>
@@ -4761,9 +4698,7 @@
       <node ref="R704" pin="1" pintype="passive"/>
       <node ref="R705" pin="1" pintype="passive"/>
       <node ref="TP401" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U201" pin="3" pinfunction="FB_3" pintype="input"/>
-      <node ref="U201" pin="4" pinfunction="VOUT_4" pintype="power_out"/>
-      <node ref="U201" pin="5" pinfunction="VOUT_5" pintype="passive"/>
+      <node ref="U201" pin="1" pinfunction="VOUT_1" pintype="power_out"/>
       <node ref="U301" pin="22" pinfunction="VDDIO_22" pintype="power_in"/>
       <node ref="U301" pin="9" pinfunction="VDD33_9" pintype="power_in"/>
       <node ref="U401" pin="1" pinfunction="IN_1" pintype="power_in"/>
@@ -4815,13 +4750,10 @@
     <net code="80" name="VSYS_RAW" class="Default">
       <node ref="C102" pin="1" pintype="passive"/>
       <node ref="C202" pin="1" pintype="passive"/>
-      <node ref="C203" pin="1" pintype="passive"/>
-      <node ref="R202" pin="1" pintype="passive"/>
       <node ref="SW201" pin="3" pinfunction="ON_3" pintype="passive"/>
       <node ref="U101" pin="10" pinfunction="OUT_10" pintype="power_out"/>
       <node ref="U101" pin="11" pinfunction="OUT_11" pintype="passive"/>
-      <node ref="U201" pin="10" pinfunction="VIN_10" pintype="power_in"/>
-      <node ref="U201" pin="11" pinfunction="VIN_11" pintype="passive"/>
+      <node ref="U201" pin="4" pinfunction="VIN_4" pintype="power_in"/>
     </net>
     <net code="81" name="unconnected-(J401-NC-Pad1)" class="Default">
       <node ref="J401" pin="1" pinfunction="NC_1" pintype="passive+no_connect"/>
@@ -4856,82 +4788,79 @@
     <net code="91" name="unconnected-(U101-TMR-Pad14)" class="Default">
       <node ref="U101" pin="14" pinfunction="TMR_14" pintype="passive+no_connect"/>
     </net>
-    <net code="92" name="unconnected-(U201-PG-Pad14)" class="Default">
-      <node ref="U201" pin="14" pinfunction="PG_14" pintype="open_collector+no_connect"/>
-    </net>
-    <net code="93" name="unconnected-(U301-NC-Pad35)" class="Default">
+    <net code="92" name="unconnected-(U301-NC-Pad35)" class="Default">
       <node ref="U301" pin="35" pinfunction="NC_35" pintype="passive+no_connect"/>
     </net>
-    <net code="94" name="unconnected-(U301-NC-Pad42)" class="Default">
+    <net code="93" name="unconnected-(U301-NC-Pad42)" class="Default">
       <node ref="U301" pin="42" pinfunction="NC_42" pintype="passive+no_connect"/>
     </net>
-    <net code="95" name="unconnected-(U301-NC-Pad44)" class="Default">
+    <net code="94" name="unconnected-(U301-NC-Pad44)" class="Default">
       <node ref="U301" pin="44" pinfunction="NC_44" pintype="passive+no_connect"/>
     </net>
-    <net code="96" name="unconnected-(U401-NC-Pad4)" class="Default">
+    <net code="95" name="unconnected-(U401-NC-Pad4)" class="Default">
       <node ref="U401" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
-    <net code="97" name="unconnected-(U402-2Y2-Pad7)" class="Default">
+    <net code="96" name="unconnected-(U402-2Y2-Pad7)" class="Default">
       <node ref="U402" pin="7" pinfunction="2Y2_7" pintype="output+no_connect"/>
     </net>
-    <net code="98" name="unconnected-(U402-2Y3-Pad5)" class="Default">
+    <net code="97" name="unconnected-(U402-2Y3-Pad5)" class="Default">
       <node ref="U402" pin="5" pinfunction="2Y3_5" pintype="output+no_connect"/>
     </net>
-    <net code="99" name="unconnected-(U402-2Y4-Pad3)" class="Default">
+    <net code="98" name="unconnected-(U402-2Y4-Pad3)" class="Default">
       <node ref="U402" pin="3" pinfunction="2Y4_3" pintype="output+no_connect"/>
     </net>
-    <net code="100" name="unconnected-(U511-CHR1-Pad14)" class="Default">
+    <net code="99" name="unconnected-(U511-CHR1-Pad14)" class="Default">
       <node ref="U511" pin="14" pinfunction="CHR1_14" pintype="passive+no_connect"/>
     </net>
-    <net code="101" name="unconnected-(U511-CHREN-Pad13)" class="Default">
+    <net code="100" name="unconnected-(U511-CHREN-Pad13)" class="Default">
       <node ref="U511" pin="13" pinfunction="CHREN_13" pintype="passive+no_connect"/>
     </net>
-    <net code="102" name="unconnected-(U511-CTS-Pad23)" class="Default">
+    <net code="101" name="unconnected-(U511-CTS-Pad23)" class="Default">
       <node ref="U511" pin="23" pinfunction="CTS_23" pintype="passive+no_connect"/>
     </net>
-    <net code="103" name="unconnected-(U511-DCD-Pad1)" class="Default">
+    <net code="102" name="unconnected-(U511-DCD-Pad1)" class="Default">
       <node ref="U511" pin="1" pinfunction="DCD_1" pintype="passive+no_connect"/>
     </net>
-    <net code="104" name="unconnected-(U511-DSR-Pad27)" class="Default">
+    <net code="103" name="unconnected-(U511-DSR-Pad27)" class="Default">
       <node ref="U511" pin="27" pinfunction="DSR_27" pintype="passive+no_connect"/>
     </net>
-    <net code="105" name="unconnected-(U511-DTR-Pad28)" class="Default">
+    <net code="104" name="unconnected-(U511-DTR-Pad28)" class="Default">
       <node ref="U511" pin="28" pinfunction="DTR_28" pintype="passive+no_connect"/>
     </net>
-    <net code="106" name="unconnected-(U511-GPIO.0/TXT-Pad19)" class="Default">
+    <net code="105" name="unconnected-(U511-GPIO.0/TXT-Pad19)" class="Default">
       <node ref="U511" pin="19" pinfunction="GPIO.0/TXT_19" pintype="passive+no_connect"/>
     </net>
-    <net code="107" name="unconnected-(U511-GPIO.1/RXT-Pad18)" class="Default">
+    <net code="106" name="unconnected-(U511-GPIO.1/RXT-Pad18)" class="Default">
       <node ref="U511" pin="18" pinfunction="GPIO.1/RXT_18" pintype="passive+no_connect"/>
     </net>
-    <net code="108" name="unconnected-(U511-GPIO.2/RS485-Pad17)" class="Default">
+    <net code="107" name="unconnected-(U511-GPIO.2/RS485-Pad17)" class="Default">
       <node ref="U511" pin="17" pinfunction="GPIO.2/RS485_17" pintype="passive+no_connect"/>
     </net>
-    <net code="109" name="unconnected-(U511-GPIO.3/WAKEUP-Pad16)" class="Default">
+    <net code="108" name="unconnected-(U511-GPIO.3/WAKEUP-Pad16)" class="Default">
       <node ref="U511" pin="16" pinfunction="GPIO.3/WAKEUP_16" pintype="passive+no_connect"/>
     </net>
-    <net code="110" name="unconnected-(U511-GPIO.4-Pad22)" class="Default">
+    <net code="109" name="unconnected-(U511-GPIO.4-Pad22)" class="Default">
       <node ref="U511" pin="22" pinfunction="GPIO.4_22" pintype="passive+no_connect"/>
     </net>
-    <net code="111" name="unconnected-(U511-GPIO.5-Pad21)" class="Default">
+    <net code="110" name="unconnected-(U511-GPIO.5-Pad21)" class="Default">
       <node ref="U511" pin="21" pinfunction="GPIO.5_21" pintype="passive+no_connect"/>
     </net>
-    <net code="112" name="unconnected-(U511-GPIO.6-Pad20)" class="Default">
+    <net code="111" name="unconnected-(U511-GPIO.6-Pad20)" class="Default">
       <node ref="U511" pin="20" pinfunction="GPIO.6_20" pintype="passive+no_connect"/>
     </net>
-    <net code="113" name="unconnected-(U511-NC-Pad10)" class="Default">
+    <net code="112" name="unconnected-(U511-NC-Pad10)" class="Default">
       <node ref="U511" pin="10" pinfunction="NC_10" pintype="passive+no_connect"/>
     </net>
-    <net code="114" name="unconnected-(U511-RI/CLK-Pad2)" class="Default">
+    <net code="113" name="unconnected-(U511-RI/CLK-Pad2)" class="Default">
       <node ref="U511" pin="2" pinfunction="RI/CLK_2" pintype="passive+no_connect"/>
     </net>
-    <net code="115" name="unconnected-(U511-RTS-Pad24)" class="Default">
+    <net code="114" name="unconnected-(U511-RTS-Pad24)" class="Default">
       <node ref="U511" pin="24" pinfunction="RTS_24" pintype="passive+no_connect"/>
     </net>
-    <net code="116" name="unconnected-(U511-SUSPEND-Pad12)" class="Default">
+    <net code="115" name="unconnected-(U511-SUSPEND-Pad12)" class="Default">
       <node ref="U511" pin="12" pinfunction="SUSPEND_12" pintype="passive+no_connect"/>
     </net>
-    <net code="117" name="unconnected-(U511-SUSPENDb-Pad11)" class="Default">
+    <net code="116" name="unconnected-(U511-SUSPENDb-Pad11)" class="Default">
       <node ref="U511" pin="11" pinfunction="SUSPENDb_11" pintype="passive+no_connect"/>
     </net>
   </nets>

@@ -5,10 +5,13 @@
   "schematic": {
     "status": "full_badge_review",
     "sheets": 11,
-    "components": 110,
-    "functional_pin_endpoints_verified": 379,
+    "components": 108,
+    "functional_pin_endpoints_verified": 369,
     "erc_open": 1,
-    "erc_detail": "U401 QOD tied to OUT per TPS22919 datasheet; stock symbol open-collector / power-output warning."
+    "erc_detail": "Baseline ERC error: stock TPS22919 pin 5 (QOD, open collector) tied to pin 6 (OUT, power output) per direct discharge application. Same item in 8403119. No new ERC violations.",
+    "netlist_to_board_endpoints_verified": 405,
+    "erc_errors": 1,
+    "erc_warnings": 0
   },
   "pcb": {
     "status": "four_layer_routed_drc_clear",
@@ -17,13 +20,13 @@
       86
     ],
     "manufacturing_rules": "4-layer prototype; default 0.20 mm clearance; localized pad-to-via 0.15 mm; smallest PTH via 0.40/0.20 mm; filled/capped in-pad vias required",
-    "footprints": 110,
-    "purchased_board_parts": 98,
+    "footprints": 108,
+    "purchased_board_parts": 96,
     "copper_testpads": 9,
     "copper_layers": 4,
-    "track_segments": 2624,
-    "vias": 244,
-    "zones": 11,
+    "track_segments": 2612,
+    "vias": 246,
+    "zones": 13,
     "violations": 0,
     "unconnected": 0,
     "schematic_parity": 3,
@@ -46,9 +49,21 @@
     "thickness_mm": 1.6,
     "inner1_signal_length_mm": 59.15,
     "via_sizes": {
-      "0.6/0.3": 227,
-      "0.55/0.3": 7,
-      "0.4/0.2": 10
+      "0.6/0.3": 230,
+      "0.4/0.2": 10,
+      "0.55/0.3": 6
+    },
+    "netlist_equal_assigned_pads": 408,
+    "baseline_endpoints_unchanged_outside_converter": 385,
+    "local_uncommitted_rules_comparison": {
+      "min_trace_via_drill_mm": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "baseline_board_violations": 219,
+      "current_board_violations": 219,
+      "current_unconnected": 0
     }
   },
   "firmware": {
@@ -59,7 +74,8 @@
     "power": "not_run",
     "rf": "not_run",
     "battery_life": "not_run",
-    "mechanical": "not_run"
+    "mechanical": "not_run",
+    "first_article_procedure": "hardware/design/first-article.md"
   },
   "manufacturing_ready": false,
   "file_checks": {
@@ -84,19 +100,19 @@
     "prototype": "existing UX logic preserved; no new real-device or browser test claimed"
   },
   "source_sha256": {
-    "hardware/design/Charge.kicad_sch": "feb03722a1c8f7c5380a34b333ee81a59f70fff4306ebf582bd0969b503803b6",
+    "hardware/design/Charge.kicad_sch": "9197ea7954dbc438cc55a1a0dbe6b2afcc10ad48b27f9d1dd50c422c1b622a37",
     "hardware/design/Controls.kicad_sch": "75eb303bdd35144997c6233f1d1f5fcb444b0d3063298e15c18d7c0cf603db92",
-    "hardware/design/Core.kicad_sch": "6b140c048235668014f738e1611235bae64174fd36e8ea969bfaeefac3b8f1f5",
+    "hardware/design/Core.kicad_sch": "dab9f0cd821a86d68527c9812aba8a35100e5c3da92901ae75b9b83319955124",
     "hardware/design/Display.kicad_sch": "73cf50659319e64cc73be43eea8ddfecf5ee1be53d67561747ab93428220b7e1",
     "hardware/design/EPD.kicad_sch": "8af3c1a7967e9b327a609eb781b252c2f97853392ecde659bec98c454237a454",
-    "hardware/design/Expansion.kicad_sch": "97adb73abc380fbf52495f08c9f155fc6a41a4b79e5326f9fa7006b331886338",
-    "hardware/design/HiSpark-Badge.kicad_pcb": "8cfc408247975a6f61c834dcb22c21354c1466be5866bade8bac0cdf10f1754a",
-    "hardware/design/HiSpark-Badge.kicad_sch": "1823648a271c89cade58562812a2e16d8bcfc5e776ac6a3af2012d08fc006be4",
-    "hardware/design/Power.kicad_sch": "b1726d77eabc741ad106075c641b694fe6a5f8a35b6e8cc205e238c0d6217622",
+    "hardware/design/Expansion.kicad_sch": "81c701bf228a1de8dbbf3d913814b1e6d33c7f88adb1eb0f32c4e4664ec02a57",
+    "hardware/design/HiSpark-Badge.kicad_pcb": "cbd394d5dfba4ce850044597e941c9ea7631716d68367c058e03d7956cba0831",
+    "hardware/design/HiSpark-Badge.kicad_sch": "158eb0c2588c56a5d11ef3919cc6f32f3fbe574a19b0a5cdea4159f792b55bbd",
+    "hardware/design/Power.kicad_sch": "70d3aa2ddf0292ab900f7581731e10513e052262928d2d861fe169006fe98a70",
     "hardware/design/Radio.kicad_sch": "38a3c84b8390091c7d16c48154eb0606875dcba5212c954956cdb5bdafe3d7e9",
     "hardware/design/UART.kicad_sch": "169d7ffd105b5720a08616517793b5f59bc0f5ea9adb2182847b4ae3bc547066",
-    "hardware/design/USB.kicad_sch": "352e5876d8e53e7a9c804d98cb52397c4b928a7c65d212f466675c87d2f0718f",
-    "hardware/design/libraries/Badge.kicad_sym": "d45bbdcc2369e37982108f3fca0d49fe3e03731154d8b38b0d8b3250cf9297b0",
+    "hardware/design/USB.kicad_sch": "b511145b68c7c8f6bf5f495944e247e8bb16be3b4cbbd90c9724e4596dc405ea",
+    "hardware/design/libraries/Badge.kicad_sym": "37a5138d3ada3cac215524c6d8a08017533858c015f4355774fe39fa1ee7c3b7",
     "hardware/design/libraries/Badge.pretty/BL-M353233XT1.kicad_mod": "3ba180d7e84cb007362dc7f96b06141bf416bb7b4eec48ed37c1f09cd4a5b0a5",
     "hardware/design/libraries/Badge.pretty/BQ24074.kicad_mod": "3847ecf6ad3ca5b2e3e2eff9e87cb3afcfb71ebd1a75818a3410a25094154673",
     "hardware/design/libraries/Badge.pretty/CP2102N-QFN28.kicad_mod": "26dce1337422e02ca228be29535df27de2ea8124f6d09eee6e4663caf2ce7e79",
@@ -108,22 +124,43 @@
     "hardware/design/libraries/Badge.pretty/SSSS810701.kicad_mod": "214a2ee4322f88e68ba8c625f664b508da26c5e3e75e053eabdb8aa8e85a2661",
     "hardware/design/libraries/Badge.pretty/TPS63021.kicad_mod": "56457ebeacf5a7b157f647cc55e77e88af6c10f51268fd263af72244c0b2c4cb",
     "hardware/design/libraries/Badge.pretty/TXU0202.kicad_mod": "ae529e0af3aa6b19cf9324a7fb289b967b06386501d22973df6dede8e00394b9",
-    "hardware/design/reports/badge-netlist.xml": "46ef6ec633f98871959d1c0b2ba4457e1718427f92a9ddc1fb9308fb0ccdb922",
-    "hardware/design/reports/full-drc.json": "fb6666234662009559f9082668ea578fcbb1000e5157d1d739a79af3c0301063",
-    "hardware/design/reports/full-erc.json": "c14af5ef6db8f444f952c4427915b8384871eb1ffbbb88d9bdd2c427e12d0880",
+    "hardware/design/reports/badge-netlist.xml": "653000099972ea498a931982fcee4d926c0c76202c0fc9e6d68550c6429da3b2",
+    "hardware/design/reports/full-drc.json": "ad7d154356adf69c2b414076484fdf97cd4fa7a39a94269ec38afc717ba645d5",
+    "hardware/design/reports/full-erc.json": "860fec3c8da088a8037296b362c5d73c69012387ab7c57eda314a365b0f2e9e3",
     "hardware/design/HiSpark-Badge.kicad_pro": "01790f01164494b323d63828c966cba587a51735240452643555f87bb6fd74db",
-    "hardware/bom/core-parts.csv": "88ff9324724a19e41f60e84eb23905e77be9cf2544c6693262444c6dd15e786c",
-    "hardware/bom/schematic-bom.csv": "2fcf074decf1050aa7f58b26f8bbc18d213ef89ce9f8c9a81e4c4a17fb2200d5",
+    "hardware/bom/core-parts.csv": "01f6e75e146705b6e83bc358b4ec1f3c5967a82a16314c049f8467d96a622972",
+    "hardware/bom/schematic-bom.csv": "a54355c7306559d114014ed64e12cae2a907fae223a015979faa92bb5826f7d4",
     "hardware/core/module-pinmap.csv": "2a69e9b7c671c90f39cda639d9c8e46e55bb7d4ba6509a56e89da32ef6ef3bc6",
     "hardware/design/HiSpark-Badge.kicad_dru": "c108095aa54b5121fc46cba5b87f28cd919864999e63dc1071aeb7a06be6eded",
     "hardware/design/libraries/Badge.pretty/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.kicad_mod": "fdfcd338ba7cad38e3adbf4098c894585409cdbc023a1dbd4c9923d64dc27c2e",
     "hardware/design/mechanical/core-profile.json": "62a770f45f5683ca1009dae0566c28068458f47da0b471ece0a3a69b886220e9",
     "hardware/design/mechanical/core-profile.dxf": "6664a07d9e17b8dcaa1dbb1f0888ee75e402a7c4f3cea9c528ee040a368716f0",
-    "hardware/design/mechanical/assembly-data.json": "3ac702477cf047c5a3f1e7aa78073ab220e283a5f6e63dc576c32a30353e6177",
-    "hardware/design/mechanical/CORE-assembly.step": "beaaeaa1552fa55eb2957b854beb0610b526f6b365a83d2a689f7a5f5e27dab8",
-    "hardware/design/mechanical/fit-report.json": "566bf2e4fec16b47767acb2ea57e6988a4a45c22132e0c7829ca5757238fde4d",
-    "hardware/design/reports/component-positions.csv": "f3add64883eceaa7f1e0e56f57c4ef17e6421ac3e978b6c67a65a9c5e421eea9",
-    "hardware/design/reports/HiSpark-Badge-fabrication-review.zip": "1498076c92e7babe22f1eab0ce23d21ca85762c659df611fe561d9b8322aa2b1"
+    "hardware/design/mechanical/assembly-data.json": "32a7cecb94a7e9206eaa7cbc066724278b2dab63e1802f7d8772b226a1a5bb4e",
+    "hardware/design/mechanical/CORE-assembly.step": "0a0ad88ae48026da9a24d3f9cc705c306f6409ee6b44fd309fbf002525b945cd",
+    "hardware/design/mechanical/fit-report.json": "69490eb89ace615c7447c13e57e7efc8111f8f3fd3b50600aba0a39cc1505310",
+    "hardware/design/reports/component-positions.csv": "cbf6ef45627f4cf9a8d8932dc372abb95261a8feb0e92722eab2767625aa26b1",
+    "hardware/design/reports/HiSpark-Badge-fabrication-review.zip": "4839e26457737199c3b4893524cd2bb23efd759c4df832d087ead71ccee8b0ca",
+    "hardware/bom/README.md": "2f6da0b33cfadb8b2740ccff98104f271d1cd64f1935946c4203dface89a53ca",
+    "hardware/bom/cost-estimate.md": "07da8780012783f24abbcb6981fa8fc898338bcd98009b9399ac06b089bc918e",
+    "hardware/bom/costed-bom.csv": "82989f9cab312fdf866ece8d8764f07fe406293a5831c60e445ac61494af627d",
+    "hardware/bom/costed-bom.xlsx": "9f43edad1a758f7cdd10c50810b2fb426eb7edd78455c51c120cc0b60db16379",
+    "hardware/core/README.md": "8576f744094dbc69da41d4592207de2087dc6e50b34464139e9c35d90524da12",
+    "hardware/core/hardware-block-diagram.pdf": "b9971075d14a42612ed2cb4f7b2f0fbf3f668b89890baa2f8cb51bf9000ab38a",
+    "hardware/design/README.md": "a50b2634f3cf430fda4dc79ef22bc05af99ae35b9fc0be70f31ee301f20bcd47",
+    "hardware/design/first-article.md": "7113ac6518daffa220f1d893547d59f7619daa18f2135bdde9e900cd15c7e2f3",
+    "hardware/design/libraries/Badge.pretty/DFE252012P.kicad_mod": "4cc9b5dbabf1704727f66e9887f6ca3bc0e84e80363966919f8a1929b4492dd1",
+    "hardware/design/libraries/Badge.pretty/HRO_TYPE-C-31-M-12.kicad_mod": "5a3d03f489fb78e308554a49e6cf4a99f0c10d834a089e039ad51cf138a7b4f1",
+    "hardware/design/libraries/README.md": "5feb30804d35198f9d900b85da9a237455a66771a12fcfcaab09b53b0421a761",
+    "hardware/design/mechanical/CORE-assembly-drawing.pdf": "6095c339c16d508472de4b872690156667ec6e902e513ecfbd98558520c1b68b",
+    "hardware/design/mechanical/CORE-assembly.FCStd": "7ef2b8ff39a3dbffff5108c0c1d41b96e5b754e8f858f48978ddefb67c203243",
+    "hardware/design/mechanical/README.md": "12120bad5bbd4aa5c21d02d5fff9b9327ff5f95c6fe6de43b7861c6d2fd97fb4",
+    "hardware/design/mechanical/build_assembly.py": "b30fdcfad0b5a9031f1cfb312759a524fece21ca978ed1ed4fabab9547771d93",
+    "hardware/design/mechanical/rear-cover.stl": "db7890ba1736ff14729fbdbd4c7c3ca2a08144e1b5313e028ec4784e622cb064",
+    "hardware/design/reports/HiSpark-Badge-schematic.pdf": "d86dea8de51328a11ab617aae5631c62c2cf625cdb4d455cf4e06477d7d02193",
+    "hardware/design/reports/assembly-placement.pdf": "c2c6cf7af35b73ae2ebb8af9c54c40aaa87495a27697730af12c1abc228c3a15",
+    "hardware/design/reports/layout-register.csv": "1204cfca93cf9e76996f9b22c850ecf8aa802e441654f2cbffc6bda06772af20",
+    "hardware/design/reports/routed-layers.pdf": "14f4b95bd45faf10d8756eab7747d79ee54a94aca2b437029dd92ef618cf2c21",
+    "hardware/design/reports/top-copper.pdf": "b23bb5e5314dd68dab9afbb88790fceef1738708dbcb08c82ea364de31346da1"
   },
   "mechanical": {
     "source_image": "docs/design/assets/core.png",
@@ -137,16 +174,27 @@
       4.8
     ],
     "screen_section_mm": 12.75,
-    "tallest_section_nominal_mm": 18.51,
+    "tallest_section_nominal_mm": 18.5,
     "fit": {
-      "checks": 306,
+      "usb_gauge_min_clearance_mm": {
+        "usb_boot_pcb_1.28": 0.275,
+        "usb_nose_pcb_1.28": 0.08,
+        "usb_boot_rear_cover_1.28": 1.678,
+        "usb_nose_rear_cover_1.28": 3.367,
+        "usb_boot_pcb_1.98": 0.275,
+        "usb_nose_pcb_1.98": 0.78,
+        "usb_boot_rear_cover_1.98": 1.71,
+        "usb_nose_rear_cover_1.98": 3.765
+      },
+      "checks": 308,
       "clashes_mm3": {},
-      "objects": 119,
+      "objects": 117,
       "tail_tip_y": 135.669,
       "arc_radius_mm": 1.35,
       "rear_inner_height_mm": 6.9,
       "max_cell_thickness_mm": 5.3
     },
-    "physical_validation": "not_run"
+    "physical_validation": "not_run",
+    "tallest_section_upper_envelope_mm": 18.65
   }
 }

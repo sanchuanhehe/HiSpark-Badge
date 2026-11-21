@@ -1802,7 +1802,7 @@
 				)
 			)
 		)
-		(property "MPN" "ABS07-32.768KHZ-7-T"
+		(property "MPN" "SXTF321532768C20F"
 			(at 220.98 60.96 0)
 			(effects
 				(font
@@ -1811,7 +1811,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Abracon"
+		(property "Manufacturer" "SCTF"
 			(at 220.98 60.96 0)
 			(effects
 				(font
@@ -1820,7 +1820,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C276424"
+		(property "LCSC" "C22386772"
 			(at 220.98 60.96 0)
 			(effects
 				(font
