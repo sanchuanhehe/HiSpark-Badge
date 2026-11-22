@@ -12,6 +12,11 @@ import Part, MeshPart, Mesh
 from collections import Counter
 V=App.Vector
 target=Path(os.environ['BADGE_MECH_DIR']) if 'BADGE_MECH_DIR' in os.environ else Path(__file__).resolve().parent
+# The standalone interpreter can attach an offscreen view to save material colours with the native assembly.
+if not App.GuiUp and os.environ.get('BADGE_COLOR_EXPORT')=='1':
+ import FreeCADGui as Gui
+ Gui.showMainWindow()
+ Gui.getMainWindow().hide()
 spec=json.loads((target/'assembly-data.json').read_text())
 doc=App.newDocument('HiSpark_CORE')
 bodies={}
@@ -32,9 +37,11 @@ shell_group=group('Printed_parts');board_group=group('Board_and_components');dis
 def body(name,shape,g,color):
  assert shape.isValid() and len(shape.Solids)>=1 and shape.Volume>0,name
  o=doc.addObject('Part::Feature',name);o.Shape=shape;o.Label=name;g.addObject(o);bodies[name]=o
- if o.ViewObject:o.ViewObject.ShapeColor=color
+ if o.ViewObject:
+  o.ViewObject.ShapeColor=color
+  if name=='Rear_cover':o.ViewObject.Transparency=28
  return o
-ivory=(0.90,0.86,0.72);smoke=(0.23,0.28,0.29);black=(0.12,0.14,0.15);red=(0.73,0.12,0.10);silver=(0.66,0.69,0.67)
+ivory=(0.957,0.941,0.898);smoke=(0.23,0.28,0.29);black=(0.12,0.14,0.15);red=(0.73,0.12,0.10);silver=(0.66,0.69,0.67)
 lanyards=spec['lanyards'];screws=spec['screws'];outline=spec['outline']
 profile=json.loads((target/spec['profile_file']).read_text())
 def master_wire(z):
@@ -51,8 +58,40 @@ def profile_solid(z,h,inset=0):
  solid=Part.Face(wire).extrude(V(0,0,h))
  if solid.Volume<0:solid.reverse()
  return solid
+def face_ring(shape, z):
+ return [edge for edge in shape.Edges if abs(edge.BoundBox.ZMin-z)<1e-6 and abs(edge.BoundBox.ZMax-z)<1e-6]
+
+def shell_blank(floor_z,height,inset,corner,roll):
+ # Cutaway head exposes the antenna. The three lower faces track the board's bevels.
+ vertices=[(96.85,80.80),(178.90,80.80),(178.90,127.70),(162.0,144.60),(113.3,144.60),(96.85,128.15)]
+ points=[v(x,y,floor_z) for x,y in vertices]
+ wire=Part.makePolygon(points+[points[0]])
+ if inset:
+  wire=min((wire.makeOffset2D(s) for s in (inset,-inset)),key=lambda shape:Part.Face(shape).Area)
+ solid=Part.Face(wire).extrude(V(0,0,height))
+ if solid.Volume<0:solid.reverse()
+ uprights=[edge for edge in solid.Edges if edge.BoundBox.ZLength>height-.01]
+ assert len(uprights)==6
+ solid=solid.makeFillet(corner,uprights)
+ blank=solid.makeFillet(roll,face_ring(solid,floor_z))
+ assert blank.isValid() and len(blank.Solids)==1
+ return blank
+
 pcb=cut(profile_solid(-1.6,1.6),[cyl(x,y,-2,spec['lanyard_diameter_mm']/2,3) for x,y in lanyards]+[cyl(x,y,-2,1.15,3) for x,y in screws]+[capsule(132.2,143.8,126.3,-2,2.4,3)])
 body('PCB_FR4',pcb,board_group,ivory)
+# Thin presentation solids carry the plotted ink and exposed edge copper into the coloured STEP.
+# Their display thickness is separate from the functional fit envelopes.
+artwork=json.loads((target/'board-art.json').read_text())
+for name,loops,colour in [('Front_legend',artwork['front_legend'],black),('Gold_accents',artwork['gold_accents'],(.77,.61,.30))]:
+ marks=[]
+ for region in loops:
+  wires=[]
+  for ring in region:
+   points=[v(x,y,0) for x,y in ring]
+   wires.append(Part.makePolygon(points+[points[0]]))
+  face=Part.makeFace(wires,'Part::FaceMakerBullseye')
+  marks.append(face.extrude(V(0,0,.012)))
+ body(name,Part.makeCompound(marks),board_group,colour)
 # Polarized film, glass edge and active area have different perimeters.
 body('EPD_glass',box(122.1,85.9,.6,31.8,37.32,1.05),display_group,(.73,.74,.70))
 body('EPD_active_27',box(124.5,88.3,1.65,27,27,.008),display_group,(.85,.85,.81))
@@ -83,18 +122,26 @@ light=box(123.8,87.6,-.2,28.4,34,3)
 throat=box(130.3,122.05,-.1,15.4,4.5,3)
 seat=cut(base,[pocket,light,throat])
 body('Display_seat',seat,shell_group,black)
-lid=cut(box(120.5,84.3,1.95,35,40.6,.8),[box(124.1,87.9,1.8,27.8,27.8,1.2)])
+bezel=box(120.5,84.3,1.95,35,40.6,.8)
+bezel=bezel.makeFillet(1.20,[e for e in bezel.Edges if e.BoundBox.ZLength>.79])
+bezel=bezel.makeFillet(.30,face_ring(bezel,2.75))
+lid=cut(bezel,[box(124.1,87.9,1.8,27.8,27.8,1.2)])
 body('Display_bezel',lid,shell_group,black)
 # Rear shell and blind bosses. Screws enter from the front with 4.4 mm of thread engagement.
-# Rim follows the same tangential arcs as the PCB. Only the top of the rear cover is cropped to leave the RF head open.
-outer=profile_solid(-10,8.4,1.2).common(box(88,80.8,-10.1,100,68,9))
-inner=profile_solid(-8.5,7.15,2.6).common(box(88,82.2,-8.55,100,68,8))
+# The rounded housing has its own inset outline below the exposed radio head.
+outer=shell_blank(-10,8.4,0,4.0,2.40)
+inner=shell_blank(-8.5,7.15,1.4,2.60,1.0)
 cover=outer.cut(inner,1e-5)
+assert cover.isValid() and len(cover.Solids)==1
 assert not cover.isInside(v(135,101,-5),1e-6,True)
 # Reset probe and cable overmold setbacks.
-cover=cover.cut(cyl(157.5,83.5,-10.5,1.45,10));cover=cover.cut(box(131.2,142.2,-4,13.6,4,3))
+cover=cover.cut(box(131.2,142.2,-4,13.6,4,3))
 for x,y in screws:cover=cover.fuse(cyl(x,y,-8.51,2.48,6.91))
 for x,y in screws:cover=cover.cut(cyl(x,y,-7.25,.83,6.0))
+# Shallow recessed grip bands sit outside the battery pocket and away from the centre contact patch.
+for x in (110.4,159.2):
+ for y in (106.4,109.0):
+  cover=cover.cut(capsule(x,x+7.2,y,-10.15,.60,.45))
 # Battery locators stand 2.0 above the inner floor. The lower-right gap is the lead exit.
 for x,y,dx,dy in [(113.3,84.3,44.4,1),(113.3,85.3,1,32.9),(156.7,85.3,1,22),(113.3,117.2,33,1)]:
  cover=cover.fuse(box(x,y,-8.52,dx,dy,2.02))
@@ -103,7 +150,10 @@ for ref,rec in spec['components'].items():
  if rec['back'] and ref not in ('AE301','C310','C311'):
   x0,y0,x1,y1=rec['bbox'];h=rec['height']
   cover=cover.cut(box(x0-.35,y0-.35,-1.6-h-.35,x1-x0+.7,y1-y0+.7,h+.55))
-cover=cover.removeSplitter();body('Rear_cover',cover,shell_group,smoke)
+# Drill after fusing the locators so the probe passage is clear down to the switch.
+cover=cover.cut(cyl(157.5,83.5,-10.5,1.45,10))
+cover=cover.cut(Part.makeCone(1.90,1.45,.45,v(157.5,83.5,-10)))
+cover=cover.removeSplitter();assert len(cover.Solids)==1 and cover.Volume>5000;body('Rear_cover',cover,shell_group,smoke)
 battery=box(115,86,-8.25,41,30.5,5.3)
 body('Battery_max_envelope',battery,pack_group,(.62,.64,.65))
 # Rear-only pin heads/through-leads are included in fit checks for the SAO.
@@ -114,6 +164,14 @@ for text,x,y,hue in [('A',163,122,red),('B',158,135,black)]:
  guide=cyl(x,y,.12,5.05,4.03).cut(cyl(x,y,-.1,4.14,3.55)).cut(cyl(x,y,3.44,2.78,1))
  guide_shapes.append(guide);body('Guide_'+text,guide,shell_group,smoke)
  cap=cyl(x,y,2.58,1.50,.9).fuse(cyl(x,y,3.33,2.55,1.18)).fuse(cyl(x,y,4.50,4.0,1.05)).removeSplitter()
+ cap=cap.makeFillet(.34,face_ring(cap,5.55))
+ if text=='A':
+  # A low rounded rib remains recognisable to a fingertip when colour is unavailable.
+  origin=v(x-1.35,y,5.34)
+  marker=Part.makeCylinder(.55,2.70,origin,V(1,0,0)).fuse(Part.makeSphere(.55,origin)).fuse(Part.makeSphere(.55,v(x+1.35,y,5.34)))
+  cap=cap.fuse(marker).removeSplitter()
+ else:
+  cap=cap.cut(Part.makeSphere(2.50,v(x,y,7.59))).removeSplitter()
  body('Cap_'+text,cap,shell_group,hue);buttons.append(cap)
  ret=cyl(x,y,2.75,3.96,.53).cut(cyl(x,y,2.7,1.53,.7))
  body('Keeper_'+text,ret,shell_group,smoke)
@@ -161,6 +219,14 @@ for name,a,b in tests:
  if a.BoundBox.intersect(b.BoundBox):
   volume=a.common(b).Volume
   if volume>1e-4:clashes[name]=round(volume,5)
+# Check the working stroke against the guides and the rear reset-tool passage to the plunger.
+for index,key in enumerate(('A','B')):
+ pressed=buttons[index].copy()
+ pressed.translate(V(0,0,-.28))
+ vol=pressed.common(guide_shapes[index]).Volume
+ if vol>1e-4:clashes['pressed_'+key+'_vs_guide']=round(vol,5)
+probe=cyl(157.5,83.5,-10.2,1.0,6.1)
+if probe.common(cover).Volume>1e-4:clashes['reset_probe_vs_cover']=round(probe.common(cover).Volume,5)
 # The cable boot starts 0.50 mm beyond the connector mouth at full insertion.
 # Sweep the conservative vertical centre bounds allowed by the HRO front view.
 port_x,peg_y=components['J501']['xy']
@@ -176,12 +242,16 @@ for axis in (1.28,1.98):
    if volume>1e-4:clashes[label]=round(volume,5)
    usb_checks[label]=round(gauge.distToShape(fixed)[0],3)
 doc.recompute()
-reports={'usb_gauge_min_clearance_mm':usb_checks,'checks':len(tests)+len(usb_checks),'clashes_mm3':clashes,'objects':len(bodies),'tail_tip_y':round(end,3),'arc_radius_mm':radius,'rear_inner_height_mm':6.9,'max_cell_thickness_mm':5.3}
+reports={'usb_gauge_min_clearance_mm':usb_checks,'rear_outer_roll_mm':2.40,'rear_shoulder_radius_mm':4.00,'rear_grip_depth_mm':.30,'rear_floor_under_grips_mm':1.20,'button_stroke_checked_mm':.28,'reset_probe_radius_mm':1.00,'checks':len(tests)+len(usb_checks)+3,'clashes_mm3':clashes,'objects':len(bodies),'tail_tip_y':round(end,3),'arc_radius_mm':radius,'rear_inner_height_mm':6.9,'max_cell_thickness_mm':5.3}
 (target/'fit-report.json').write_text(json.dumps(reports,indent=2)+'\n')
 assert not clashes,clashes
 doc.saveAs(str(target/'CORE-assembly.FCStd'))
-Part.export(list(bodies.values()),str(target/'CORE-assembly.step'))
-for key,file in [('Rear_cover','rear-cover'),('Display_seat','display-seat'),('Display_bezel','display-bezel'),('Cap_A','action-cap'),('Guide_A','action-guide'),('Keeper_A','action-keeper'),('Joystick_cap','joystick-cap')]:
+if bodies["Rear_cover"].ViewObject is not None:
+ import ImportGui
+ ImportGui.export(list(bodies.values()),str(target/'CORE-assembly.step'))
+else:
+ Part.export(list(bodies.values()),str(target/'CORE-assembly.step'))
+for key,file in [('Rear_cover','rear-cover'),('Display_seat','display-seat'),('Display_bezel','display-bezel'),('Cap_A','action-cap'),('Cap_B','action-cap-b'),('Guide_A','action-guide'),('Keeper_A','action-keeper'),('Joystick_cap','joystick-cap')]:
  t=bodies[key].Shape.copy();bb=t.BoundBox;t.translate(V(-bb.XMin,-bb.YMin,-bb.ZMin))
  mesh=MeshPart.meshFromShape(Shape=t,LinearDeflection=.035,AngularDeflection=.16,Relative=False)
  if not mesh.isSolid():

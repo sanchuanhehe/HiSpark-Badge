@@ -12,7 +12,7 @@
 
 ## 主板与装配
 
-板框从 CORE 正视图等比提取。以 86.00 mm 高为基准，宽 85.00 mm；双挂孔 Ø7.40 mm，中心距 52.31 mm。PCB、STEP 和后盖引用相同的十段直线与十段圆弧。器件位置与装配数据逐个比对，108 个位置、转角、面别均一致。细小器件、连接器以装配包络表示。[轮廓对照](../../docs/design/core-outline-overlay.png) · [装配说明与源模型](mechanical/README.md) · [双面器件布局](reports/assembly-placement.pdf) · [逐位号坐标](reports/layout-register.csv)
+板框从 CORE 正视图等比提取。以 86.00 mm 高为基准，宽 85.00 mm；双挂孔 Ø7.40 mm，中心距 52.31 mm。PCB 与装配中的板体共用十段直线、十段相切圆弧。后盖在板边内收，贴衣面采用 R2.4 mm 滚圆，壳体肩角 R4 mm。[板面与佩戴设计](../../docs/design/finish-and-handling.md)器件位置与装配数据逐个比对，108 个位置、转角、面别均一致。细小器件、连接器以装配包络表示。[轮廓对照](../../docs/design/core-outline-overlay.png) · [装配说明与源模型](mechanical/README.md) · [双面器件布局](reports/assembly-placement.pdf) · [逐位号坐标](reports/layout-register.csv)
 
 四层板厚 1.60 mm。L1、L4 用于器件与局部布线并铺地，L2 主要作参考地，在下半部有局部信号穿越，L3 用于信号与电源。无线区四层净空，天线位置、短接臂和匹配焊盘按 TI 参考铜形。U201 靠近升降压电感和输入/输出电容，背面下部的升压和电荷泵直连屏座。USB 电池域、PH 线束和充电器在底部。电源主干以 0.43 mm 为主；USB 与 QFN 引脚处保留局部收窄。USB 为 CP2102N 全速链路，走线包含换层，尚未验证差分阻抗与信号质量。[四层铜图](reports/routed-layers.pdf) · [射频参考与匹配](reports/pcb-antenna.pdf)
 

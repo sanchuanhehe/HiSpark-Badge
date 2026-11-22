@@ -9,6 +9,11 @@ fragment = template.read_text()
 if fragment.count('__SCREENS_JSON__') != 1:
     raise SystemExit('Expected exactly one screen data placeholder')
 fragment = fragment.replace('__SCREENS_JSON__', payload)
+face = (root / 'docs/design/assets/core-face.svg').read_text().replace('<svg ', '<svg class="hs-face" aria-hidden="true" ', 1)
+face = face.replace('#f4f0e5', 'var(--hs-board, #f4f0e5)').replace('#af332c', 'var(--hs-red, #af332c)')
+if fragment.count('__FACEPLATE__') != 1:
+    raise SystemExit('Expected exactly one faceplate placeholder')
+fragment = fragment.replace('__FACEPLATE__', face)
 document = ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>HiSpark-Badge 交互演示</title>'

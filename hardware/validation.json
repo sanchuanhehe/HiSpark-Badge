@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-21",
+  "updated_at": "2026-11-23",
   "stage": "routed_prototype_with_reference_profile",
   "schematic": {
     "status": "full_badge_review",
@@ -63,7 +63,28 @@
       ],
       "baseline_board_violations": 219,
       "current_board_violations": 219,
-      "current_unconnected": 0
+      "current_unconnected": 0,
+      "project_file_sha256": "b93a23fbef2c2ed51b1d2dc7521710e0aa5699ffac368ef8fb73b93e05009165",
+      "violations": {
+        "drill_out_of_range": 10,
+        "track_width": 199,
+        "via_diameter": 10
+      },
+      "unconnected": 0,
+      "schematic_parity": 3,
+      "note": "Additional DRC using the pre-existing uncommitted minimum width 0.20 mm, via 0.50 mm, drill 0.30 mm."
+    },
+    "finish_review": {
+      "mask_both_faces": "white",
+      "legend_both_faces": "black",
+      "finish": "ENIG",
+      "edge_accents": 35,
+      "gerber_geometry_comparison_to": "f2adcc8",
+      "changed_plots": [
+        "F.Silkscreen",
+        "B.Silkscreen"
+      ],
+      "matched_net_endpoints": 405
     }
   },
   "firmware": {
@@ -106,7 +127,7 @@
     "hardware/design/Display.kicad_sch": "73cf50659319e64cc73be43eea8ddfecf5ee1be53d67561747ab93428220b7e1",
     "hardware/design/EPD.kicad_sch": "8af3c1a7967e9b327a609eb781b252c2f97853392ecde659bec98c454237a454",
     "hardware/design/Expansion.kicad_sch": "81c701bf228a1de8dbbf3d913814b1e6d33c7f88adb1eb0f32c4e4664ec02a57",
-    "hardware/design/HiSpark-Badge.kicad_pcb": "cbd394d5dfba4ce850044597e941c9ea7631716d68367c058e03d7956cba0831",
+    "hardware/design/HiSpark-Badge.kicad_pcb": "ee89bebec638644c3ada2b6024dac6423141c303d1a97f0956014f0aa938202c",
     "hardware/design/HiSpark-Badge.kicad_sch": "158eb0c2588c56a5d11ef3919cc6f32f3fbe574a19b0a5cdea4159f792b55bbd",
     "hardware/design/Power.kicad_sch": "70d3aa2ddf0292ab900f7581731e10513e052262928d2d861fe169006fe98a70",
     "hardware/design/Radio.kicad_sch": "38a3c84b8390091c7d16c48154eb0606875dcba5212c954956cdb5bdafe3d7e9",
@@ -125,8 +146,8 @@
     "hardware/design/libraries/Badge.pretty/TPS63021.kicad_mod": "56457ebeacf5a7b157f647cc55e77e88af6c10f51268fd263af72244c0b2c4cb",
     "hardware/design/libraries/Badge.pretty/TXU0202.kicad_mod": "ae529e0af3aa6b19cf9324a7fb289b967b06386501d22973df6dede8e00394b9",
     "hardware/design/reports/badge-netlist.xml": "653000099972ea498a931982fcee4d926c0c76202c0fc9e6d68550c6429da3b2",
-    "hardware/design/reports/full-drc.json": "ad7d154356adf69c2b414076484fdf97cd4fa7a39a94269ec38afc717ba645d5",
-    "hardware/design/reports/full-erc.json": "860fec3c8da088a8037296b362c5d73c69012387ab7c57eda314a365b0f2e9e3",
+    "hardware/design/reports/full-drc.json": "25009dc92c056acba9c973ba92e2404f90ff03968dd2f891372ae53ed62ef29c",
+    "hardware/design/reports/full-erc.json": "e6a2a5cf83f1d87bd45f8d6fd9e7dfc10a8dfab634090a1c61bfbf1edaeb14c5",
     "hardware/design/HiSpark-Badge.kicad_pro": "01790f01164494b323d63828c966cba587a51735240452643555f87bb6fd74db",
     "hardware/bom/core-parts.csv": "01f6e75e146705b6e83bc358b4ec1f3c5967a82a16314c049f8467d96a622972",
     "hardware/bom/schematic-bom.csv": "a54355c7306559d114014ed64e12cae2a907fae223a015979faa92bb5826f7d4",
@@ -136,31 +157,46 @@
     "hardware/design/mechanical/core-profile.json": "62a770f45f5683ca1009dae0566c28068458f47da0b471ece0a3a69b886220e9",
     "hardware/design/mechanical/core-profile.dxf": "6664a07d9e17b8dcaa1dbb1f0888ee75e402a7c4f3cea9c528ee040a368716f0",
     "hardware/design/mechanical/assembly-data.json": "32a7cecb94a7e9206eaa7cbc066724278b2dab63e1802f7d8772b226a1a5bb4e",
-    "hardware/design/mechanical/CORE-assembly.step": "0a0ad88ae48026da9a24d3f9cc705c306f6409ee6b44fd309fbf002525b945cd",
-    "hardware/design/mechanical/fit-report.json": "69490eb89ace615c7447c13e57e7efc8111f8f3fd3b50600aba0a39cc1505310",
+    "hardware/design/mechanical/CORE-assembly.step": "2a2dc1ca6f44045f1a8478749b0032a0f59c76790c0e7242a0316919ff167f73",
+    "hardware/design/mechanical/fit-report.json": "919ff95e8e4f1c0f207f9e12e67c31995c1b7d3146b14aa0af7a631ee56ee21c",
     "hardware/design/reports/component-positions.csv": "cbf6ef45627f4cf9a8d8932dc372abb95261a8feb0e92722eab2767625aa26b1",
-    "hardware/design/reports/HiSpark-Badge-fabrication-review.zip": "4839e26457737199c3b4893524cd2bb23efd759c4df832d087ead71ccee8b0ca",
+    "hardware/design/reports/HiSpark-Badge-fabrication-review.zip": "92a81cc1805b483e38715fea7d2bd287af61978944dfcb9b70a7c7ab35fb0192",
     "hardware/bom/README.md": "2f6da0b33cfadb8b2740ccff98104f271d1cd64f1935946c4203dface89a53ca",
     "hardware/bom/cost-estimate.md": "07da8780012783f24abbcb6981fa8fc898338bcd98009b9399ac06b089bc918e",
     "hardware/bom/costed-bom.csv": "82989f9cab312fdf866ece8d8764f07fe406293a5831c60e445ac61494af627d",
     "hardware/bom/costed-bom.xlsx": "9f43edad1a758f7cdd10c50810b2fb426eb7edd78455c51c120cc0b60db16379",
     "hardware/core/README.md": "8576f744094dbc69da41d4592207de2087dc6e50b34464139e9c35d90524da12",
     "hardware/core/hardware-block-diagram.pdf": "b9971075d14a42612ed2cb4f7b2f0fbf3f668b89890baa2f8cb51bf9000ab38a",
-    "hardware/design/README.md": "a50b2634f3cf430fda4dc79ef22bc05af99ae35b9fc0be70f31ee301f20bcd47",
-    "hardware/design/first-article.md": "7113ac6518daffa220f1d893547d59f7619daa18f2135bdde9e900cd15c7e2f3",
+    "hardware/design/README.md": "d22bd6c769511991c0642129db310e3b4d1799ad7b2d22e8231357d8c0acaccf",
+    "hardware/design/first-article.md": "4a9bec7b8290e095f450d6927421727cbea7c179401cb0693472ba3aa523771b",
     "hardware/design/libraries/Badge.pretty/DFE252012P.kicad_mod": "4cc9b5dbabf1704727f66e9887f6ca3bc0e84e80363966919f8a1929b4492dd1",
     "hardware/design/libraries/Badge.pretty/HRO_TYPE-C-31-M-12.kicad_mod": "5a3d03f489fb78e308554a49e6cf4a99f0c10d834a089e039ad51cf138a7b4f1",
     "hardware/design/libraries/README.md": "5feb30804d35198f9d900b85da9a237455a66771a12fcfcaab09b53b0421a761",
-    "hardware/design/mechanical/CORE-assembly-drawing.pdf": "6095c339c16d508472de4b872690156667ec6e902e513ecfbd98558520c1b68b",
-    "hardware/design/mechanical/CORE-assembly.FCStd": "7ef2b8ff39a3dbffff5108c0c1d41b96e5b754e8f858f48978ddefb67c203243",
-    "hardware/design/mechanical/README.md": "12120bad5bbd4aa5c21d02d5fff9b9327ff5f95c6fe6de43b7861c6d2fd97fb4",
-    "hardware/design/mechanical/build_assembly.py": "b30fdcfad0b5a9031f1cfb312759a524fece21ca978ed1ed4fabab9547771d93",
-    "hardware/design/mechanical/rear-cover.stl": "db7890ba1736ff14729fbdbd4c7c3ca2a08144e1b5313e028ec4784e622cb064",
+    "hardware/design/mechanical/CORE-assembly-drawing.pdf": "5728f2ce17ad136755706b5c1e2b49422f7185fda06c7bb8dbc3bd773e70a9ca",
+    "hardware/design/mechanical/CORE-assembly.FCStd": "196446ef9f738e6ae51ebda74b61b720a8c1ade68d482aac45b2c62b598c0b6f",
+    "hardware/design/mechanical/README.md": "7d59cfe7d7f3b031fea5d194f5c8ec9bbf8f1340245e202e7fe2d941e55a33bf",
+    "hardware/design/mechanical/build_assembly.py": "30fc379626a11cd54ef5a28032ab775282dfbf5a26973013b8d65f3dd5ae2471",
+    "hardware/design/mechanical/rear-cover.stl": "50639b235058815b67b1a6dec2452f00d9cb6370d460b358947750329097a3ee",
     "hardware/design/reports/HiSpark-Badge-schematic.pdf": "d86dea8de51328a11ab617aae5631c62c2cf625cdb4d455cf4e06477d7d02193",
     "hardware/design/reports/assembly-placement.pdf": "c2c6cf7af35b73ae2ebb8af9c54c40aaa87495a27697730af12c1abc228c3a15",
     "hardware/design/reports/layout-register.csv": "1204cfca93cf9e76996f9b22c850ecf8aa802e441654f2cbffc6bda06772af20",
     "hardware/design/reports/routed-layers.pdf": "14f4b95bd45faf10d8756eab7747d79ee54a94aca2b437029dd92ef618cf2c21",
-    "hardware/design/reports/top-copper.pdf": "b23bb5e5314dd68dab9afbb88790fceef1738708dbcb08c82ea364de31346da1"
+    "hardware/design/reports/top-copper.pdf": "b23bb5e5314dd68dab9afbb88790fceef1738708dbcb08c82ea364de31346da1",
+    "docs/design/core-finish-preview.png": "d41b92869c3220382b9dd19f77d8d365d57735ad0141700dee86714b4f69c35f",
+    "tools/README.md": "8b7a3bb25460a16d57d7ed3433117d439d137eb14be9660bb9ee37f25d20927d",
+    "hardware/design/mechanical/board-art.json": "e61035cae5104ae329c6c4b509d4ad61d211a6cacfdc4b42d0ff2b16eb5bab28",
+    "docs/design/assets/core-face.svg": "4fffb1074d80052fa408ebdf994e4b50c26d57ac8908e9b8b995a3e33dde7fa3",
+    "hardware/design/mechanical/action-cap.stl": "9371ee7fd7b617ab59917761f5e44202b69c465c7f2f005b9b60b8eea02c322a",
+    "host/prototype/index.html": "14e6741a548ba423d417406e6b945c66520fca81fddc7a9ff915d8a3ba5d6bae",
+    "README.md": "0ae15413fc4b3ebe52247ad758bb2c823fc86466f9719162df2c0502d3bf9368",
+    "docs/design/assets/core-comfort-concept.png": "11b1ea8ae07e7c6d9b8c55fa3921e53801747fb6fc142479d12a0839236e4d38",
+    "hardware/design/mechanical/display-bezel.stl": "22a30077e25fa746cb391c537b9a2e5e9d69b74c71d4c84848c28cefaefa8065",
+    "tools/build_prototype.py": "a06ee77d03b0092025b69e021a21ca2c13f76b374ae5e94925220e6d974eee2a",
+    "hardware/design/mechanical/export_board_art.py": "21867b98c9addea929483eec15ea3e0325b0e349cec83609d1a6da074a7e4751",
+    "hardware/design/mechanical/action-cap-b.stl": "425fb5dcf480b10dd8e445c520310a640b394de9279c7ba690e739b28a1d5c8d",
+    "docs/design/finish-and-handling.md": "43dd37d69e8cf59be2c3b1c0b9a71380e464e0e38631b0386515db811d4a101a",
+    "docs/design/image-prompts.txt": "459cb679979f8df625f69b16a9db6a455a8ede02d97105e49fec3f204428e051",
+    "host/prototype/template.html": "c5b83cbf31f65f5d44ee5bb29eb2627c876130dd90d7758949955b3841f65c66"
   },
   "mechanical": {
     "source_image": "docs/design/assets/core.png",
@@ -179,22 +215,45 @@
       "usb_gauge_min_clearance_mm": {
         "usb_boot_pcb_1.28": 0.275,
         "usb_nose_pcb_1.28": 0.08,
-        "usb_boot_rear_cover_1.28": 1.678,
-        "usb_nose_rear_cover_1.28": 3.367,
+        "usb_boot_rear_cover_1.28": 1.856,
+        "usb_nose_rear_cover_1.28": 3.43,
         "usb_boot_pcb_1.98": 0.275,
         "usb_nose_pcb_1.98": 0.78,
-        "usb_boot_rear_cover_1.98": 1.71,
-        "usb_nose_rear_cover_1.98": 3.765
+        "usb_boot_rear_cover_1.98": 1.885,
+        "usb_nose_rear_cover_1.98": 3.822
       },
-      "checks": 308,
+      "rear_outer_roll_mm": 2.4,
+      "rear_shoulder_radius_mm": 4.0,
+      "rear_grip_depth_mm": 0.3,
+      "rear_floor_under_grips_mm": 1.2,
+      "button_stroke_checked_mm": 0.28,
+      "reset_probe_radius_mm": 1.0,
+      "checks": 311,
       "clashes_mm3": {},
-      "objects": 117,
+      "objects": 119,
       "tail_tip_y": 135.669,
       "arc_radius_mm": 1.35,
       "rear_inner_height_mm": 6.9,
       "max_cell_thickness_mm": 5.3
     },
     "physical_validation": "not_run",
-    "tallest_section_upper_envelope_mm": 18.65
+    "tallest_section_upper_envelope_mm": 18.65,
+    "handling_spec": "docs/design/finish-and-handling.md"
+  },
+  "prototype_ui": {
+    "source": "host/prototype/index.html",
+    "viewport_width_px": [
+      320,
+      375,
+      1120
+    ],
+    "checks": [
+      "name to menu",
+      "back preserves menu selection",
+      "keyboard and pointer 2s hold return home",
+      "no horizontal overflow",
+      "no page errors"
+    ],
+    "physical_controls": "not_run"
   }
 }

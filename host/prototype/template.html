@@ -1,22 +1,33 @@
 <div id="hs-badge-lab" aria-label="HiSpark WS53 胸牌交互原型">
 <style>
-#hs-badge-lab{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#242321;--hs-red:#bd3b35;--hs-board:#f3eddf;--hs-ink:#292824;--hs-line:#beb3a0}
+#hs-badge-lab{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#242321;--hs-red:#bd3b35;--hs-board:#f4f0e5;--hs-ink:#292824;--hs-line:#beb3a0}
 #hs-badge-lab *{box-sizing:border-box}#hs-badge-lab button,#hs-badge-lab input,#hs-badge-lab select{font:inherit}#hs-badge-lab button{cursor:pointer}#hs-badge-lab button:focus-visible,#hs-badge-lab input:focus-visible,#hs-badge-lab select:focus-visible{outline:3px solid #8d5941;outline-offset:3px}
 #hs-badge-lab .hs-top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 18px;padding-right:80px}#hs-badge-lab .hs-top label{display:flex;align-items:center;gap:8px;font-size:13px}#hs-badge-lab select{padding:9px 12px;border:1px solid #b6afa2;background:#fffdf7;border-radius:6px;max-width:100%}
 #hs-badge-lab .hs-layout{display:grid;grid-template-columns:minmax(320px,1.25fr) minmax(245px,.9fr);gap:24px;align-items:start}#hs-badge-lab .hs-stage{display:flex;align-items:center;flex-direction:column;gap:12px;padding:8px 0 0;min-width:0}#hs-badge-lab .hs-caption{font-size:12px;color:#655e55;text-align:center;margin:0}
-#hs-badge-lab .hs-board{width:352px;height:488px;max-width:100%;position:relative;border-radius:34px;clip-path:polygon(12% 0,88% 0,91% 7%,100% 14%,100% 84%,84% 100%,16% 100%,0 84%,0 14%,9% 7%);background:radial-gradient(circle at center,#ac905b 0 1px,transparent 1.2px) 11px 13px/19px 19px,var(--hs-board);border:3px solid #a38f70;box-shadow:inset 0 0 0 3px #e3d5b9;color:var(--hs-ink)}
-#hs-badge-lab .hs-hole{position:absolute;top:16px;width:23px;height:23px;border:4px solid #b99a63;border-radius:50%;background:#d8d4cc}#hs-badge-lab .hs-hole.l{left:39px}#hs-badge-lab .hs-hole.r{right:39px}
-#hs-badge-lab .hs-brand{position:absolute;top:37px;left:0;width:100%;text-align:center;font-size:30px;font-weight:750;letter-spacing:-1px;font-style:italic;background:var(--hs-board)}#hs-badge-lab .hs-bezel{position:absolute;left:50%;top:88px;transform:translateX(-50%);width:218px;height:218px;padding:9px;background:#242321;border-radius:9px;box-shadow:0 2px 0 #a99b85}#hs-badge-lab canvas{display:block;background:#fff;image-rendering:pixelated;max-width:100%}#hs-badge-lab .hs-bezel canvas{width:200px;height:200px}
-#hs-badge-lab .hs-hisilicon{position:absolute;top:315px;left:0;width:100%;text-align:center;font-size:18px;color:var(--hs-red);font-weight:750;background:var(--hs-board)}#hs-badge-lab .hs-chip{position:absolute;bottom:27px;left:143px;font-size:11px;letter-spacing:1px;background:var(--hs-board)}
-#hs-badge-lab .hs-pad{position:absolute;left:27px;top:358px;display:grid;grid-template-columns:repeat(3,30px);grid-template-rows:repeat(3,30px)}#hs-badge-lab .hs-pad button{padding:0;border:1px solid #9b988f;background:#d8d7d0;color:#262522;border-radius:5px;min-width:0;font-size:17px}#hs-badge-lab .hs-pad .up{grid-column:2}#hs-badge-lab .hs-pad .left{grid-row:2;grid-column:1}#hs-badge-lab .hs-pad .ok{grid-row:2;grid-column:2;background:#55534f;color:#fff}#hs-badge-lab .hs-pad .right{grid-row:2;grid-column:3}#hs-badge-lab .hs-pad .down{grid-row:3;grid-column:2}
-#hs-badge-lab .hs-key{position:absolute;width:47px;height:47px;border:3px solid #ac9d84;border-radius:50%;box-shadow:0 3px 0 #706650;font-weight:700;font-size:20px;color:#fff}#hs-badge-lab .hs-key:active{transform:translateY(2px);box-shadow:0 1px 0 #706650}#hs-badge-lab .hs-a{top:357px;right:39px;background:var(--hs-red)}#hs-badge-lab .hs-b{top:412px;right:67px;background:#44433f}#hs-badge-lab .hs-port{position:absolute;bottom:2px;left:148px;width:53px;height:16px;background:#252420;border:3px solid #b7b6ad;border-radius:8px}
+#hs-badge-lab .hs-board{width:min(100%,492px);aspect-ratio:85/86;position:relative}
+#hs-badge-lab .hs-face{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hs-badge-lab .hs-bezel{position:absolute;left:34.14%;top:32.91%;width:31.76%;aspect-ratio:1}
+#hs-badge-lab canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+#hs-badge-lab .hs-board button{border:0;background:transparent;color:transparent;touch-action:manipulation}
+#hs-badge-lab .hs-board button:is(:hover,:focus-visible){background:#ffd78766;outline:2px solid #6e4e34;outline-offset:1px}
+#hs-badge-lab .hs-pad{position:absolute;left:13.55%;top:78.50%;width:17.65%;aspect-ratio:1;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr)}
+#hs-badge-lab .hs-pad button{padding:0;border-radius:50%}
+#hs-badge-lab .up{grid-area:1/2}#hs-badge-lab .left{grid-area:2/1}#hs-badge-lab .ok{grid-area:2/2}#hs-badge-lab .right{grid-area:2/3}#hs-badge-lab .down{grid-area:3/2}
+#hs-badge-lab .hs-key{position:absolute;width:10.6%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+#hs-badge-lab .hs-a{left:79.44%;top:72.09%}#hs-badge-lab .hs-b{left:73.55%;top:87.21%}
+#hs-badge-lab .hs-touch{display:none}
 #hs-badge-lab .hs-phone{background:#fffdf8;border:1px solid #d4cec4;border-radius:24px;padding:22px 19px;box-shadow:0 5px 18px #352e1a0b;color:#252321}#hs-badge-lab .hs-phone-title{font-size:20px;font-weight:700;margin:0 0 3px}#hs-badge-lab .hs-phone-sub{font-size:12px;color:#736a60;margin:0 0 20px}#hs-badge-lab .hs-phone label{display:block;font-size:12px;margin:17px 0 6px}#hs-badge-lab .hs-phone input{display:block;width:100%;padding:10px;border:1px solid #c8c1b5;border-radius:6px;background:#fff;font-size:16px;color:#262522}#hs-badge-lab .hs-action{width:100%;padding:11px 10px;border:1px solid #c9c0b4;border-radius:7px;background:#f7f2e8;color:#272421;font-size:13px;margin-top:11px}#hs-badge-lab .hs-action.primary{background:#bd3b35;color:#fff;border-color:#bd3b35}#hs-badge-lab .hs-action:disabled{opacity:.45;cursor:default}#hs-badge-lab .hs-status{margin:12px 0 0;font-size:12px;line-height:1.6;color:#695f54}#hs-badge-lab .hs-controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}#hs-badge-lab .hs-controls button{border:1px solid #c9c0b4;border-radius:6px;padding:9px 11px;background:#fffdf8;color:#332e27;font-size:12px;min-height:38px}#hs-badge-lab .hs-live{font-size:13px;line-height:1.6;color:#5a5147;margin:14px 0 0;min-height:42px}#hs-badge-lab .hs-pair-event{display:none}#hs-badge-lab .hs-pair-event.visible{display:block}
-@media(max-width:630px){#hs-badge-lab .hs-layout{grid-template-columns:1fr}#hs-badge-lab .hs-phone{width:min(100%,352px);margin:auto}#hs-badge-lab .hs-top{padding-right:0}#hs-badge-lab .hs-board{width:320px}#hs-badge-lab .hs-pad{left:20px}#hs-badge-lab .hs-key{right:24px}#hs-badge-lab .hs-b{right:51px}#hs-badge-lab .hs-port{left:132px}#hs-badge-lab .hs-chip{left:127px}}
-@media(pointer:coarse){#hs-badge-lab .hs-pad{top:343px;left:16px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}#hs-badge-lab .hs-controls button,#hs-badge-lab .hs-action{min-height:44px}}
+@media(max-width:630px){#hs-badge-lab .hs-layout{grid-template-columns:minmax(0,1fr)}#hs-badge-lab .hs-phone{max-width:440px;margin:auto}#hs-badge-lab .hs-top{padding-right:0}}
+@media(max-width:630px),(pointer:coarse){
+ #hs-badge-lab .hs-board .hs-pad,#hs-badge-lab .hs-board .hs-key{display:none}
+ #hs-badge-lab .hs-touch{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+ #hs-badge-lab .hs-touch button{min-width:44px;min-height:44px;border:1px solid #b8ad99;border-radius:7px;background:#fffdf6;color:#242321;font-weight:650;touch-action:manipulation}
+ #hs-badge-lab .hs-touch [data-key="a"]{background:#ad372e;color:white}#hs-badge-lab .hs-touch [data-key="b"]{background:#414944;color:white}
+}
 </style>
 <div class="hs-top"><label>演示场景 <select id="hs-scene" aria-label="选择演示场景"><option value="name">默认名牌</option><option value="welcome">首次使用</option><option value="pet">芯火伙伴</option><option value="nearby">星闪互动</option><option value="stamps">活动集章</option><option value="agenda">离线日程</option><option value="tools">HiSpark 创作</option><option value="settings">设备设置</option><option value="lowbattery">低电保护</option><option value="no_peers">发现超时</option><option value="update_fail">更新恢复</option></select></label></div>
 <div class="hs-layout">
-<div class="hs-stage viz-dotted-background"><div class="hs-board" aria-label="CORE 芯片形胸牌，屏幕与按键为放大交互模型"><span class="hs-hole l"></span><span class="hs-hole r"></span><div class="hs-brand">HiSpark</div><div class="hs-bezel"><canvas id="hs-screen" width="200" height="200" role="img" aria-label="胸牌屏幕：默认名牌"></canvas></div><div class="hs-hisilicon">HiSilicon 海思</div><div class="hs-pad" aria-label="五向摇杆"><button class="up" data-key="up" aria-label="摇杆向上">▲</button><button class="left" data-key="left" aria-label="摇杆向左">◀</button><button class="ok" data-key="a" aria-label="摇杆按下，确认">●</button><button class="right" data-key="right" aria-label="摇杆向右">▶</button><button class="down" data-key="down" aria-label="摇杆向下">▼</button></div><button class="hs-key hs-a" data-key="a" aria-label="A 确认">A</button><button class="hs-key hs-b" data-key="b" aria-label="B 返回，长按两秒回名牌">B</button><span class="hs-chip">WS53 · SLE</span><div class="hs-port"></div></div><p class="hs-caption">屏幕 200×200 像素放大演示 · 非结构尺寸图</p></div>
+<div class="hs-stage"><div class="hs-board" role="group" tabindex="0" aria-label="胸牌。方向键浏览，回车确认，Esc 返回">__FACEPLATE__<div class="hs-bezel"><canvas id="hs-screen" width="200" height="200" role="img" aria-label="胸牌屏幕"></canvas></div><div class="hs-pad"><button class="up" data-key="up" aria-label="摇杆向上"></button><button class="down" data-key="down" aria-label="摇杆向下"></button><button class="left" data-key="left" aria-label="摇杆向左"></button><button class="right" data-key="right" aria-label="摇杆向右"></button><button class="ok" data-key="a" aria-label="摇杆按下确认"></button></div><button class="hs-key hs-a" data-key="a" aria-label="凸条 A，确认"></button><button class="hs-key hs-b" data-key="b" aria-label="凹窝 B，返回。长按两秒回名牌"></button></div><div class="hs-touch" role="group" aria-label="胸牌按键"><button data-key="up" aria-label="向上">↑</button><button data-key="down" aria-label="向下">↓</button><button data-key="left" aria-label="向左">←</button><button data-key="right" aria-label="向右">→</button><button data-key="a" aria-label="确认">A</button><button data-key="b" aria-label="返回">B</button></div><p class="hs-caption">摇杆浏览，凸条 A 确认，凹窝 B 返回。长按 B 两秒回名牌。</p></div>
 <div><section class="hs-phone" aria-label="手机伴侣应用设计"><h3 class="hs-phone-title">我的 HiSpark 胸牌</h3><p class="hs-phone-sub">手机伴侣应用 · 交互演示</p><button class="hs-action" id="hs-connect">连接 HiSpark-032</button><p class="hs-status" id="hs-link-state">未连接 · 所有操作均为本地模拟</p><label for="hs-name">显示姓名</label><input id="hs-name" value="三川" maxlength="10"><label for="hs-role">兴趣 / 身份</label><input id="hs-role" value="星闪 / 硬件 / 开源" maxlength="20"><button class="hs-action primary" id="hs-send" disabled>保存到胸牌</button><button class="hs-action hs-pair-event" id="hs-peer-confirm">模拟对方确认 4821</button><p class="hs-status" id="hs-phone-feedback" aria-live="polite">先连接，再在胸牌上按 A 确认短码。</p></section><div class="hs-controls"><button id="hs-home">回到名牌</button><button id="hs-lock">佩戴锁定</button><button id="hs-qr">公开名片</button><button id="hs-timeout">模拟超时</button></div><p class="hs-live" id="hs-live" aria-live="polite"></p></div>
 </div>
 <script>
@@ -27,8 +38,9 @@ const byId=Object.fromEntries(screenData.screens.map(s=>[s.id,s]));
 const images={};for(const s of screenData.screens){const im=new Image();im.src=s.data;images[s.id]=im;}
 const canvas=root.querySelector('#hs-screen'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
 const get=id=>root.querySelector('#'+id);let drawRevision=0;
-const defaults={view:'name',menu:0,connected:false,name:'三川',role:'星闪 / 硬件 / 开源',stampCount:2,friendCount:0,workshopStep:1};
-let state={...defaults};let revision=0;let pendingPair=false;let held=false;let holdTimer;let pendingName=null;
+const menuViews=['name','pet','nearby','stamps','agenda','tools','settings'];
+const defaults={view:'name',menu:0,menuOrigin:null,connected:false,name:'三川',role:'星闪 / 硬件 / 开源',stampCount:2,friendCount:0,workshopStep:1};
+let state={...defaults};let revision=0;let pendingPair=false;let pendingName=null;
 const saved=window.openai?.widgetState?.privateContent;
 if(saved && byId[saved.view]) {state={...defaults,...saved,connected:false};revision=saved.revision||0;}
 get('hs-name').value=state.name;get('hs-role').value=state.role;
@@ -43,12 +55,17 @@ function draw(im){ctx.clearRect(0,0,200,200);ctx.drawImage(im,0,0);
  const pixels=ctx.getImageData(0,0,200,200);for(let i=0;i<pixels.data.length;i+=4){const v=pixels.data[i]<160?0:255;pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=v;pixels.data[i+3]=255;}ctx.putImageData(pixels,0,0);
 }
 function render(message){const id=state.view.startsWith('menu')?'menu'+state.menu:state.view;const rec=byId[id]||byId.name;let rev=++drawRevision;const im=images[rec.id];if(im.complete)draw(im);else im.onload=()=>{if(rev===drawRevision)draw(im);};canvas.setAttribute('aria-label','胸牌屏幕：'+rec.label);get('hs-live').textContent=message||rec.note;get('hs-link-state').textContent=state.connected?'演示已连接 · HiSpark-032':'未连接 · 所有操作均为本地模拟';get('hs-send').disabled=!state.connected;get('hs-peer-confirm').classList.toggle('visible',state.view==='wait_peer');get('hs-phone-feedback').textContent=state.connected?'编辑后保存；可离线显示更新后的名牌。':pendingPair?'请在胸牌按 A 确认 4821，B 可取消。':'先连接，再在胸牌上按 A 确认短码。';}
-function go(view,message){state.view=view;render(message);persist();}
+function go(view,message){if(view==='name')state.menuOrigin=null;state.view=view;render(message);persist();}
 function press(key){
  if(state.view==='locked'){render('已锁定。长按 B 两秒，或选择“回到名牌”。');return;}
  if(state.view==='update'){render('正在模拟更新，请使用演示场景切换来检查恢复页面。');return;}
- if(key==='b'){if(state.view==='connect'){pendingPair=false;}const parents={pet_menu:'pet',pet_happy:'pet',peer:'nearby',wait_peer:'nearby',exchange_done:'nearby',station:'stamps',stamp_done:'stamps',agenda_detail:'agenda',workshop:'tools',connect:'settings',synced:'name',qr:'name',no_peers:'nearby',update_fail:'tools'};go(parents[state.view]||'name');return;}
- if(state.view.startsWith('menu')){if(['up','left','down','right'].includes(key)){state.menu=(state.menu+(['up','left'].includes(key)?6:1))%7;go('menu'+state.menu);return;}if(key==='a'){go(['name','pet','nearby','stamps','agenda','tools','settings'][state.menu]);return;}}
+ if(key==='b'){
+  if(state.view==='connect')pendingPair=false;
+  const parents={pet_menu:'pet',pet_happy:'pet',peer:'nearby',wait_peer:'nearby',exchange_done:'nearby',station:'stamps',stamp_done:'stamps',agenda_detail:'agenda',workshop:'tools',connect:'settings',synced:'name',qr:'name',no_peers:'nearby',update_fail:'tools'};
+  const fromMenu=state.menuOrigin===state.view;
+  go(parents[state.view]||(fromMenu?'menu'+state.menu:'name'));return;
+ }
+ if(state.view.startsWith('menu')){if(['up','left','down','right'].includes(key)){state.menu=(state.menu+(['up','left'].includes(key)?6:1))%7;go('menu'+state.menu);return;}if(key==='a'){state.menuOrigin=menuViews[state.menu];go(state.menuOrigin);return;}}
  const cards=['name','pet','stamps','agenda'];if(cards.includes(state.view)&&['left','right'].includes(key)){const i=cards.indexOf(state.view);go(cards[(i+(key==='right'?1:3))%4]);return;}
  if(key!=='a'){render('当前页面使用 A 确认、B 返回。主页左右翻页，菜单上下选择。');return;}
  const next={name:'menu0',welcome:'connect',boot:'welcome',pet:'pet_menu',pet_menu:'pet_happy',pet_happy:'pet',nearby:'peer',peer:'wait_peer',exchange_done:'name',no_peers:'peer',stamps:'station',station:'stamp_done',stamp_done:'stamps',agenda:'agenda_detail',agenda_detail:'agenda',tools:'workshop',settings:'connect',synced:'name',qr:'name',lowbattery:'name',update_fail:'update'};
@@ -59,14 +76,34 @@ function press(key){
  if(state.view==='settings'||state.view==='welcome')pendingPair=true;
  if(next[state.view]){if(state.view==='name')state.menu=0;go(next[state.view]);}
 }
-root.querySelectorAll('[data-key]').forEach(b=>{b.addEventListener('click',()=>{if(held){held=false;return;}press(b.dataset.key);});if(b.dataset.key==='b'){b.addEventListener('pointerdown',()=>{holdTimer=setTimeout(()=>{held=true;pendingPair=false;go('name','已回到名牌。无线发现结束。');},2000);});for(const e of ['pointerup','pointerleave','pointercancel'])b.addEventListener(e,()=>clearTimeout(holdTimer));}});
+root.querySelectorAll('[data-key]').forEach(button=>{
+ let timer=null, longPress=false;
+ const cancel=()=>{clearTimeout(timer);timer=null;};
+ button.addEventListener('click',()=>{if(!longPress)press(button.dataset.key);longPress=false;});
+ if(button.dataset.key!=='b')return;
+ const beginHold=()=>{
+  cancel();longPress=false;
+  timer=setTimeout(()=>{longPress=true;pendingPair=false;go('name','已回到名牌。无线发现结束。');},2000);
+ };
+ button.addEventListener('pointerdown',e=>{if(e.button===0)beginHold();});
+ button.addEventListener('pointerup',cancel);
+ for(const event of ['pointerleave','pointercancel','blur'])button.addEventListener(event,cancel);
+ button.addEventListener('keydown',e=>{
+  if(e.key!==' '&&e.key!=='Enter')return;
+  e.preventDefault();if(!e.repeat)beginHold();
+ });
+ button.addEventListener('keyup',e=>{
+  if(e.key!==' '&&e.key!=='Enter')return;
+  e.preventDefault();cancel();button.click();
+ });
+});
 get('hs-scene').addEventListener('change',e=>{pendingPair=false;go(e.target.value);});get('hs-home').onclick=()=>{pendingPair=false;go('name','已回到名牌。');};get('hs-lock').onclick=()=>go('locked');get('hs-qr').onclick=()=>go('qr');get('hs-timeout').onclick=()=>{pendingPair=false;go('no_peers','演示超时：停止发现，保留重试入口。');};
 get('hs-connect').onclick=()=>{pendingPair=true;go('connect');};get('hs-peer-confirm').onclick=()=>{if(state.view!=='wait_peer')return;state.friendCount=1;go('exchange_done','对方已确认，示例名片保存完成。');};
 get('hs-send').onclick=()=>{if(!state.connected)return;const name=get('hs-name').value.trim();if(!name){get('hs-phone-feedback').textContent='请输入显示姓名。';return;}state.name=name;state.role=get('hs-role').value.trim();go('synced','演示保存成功。按 A 查看新的名牌。');};
-root.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;const key={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'b'}[e.key];if(key){e.preventDefault();press(key);}});
+root.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(e.target.classList.contains('hs-board')&&e.key==='Enter'){e.preventDefault();press('a');return;}const key={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'b'}[e.key];if(key){e.preventDefault();press(key);}});
 window.addEventListener('openai:set_globals',e=>{const s=e.detail?.globals?.widgetState?.privateContent;if(s&&byId[s.view]&&(s.revision||0)>revision){revision=s.revision;state={...defaults,...s};get('hs-name').value=state.name;get('hs-role').value=state.role;render();}});
 render();
-if(globalThis.Tweak){const design={board:'#f3eddf',accent:'#bd3b35'};const t=new Tweak({container:root.querySelector('.hs-board'),onChange:()=>{root.style.setProperty('--hs-board',design.board);root.style.setProperty('--hs-red',design.accent);}});t.addColorPicker(design,'board',{label:'PCB 底色',reference:'--hs-board'});t.addColorPicker(design,'accent',{label:'主按键与海思强调色',reference:'--hs-red'});}
+if(globalThis.Tweak){const design={board:'#f4f0e5',accent:'#bd3b35'};const t=new Tweak({container:root.querySelector('.hs-board'),onChange:()=>{root.style.setProperty('--hs-board',design.board);root.style.setProperty('--hs-red',design.accent);}});t.addColorPicker(design,'board',{label:'PCB 底色',reference:'--hs-board'});t.addColorPicker(design,'accent',{label:'主按键红色',reference:'--hs-red'});}
 })();
 </script>
 </div>
