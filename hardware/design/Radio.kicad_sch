@@ -521,7 +521,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "7680e923-6bee-45c2-bda4-56c44740dadf")
 		(property "Reference" "C310"
 			(at 69.85 105.41000000000001 0)
@@ -605,7 +605,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "96a83113-dc1a-4f6e-b319-e74f7d1c9b19")
 		(property "Reference" "C311"
 			(at 181.60999999999999 105.41000000000001 0)
@@ -686,7 +686,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)

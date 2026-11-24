@@ -16,8 +16,8 @@
 
 四层板厚 1.60 mm。L1、L4 用于器件与局部布线并铺地，L2 主要作参考地，在下半部有局部信号穿越，L3 用于信号与电源。无线区四层净空，天线位置、短接臂和匹配焊盘按 TI 参考铜形。U201 靠近升降压电感和输入/输出电容，背面下部的升压和电荷泵直连屏座。USB 电池域、PH 线束和充电器在底部。电源主干以 0.43 mm 为主；USB 与 QFN 引脚处保留局部收窄。USB 为 CP2102N 全速链路，走线包含换层，尚未验证差分阻抗与信号质量。[四层铜图](reports/routed-layers.pdf) · [射频参考与匹配](reports/pcb-antenna.pdf)
 
-J501 按 HRO TYPE-C-31-M-12 图纸改用专用定位孔和外壳槽焊盘。U201、L201 和本地三只 22 µF 改布在背面，反馈自 C205 引回。一般线距 0.20 mm，U511、U101、J401、D501 的焊盘到过孔局部允许 0.15 mm。最小过孔为 0.40/0.20 mm；U101.6、U101.17 焊盘内有过孔，试制注明树脂填孔、电镀盖铜。外观选白阻焊、黑丝印、沉金。[电源核算、连接器尺寸与首件验收](first-article.md) · [嘉立创填孔与盖铜工艺](https://jlcpcb.com/help/article/pcb-via-covering)
+J501 按 HRO TYPE-C-31-M-12 图纸改用专用定位孔和外壳槽焊盘。U201、L201 和本地三只 22 µF 改布在背面，反馈自 C205 引回。一般线距 0.20 mm，U511、U101、J401、D501 的焊盘到过孔局部允许 0.15 mm。密集区最小过孔外径/钻孔为 0.45/0.20 mm，共 4 个；其余 243 个为 0.30 mm 钻孔。U101 的 EN1 与裸露散热焊盘均从背层引到盘外盖油通孔，VSS 另以 0.30 mm 铜线直接连到 C102 地端的大面积背层地铜。C204、U301 模组地焊盘、C311 和 J401 附近也移开了贴近焊盘的过孔。[U101 焊盘与钻孔位置图](reports/u101-fanout.png)外观选白阻焊、黑丝印、沉金。[电源核算、连接器尺寸与首件验收](first-article.md) · [嘉立创四层板制程](https://www.jlc.com/portal/1/serviceGuide)
 
-KiCad 工程的最小线宽为 0.20 mm，最小过孔直径为 0.50 mm，最小钻孔为 0.30 mm。现有布线有 199 项线宽、10 项过孔直径、10 项钻孔违规，未连接为 0。一致性另列 3 项：两颗匹配电容 C310/C311 的 DNP 和印制天线 AE301 的 BOM 排除，原理图以 Population 字段记录、PCB 以原生属性记录。96 项贴装表按 BOM 装配状态过滤。ERC 保留 U401 QOD 与 OUT 按 TI 直接放电接法连接的引脚类型错误（KiCad 标为 error；基线同项）。首件仍需试装真实面板、电池和附件，测电源热耗、USB 枚举/传输及天线装壳后的 S11。[ERC](reports/full-erc.json) · [DRC](reports/full-drc.json) · [网表](reports/badge-netlist.xml) · [验证摘要](../validation.json)
+最小线宽为 0.15 mm，默认线宽和网络间距均为 0.20 mm。U101 第 6、17 脚的焊盘边缘与任何过孔铜环须有至少 0.15 mm 的物理间距，此项覆盖同网铜。完整 DRC 为 0 违规、0 未连接、0 一致性问题。原理图与 PCB 均使用原生属性记录 C310/C311 空贴以及 AE301 排除采购 BOM。96 项贴装表按 BOM 装配状态过滤。ERC 保留 U401 QOD 与 OUT 按 TI 直接放电接法连接的引脚类型错误（KiCad 标为 error；基线同项）。首件仍需试装真实面板、电池和附件，测电源热耗、USB 枚举/传输及天线装壳后的 S11。[ERC](reports/full-erc.json) · [DRC](reports/full-drc.json) · [网表](reports/badge-netlist.xml) · [验证摘要](../validation.json)
 
 [制造评审包](reports/HiSpark-Badge-fabrication-review.zip) 含 11 个 Gerber、PTH/NPTH 钻孔、工艺说明、BOM 和 96 项装配坐标。KiCad 装配坐标使用 Y 向上；人工审核表 layout-register.csv 使用正视工程坐标、Y 向下。双挂孔、四个壳螺孔与排线铣槽位于 Edge.Cuts。以上为首版样机工程数据。

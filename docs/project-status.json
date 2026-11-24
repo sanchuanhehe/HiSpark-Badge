@@ -8,7 +8,7 @@
   "host": "local_ux_simulation",
   "sdk": "not_integrated",
   "schematic": "full_badge_11_pages",
-  "pcb": "four_layer_routed_with_open_drc",
+  "pcb": "four_layer_routed_drc_clear",
   "production_ready": false,
   "mechanical": "native_step_and_print_meshes_static_fit_passed"
 }

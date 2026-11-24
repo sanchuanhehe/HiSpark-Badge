@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>hardware/design/HiSpark-Badge.kicad_sch</source>
-    <date>2026-11-21T16:18:58</date>
+    <date>2026-11-24T10:19:29</date>
     <tool>Eeschema 10.0.7</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1320,6 +1320,7 @@
       <property name="Population" value="Printed PCB copper - no assembly"/>
       <property name="Sheetname" value="2.4 GHz printed antenna"/>
       <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <property name="exclude_from_bom"/>
       <sheetpath names="/2.4 GHz printed antenna/" tstamps="/2a343d12-fe19-42ce-a01b-8f5130682806/"/>
       <tstamps>745f7767-4205-417e-9994-af0b084ef052</tstamps>
       <units>
@@ -1345,6 +1346,7 @@
       <property name="Population" value="DNP - RF tuning only"/>
       <property name="Sheetname" value="2.4 GHz printed antenna"/>
       <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/2.4 GHz printed antenna/" tstamps="/2a343d12-fe19-42ce-a01b-8f5130682806/"/>
@@ -1372,6 +1374,7 @@
       <property name="Population" value="DNP - RF tuning only"/>
       <property name="Sheetname" value="2.4 GHz printed antenna"/>
       <property name="Sheetfile" value="Radio.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/2.4 GHz printed antenna/" tstamps="/2a343d12-fe19-42ce-a01b-8f5130682806/"/>
