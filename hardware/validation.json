@@ -19,12 +19,12 @@
       85,
       86
     ],
-    "manufacturing_rules": "Four-layer FR-4, 1.60 mm; 0.15 mm minimum track, 0.45 mm minimum via land, 0.20 mm minimum drill. Default routing width/clearance 0.20 mm. Standard tented vias.",
+    "manufacturing_rules": "Four-layer FR-4, 1.60 mm; 0.15 mm minimum track, 0.50 mm minimum via land, 0.30 mm minimum drill. Default routing width/clearance 0.20 mm. Standard tented vias.",
     "footprints": 108,
     "purchased_board_parts": 96,
     "copper_testpads": 9,
     "copper_layers": 4,
-    "track_segments": 2625,
+    "track_segments": 2565,
     "vias": 247,
     "zones": 13,
     "violations": 0,
@@ -47,11 +47,10 @@
       "tuned": false
     },
     "thickness_mm": 1.6,
-    "inner1_signal_length_mm": 59.17,
+    "inner1_signal_length_mm": 58.36,
     "via_sizes": {
       "0.6/0.3": 230,
-      "0.55/0.3": 7,
-      "0.45/0.2": 4,
+      "0.55/0.3": 11,
       "0.5/0.3": 6
     },
     "netlist_equal_assigned_pads": 408,
@@ -72,8 +71,8 @@
     "project_rules": {
       "min_trace_via_drill_mm": [
         0.15,
-        0.45,
-        0.2
+        0.5,
+        0.3
       ],
       "default_clearance_mm": 0.2,
       "u101_via_to_pin_6_17_physical_clearance_mm": 0.15,
@@ -114,7 +113,8 @@
           "via_land_to_pin_mask_mm": 1.604,
           "via_hole_to_pin_mask_mm": 1.729
         }
-      ]
+      ],
+      "excellon_vias_at_0_30_mm": 247
     }
   },
   "firmware": {
@@ -157,7 +157,7 @@
     "hardware/design/Display.kicad_sch": "73cf50659319e64cc73be43eea8ddfecf5ee1be53d67561747ab93428220b7e1",
     "hardware/design/EPD.kicad_sch": "8af3c1a7967e9b327a609eb781b252c2f97853392ecde659bec98c454237a454",
     "hardware/design/Expansion.kicad_sch": "81c701bf228a1de8dbbf3d913814b1e6d33c7f88adb1eb0f32c4e4664ec02a57",
-    "hardware/design/HiSpark-Badge.kicad_pcb": "ce2f0976758a866aab45bea82f878d508e440b724176982d58a5090659fd4905",
+    "hardware/design/HiSpark-Badge.kicad_pcb": "bfe4a847aa7c9b8ad535d5fdc0b15601c7863d9a19619ad3f01ef9057fbbc2c5",
     "hardware/design/HiSpark-Badge.kicad_sch": "158eb0c2588c56a5d11ef3919cc6f32f3fbe574a19b0a5cdea4159f792b55bbd",
     "hardware/design/Power.kicad_sch": "70d3aa2ddf0292ab900f7581731e10513e052262928d2d861fe169006fe98a70",
     "hardware/design/Radio.kicad_sch": "b94a81630e885c26cd18c426c9e776a4a85a10350ddb789d0fb63adb30cf7bbd",
@@ -176,9 +176,9 @@
     "hardware/design/libraries/Badge.pretty/TPS63021.kicad_mod": "56457ebeacf5a7b157f647cc55e77e88af6c10f51268fd263af72244c0b2c4cb",
     "hardware/design/libraries/Badge.pretty/TXU0202.kicad_mod": "ae529e0af3aa6b19cf9324a7fb289b967b06386501d22973df6dede8e00394b9",
     "hardware/design/reports/badge-netlist.xml": "13e22f1cc697ef372dc2f20a6c3403ef192d03e2b11daa60350d45f217891d3c",
-    "hardware/design/reports/full-drc.json": "2b245610dc56dab574e37764a2f4c51857264c1dc515ed654ce64718451e4b1d",
+    "hardware/design/reports/full-drc.json": "e98f23962ec0f42ce6fbd7cf32814f4741cc4621f98bc2c0830752146b84600a",
     "hardware/design/reports/full-erc.json": "75029a7ccfb8c6ecf6013d2b1f2f27c55f9fa6599076be98aab8c1ee852bcfe1",
-    "hardware/design/HiSpark-Badge.kicad_pro": "adc2df778bc97b5051448234451a349f22097493523aa1f0ab3b8cc4af44a205",
+    "hardware/design/HiSpark-Badge.kicad_pro": "a13394ef369c3f30d0ca99ac04440b210871fb42c763011e9f6685d6a6123680",
     "hardware/bom/core-parts.csv": "01f6e75e146705b6e83bc358b4ec1f3c5967a82a16314c049f8467d96a622972",
     "hardware/bom/schematic-bom.csv": "a54355c7306559d114014ed64e12cae2a907fae223a015979faa92bb5826f7d4",
     "hardware/core/module-pinmap.csv": "2a69e9b7c671c90f39cda639d9c8e46e55bb7d4ba6509a56e89da32ef6ef3bc6",
@@ -190,15 +190,15 @@
     "hardware/design/mechanical/CORE-assembly.step": "2a2dc1ca6f44045f1a8478749b0032a0f59c76790c0e7242a0316919ff167f73",
     "hardware/design/mechanical/fit-report.json": "919ff95e8e4f1c0f207f9e12e67c31995c1b7d3146b14aa0af7a631ee56ee21c",
     "hardware/design/reports/component-positions.csv": "cbf6ef45627f4cf9a8d8932dc372abb95261a8feb0e92722eab2767625aa26b1",
-    "hardware/design/reports/HiSpark-Badge-fabrication-review.zip": "5f9bb4ff36aae162a92e3cb8d54a4c1e2177fd8c0ef3a41b4235a76b05e62471",
+    "hardware/design/reports/HiSpark-Badge-fabrication-review.zip": "cbee78f920c05077e880e048295a9a5c5ffc3ab9739908a822ae0e96b7b86767",
     "hardware/bom/README.md": "2f6da0b33cfadb8b2740ccff98104f271d1cd64f1935946c4203dface89a53ca",
     "hardware/bom/cost-estimate.md": "07da8780012783f24abbcb6981fa8fc898338bcd98009b9399ac06b089bc918e",
     "hardware/bom/costed-bom.csv": "82989f9cab312fdf866ece8d8764f07fe406293a5831c60e445ac61494af627d",
     "hardware/bom/costed-bom.xlsx": "9f43edad1a758f7cdd10c50810b2fb426eb7edd78455c51c120cc0b60db16379",
     "hardware/core/README.md": "d1c4e5a6f1cf66ef346b402c9a2d24420436861e667d40d04d294e343e85eeb2",
     "hardware/core/hardware-block-diagram.pdf": "b9971075d14a42612ed2cb4f7b2f0fbf3f668b89890baa2f8cb51bf9000ab38a",
-    "hardware/design/README.md": "edcbf3df679169ebed49a8b36738175519fec4abb2f675f1fb111271748f0ee3",
-    "hardware/design/first-article.md": "b6707d1c4068efeaa8654fc85e5e00b90ca22ec960711b334684813df74cc716",
+    "hardware/design/README.md": "23f1486625174a12aeb355bc007cb524a790622111872c4eede7da3b2155a8dd",
+    "hardware/design/first-article.md": "672539f84cf3fc7a5725c5d76580391bb11f235e933a72d26fa6bf1a7e178287",
     "hardware/design/libraries/Badge.pretty/DFE252012P.kicad_mod": "4cc9b5dbabf1704727f66e9887f6ca3bc0e84e80363966919f8a1929b4492dd1",
     "hardware/design/libraries/Badge.pretty/HRO_TYPE-C-31-M-12.kicad_mod": "5a3d03f489fb78e308554a49e6cf4a99f0c10d834a089e039ad51cf138a7b4f1",
     "hardware/design/libraries/README.md": "5feb30804d35198f9d900b85da9a237455a66771a12fcfcaab09b53b0421a761",
@@ -210,8 +210,8 @@
     "hardware/design/reports/HiSpark-Badge-schematic.pdf": "4414943c1bd417f99f324e29cbf02ef7fa26588128559043f0004e25abcd1917",
     "hardware/design/reports/assembly-placement.pdf": "c2c6cf7af35b73ae2ebb8af9c54c40aaa87495a27697730af12c1abc228c3a15",
     "hardware/design/reports/layout-register.csv": "1204cfca93cf9e76996f9b22c850ecf8aa802e441654f2cbffc6bda06772af20",
-    "hardware/design/reports/routed-layers.pdf": "2bfff808dc7cde1cb1906ca7c38f6f0726a07a8be3d9fb79dbcd9083493959dd",
-    "hardware/design/reports/top-copper.pdf": "9a9a4ac933c988558a08e4cb634f88033c7d8ca76c283d3c55134b506755673b",
+    "hardware/design/reports/routed-layers.pdf": "130772e1ca3a8be4666064592fd5b6b57cfde4a9e25b4dd812563bad9556c3a0",
+    "hardware/design/reports/top-copper.pdf": "5eb2c668268df69e577d8b14ea021cbf87738ca189c93495dc11fa2fe989d092",
     "docs/design/core-finish-preview.png": "d41b92869c3220382b9dd19f77d8d365d57735ad0141700dee86714b4f69c35f",
     "tools/README.md": "8b7a3bb25460a16d57d7ed3433117d439d137eb14be9660bb9ee37f25d20927d",
     "hardware/design/mechanical/board-art.json": "e61035cae5104ae329c6c4b509d4ad61d211a6cacfdc4b42d0ff2b16eb5bab28",
