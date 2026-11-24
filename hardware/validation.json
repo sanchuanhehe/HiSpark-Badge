@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-23",
+  "updated_at": "2026-11-24",
   "stage": "routed_prototype_with_reference_profile",
   "schematic": {
     "status": "full_badge_review",
@@ -14,12 +14,12 @@
     "erc_warnings": 0
   },
   "pcb": {
-    "status": "four_layer_routed_drc_clear",
+    "status": "four_layer_routed_with_open_drc",
     "outline_mm": [
       85,
       86
     ],
-    "manufacturing_rules": "4-layer prototype; default 0.20 mm clearance; localized pad-to-via 0.15 mm; smallest PTH via 0.40/0.20 mm; filled/capped in-pad vias required",
+    "manufacturing_rules": "4-layer prototype; minimum track width 0.20 mm, via diameter 0.50 mm, through drill 0.30 mm. Default clearance 0.20 mm; localized pad-to-via clearance 0.15 mm. Existing board uses vias down to 0.40/0.20 mm. Filled/capped in-pad vias required.",
     "footprints": 108,
     "purchased_board_parts": 96,
     "copper_testpads": 9,
@@ -27,13 +27,13 @@
     "track_segments": 2612,
     "vias": 246,
     "zones": 13,
-    "violations": 0,
+    "violations": 219,
     "unconnected": 0,
     "schematic_parity": 3,
     "printed_antenna": 1,
     "unpopulated_matching_pads": 2,
     "parity_detail": "C310/C311 PCB DNP flags and AE301 PCB BOM exclusion; schematic uses Population fields.",
-    "drc_detail": "Native KiCad 10.0.7 DRC on final curved board. No board violations or open connections. Three assembly attribute parity messages are recorded separately.",
+    "drc_detail": "KiCad 10.0.7 with the committed project settings: 199 track width, 10 via diameter and 10 drill size violations. No unconnected items. Three assembly attribute parity messages are recorded separately.",
     "rf_layout": {
       "source": "TI SWRA117D / Texas_SWRA117D_2.4GHz_Right",
       "feed": "U301.2 -> R310 -> AE301.1",
@@ -55,25 +55,6 @@
     },
     "netlist_equal_assigned_pads": 408,
     "baseline_endpoints_unchanged_outside_converter": 385,
-    "local_uncommitted_rules_comparison": {
-      "min_trace_via_drill_mm": [
-        0.2,
-        0.5,
-        0.3
-      ],
-      "baseline_board_violations": 219,
-      "current_board_violations": 219,
-      "current_unconnected": 0,
-      "project_file_sha256": "b93a23fbef2c2ed51b1d2dc7521710e0aa5699ffac368ef8fb73b93e05009165",
-      "violations": {
-        "drill_out_of_range": 10,
-        "track_width": 199,
-        "via_diameter": 10
-      },
-      "unconnected": 0,
-      "schematic_parity": 3,
-      "note": "Additional DRC using the pre-existing uncommitted minimum width 0.20 mm, via 0.50 mm, drill 0.30 mm."
-    },
     "finish_review": {
       "mask_both_faces": "white",
       "legend_both_faces": "black",
@@ -85,6 +66,18 @@
         "B.Silkscreen"
       ],
       "matched_net_endpoints": 405
+    },
+    "project_rules": {
+      "min_trace_via_drill_mm": [
+        0.2,
+        0.5,
+        0.3
+      ],
+      "violation_counts": {
+        "drill_out_of_range": 10,
+        "track_width": 199,
+        "via_diameter": 10
+      }
     }
   },
   "firmware": {
@@ -146,9 +139,9 @@
     "hardware/design/libraries/Badge.pretty/TPS63021.kicad_mod": "56457ebeacf5a7b157f647cc55e77e88af6c10f51268fd263af72244c0b2c4cb",
     "hardware/design/libraries/Badge.pretty/TXU0202.kicad_mod": "ae529e0af3aa6b19cf9324a7fb289b967b06386501d22973df6dede8e00394b9",
     "hardware/design/reports/badge-netlist.xml": "653000099972ea498a931982fcee4d926c0c76202c0fc9e6d68550c6429da3b2",
-    "hardware/design/reports/full-drc.json": "25009dc92c056acba9c973ba92e2404f90ff03968dd2f891372ae53ed62ef29c",
-    "hardware/design/reports/full-erc.json": "e6a2a5cf83f1d87bd45f8d6fd9e7dfc10a8dfab634090a1c61bfbf1edaeb14c5",
-    "hardware/design/HiSpark-Badge.kicad_pro": "01790f01164494b323d63828c966cba587a51735240452643555f87bb6fd74db",
+    "hardware/design/reports/full-drc.json": "3c9de063ef53081430f350fd591e634dbdb031d17c696f5d0ad15024d73460a5",
+    "hardware/design/reports/full-erc.json": "e88b23a22db545d4c5081c9ece809a26c77d7f9aa692e63245e2059e11decf64",
+    "hardware/design/HiSpark-Badge.kicad_pro": "b93a23fbef2c2ed51b1d2dc7521710e0aa5699ffac368ef8fb73b93e05009165",
     "hardware/bom/core-parts.csv": "01f6e75e146705b6e83bc358b4ec1f3c5967a82a16314c049f8467d96a622972",
     "hardware/bom/schematic-bom.csv": "a54355c7306559d114014ed64e12cae2a907fae223a015979faa92bb5826f7d4",
     "hardware/core/module-pinmap.csv": "2a69e9b7c671c90f39cda639d9c8e46e55bb7d4ba6509a56e89da32ef6ef3bc6",
@@ -165,10 +158,10 @@
     "hardware/bom/cost-estimate.md": "07da8780012783f24abbcb6981fa8fc898338bcd98009b9399ac06b089bc918e",
     "hardware/bom/costed-bom.csv": "82989f9cab312fdf866ece8d8764f07fe406293a5831c60e445ac61494af627d",
     "hardware/bom/costed-bom.xlsx": "9f43edad1a758f7cdd10c50810b2fb426eb7edd78455c51c120cc0b60db16379",
-    "hardware/core/README.md": "8576f744094dbc69da41d4592207de2087dc6e50b34464139e9c35d90524da12",
+    "hardware/core/README.md": "9bf206dd65b15966b131cd750dec422c8499f50ed39cb19fea2ec16ac8fbb80b",
     "hardware/core/hardware-block-diagram.pdf": "b9971075d14a42612ed2cb4f7b2f0fbf3f668b89890baa2f8cb51bf9000ab38a",
-    "hardware/design/README.md": "d22bd6c769511991c0642129db310e3b4d1799ad7b2d22e8231357d8c0acaccf",
-    "hardware/design/first-article.md": "4a9bec7b8290e095f450d6927421727cbea7c179401cb0693472ba3aa523771b",
+    "hardware/design/README.md": "d2225d9a466344ff56c6d617d26fbdb2a45cb4e7a88d27239ceed2d7e710d4fd",
+    "hardware/design/first-article.md": "8805953ca491ba7bbcbdc9efcd2e4d0ac8555303dcff9b03b9fff5219ec100f3",
     "hardware/design/libraries/Badge.pretty/DFE252012P.kicad_mod": "4cc9b5dbabf1704727f66e9887f6ca3bc0e84e80363966919f8a1929b4492dd1",
     "hardware/design/libraries/Badge.pretty/HRO_TYPE-C-31-M-12.kicad_mod": "5a3d03f489fb78e308554a49e6cf4a99f0c10d834a089e039ad51cf138a7b4f1",
     "hardware/design/libraries/README.md": "5feb30804d35198f9d900b85da9a237455a66771a12fcfcaab09b53b0421a761",
@@ -188,7 +181,7 @@
     "docs/design/assets/core-face.svg": "4fffb1074d80052fa408ebdf994e4b50c26d57ac8908e9b8b995a3e33dde7fa3",
     "hardware/design/mechanical/action-cap.stl": "9371ee7fd7b617ab59917761f5e44202b69c465c7f2f005b9b60b8eea02c322a",
     "host/prototype/index.html": "14e6741a548ba423d417406e6b945c66520fca81fddc7a9ff915d8a3ba5d6bae",
-    "README.md": "0ae15413fc4b3ebe52247ad758bb2c823fc86466f9719162df2c0502d3bf9368",
+    "README.md": "55b1ab4d0c7ffb00c8c937a00fbaa362d137990140ea063c612aeae59eea4f4e",
     "docs/design/assets/core-comfort-concept.png": "11b1ea8ae07e7c6d9b8c55fa3921e53801747fb6fc142479d12a0839236e4d38",
     "hardware/design/mechanical/display-bezel.stl": "22a30077e25fa746cb391c537b9a2e5e9d69b74c71d4c84848c28cefaefa8065",
     "tools/build_prototype.py": "a06ee77d03b0092025b69e021a21ca2c13f76b374ae5e94925220e6d974eee2a",

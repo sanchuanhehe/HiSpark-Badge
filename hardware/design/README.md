@@ -18,6 +18,6 @@
 
 J501 按 HRO TYPE-C-31-M-12 图纸改用专用定位孔和外壳槽焊盘。U201、L201 和本地三只 22 µF 改布在背面，反馈自 C205 引回。一般线距 0.20 mm，U511、U101、J401、D501 的焊盘到过孔局部允许 0.15 mm。最小过孔为 0.40/0.20 mm；U101.6、U101.17 焊盘内有过孔，试制注明树脂填孔、电镀盖铜。外观选白阻焊、黑丝印、沉金。[电源核算、连接器尺寸与首件验收](first-article.md) · [嘉立创填孔与盖铜工艺](https://jlcpcb.com/help/article/pcb-via-covering)
 
-原生 DRC 板级 0 违规、0 未连接。一致性另列 3 项：两颗匹配电容 C310/C311 的 DNP 和印制天线 AE301 的 BOM 排除，原理图以 Population 字段记录、PCB 以原生属性记录。96 项贴装表按 BOM 装配状态过滤。ERC 保留 U401 QOD 与 OUT 按 TI 直接放电接法连接的引脚类型错误（KiCad 标为 error；基线同项）。首件仍需试装真实面板、电池和附件，测电源热耗、USB 枚举/传输及天线装壳后的 S11。[ERC](reports/full-erc.json) · [DRC](reports/full-drc.json) · [网表](reports/badge-netlist.xml) · [验证摘要](../validation.json)
+KiCad 工程的最小线宽为 0.20 mm，最小过孔直径为 0.50 mm，最小钻孔为 0.30 mm。现有布线有 199 项线宽、10 项过孔直径、10 项钻孔违规，未连接为 0。一致性另列 3 项：两颗匹配电容 C310/C311 的 DNP 和印制天线 AE301 的 BOM 排除，原理图以 Population 字段记录、PCB 以原生属性记录。96 项贴装表按 BOM 装配状态过滤。ERC 保留 U401 QOD 与 OUT 按 TI 直接放电接法连接的引脚类型错误（KiCad 标为 error；基线同项）。首件仍需试装真实面板、电池和附件，测电源热耗、USB 枚举/传输及天线装壳后的 S11。[ERC](reports/full-erc.json) · [DRC](reports/full-drc.json) · [网表](reports/badge-netlist.xml) · [验证摘要](../validation.json)
 
 [制造评审包](reports/HiSpark-Badge-fabrication-review.zip) 含 11 个 Gerber、PTH/NPTH 钻孔、工艺说明、BOM 和 96 项装配坐标。KiCad 装配坐标使用 Y 向上；人工审核表 layout-register.csv 使用正视工程坐标、Y 向下。双挂孔、四个壳螺孔与排线铣槽位于 Edge.Cuts。以上为首版样机工程数据。
