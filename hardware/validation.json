@@ -591,7 +591,7 @@
   },
   "current_domestic_pilot": {
     "date": "2026-12-01",
-    "status": "20 板工程制板与贴装资料已核对，嘉立创整单审核和首件验证待完成",
+    "status": "20 板 PCB 订单 Y28 已提交，等待嘉立创审核。SMT 匹配已保存，55 个料号全部核对，PCB 审核通过后才能正式提交贴片订单。首件待测。",
     "prototype_files_ready": true,
     "volume_production_validated": false,
     "assembly_sites": 127,
@@ -612,7 +612,42 @@
     "y26_original_pcb_sha256": "0db5757bb85ee66119308d31c65f632a3e384180c202dcbcbecb8c61caaa25e3",
     "manufacturing_audit": "hardware/design/reports/domestic-pilot/制造文件核对.json",
     "order_package": "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-20板下单资料.zip",
-    "pcb_or_smt_order_submitted_for_this_revision": false,
+    "pcb_or_smt_order_submitted_for_this_revision": true,
+    "pcb_order_replacement": {
+      "submitted_at_local": "2026-12-01T00:59:36+08:00",
+      "previous_order": "Y26",
+      "previous_status": "已取消",
+      "intermediate_order": {
+        "order": "Y27",
+        "status": "已取消",
+        "reason": "换稿沿用了旧备注中的 0.28 mm 天线馈线。Y28 已在工程备注中改为 0.320 mm。"
+      },
+      "current_order": "Y28",
+      "portal_filename": "HiSpark-Badge-Domestic-Gerber",
+      "quantity": 20,
+      "verified_fabrication_note": "JLC04161H-7628 叠层，L1 天线馈线宽 0.320 mm，以 L2 地为参考，目标单端 50 Ω。钢网使用本版双面 Paste，U301、R112 和空贴位不开口，J401 正常贴装。U101、U105、U202、U511 裸露焊盘各分四窗。",
+      "portal_status_at_submission": "等待审核",
+      "payment_status_at_submission": "未支付"
+    },
+    "smt_order_preparation": {
+      "pcb_order": "Y28",
+      "submitted": false,
+      "portal_status": "已保存匹配选型数据，PCB 审核通过后可从 Y28 继续下 SMT。",
+      "uploaded_bom": "HiSpark-Badge-Domestic-BOM.csv",
+      "uploaded_cpl": "HiSpark-Badge-Domestic-CPL.csv",
+      "quantity": 20,
+      "assembly": "标准型，顶层和底层全贴",
+      "selected_production_days": 3,
+      "matched_parts": 55,
+      "reviewed_parts": 55,
+      "portal_positions_matched_to_bom": 127,
+      "jlc_stock_line_items": 55,
+      "private_stock_line_items": 0,
+      "portal_parts_including_attrition": 2867,
+      "stock_covered_all_portal_quantities_at_match": true,
+      "dfm_confirmation": "人工确认，不允许系统自动确认",
+      "stencil_confirmation": true
+    },
     "physical_tests": "pending",
     "system_power": {
       "source": "VSYS_RAW",
