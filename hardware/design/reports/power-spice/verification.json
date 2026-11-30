@@ -1,0 +1,306 @@
+{
+  "base_results_sha256": "c46b5f61cbbc699af449c473e222cf9347bbef0cce551a9553d3cc089b703dec",
+  "half_step_results_sha256": "899f20c54055537e7c42fe68fc4612b4fb936b333165c840f4134b0e3cec96e3",
+  "extracted_network_sha256": "b5d53fb86e55d73a81e6e5e98e1245e3a95246ea2e71210055a7b486bd50ddfe",
+  "cases": 58,
+  "raw_points": 1057414,
+  "validated_decks_and_waveforms": 58,
+  "independent_checks": {
+    "feedback_a0_V": {
+      "ngspice": 4.671263567,
+      "independent": 4.671268131868132,
+      "tolerance": 1e-05
+    },
+    "feedback_b0_V": {
+      "ngspice": 3.243315744,
+      "independent": 3.2433175331455875,
+      "tolerance": 1e-05
+    },
+    "feedback_a1_V": {
+      "ngspice": 4.885645178,
+      "independent": 4.885649999999999,
+      "tolerance": 1e-05
+    },
+    "feedback_b1_V": {
+      "ngspice": 3.314930295,
+      "independent": 3.3149321266968323,
+      "tolerance": 1e-05
+    },
+    "feedback_a2_V": {
+      "ngspice": 5.083505444,
+      "independent": 5.083510510510511,
+      "tolerance": 1e-05
+    },
+    "feedback_b2_V": {
+      "ngspice": 3.386772901,
+      "independent": 3.386774774774774,
+      "tolerance": 1e-05
+    },
+    "low_load_charge_A": {
+      "ngspice": 0.1960784314,
+      "independent": 0.19607843137254902,
+      "tolerance": 0.001
+    },
+    "CC_orientation_V": {
+      "ngspice": 0.6869058919323462,
+      "independent": 0.6869058919323462,
+      "tolerance": 1e-08
+    },
+    "CC_typical_divider_V": {
+      "ngspice": 0.6869058919323462,
+      "independent": 0.6868131868131868,
+      "tolerance": 0.0003
+    },
+    "NTC_hot_ohm": {
+      "ngspice": 4384.615356159844,
+      "independent": 4384.615384615385,
+      "tolerance": 1
+    },
+    "NTC_cold_ohm": {
+      "ngspice": 31553.077436444884,
+      "independent": 31553.191489361703,
+      "tolerance": 1
+    },
+    "copper_temperature_ratio9": {
+      "ngspice": 1.1571999998174622,
+      "independent": 1.1572,
+      "tolerance": 1e-05
+    },
+    "copper_temperature_ratio22": {
+      "ngspice": 1.1572000002077754,
+      "independent": 1.1572,
+      "tolerance": 1e-05
+    },
+    "copper_temperature_ratio_epd": {
+      "ngspice": 1.1572000001895135,
+      "independent": 1.1572,
+      "tolerance": 1e-05
+    },
+    "usb_stress_limit_A": {
+      "ngspice": 0.8154248031,
+      "independent": 0.8153766197183099,
+      "tolerance": 0.0015
+    },
+    "pcb_loop_3k_35_sampling_delay_deg": {
+      "ngspice": 4.739485793664031,
+      "independent": 4.7394857936640244,
+      "tolerance": 1e-08
+    },
+    "pcb_loop_6k_35_sampling_delay_deg": {
+      "ngspice": 9.47339513319065,
+      "independent": 9.473395133190651,
+      "tolerance": 1e-08
+    },
+    "pcb_loop_14k_65_sampling_delay_deg": {
+      "ngspice": 12.00529272369674,
+      "independent": 12.005292723696735,
+      "tolerance": 1e-08
+    },
+    "pcb_loop_25k_100_sampling_delay_deg": {
+      "ngspice": 15.031023044448773,
+      "independent": 15.031023044448778,
+      "tolerance": 1e-08
+    },
+    "pcb_loop_25k_35_sampling_delay_deg": {
+      "ngspice": 38.81339159549554,
+      "independent": 38.81339159549554,
+      "tolerance": 1e-08
+    },
+    "pcb_loop_25k_weak_c210_sampling_delay_deg": {
+      "ngspice": 44.250267015884695,
+      "independent": 44.250267015884695,
+      "tolerance": 1e-08
+    },
+    "pwm_3v7_l201_pp_A": {
+      "ngspice": 0.39418883650000003,
+      "independent": 0.3943382127036931,
+      "tolerance": 0.011830146381110794
+    },
+    "pwm_3v7_l202_pp_A": {
+      "ngspice": 0.2944936162999999,
+      "independent": 0.29337073005937897,
+      "tolerance": 0.008801121901781369
+    },
+    "pwm_2v7_l201_pp_A": {
+      "ngspice": 0.5050544454,
+      "independent": 0.5048138048187002,
+      "tolerance": 0.015144414144561006
+    },
+    "pwm_2v7_l202_pp_A": {
+      "ngspice": 0.2951066306000001,
+      "independent": 0.29261231200207255,
+      "tolerance": 0.008778369360062176
+    },
+    "pwm_2v7_corner_l201_pp_A": {
+      "ngspice": 0.8182732629000001,
+      "independent": 0.8166523287193815,
+      "tolerance": 0.024499569861581444
+    },
+    "pwm_2v7_corner_l202_pp_A": {
+      "ngspice": 0.4559727195,
+      "independent": 0.4450536383876274,
+      "tolerance": 0.013351609151628821
+    }
+  },
+  "half_step_minus_base": {
+    "pcb_nominal": {
+      "step_mod_min_v": 4.251500000007624e-05,
+      "release_mod_max_v": -4.25139999999935e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_low_setpoint": {
+      "step_mod_min_v": 4.2366000000182424e-05,
+      "release_mod_max_v": -4.2365999999738335e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_low_slow_edge": {
+      "step_mod_min_v": -1.1459999997853743e-06,
+      "release_mod_max_v": 1.1460000002294635e-06,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_high_setpoint": {
+      "step_mod_min_v": 4.266299999988732e-05,
+      "release_mod_max_v": -4.266199999980458e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_low_slow_loop": {
+      "step_mod_min_v": 7.071799999991413e-05,
+      "release_mod_max_v": -7.071800000035822e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_high_slow_loop": {
+      "step_mod_min_v": 7.01630000001785e-05,
+      "release_mod_max_v": -7.01630000001785e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_cold_tolerance_low": {
+      "step_mod_min_v": 7.892200000014782e-05,
+      "release_mod_max_v": -7.892199999970373e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_cold_tolerance_high": {
+      "step_mod_min_v": 7.96929999999918e-05,
+      "release_mod_max_v": -7.96929999999918e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_3khz_low": {
+      "step_mod_min_v": 3.094900000011336e-05,
+      "release_mod_max_v": -3.09500000001961e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_3khz_high": {
+      "step_mod_min_v": 3.116800000002584e-05,
+      "release_mod_max_v": -3.116900000010858e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_25khz_lowcap": {
+      "step_mod_min_v": 4.379999998249673e-07,
+      "release_mod_max_v": -1.0130000003272244e-06,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_usb_weak": {
+      "step_mod_min_v": 4.25139999999935e-05,
+      "release_mod_max_v": -4.25139999999935e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_3khz_cap20": {
+      "step_mod_min_v": 4.220499999973981e-05,
+      "release_mod_max_v": -4.22050000001839e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "low_pack_limit": {
+      "step_mod_min_v": 7.393700000024594e-05,
+      "release_mod_max_v": -7.39360000001632e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "usb_battery": {
+      "step_mod_min_v": 7.393700000024594e-05,
+      "release_mod_max_v": -7.39360000001632e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "usb_only": {
+      "step_mod_min_v": 7.39360000001632e-05,
+      "release_mod_max_v": -7.39360000001632e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pwm_2v7_corner": {
+      "boost_max": 1.560999999927759e-06,
+      "buck_max": -3.8800000001781854e-07,
+      "mid_pp": 9.000000034120603e-08,
+      "mod_pp": 6.999999691004177e-09
+    },
+    "rail_high_corner": {
+      "step_mod_min_v": 7.404099999996916e-05,
+      "release_mod_max_v": -7.404199999960781e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pc_config": {
+      "step_mod_min_v": 7.393700000024594e-05,
+      "release_mod_max_v": -7.39360000001632e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pc_limit_upper": {
+      "step_mod_min_v": 7.393700000024594e-05,
+      "release_mod_max_v": -7.39360000001632e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pc_suspend_resume": {
+      "step_mod_min_v": 7.393700000024594e-05,
+      "release_mod_max_v": -7.39360000001632e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "cc_downgrade_active": {
+      "step_mod_min_v": 7.393700000024594e-05,
+      "release_mod_max_v": -7.39360000001632e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "cc_downgrade_suspended": {
+      "step_mod_min_v": 7.393700000024594e-05,
+      "release_mod_max_v": -7.39360000001632e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "cc_only_tolerance": {
+      "step_mod_min_v": 7.39360000001632e-05,
+      "release_mod_max_v": -7.39360000001632e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "pcb_usb_weak_tolerance": {
+      "step_mod_min_v": 4.25139999999935e-05,
+      "release_mod_max_v": -4.25139999999935e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    },
+    "cc_high_data_suspend": {
+      "step_mod_min_v": 7.39360000001632e-05,
+      "release_mod_max_v": -7.39360000001632e-05,
+      "step_below_3v16_us": 0.0,
+      "release_above_3v46_us": 0.0
+    }
+  },
+  "usb_power_at_5V_W": 4.623678873239437,
+  "pilot_output_W": 2.3867511312217196,
+  "CC_1p5A_current_source_example_V": 0.8361144
+}

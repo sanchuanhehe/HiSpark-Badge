@@ -1,235 +1,241 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30",
-  "stage": "routed_prototype_with_reference_profile",
+  "updated_at": "2026-12-01",
+  "stage": "domestic_pilot_cad_and_cam_verified",
+  "power_spice": {
+    "date": "2026-12-01",
+    "status": "simulated_with_datasheet_based_models",
+    "simulator": "ngspice-46",
+    "physical_measurements": false,
+    "report": "hardware/design/reports/power-spice/仿真报告.md",
+    "replay": "hardware/design/sim/power/README.md",
+    "checks": "hardware/design/reports/power-spice/verification.json",
+    "scenarios": {
+      "total": 58,
+      "by_type": {
+        "copper": 2,
+        "transient": 39,
+        "switching": 3,
+        "cc": 6,
+        "ntc": 1,
+        "dc": 1,
+        "loop": 6
+      },
+      "native_points": 1057414,
+      "half_step_repeats": 26,
+      "independent_numeric_comparisons": 27
+    },
+    "pcb_extraction": "KiCad 10.0.7: VBUS and CHG_IN three-terminal equivalents, USB_GATED feed and SYS_3V3 positive-copper network; ideal GND, 25 um via plating assumption.",
+    "pilot": {
+      "module_vdd33_pin": "U301.9",
+      "recommended_V": [
+        3.16,
+        3.46
+      ],
+      "load_step_mA": [
+        100,
+        720
+      ],
+      "duration_ms": 8,
+      "edge_us": 10,
+      "pcb_60C_max_forward_drop_mV": {
+        "U301.9": 14.074,
+        "U301.22": 17.332,
+        "U401.A2": 39.837
+      },
+      "normal_loop_extrema_V": [
+        3.219476747,
+        3.394560134
+      ],
+      "slow_6k_35pct_extrema_V": [
+        3.203314862,
+        3.410679198
+      ],
+      "extra_slow_3k_temperature_extrema_V": [
+        3.16569758,
+        3.448397506
+      ],
+      "extra_slow_3k_C210_at_20pct_min_V": 3.165432882,
+      "CC_trip_V": [
+        0.6641558919323461,
+        0.7099058919323461
+      ],
+      "modeled_margin_deg_25k_35pct": 47.30880619657996,
+      "modeled_margin_deg_25k_C210_at_20pct": 37.65784107888681,
+      "weak_type_c_no_battery": {
+        "peak_connector_v": 4.596512903663514,
+        "peak_chg_in_v": 4.48144080335762,
+        "peak_total_usb_a": 0.7674354816956619,
+        "step_mod_min_v": 3.2911035,
+        "held_mod_min_v": 3.300857266
+      },
+      "classroom_port": {
+        "before_port_a": 0.01844492054,
+        "charging_pack_a": -0.1960784314,
+        "peak_port_a": 0.3950574178,
+        "peak_pack_a": 0.41419092210578423,
+        "restored_pack_a": -0.1960784314,
+        "step_mod_min_v": 3.280169032,
+        "upper_post_configuration_A": 0.4808459258,
+        "suspend_settled_A": 0.0008382364523,
+        "downgrade_suspended_settle_ms": 3.3916294799999984
+      }
+    },
+    "implemented_in_cad": true,
+    "modelling_bounds": [
+      "稳压器内部补偿和充电器状态切换采用手册参数与行为假设。实际阶跃响应、有效电容与电池内阻需首件校准。",
+      "PCB 铜网为正向分配直流模型，焊盘等电位、地理想、孔壁铜厚按 25 µm。",
+      "欠压后按电阻型负载折减。实板掉电、重启、热保护、环路相位裕量和 EMI 未实测。"
+    ],
+    "independent_kicad_export": {
+      "version": "10.0.7",
+      "components_matched": 153,
+      "networks_matched": 128,
+      "simulation_values_matched": true
+    },
+    "input_sha256": {
+      "hardware/design/Charge.kicad_sch": "e82c21f53f13478317a8d479908e4d94939e755039e5cfaf79df06b5e6ea06e0",
+      "hardware/design/Controls.kicad_sch": "31d9313e6cca667de16f0cb668cf0113d0784eeaa8a8aba55338f01e4dc63178",
+      "hardware/design/Core.kicad_sch": "80c0f2e87305d254220708e8464dce8f0ad8bfe17826a0cf6e939632f0916b02",
+      "hardware/design/Display.kicad_sch": "c5c72d66ec2584187e03ea642fc3fa52718afa85fd3cce6478aae6d8029fcf38",
+      "hardware/design/EPD.kicad_sch": "bfbda1f995bc5bcbb32a29cf256eb3bbd845cf463a17e2dc7cc3f17be96e3196",
+      "hardware/design/Expansion.kicad_sch": "fe5d59e35a1027a24d65c2408175e312d3b82f6243020a634867cb4a005b1129",
+      "hardware/design/HiSpark-Badge.kicad_pcb": "28a608f023014be3410d4081faa51061ba04072c81b64b862c916eca22edfedc",
+      "hardware/design/HiSpark-Badge.kicad_sch": "4d5b4abc700f8415fa9faee88387c8e3eb67d99022c70fe1e18996845601b2ca",
+      "hardware/design/Power.kicad_sch": "1952a033655cbbe284490eb006e128a5655d21b224eeb1eac2448d958ac6b24c",
+      "hardware/design/Radio.kicad_sch": "817c4255513b022f93fcfdc92aeb3c77708aa6166c18b03542460e45322882fe",
+      "hardware/design/UART.kicad_sch": "a9089c2736b87e24681ece4a899ba90f337f1c6b12ce5c6b0785ca61e60c6af5",
+      "hardware/design/USB.kicad_sch": "33a7c27b51e9a2149a97585130ccd6db462524ae35aecc015f68c88aceea5545",
+      "hardware/design/libraries/Badge.kicad_sym": "c6b2ad0f86b69c5b545036d6906e970ef801a471d628f6771aaced78cc3876af",
+      "hardware/design/libraries/Badge.pretty/ME432AXG-SOT23.kicad_mod": "22428dd056fef2c05418648ced35013f5a8be567af52f921d73e85f6e6cb77d0",
+      "hardware/design/libraries/Badge.pretty/SGM2531A-SOIC8EP.kicad_mod": "d0a65e800e97dc691bc3fed3e3ba5e9307370c8aaa3a79a568fbb7fe03017181",
+      "hardware/design/reports/domestic-pilot/netlist.xml": "811f03b9e27e974846f59ae40cf1fc4db60806915c776d880b1d3972ad41df63",
+      "hardware/design/sim/power/control.inc": "55a131ee7458108cd70d6adb026ca7d28974b292c9e467b20d2bdb6c768f26e1",
+      "hardware/design/sim/power/frontend.inc": "935e3ad267b790f406cf896b311a80c39e60f7b77f016a0dadea62385ff82563",
+      "hardware/design/sim/power/loop.inc": "a417f873085d3011b425304a58cf891a5ecf56e912c7de42b2a47e2e8c20fae3",
+      "hardware/design/sim/power/pcb_feed.py": "5ebeff25191a5fed4fb11db78e77f0e4284014124c627207a772291cb8567fb8",
+      "hardware/design/sim/power/plot.py": "882adaa25215ec0f0c0310f84d0736a3191ad83988e68738fb2e267c99dd8107",
+      "hardware/design/sim/power/regulators.inc": "edee8ccf16e0f70699e6026da5605cfba0a49a1b830bfb97acadfa54340a10b8",
+      "hardware/design/sim/power/results.py": "0866f9f88f40f91e050d302c44dc240ac80953fc10075badd416b167dfe33bf9",
+      "hardware/design/sim/power/run.py": "37490130cfb2525362ce0e54ab738a18d6248594c53667738678256afdde4603",
+      "hardware/design/sim/power/switching.inc": "991f79615b033c5120c4794055168476a683c40473d1fc16242d7386bff87236",
+      "hardware/design/sim/power/verify.py": "e90b5adb2976dc7800d839db14c3b3d9a10b4702fba3f68ff97ddd28e8e558e5",
+      "hardware/reference/datasheets/BL-M353233XT1-v1.0.2.pdf": "34ab6fff980aad6404f70f8862ef7876fb798b238b321ad1a810cf830735e40a"
+    },
+    "output_sha256": {
+      "hardware/design/reports/power-spice/负载阶跃裕量.png": "67e2e6daad16177860fad93b61cedfcd6a9b25291ff00b3581282fc90f0c2e86",
+      "hardware/design/reports/power-spice/开关与输入判定.png": "f8158b45be5dacf340b2de6ab30261956a8e6db3ff1a27814621fbab4137706b",
+      "hardware/design/reports/power-spice/课堂电脑口电流.png": "ac9363e3cca5bb42a71828d5b3d505b17f73f8800f5c96a189ae3bff266eb39b",
+      "hardware/design/reports/power-spice/仿真报告.md": "394523b745b435a59eb00892a6a1257f1f12377457960327642c046528bbaf61",
+      "hardware/design/reports/power-spice/results.json": "c46b5f61cbbc699af449c473e222cf9347bbef0cce551a9553d3cc089b703dec",
+      "hardware/design/reports/power-spice/电源瞬态.png": "81524a3c139967eb6468b7e4d546da57ab1b31e3fb591c22c68d481b3ce1407e",
+      "hardware/design/reports/power-spice/pcb_feed.inc": "b5d53fb86e55d73a81e6e5e98e1245e3a95246ea2e71210055a7b486bd50ddfe",
+      "hardware/design/reports/power-spice/netlist.xml": "811f03b9e27e974846f59ae40cf1fc4db60806915c776d880b1d3972ad41df63",
+      "hardware/design/reports/power-spice/verification.json": "49805861c7403dc09abce9dfd755455ed102e8f222992e79f7961819b46b7f22"
+    }
+  },
+  "y26_domestic_smt_sourcing": {
+    "checked_on": "2026-11-30",
+    "scope": "Y26 20 板，国产品牌替代询料",
+    "original_bom_lines": 46,
+    "original_placement_count": 86,
+    "lines_with_sufficient_public_lcsc_stock": 45,
+    "portal_trial": {
+      "report": "hardware/design/reports/y26-domestic-smt/订单试提记录.md",
+      "input_sha256": {
+        "hardware/design/reports/y26-domestic-smt/Y26-全国产SMT-仅校验-BOM.xlsx": "d2a58a73b899bd9c2c258d5f823d38c4b506d25594aa9cb09b4a6fdbd31cc1ef",
+        "hardware/design/reports/jlc-20-rf/HiSpark-Badge-RF-CPL.csv": "8f618b002b8634faf40e0aec3dc9e238a4b3fa4f0efa9f946aff3468eeba23fb"
+      },
+      "models_total": 45,
+      "jlc_inventory_models": 42,
+      "private_inventory_models": 1,
+      "placement_exception_models": 2,
+      "checked_models": 0,
+      "models_requiring_review": 43,
+      "missing_from_submitted_cpl": [
+        "L101",
+        "U513"
+      ],
+      "u201": {
+        "mpn": "SGM62117XTGH10G/TR",
+        "jlc_part": "C5152031",
+        "library": "Extended",
+        "needed": 20,
+        "private_stock": 0
+      },
+      "next_step_prompt": "器件核对",
+      "order_compliance_result": null,
+      "smt_order_submitted": false
+    },
+    "new_charger_inductor_outside_original_lines": "C133191",
+    "order_specific_supply_confirmed": false,
+    "production_cad_released_for_substitutes": false,
+    "input_sha256": {
+      "hardware/design/reports/jlc-20-rf/HiSpark-Badge-RF-BOM.csv": "c471d70e5aa31347955e5728ea7dc0843ec5feee96978ea354b3e45228bda6f5",
+      "hardware/design/HiSpark-Badge.kicad_pcb": "0db5757bb85ee66119308d31c65f632a3e384180c202dcbcbecb8c61caaa25e3"
+    },
+    "output_sha256": {
+      "hardware/bom/Y26-全国产SMT替代询料表.xlsx": "c6915900a35769a0960fceaaa17a85318d34b3d48e79071ddee24171846231d5",
+      "hardware/bom/Y26-全国产SMT询料.csv": "fe48ef725fdad9620d81ab09e42f69ace16bef47e77514b717a51048f97c7aac"
+    }
+  },
   "schematic": {
-    "status": "full_badge_review",
+    "status": "domestic_pilot_erc_clear",
     "sheets": 11,
-    "components": 111,
-    "functional_pin_endpoints_verified": 381,
-    "erc_open": 1,
-    "erc_detail": "Baseline ERC error: stock TPS22919 pin 5 (QOD, open collector) tied to pin 6 (OUT, power output) per direct discharge application. Same item in 8403119. No new ERC violations.",
-    "netlist_to_board_endpoints_verified": 415,
-    "erc_errors": 1,
-    "erc_warnings": 0
+    "components": 153,
+    "functional_pin_endpoints_verified": 516,
+    "netlist_to_board_endpoints_verified": 516,
+    "erc_errors": 0,
+    "erc_warnings": 0,
+    "netlist": "hardware/design/reports/domestic-pilot/netlist.xml",
+    "erc": "hardware/design/reports/domestic-pilot/erc.json"
   },
   "pcb": {
-    "status": "four_layer_routed_drc_clear",
+    "status": "domestic_pilot_routed_drc_clear",
     "outline_mm": [
       85,
       86
     ],
-    "manufacturing_rules": "Four-layer FR-4, 1.60 mm; 0.15 mm minimum track, 0.50 mm minimum via land, 0.30 mm minimum drill. Default routing width/clearance 0.20 mm. Standard tented vias.",
-    "footprints": 111,
-    "purchased_board_parts": 99,
-    "copper_testpads": 9,
     "copper_layers": 4,
-    "track_segments": 2954,
-    "vias": 275,
-    "zones": 13,
+    "footprints": 153,
+    "track_segments": 4422,
+    "vias": 369,
+    "via_drills_mm": [
+      0.3
+    ],
     "violations": 0,
     "unconnected": 0,
     "schematic_parity": 0,
-    "printed_antenna": 1,
-    "unpopulated_matching_pads": 2,
-    "parity_detail": "C310/C311 DNP and AE301 BOM exclusion agree in native schematic and footprint attributes.",
-    "drc_detail": "KiCad 10.0.7 full board DRC with schematic parity and exit-code-violations: zero violations, unconnected items and parity findings. No DRC exclusions.",
-    "rf_layout": {
-      "source": "TI SWRA117D / Texas_SWRA117D_2.4GHz_Right",
-      "feed": "U301.2 -> R310 -> AE301.1",
-      "return": "AE301.2 to In1 GND",
-      "keep_clear_layers": [
-        "F.Cu",
-        "In1.Cu",
-        "In2.Cu",
-        "B.Cu"
-      ],
-      "tuned": false,
-      "stackup": "JLC04161H-7628",
-      "stackup_source": "https://jlcpcb.com/impedance",
-      "layer_thickness_mm": [
-        0.035,
-        0.2104,
-        0.0152,
-        1.065,
-        0.0152,
-        0.2104,
-        0.035
-      ],
-      "dielectric_er": [
-        4.4,
-        4.6,
-        4.4
-      ],
-      "mask_over_copper_mm": 0.01524,
-      "rf_track_width_mm": 0.32,
-      "straight_coplanar_gap_mm": 0.25,
-      "nominal_cross_section": {
-        "model": "2D quasi-static finite-volume, symmetric grounded coplanar line. Rectangular copper; 7628 Er 4.4, mask Er 3.8, mask above trace 0.01524 mm and above gap 0.03048 mm. Excludes pads, bends and radiator.",
-        "cell_mm": [
-          0.005,
-          0.0025
-        ],
-        "z_ohms": [
-          49.536,
-          49.385
-        ],
-        "vendor_cam": "pending",
-        "vna_s11": "pending"
-      },
-      "keepout_cad_bounds_mm": [
-        141.05,
-        59.8,
-        166.45,
-        65.83
-      ],
-      "radiator_lateral_clearance_mm": [
-        5,
-        6
-      ],
-      "shunt_stubs": "Both capacitor signal pads on the through path; no open branch tracks.",
-      "gerber_review": "Checked four copper plots for lateral clearance and L2 ground beneath the full route. Shorting arm retained.",
-      "rf_vias_to_top_smd_pad_min_drill_edge_mm": 0.139
-    },
-    "thickness_mm": 1.6,
-    "inner1_signal_length_mm": 65.59,
-    "via_sizes": {
-      "0.6/0.3": 226,
-      "0.55/0.3": 11,
-      "0.5/0.3": 38
-    },
-    "netlist_equal_assigned_pads": 418,
-    "baseline_endpoints_unchanged_outside_converter": 385,
-    "finish_review": {
-      "mask_both_faces": "white",
-      "legend_both_faces": "black",
-      "finish": "ENIG",
-      "edge_accents": 35,
-      "gerber_geometry_comparison_to": "f2adcc8",
-      "changed_plots": [
-        "F.Silkscreen",
-        "B.Silkscreen"
-      ],
-      "matched_net_endpoints": 405,
-      "artwork_comparison_scope": "Silkscreen-only design update at f9e8be3 versus f2adcc8; the later U101 fanout changes copper and plated drilling."
-    },
-    "project_rules": {
-      "min_trace_via_drill_mm": [
-        0.15,
-        0.5,
-        0.3
-      ],
-      "default_clearance_mm": 0.2,
-      "u101_via_to_pin_6_17_physical_clearance_mm": 0.15,
-      "violation_counts": {},
-      "old_board_regression_hits": [
-        6,
-        17
-      ]
-    },
-    "fanout_verification": {
-      "pads_checked": 404,
-      "vias": 247,
-      "netlist_pins": 405,
-      "rf_track_segments_unchanged": 3,
-      "validated_footprints": 108,
-      "smd_pad_openings_overlapping_via_copper": 0,
-      "smd_pad_openings_overlapping_holes": 0,
-      "min_ring_to_smd_mask_mm": 0.005,
-      "min_drill_to_smd_mask_mm": 0.13,
-      "u101": [
-        {
-          "pin": "6",
-          "net": "/USB charging and power path/CHG_EN1",
-          "via_mm": [
-            153.35,
-            136.6
-          ],
-          "via_land_to_pin_mask_mm": 0.376,
-          "via_hole_to_pin_mask_mm": 0.476
-        },
-        {
-          "pin": "17",
-          "net": "GND",
-          "via_mm": [
-            153.975,
-            136.225
-          ],
-          "via_land_to_pin_mask_mm": 1.604,
-          "via_hole_to_pin_mask_mm": 1.729
-        }
-      ],
-      "excellon_vias_at_0_30_mm": 247,
-      "scope": "Historical U101 review, 2026-11-24, before USB reset routing."
-    },
-    "serial_reset": {
-      "reference": "Espressif DTR/RTS reset condition",
-      "module_reset": "U301.12 WS53_RST_N",
-      "bridge": "U511.28 DTR, U511.24 RTS",
-      "placements": [
-        "Q511",
-        "R514",
-        "R515"
-      ],
-      "relocated": "R513 to back",
-      "baseline_endpoints_unchanged": 399,
-      "baseline_endpoints_renamed_or_reassigned": [
-        "R303.2",
-        "SW301.1",
-        "SW301.2",
-        "U301.12",
-        "U511.24",
-        "U511.28"
-      ],
-      "xml_endpoints_added": 10,
-      "drc": {
-        "violations": 0,
-        "unconnected": 0,
-        "schematic_parity": 0
-      },
-      "plated_0_30_mm_drill_hits": 275
-    },
-    "j501_hro_board_edge": {
-      "date": "2026-11-30",
-      "part": "TYPE-C-31-M-12 / C165948",
-      "drawing": "https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf?productCode=C165948",
-      "prior_board_sha256": "14198ba19d5754a5c7a444c86f8db5d247c9db3c70a24840bd513d75e1aca04b",
-      "peg_line_cad_y_mm": 140.21,
-      "edge_cad_y_mm": 146.0,
-      "mouth_cad_y_mm": 146.49,
-      "overhang_mm": 0.49,
-      "peg_to_edge_mm": 5.79,
-      "four_shell_slots_and_two_locators_verified": true,
-      "all_electrical_pad_nets_unchanged": true,
-      "moved_footprints_delta_xy_mm": {
-        "R502": [
-          -0.065,
-          0.295
-        ],
-        "J501": [
-          0.0,
-          0.715
-        ],
-        "R501": [
-          0.055,
-          0.29
-        ],
-        "R102": [
-          0.0,
-          0.715
-        ],
-        "C412": [
-          0.0,
-          0.715
+    "stackup": "JLC04161H-7628",
+    "board_thickness_mm": 1.6,
+    "outer_dielectric_mm": 0.2104,
+    "rf_feed_width_mm": 0.32,
+    "rf_ground_samples": 126,
+    "rf_samples_without_l2_ground": 0,
+    "switch_nodes": {
+      "/System power and battery gauge/BOOST_SW": {
+        "track_mm": 3.996,
+        "vias": 0,
+        "layers": [
+          "B.Cu"
         ]
       },
-      "physical_mating": "pending",
-      "drc": {
-        "violations": 0,
-        "unconnected": 0,
-        "schematic_parity": 0
+      "/System power and battery gauge/BUCK_SW": {
+        "track_mm": 2.075,
+        "vias": 0,
+        "layers": [
+          "B.Cu"
+        ]
+      },
+      "/USB charging and power path/CHG_SW": {
+        "track_mm": 4.818,
+        "vias": 0,
+        "layers": [
+          "B.Cu"
+        ]
       }
-    }
+    },
+    "drc": "hardware/design/reports/domestic-pilot/drc.json"
   },
   "firmware": {
     "status": "unimplemented",
@@ -266,89 +272,69 @@
     "prototype": "existing UX logic preserved; no new real-device or browser test claimed"
   },
   "source_sha256": {
-    "hardware/design/Charge.kicad_sch": "9197ea7954dbc438cc55a1a0dbe6b2afcc10ad48b27f9d1dd50c422c1b622a37",
-    "hardware/design/Controls.kicad_sch": "75eb303bdd35144997c6233f1d1f5fcb444b0d3063298e15c18d7c0cf603db92",
-    "hardware/design/Core.kicad_sch": "a21302425ef326d7b9e8f25e142d39b2f3ad1277e49ef840bf5f555dec5ddf2f",
-    "hardware/design/Display.kicad_sch": "73cf50659319e64cc73be43eea8ddfecf5ee1be53d67561747ab93428220b7e1",
-    "hardware/design/EPD.kicad_sch": "8af3c1a7967e9b327a609eb781b252c2f97853392ecde659bec98c454237a454",
-    "hardware/design/Expansion.kicad_sch": "81c701bf228a1de8dbbf3d913814b1e6d33c7f88adb1eb0f32c4e4664ec02a57",
-    "hardware/design/HiSpark-Badge.kicad_pcb": "0db5757bb85ee66119308d31c65f632a3e384180c202dcbcbecb8c61caaa25e3",
-    "hardware/design/HiSpark-Badge.kicad_sch": "158eb0c2588c56a5d11ef3919cc6f32f3fbe574a19b0a5cdea4159f792b55bbd",
-    "hardware/design/Power.kicad_sch": "70d3aa2ddf0292ab900f7581731e10513e052262928d2d861fe169006fe98a70",
-    "hardware/design/Radio.kicad_sch": "b94a81630e885c26cd18c426c9e776a4a85a10350ddb789d0fb63adb30cf7bbd",
-    "hardware/design/UART.kicad_sch": "b436f6e0be40c3ccb7f8d41001366283d0b9229a33336ddf1266542fa8229f34",
-    "hardware/design/USB.kicad_sch": "b511145b68c7c8f6bf5f495944e247e8bb16be3b4cbbd90c9724e4596dc405ea",
-    "hardware/design/libraries/Badge.kicad_sym": "21ba492615ce0f05b9e7f6de08da40c0a7af44a5d5353f4a47ea798f1763e96b",
+    "hardware/bom/schematic-bom.csv": "ccf7b482f3fabc5443b2ac5bedad1d331eaec380ef1c1a3d652a34748db51ac6",
+    "hardware/design/Charge.kicad_sch": "e82c21f53f13478317a8d479908e4d94939e755039e5cfaf79df06b5e6ea06e0",
+    "hardware/design/Controls.kicad_sch": "31d9313e6cca667de16f0cb668cf0113d0784eeaa8a8aba55338f01e4dc63178",
+    "hardware/design/Core.kicad_sch": "80c0f2e87305d254220708e8464dce8f0ad8bfe17826a0cf6e939632f0916b02",
+    "hardware/design/Display.kicad_sch": "c5c72d66ec2584187e03ea642fc3fa52718afa85fd3cce6478aae6d8029fcf38",
+    "hardware/design/EPD.kicad_sch": "bfbda1f995bc5bcbb32a29cf256eb3bbd845cf463a17e2dc7cc3f17be96e3196",
+    "hardware/design/Expansion.kicad_sch": "fe5d59e35a1027a24d65c2408175e312d3b82f6243020a634867cb4a005b1129",
+    "hardware/design/HiSpark-Badge.kicad_dru": "087ae631132298aaca669c8099c9c9a92d9818fd3bec74312f4f1b91813d28f6",
+    "hardware/design/HiSpark-Badge.kicad_pcb": "28a608f023014be3410d4081faa51061ba04072c81b64b862c916eca22edfedc",
+    "hardware/design/HiSpark-Badge.kicad_pro": "a13394ef369c3f30d0ca99ac04440b210871fb42c763011e9f6685d6a6123680",
+    "hardware/design/HiSpark-Badge.kicad_sch": "4d5b4abc700f8415fa9faee88387c8e3eb67d99022c70fe1e18996845601b2ca",
+    "hardware/design/Power.kicad_sch": "1952a033655cbbe284490eb006e128a5655d21b224eeb1eac2448d958ac6b24c",
+    "hardware/design/Radio.kicad_sch": "817c4255513b022f93fcfdc92aeb3c77708aa6166c18b03542460e45322882fe",
+    "hardware/design/UART.kicad_sch": "a9089c2736b87e24681ece4a899ba90f337f1c6b12ce5c6b0785ca61e60c6af5",
+    "hardware/design/USB.kicad_sch": "33a7c27b51e9a2149a97585130ccd6db462524ae35aecc015f68c88aceea5545",
+    "hardware/design/fp-lib-table": "45d909c9bcdc1ad8cf9c006cdfc7b208daa58ec206b55d48184d5f7725a0befb",
+    "hardware/design/libraries/Badge.kicad_sym": "c6b2ad0f86b69c5b545036d6906e970ef801a471d628f6771aaced78cc3876af",
     "hardware/design/libraries/Badge.pretty/BL-M353233XT1.kicad_mod": "3ba180d7e84cb007362dc7f96b06141bf416bb7b4eec48ed37c1f09cd4a5b0a5",
     "hardware/design/libraries/Badge.pretty/BQ24074.kicad_mod": "3847ecf6ad3ca5b2e3e2eff9e87cb3afcfb71ebd1a75818a3410a25094154673",
+    "hardware/design/libraries/Badge.pretty/CH9102F-QFN24.kicad_mod": "12d34c7fd223668a86103e4b5e40cfd2525952dd3ecd50ccbafce98e0bb0dc5c",
     "hardware/design/libraries/Badge.pretty/CP2102N-QFN28.kicad_mod": "26dce1337422e02ca228be29535df27de2ea8124f6d09eee6e4663caf2ce7e79",
+    "hardware/design/libraries/Badge.pretty/CT-1615-RGB.kicad_mod": "0f214ba3f97149a8ac46bb6c5c5405df7dd7f097b4ffa795eeb439121b5ac1c9",
+    "hardware/design/libraries/Badge.pretty/CW2015-TDFN-2x3-8.kicad_mod": "0ace138d082f220b443c264e318e7e87a4264420dac29062e383653191968bb6",
+    "hardware/design/libraries/Badge.pretty/DFE252012P.kicad_mod": "4cc9b5dbabf1704727f66e9887f6ca3bc0e84e80363966919f8a1929b4492dd1",
+    "hardware/design/libraries/Badge.pretty/ETA6003-QFN16.kicad_mod": "4d15f472122e36f8f9e5fb28d6a0bb8a02bc924402e0eb68d567b876b903d092",
+    "hardware/design/libraries/Badge.pretty/GT-TC048B-H025.kicad_mod": "c060cc3b9b094e5bbe67fe57fa1f3aac551169ba1a7d20344be4dca6a3a6f16b",
+    "hardware/design/libraries/Badge.pretty/HRO_TYPE-C-31-M-12.kicad_mod": "5a3d03f489fb78e308554a49e6cf4a99f0c10d834a089e039ad51cf138a7b4f1",
+    "hardware/design/libraries/Badge.pretty/HX-PH2-3AWB.kicad_mod": "4247f3b190be6092e53196393c816a2b319b9f3f2a0aa783cdce31a3de67ef3c",
     "hardware/design/libraries/Badge.pretty/MAX17048.kicad_mod": "a6a33e0e40f7e5c495ebfa3a84204107b34c16eceac6045ae6ee972ae25e82df",
+    "hardware/design/libraries/Badge.pretty/ME432AXG-SOT23.kicad_mod": "22428dd056fef2c05418648ced35013f5a8be567af52f921d73e85f6e6cb77d0",
     "hardware/design/libraries/Badge.pretty/RGB-19137.kicad_mod": "9fdd8c5ef59fd59b972d3e00ee912c4d86c193a44faa0279ef8afb8aea5981cb",
+    "hardware/design/libraries/Badge.pretty/SCNR4018.kicad_mod": "adc3723b5cd9c3e1172b4876f340a49b57640667e6d651c0765699645f08e9cb",
+    "hardware/design/libraries/Badge.pretty/SGM2531A-SOIC8EP.kicad_mod": "d0a65e800e97dc691bc3fed3e3ba5e9307370c8aaa3a79a568fbb7fe03017181",
+    "hardware/design/libraries/Badge.pretty/SGM2578-WLCSP4.kicad_mod": "1f170943452b3bb59df8d807ca8b2ea2cd2d9cbf5e2e505d589fb8a826ac7f25",
+    "hardware/design/libraries/Badge.pretty/SGM62117-TDFN-3x2-10.kicad_mod": "9ba368ee6ee20ba29124762648ffc91f6c039ed8339064d38ee5e6c664ad5753",
+    "hardware/design/libraries/Badge.pretty/SGM66051-TSOT23-6.kicad_mod": "270c0747fd042f4cfaf0d966efed4de11885e9e9e33d64495b9cf8d29c2e5e0e",
+    "hardware/design/libraries/Badge.pretty/SHOUHAN-7x7x5-6P-L.kicad_mod": "b1a5491f29082f43f569fa4b9a613b3682449b162761eb923737ef062baadd37",
+    "hardware/design/libraries/Badge.pretty/SHOUHAN-MSK12CO2.kicad_mod": "1a8ec9b25e0fb40f91f106c16c4e01090387c44d992924de019c385593f27245",
     "hardware/design/libraries/Badge.pretty/SKRHABE010.kicad_mod": "552ef3236cfa6f79db04dc389eba4b83171e87a7582174d2a0f263bb0db1531f",
     "hardware/design/libraries/Badge.pretty/SKRPACE010.kicad_mod": "4a3280b9590ca19cee93db4213d3c2e42d9b723b2dc1ffc538f7e41c00c7a96c",
     "hardware/design/libraries/Badge.pretty/SN74LVC2G66.kicad_mod": "856eeaf04b283487f9b19c2003f844a2a6f6099bf3b4b6679e7258dc7b1e50df",
     "hardware/design/libraries/Badge.pretty/SSSS810701.kicad_mod": "214a2ee4322f88e68ba8c625f664b508da26c5e3e75e053eabdb8aa8e85a2661",
+    "hardware/design/libraries/Badge.pretty/SXN-SMMS0420.kicad_mod": "5c5f1b511b62199fdd6831b0720cfd9b9474b9ac58c0c4fa86e71810df8ce6ab",
+    "hardware/design/libraries/Badge.pretty/SXN-SMMS252010.kicad_mod": "b72d06ecbf15f6f8995a0c53c3032d44cba5ecd8ed60729c2f7a3aca70f24923",
     "hardware/design/libraries/Badge.pretty/TPS63021.kicad_mod": "56457ebeacf5a7b157f647cc55e77e88af6c10f51268fd263af72244c0b2c4cb",
+    "hardware/design/libraries/Badge.pretty/TROQ-RNE3215.kicad_mod": "c1c2ee36788f51f11097c894c2c04daccbbf963b8148d3ca819eb1c0ae7ce830",
     "hardware/design/libraries/Badge.pretty/TXU0202.kicad_mod": "ae529e0af3aa6b19cf9324a7fb289b967b06386501d22973df6dede8e00394b9",
-    "hardware/design/reports/badge-netlist.xml": "e7b7337ddc8007b576b430e5b473c902af69ed5da4d801f2f2f28920996d49d0",
-    "hardware/design/reports/full-drc.json": "1e83341b54a24a37449b11af599f75083877f007eb303bd76214ee4ec933f8fd",
-    "hardware/design/reports/full-erc.json": "9534c1be1673aac8d5a9b0a55742efcf91764e514a4b244ab475464afbfbabc7",
-    "hardware/design/HiSpark-Badge.kicad_pro": "a13394ef369c3f30d0ca99ac04440b210871fb42c763011e9f6685d6a6123680",
-    "hardware/bom/core-parts.csv": "d1489d7100dc852d761506ab5ac5b0b1c77eae2708457de3be43f8a1e3be9a97",
-    "hardware/bom/schematic-bom.csv": "0bf346c062aaa28d735b6d895acf21a088e43f42aa10f569af066556b5824208",
-    "hardware/core/module-pinmap.csv": "38f929d9e6cb6715c65d287cd7318c1992f31125d46498f29f5a02e48c449456",
-    "hardware/design/HiSpark-Badge.kicad_dru": "a9705081a2b21aabf055dd97303bb8e7001cb8ccd234da87abe7f9259e09cbbe",
     "hardware/design/libraries/Badge.pretty/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.kicad_mod": "fdfcd338ba7cad38e3adbf4098c894585409cdbc023a1dbd4c9923d64dc27c2e",
-    "hardware/design/mechanical/core-profile.json": "62a770f45f5683ca1009dae0566c28068458f47da0b471ece0a3a69b886220e9",
-    "hardware/design/mechanical/core-profile.dxf": "6664a07d9e17b8dcaa1dbb1f0888ee75e402a7c4f3cea9c528ee040a368716f0",
-    "hardware/design/mechanical/assembly-data.json": "64b6b356ea01536f66e2b2711f7405d04047b67e52c99300afe7b716dad1ae66",
-    "hardware/design/mechanical/CORE-assembly.step": "2a2dc1ca6f44045f1a8478749b0032a0f59c76790c0e7242a0316919ff167f73",
-    "hardware/design/mechanical/fit-report.json": "919ff95e8e4f1c0f207f9e12e67c31995c1b7d3146b14aa0af7a631ee56ee21c",
-    "hardware/design/reports/component-positions.csv": "026c52a8599b54cc4eb118587a7cec5114b4d35d7093cb710203418bde43a1f5",
-    "hardware/design/reports/HiSpark-Badge-fabrication-review.zip": "b40431dd175aa73ade4e1d2c4ffb9dc07f09f342924d51b04b82b6f79ee11332",
-    "hardware/bom/README.md": "23b44aa5c4189a9e9ca6a7593cd21944da53072732b524c08cfe532999fa37b1",
-    "hardware/bom/cost-estimate.md": "aada49afdc68dddcd2cfd9d330ab56db66493fd940d4052f7a81b78a4fe07767",
-    "hardware/bom/costed-bom.csv": "82989f9cab312fdf866ece8d8764f07fe406293a5831c60e445ac61494af627d",
-    "hardware/bom/costed-bom.xlsx": "9f43edad1a758f7cdd10c50810b2fb426eb7edd78455c51c120cc0b60db16379",
-    "hardware/core/README.md": "980382ea08c59e59ce7a6bdb68c753b12db632e431d63aeaa510d6854ad68519",
-    "hardware/core/hardware-block-diagram.pdf": "1eef724bff7fe73f6fa4fb70b6ae33be36eeb999fbf0c0f42b57d8b092d8f0c3",
-    "hardware/design/README.md": "b58263894a8d8d059d75c4ba72c3aa360a3812923d2813af33c4158c1c1a182f",
-    "hardware/design/first-article.md": "2b5c815742bc75bdb3906718cd4b38165b04d1ca73103b842962f459eee70263",
-    "hardware/design/libraries/Badge.pretty/DFE252012P.kicad_mod": "4cc9b5dbabf1704727f66e9887f6ca3bc0e84e80363966919f8a1929b4492dd1",
-    "hardware/design/libraries/Badge.pretty/HRO_TYPE-C-31-M-12.kicad_mod": "5a3d03f489fb78e308554a49e6cf4a99f0c10d834a089e039ad51cf138a7b4f1",
-    "hardware/design/libraries/README.md": "bccc1c6dc1d4d19acff19449d1c7e5fe93ad912d2cea8acca3efbc8812eace73",
-    "hardware/design/mechanical/CORE-assembly-drawing.pdf": "5728f2ce17ad136755706b5c1e2b49422f7185fda06c7bb8dbc3bd773e70a9ca",
-    "hardware/design/mechanical/CORE-assembly.FCStd": "196446ef9f738e6ae51ebda74b61b720a8c1ade68d482aac45b2c62b598c0b6f",
-    "hardware/design/mechanical/README.md": "d12e7eda2f01ec74278ace40a904b7c99cd7c73b5294b726c1777cbe8e6bb5e7",
-    "hardware/design/mechanical/build_assembly.py": "30fc379626a11cd54ef5a28032ab775282dfbf5a26973013b8d65f3dd5ae2471",
-    "hardware/design/mechanical/rear-cover.stl": "50639b235058815b67b1a6dec2452f00d9cb6370d460b358947750329097a3ee",
-    "hardware/design/reports/HiSpark-Badge-schematic.pdf": "3bd13b68fd470c62405f5535aa33e3f6cf209d65a59d1d564aa79f5b9b0525b2",
-    "hardware/design/reports/assembly-placement.pdf": "5f11599dff5b1a87e213c27b3a8dee2426393723737d55e5f7235bbb880d6eb8",
-    "hardware/design/reports/layout-register.csv": "9aeaca84e7cfc68a4650c979c0eb8d9b5f672d92e9f9377ba71459a5e5ea5995",
-    "hardware/design/reports/routed-layers.pdf": "9dcef0098b8234be506a82fb60df6e27ad3851351b2ad3cf896b977590c97341",
-    "hardware/design/reports/top-copper.pdf": "7d5e93145a7bfbef8136e05bd467ae3cea74cb943f43448044bd34ff79ed96f8",
-    "docs/design/core-finish-preview.png": "d41b92869c3220382b9dd19f77d8d365d57735ad0141700dee86714b4f69c35f",
-    "tools/README.md": "8b7a3bb25460a16d57d7ed3433117d439d137eb14be9660bb9ee37f25d20927d",
-    "hardware/design/mechanical/board-art.json": "e61035cae5104ae329c6c4b509d4ad61d211a6cacfdc4b42d0ff2b16eb5bab28",
-    "docs/design/assets/core-face.svg": "4fffb1074d80052fa408ebdf994e4b50c26d57ac8908e9b8b995a3e33dde7fa3",
-    "hardware/design/mechanical/action-cap.stl": "9371ee7fd7b617ab59917761f5e44202b69c465c7f2f005b9b60b8eea02c322a",
-    "host/prototype/index.html": "14e6741a548ba423d417406e6b945c66520fca81fddc7a9ff915d8a3ba5d6bae",
-    "README.md": "758a1afe269a09e1867953188b480d612e3b7a63203dea83ee74425aac461ae4",
-    "docs/design/assets/core-comfort-concept.png": "11b1ea8ae07e7c6d9b8c55fa3921e53801747fb6fc142479d12a0839236e4d38",
-    "hardware/design/mechanical/display-bezel.stl": "22a30077e25fa746cb391c537b9a2e5e9d69b74c71d4c84848c28cefaefa8065",
-    "tools/build_prototype.py": "a06ee77d03b0092025b69e021a21ca2c13f76b374ae5e94925220e6d974eee2a",
-    "hardware/design/mechanical/export_board_art.py": "21867b98c9addea929483eec15ea3e0325b0e349cec83609d1a6da074a7e4751",
-    "hardware/design/mechanical/action-cap-b.stl": "425fb5dcf480b10dd8e445c520310a640b394de9279c7ba690e739b28a1d5c8d",
-    "docs/design/finish-and-handling.md": "df8c5177146b59eb1c908d698449c4c589043d9dcb0bd06dd2159cb2ad6c229d",
-    "docs/design/image-prompts.txt": "459cb679979f8df625f69b16a9db6a455a8ede02d97105e49fec3f204428e051",
-    "host/prototype/template.html": "c5b83cbf31f65f5d44ee5bb29eb2627c876130dd90d7758949955b3841f65c66",
-    "hardware/design/reports/pcb-antenna.pdf": "2eee84b8bf5b027d2e05987f6290987f8c21c67f62371fcd2528455a7b015c8a",
-    "docs/project-status.json": "82714b66f268358258cf98a956b176f35d496b493e606850ebd62e0104ac1461",
-    "hardware/design/reports/u101-fanout.png": "4393311c2c0ce20d95b0a1f9cb4a7fd03235ef5f37894cce15e401ebac72122e",
-    "hardware/core/hardware-block-diagram.png": "132860680e09b00292e083eeb057ce1277e747c16ab1c7afc7548d2f4ed8038d",
-    "hardware/core/hardware-block-diagram.svg": "1288f7e106b438d21418fdb10bbeb77abcf5ba396d97a5b6e60980c3457b7b50",
-    "hardware/bom/hardware-module-bom.xlsx": "84e333f257fc3d3d2d09a1badad141676a06822bbfcff34be6747f8c0ae47c63",
-    "docs/requirements.md": "e0d6012dbc3c82e30802f1267accf2104672dd6ffeb01b1aa8a6d3a32d441abf"
+    "hardware/design/libraries/Badge.pretty/XKB-U262-161N-4BVC11.kicad_mod": "fb53dd12b650e069a5d3c529316bba3b85d979fbe5c4ae4cbdba4352a44fefff",
+    "hardware/design/libraries/Badge.pretty/XUNPU-FPC-05F-24PH20.kicad_mod": "9ec7001c7d83bcb6dc6b027d2808c4da449c1400ba30aa6abe75784614862daf",
+    "hardware/design/reports/domestic-pilot/HiSpark-Badge-Domestic-BOM.csv": "2079ce81223fbecfca61bbe11513bb0385a0ed4315d98d1769b59d8502ddff12",
+    "hardware/design/reports/domestic-pilot/HiSpark-Badge-Domestic-CPL.csv": "77d6b139e1af7cacd3020837672782bc7bc331c02c74ba28216571eb33d79cbf",
+    "hardware/design/reports/domestic-pilot/drc.json": "7155f9719f6ae20450aa368051982a3f89dcff9b50ef852cacd6e184348d80ef",
+    "hardware/design/reports/domestic-pilot/erc.json": "2c1cf881dd8878da8c47c3a343a36d40854526892790bfd1800e2f121cca42be",
+    "hardware/design/reports/domestic-pilot/netlist.xml": "811f03b9e27e974846f59ae40cf1fc4db60806915c776d880b1d3972ad41df63",
+    "hardware/design/reports/domestic-pilot/制造文件核对.json": "c0b985252585dc8160c75253ce9ddac01e7f8edd459d50746fe05427e437722c",
+    "hardware/design/reports/domestic-pilot/原理图.pdf": "710d4e0320c691c9f247d9973eb48517422789ccb971b7223913b2120cd70c87",
+    "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-20板下单资料.zip": "2a56f3057ccaf469a4d100faf327123661cf8bc7a97643a2d23865f83bbd7986",
+    "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-BOM.csv": "2079ce81223fbecfca61bbe11513bb0385a0ed4315d98d1769b59d8502ddff12",
+    "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-CPL.csv": "77d6b139e1af7cacd3020837672782bc7bc331c02c74ba28216571eb33d79cbf",
+    "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-Gerber.zip": "d2f14889ea7e42c22b92d6cf22fe4b2b7df6b25bc6ccccde68294f0e30d917cd",
+    "hardware/design/reports/jlc-20-domestic/下单说明.txt": "89cbd5bd38fc2efddcbee60f6b0a2c30486fdc7fe9dd93a15884d7771edcb911",
+    "hardware/design/sym-lib-table": "25ac8a8bd049e22671eb0398efdd21a1bb0303a20a9b30853ebfef62b2ebdc57"
   },
   "mechanical": {
     "source_image": "docs/design/assets/core.png",
@@ -391,7 +377,18 @@
     "physical_validation": "not_run",
     "tallest_section_upper_envelope_mm": 18.65,
     "handling_spec": "docs/design/finish-and-handling.md",
-    "fit_model_revision": "2026-11-24; before J501 HRO board-edge relocation and UART reset changes. Current assembly-data.json includes these changes."
+    "fit_model_revision": "历史 Y26 机械资料。国产版 J501、J101、J401、开关等器件的装配与壳体间隙待首件试装。",
+    "domestic_j501": {
+      "mpn": "U262-161N-4BVC11",
+      "pin_to_edge_mm": 6.25,
+      "front_shell_slot_to_edge_mm": 2.6,
+      "nominal_protrusion_mm": 0.02,
+      "cpl_mm": [
+        138,
+        -142.37
+      ],
+      "physical_fit": "pending"
+    }
   },
   "prototype_ui": {
     "source": "host/prototype/index.html",
@@ -590,6 +587,395 @@
       "dfm_confirmation": "人工确认，不允许系统自动确认",
       "stencil_confirmation": true,
       "r310_portal_preview": "选中顶层 R310（C60485）后，2D 预览显示 0402 电阻水平放置，两端分别与焊盘对齐。"
+    }
+  },
+  "current_domestic_pilot": {
+    "date": "2026-12-01",
+    "status": "20 板工程制板与贴装资料已核对，嘉立创整单审核和首件验证待完成",
+    "prototype_files_ready": true,
+    "volume_production_validated": false,
+    "assembly_sites": 127,
+    "orderable_models": 55,
+    "top_sites": 20,
+    "bottom_sites": 107,
+    "boards": 20,
+    "net_placement_demand": 2540,
+    "manual_assembly": [
+      "U301 BL-M353233XT1",
+      "裸墨水屏",
+      "三线保护电池包",
+      "R112 C2906858，500 mA 配置回读通过后补焊"
+    ],
+    "u201_supply": "嘉立创中国 SMT 搜索页 2026-11-30 显示 U201 C699554 库存 2,649，U203 C478951 库存 17,152。每种 20 板净需 20 颗，未锁料。",
+    "r112": "工厂留空，逐板写入并回读 CH9102F 500 mA 配置，再补焊零欧姆。",
+    "pcb_sha256": "28a608f023014be3410d4081faa51061ba04072c81b64b862c916eca22edfedc",
+    "y26_original_pcb_sha256": "0db5757bb85ee66119308d31c65f632a3e384180c202dcbcbecb8c61caaa25e3",
+    "manufacturing_audit": "hardware/design/reports/domestic-pilot/制造文件核对.json",
+    "order_package": "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-20板下单资料.zip",
+    "pcb_or_smt_order_submitted_for_this_revision": false,
+    "physical_tests": "pending",
+    "system_power": {
+      "source": "VSYS_RAW",
+      "boost": {
+        "ref": "U201",
+        "mpn": "SGM66051-ADJYTN6G/TR",
+        "lcsc": "C699554",
+        "output_net": "PWR_5V",
+        "nominal_V": 4.88565,
+        "feedback": "R207 887 kΩ 1% / R208 100 kΩ 0.1%"
+      },
+      "buck": {
+        "ref": "U203",
+        "mpn": "TMI3408",
+        "lcsc": "C478951",
+        "output_net": "SYS_3V3",
+        "nominal_V": 3.3149,
+        "feedback": "R202 100 kΩ / R204 22.1 kΩ, both 0.1%",
+        "feedforward": "R210 8.2 kΩ in series with C209 4.7 nF",
+        "extra_local_output": "C210 47 µF / 10 V, C5448950"
+      },
+      "inductors": {
+        "refs": [
+          "L201",
+          "L202"
+        ],
+        "uH": 2.2,
+        "lcsc": "C133191"
+      },
+      "cold_start_rc_ms": 10,
+      "pilot_3v3_peak_budget_mA": 720,
+      "measured": false,
+      "usb": {
+        "qualification": "U103 on CC1/CC2 against ME432AXG divider, plus U511 ACT# on configured default USB",
+        "host_precision_limiter": "U106 SGM2551A + U105 SGM2531A SOIC8-EP",
+        "type_c_additional_path": "U102 SGM2551A directly to CHG_IN",
+        "R107_and_R116_kohm": 68,
+        "R113_kohm": 34.8,
+        "default_port_typical_branch_A": 0.37544,
+        "nominal_combined_input_limit_A": 0.9247357746478874,
+        "host_budget_A": 0.5,
+        "assumed_max_charge_branch_A": 0.44,
+        "classroom_charge_setpoint_A": 0.19607843137254902,
+        "default_suspend_budget_A": 0.0025,
+        "physical_results": null
+      }
+    }
+  },
+  "y26_previous_cad_validation": {
+    "pcb_sha256": "0db5757bb85ee66119308d31c65f632a3e384180c202dcbcbecb8c61caaa25e3",
+    "schematic": {
+      "status": "full_badge_review",
+      "sheets": 11,
+      "components": 111,
+      "functional_pin_endpoints_verified": 381,
+      "erc_open": 1,
+      "erc_detail": "Baseline ERC error: stock TPS22919 pin 5 (QOD, open collector) tied to pin 6 (OUT, power output) per direct discharge application. Same item in 8403119. No new ERC violations.",
+      "netlist_to_board_endpoints_verified": 415,
+      "erc_errors": 1,
+      "erc_warnings": 0
+    },
+    "pcb": {
+      "status": "four_layer_routed_drc_clear",
+      "outline_mm": [
+        85,
+        86
+      ],
+      "manufacturing_rules": "Four-layer FR-4, 1.60 mm; 0.15 mm minimum track, 0.50 mm minimum via land, 0.30 mm minimum drill. Default routing width/clearance 0.20 mm. Standard tented vias.",
+      "footprints": 111,
+      "purchased_board_parts": 99,
+      "copper_testpads": 9,
+      "copper_layers": 4,
+      "track_segments": 2954,
+      "vias": 275,
+      "zones": 13,
+      "violations": 0,
+      "unconnected": 0,
+      "schematic_parity": 0,
+      "printed_antenna": 1,
+      "unpopulated_matching_pads": 2,
+      "parity_detail": "C310/C311 DNP and AE301 BOM exclusion agree in native schematic and footprint attributes.",
+      "drc_detail": "KiCad 10.0.7 full board DRC with schematic parity and exit-code-violations: zero violations, unconnected items and parity findings. No DRC exclusions.",
+      "rf_layout": {
+        "source": "TI SWRA117D / Texas_SWRA117D_2.4GHz_Right",
+        "feed": "U301.2 -> R310 -> AE301.1",
+        "return": "AE301.2 to In1 GND",
+        "keep_clear_layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "tuned": false,
+        "stackup": "JLC04161H-7628",
+        "stackup_source": "https://jlcpcb.com/impedance",
+        "layer_thickness_mm": [
+          0.035,
+          0.2104,
+          0.0152,
+          1.065,
+          0.0152,
+          0.2104,
+          0.035
+        ],
+        "dielectric_er": [
+          4.4,
+          4.6,
+          4.4
+        ],
+        "mask_over_copper_mm": 0.01524,
+        "rf_track_width_mm": 0.32,
+        "straight_coplanar_gap_mm": 0.25,
+        "nominal_cross_section": {
+          "model": "2D quasi-static finite-volume, symmetric grounded coplanar line. Rectangular copper; 7628 Er 4.4, mask Er 3.8, mask above trace 0.01524 mm and above gap 0.03048 mm. Excludes pads, bends and radiator.",
+          "cell_mm": [
+            0.005,
+            0.0025
+          ],
+          "z_ohms": [
+            49.536,
+            49.385
+          ],
+          "vendor_cam": "pending",
+          "vna_s11": "pending"
+        },
+        "keepout_cad_bounds_mm": [
+          141.05,
+          59.8,
+          166.45,
+          65.83
+        ],
+        "radiator_lateral_clearance_mm": [
+          5,
+          6
+        ],
+        "shunt_stubs": "Both capacitor signal pads on the through path; no open branch tracks.",
+        "gerber_review": "Checked four copper plots for lateral clearance and L2 ground beneath the full route. Shorting arm retained.",
+        "rf_vias_to_top_smd_pad_min_drill_edge_mm": 0.139
+      },
+      "thickness_mm": 1.6,
+      "inner1_signal_length_mm": 65.59,
+      "via_sizes": {
+        "0.6/0.3": 226,
+        "0.55/0.3": 11,
+        "0.5/0.3": 38
+      },
+      "netlist_equal_assigned_pads": 418,
+      "baseline_endpoints_unchanged_outside_converter": 385,
+      "finish_review": {
+        "mask_both_faces": "white",
+        "legend_both_faces": "black",
+        "finish": "ENIG",
+        "edge_accents": 35,
+        "gerber_geometry_comparison_to": "f2adcc8",
+        "changed_plots": [
+          "F.Silkscreen",
+          "B.Silkscreen"
+        ],
+        "matched_net_endpoints": 405,
+        "artwork_comparison_scope": "Silkscreen-only design update at f9e8be3 versus f2adcc8; the later U101 fanout changes copper and plated drilling."
+      },
+      "project_rules": {
+        "min_trace_via_drill_mm": [
+          0.15,
+          0.5,
+          0.3
+        ],
+        "default_clearance_mm": 0.2,
+        "u101_via_to_pin_6_17_physical_clearance_mm": 0.15,
+        "violation_counts": {},
+        "old_board_regression_hits": [
+          6,
+          17
+        ]
+      },
+      "fanout_verification": {
+        "pads_checked": 404,
+        "vias": 247,
+        "netlist_pins": 405,
+        "rf_track_segments_unchanged": 3,
+        "validated_footprints": 108,
+        "smd_pad_openings_overlapping_via_copper": 0,
+        "smd_pad_openings_overlapping_holes": 0,
+        "min_ring_to_smd_mask_mm": 0.005,
+        "min_drill_to_smd_mask_mm": 0.13,
+        "u101": [
+          {
+            "pin": "6",
+            "net": "/USB charging and power path/CHG_EN1",
+            "via_mm": [
+              153.35,
+              136.6
+            ],
+            "via_land_to_pin_mask_mm": 0.376,
+            "via_hole_to_pin_mask_mm": 0.476
+          },
+          {
+            "pin": "17",
+            "net": "GND",
+            "via_mm": [
+              153.975,
+              136.225
+            ],
+            "via_land_to_pin_mask_mm": 1.604,
+            "via_hole_to_pin_mask_mm": 1.729
+          }
+        ],
+        "excellon_vias_at_0_30_mm": 247,
+        "scope": "Historical U101 review, 2026-11-24, before USB reset routing."
+      },
+      "serial_reset": {
+        "reference": "Espressif DTR/RTS reset condition",
+        "module_reset": "U301.12 WS53_RST_N",
+        "bridge": "U511.28 DTR, U511.24 RTS",
+        "placements": [
+          "Q511",
+          "R514",
+          "R515"
+        ],
+        "relocated": "R513 to back",
+        "baseline_endpoints_unchanged": 399,
+        "baseline_endpoints_renamed_or_reassigned": [
+          "R303.2",
+          "SW301.1",
+          "SW301.2",
+          "U301.12",
+          "U511.24",
+          "U511.28"
+        ],
+        "xml_endpoints_added": 10,
+        "drc": {
+          "violations": 0,
+          "unconnected": 0,
+          "schematic_parity": 0
+        },
+        "plated_0_30_mm_drill_hits": 275
+      },
+      "j501_hro_board_edge": {
+        "date": "2026-11-30",
+        "part": "TYPE-C-31-M-12 / C165948",
+        "drawing": "https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf?productCode=C165948",
+        "prior_board_sha256": "14198ba19d5754a5c7a444c86f8db5d247c9db3c70a24840bd513d75e1aca04b",
+        "peg_line_cad_y_mm": 140.21,
+        "edge_cad_y_mm": 146.0,
+        "mouth_cad_y_mm": 146.49,
+        "overhang_mm": 0.49,
+        "peg_to_edge_mm": 5.79,
+        "four_shell_slots_and_two_locators_verified": true,
+        "all_electrical_pad_nets_unchanged": true,
+        "moved_footprints_delta_xy_mm": {
+          "R502": [
+            -0.065,
+            0.295
+          ],
+          "J501": [
+            0.0,
+            0.715
+          ],
+          "R501": [
+            0.055,
+            0.29
+          ],
+          "R102": [
+            0.0,
+            0.715
+          ],
+          "C412": [
+            0.0,
+            0.715
+          ]
+        },
+        "physical_mating": "pending",
+        "drc": {
+          "violations": 0,
+          "unconnected": 0,
+          "schematic_parity": 0
+        }
+      }
+    },
+    "source_sha256": {
+      "hardware/design/Charge.kicad_sch": "9197ea7954dbc438cc55a1a0dbe6b2afcc10ad48b27f9d1dd50c422c1b622a37",
+      "hardware/design/Controls.kicad_sch": "75eb303bdd35144997c6233f1d1f5fcb444b0d3063298e15c18d7c0cf603db92",
+      "hardware/design/Core.kicad_sch": "a21302425ef326d7b9e8f25e142d39b2f3ad1277e49ef840bf5f555dec5ddf2f",
+      "hardware/design/Display.kicad_sch": "73cf50659319e64cc73be43eea8ddfecf5ee1be53d67561747ab93428220b7e1",
+      "hardware/design/EPD.kicad_sch": "8af3c1a7967e9b327a609eb781b252c2f97853392ecde659bec98c454237a454",
+      "hardware/design/Expansion.kicad_sch": "81c701bf228a1de8dbbf3d913814b1e6d33c7f88adb1eb0f32c4e4664ec02a57",
+      "hardware/design/HiSpark-Badge.kicad_pcb": "0db5757bb85ee66119308d31c65f632a3e384180c202dcbcbecb8c61caaa25e3",
+      "hardware/design/HiSpark-Badge.kicad_sch": "158eb0c2588c56a5d11ef3919cc6f32f3fbe574a19b0a5cdea4159f792b55bbd",
+      "hardware/design/Power.kicad_sch": "70d3aa2ddf0292ab900f7581731e10513e052262928d2d861fe169006fe98a70",
+      "hardware/design/Radio.kicad_sch": "b94a81630e885c26cd18c426c9e776a4a85a10350ddb789d0fb63adb30cf7bbd",
+      "hardware/design/UART.kicad_sch": "b436f6e0be40c3ccb7f8d41001366283d0b9229a33336ddf1266542fa8229f34",
+      "hardware/design/USB.kicad_sch": "b511145b68c7c8f6bf5f495944e247e8bb16be3b4cbbd90c9724e4596dc405ea",
+      "hardware/design/libraries/Badge.kicad_sym": "21ba492615ce0f05b9e7f6de08da40c0a7af44a5d5353f4a47ea798f1763e96b",
+      "hardware/design/libraries/Badge.pretty/BL-M353233XT1.kicad_mod": "3ba180d7e84cb007362dc7f96b06141bf416bb7b4eec48ed37c1f09cd4a5b0a5",
+      "hardware/design/libraries/Badge.pretty/BQ24074.kicad_mod": "3847ecf6ad3ca5b2e3e2eff9e87cb3afcfb71ebd1a75818a3410a25094154673",
+      "hardware/design/libraries/Badge.pretty/CP2102N-QFN28.kicad_mod": "26dce1337422e02ca228be29535df27de2ea8124f6d09eee6e4663caf2ce7e79",
+      "hardware/design/libraries/Badge.pretty/MAX17048.kicad_mod": "a6a33e0e40f7e5c495ebfa3a84204107b34c16eceac6045ae6ee972ae25e82df",
+      "hardware/design/libraries/Badge.pretty/RGB-19137.kicad_mod": "9fdd8c5ef59fd59b972d3e00ee912c4d86c193a44faa0279ef8afb8aea5981cb",
+      "hardware/design/libraries/Badge.pretty/SKRHABE010.kicad_mod": "552ef3236cfa6f79db04dc389eba4b83171e87a7582174d2a0f263bb0db1531f",
+      "hardware/design/libraries/Badge.pretty/SKRPACE010.kicad_mod": "4a3280b9590ca19cee93db4213d3c2e42d9b723b2dc1ffc538f7e41c00c7a96c",
+      "hardware/design/libraries/Badge.pretty/SN74LVC2G66.kicad_mod": "856eeaf04b283487f9b19c2003f844a2a6f6099bf3b4b6679e7258dc7b1e50df",
+      "hardware/design/libraries/Badge.pretty/SSSS810701.kicad_mod": "214a2ee4322f88e68ba8c625f664b508da26c5e3e75e053eabdb8aa8e85a2661",
+      "hardware/design/libraries/Badge.pretty/TPS63021.kicad_mod": "56457ebeacf5a7b157f647cc55e77e88af6c10f51268fd263af72244c0b2c4cb",
+      "hardware/design/libraries/Badge.pretty/TXU0202.kicad_mod": "ae529e0af3aa6b19cf9324a7fb289b967b06386501d22973df6dede8e00394b9",
+      "hardware/design/reports/badge-netlist.xml": "e7b7337ddc8007b576b430e5b473c902af69ed5da4d801f2f2f28920996d49d0",
+      "hardware/design/reports/full-drc.json": "1e83341b54a24a37449b11af599f75083877f007eb303bd76214ee4ec933f8fd",
+      "hardware/design/reports/full-erc.json": "9534c1be1673aac8d5a9b0a55742efcf91764e514a4b244ab475464afbfbabc7",
+      "hardware/design/HiSpark-Badge.kicad_pro": "a13394ef369c3f30d0ca99ac04440b210871fb42c763011e9f6685d6a6123680",
+      "hardware/bom/core-parts.csv": "d1489d7100dc852d761506ab5ac5b0b1c77eae2708457de3be43f8a1e3be9a97",
+      "hardware/bom/schematic-bom.csv": "0bf346c062aaa28d735b6d895acf21a088e43f42aa10f569af066556b5824208",
+      "hardware/core/module-pinmap.csv": "38f929d9e6cb6715c65d287cd7318c1992f31125d46498f29f5a02e48c449456",
+      "hardware/design/HiSpark-Badge.kicad_dru": "a9705081a2b21aabf055dd97303bb8e7001cb8ccd234da87abe7f9259e09cbbe",
+      "hardware/design/libraries/Badge.pretty/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.kicad_mod": "fdfcd338ba7cad38e3adbf4098c894585409cdbc023a1dbd4c9923d64dc27c2e",
+      "hardware/design/mechanical/core-profile.json": "62a770f45f5683ca1009dae0566c28068458f47da0b471ece0a3a69b886220e9",
+      "hardware/design/mechanical/core-profile.dxf": "6664a07d9e17b8dcaa1dbb1f0888ee75e402a7c4f3cea9c528ee040a368716f0",
+      "hardware/design/mechanical/assembly-data.json": "64b6b356ea01536f66e2b2711f7405d04047b67e52c99300afe7b716dad1ae66",
+      "hardware/design/mechanical/CORE-assembly.step": "2a2dc1ca6f44045f1a8478749b0032a0f59c76790c0e7242a0316919ff167f73",
+      "hardware/design/mechanical/fit-report.json": "919ff95e8e4f1c0f207f9e12e67c31995c1b7d3146b14aa0af7a631ee56ee21c",
+      "hardware/design/reports/component-positions.csv": "026c52a8599b54cc4eb118587a7cec5114b4d35d7093cb710203418bde43a1f5",
+      "hardware/design/reports/HiSpark-Badge-fabrication-review.zip": "b40431dd175aa73ade4e1d2c4ffb9dc07f09f342924d51b04b82b6f79ee11332",
+      "hardware/bom/README.md": "23b44aa5c4189a9e9ca6a7593cd21944da53072732b524c08cfe532999fa37b1",
+      "hardware/bom/cost-estimate.md": "aada49afdc68dddcd2cfd9d330ab56db66493fd940d4052f7a81b78a4fe07767",
+      "hardware/bom/costed-bom.csv": "82989f9cab312fdf866ece8d8764f07fe406293a5831c60e445ac61494af627d",
+      "hardware/bom/costed-bom.xlsx": "9f43edad1a758f7cdd10c50810b2fb426eb7edd78455c51c120cc0b60db16379",
+      "hardware/core/README.md": "980382ea08c59e59ce7a6bdb68c753b12db632e431d63aeaa510d6854ad68519",
+      "hardware/core/hardware-block-diagram.pdf": "1eef724bff7fe73f6fa4fb70b6ae33be36eeb999fbf0c0f42b57d8b092d8f0c3",
+      "hardware/design/README.md": "b58263894a8d8d059d75c4ba72c3aa360a3812923d2813af33c4158c1c1a182f",
+      "hardware/design/first-article.md": "2b5c815742bc75bdb3906718cd4b38165b04d1ca73103b842962f459eee70263",
+      "hardware/design/libraries/Badge.pretty/DFE252012P.kicad_mod": "4cc9b5dbabf1704727f66e9887f6ca3bc0e84e80363966919f8a1929b4492dd1",
+      "hardware/design/libraries/Badge.pretty/HRO_TYPE-C-31-M-12.kicad_mod": "5a3d03f489fb78e308554a49e6cf4a99f0c10d834a089e039ad51cf138a7b4f1",
+      "hardware/design/libraries/README.md": "bccc1c6dc1d4d19acff19449d1c7e5fe93ad912d2cea8acca3efbc8812eace73",
+      "hardware/design/mechanical/CORE-assembly-drawing.pdf": "5728f2ce17ad136755706b5c1e2b49422f7185fda06c7bb8dbc3bd773e70a9ca",
+      "hardware/design/mechanical/CORE-assembly.FCStd": "196446ef9f738e6ae51ebda74b61b720a8c1ade68d482aac45b2c62b598c0b6f",
+      "hardware/design/mechanical/README.md": "d12e7eda2f01ec74278ace40a904b7c99cd7c73b5294b726c1777cbe8e6bb5e7",
+      "hardware/design/mechanical/build_assembly.py": "30fc379626a11cd54ef5a28032ab775282dfbf5a26973013b8d65f3dd5ae2471",
+      "hardware/design/mechanical/rear-cover.stl": "50639b235058815b67b1a6dec2452f00d9cb6370d460b358947750329097a3ee",
+      "hardware/design/reports/HiSpark-Badge-schematic.pdf": "3bd13b68fd470c62405f5535aa33e3f6cf209d65a59d1d564aa79f5b9b0525b2",
+      "hardware/design/reports/assembly-placement.pdf": "5f11599dff5b1a87e213c27b3a8dee2426393723737d55e5f7235bbb880d6eb8",
+      "hardware/design/reports/layout-register.csv": "9aeaca84e7cfc68a4650c979c0eb8d9b5f672d92e9f9377ba71459a5e5ea5995",
+      "hardware/design/reports/routed-layers.pdf": "9dcef0098b8234be506a82fb60df6e27ad3851351b2ad3cf896b977590c97341",
+      "hardware/design/reports/top-copper.pdf": "7d5e93145a7bfbef8136e05bd467ae3cea74cb943f43448044bd34ff79ed96f8",
+      "docs/design/core-finish-preview.png": "d41b92869c3220382b9dd19f77d8d365d57735ad0141700dee86714b4f69c35f",
+      "tools/README.md": "8b7a3bb25460a16d57d7ed3433117d439d137eb14be9660bb9ee37f25d20927d",
+      "hardware/design/mechanical/board-art.json": "e61035cae5104ae329c6c4b509d4ad61d211a6cacfdc4b42d0ff2b16eb5bab28",
+      "docs/design/assets/core-face.svg": "4fffb1074d80052fa408ebdf994e4b50c26d57ac8908e9b8b995a3e33dde7fa3",
+      "hardware/design/mechanical/action-cap.stl": "9371ee7fd7b617ab59917761f5e44202b69c465c7f2f005b9b60b8eea02c322a",
+      "host/prototype/index.html": "14e6741a548ba423d417406e6b945c66520fca81fddc7a9ff915d8a3ba5d6bae",
+      "README.md": "758a1afe269a09e1867953188b480d612e3b7a63203dea83ee74425aac461ae4",
+      "docs/design/assets/core-comfort-concept.png": "11b1ea8ae07e7c6d9b8c55fa3921e53801747fb6fc142479d12a0839236e4d38",
+      "hardware/design/mechanical/display-bezel.stl": "22a30077e25fa746cb391c537b9a2e5e9d69b74c71d4c84848c28cefaefa8065",
+      "tools/build_prototype.py": "a06ee77d03b0092025b69e021a21ca2c13f76b374ae5e94925220e6d974eee2a",
+      "hardware/design/mechanical/export_board_art.py": "21867b98c9addea929483eec15ea3e0325b0e349cec83609d1a6da074a7e4751",
+      "hardware/design/mechanical/action-cap-b.stl": "425fb5dcf480b10dd8e445c520310a640b394de9279c7ba690e739b28a1d5c8d",
+      "docs/design/finish-and-handling.md": "df8c5177146b59eb1c908d698449c4c589043d9dcb0bd06dd2159cb2ad6c229d",
+      "docs/design/image-prompts.txt": "459cb679979f8df625f69b16a9db6a455a8ede02d97105e49fec3f204428e051",
+      "host/prototype/template.html": "c5b83cbf31f65f5d44ee5bb29eb2627c876130dd90d7758949955b3841f65c66",
+      "hardware/design/reports/pcb-antenna.pdf": "2eee84b8bf5b027d2e05987f6290987f8c21c67f62371fcd2528455a7b015c8a",
+      "docs/project-status.json": "82714b66f268358258cf98a956b176f35d496b493e606850ebd62e0104ac1461",
+      "hardware/design/reports/u101-fanout.png": "4393311c2c0ce20d95b0a1f9cb4a7fd03235ef5f37894cce15e401ebac72122e",
+      "hardware/core/hardware-block-diagram.png": "132860680e09b00292e083eeb057ce1277e747c16ab1c7afc7548d2f4ed8038d",
+      "hardware/core/hardware-block-diagram.svg": "1288f7e106b438d21418fdb10bbeb77abcf5ba396d97a5b6e60980c3457b7b50",
+      "hardware/bom/hardware-module-bom.xlsx": "84e333f257fc3d3d2d09a1badad141676a06822bbfcff34be6747f8c0ae47c63",
+      "docs/requirements.md": "e0d6012dbc3c82e30802f1267accf2104672dd6ffeb01b1aa8a6d3a32d441abf"
     }
   }
 }

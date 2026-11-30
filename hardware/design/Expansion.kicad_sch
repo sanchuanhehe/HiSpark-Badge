@@ -1046,7 +1046,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "99fc02a8-9234-4b1d-8920-6c0cab84d149")
 		(property "Reference" "U701"
 			(at 68.58 52.07 0)
@@ -1164,7 +1164,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b13b2daa-0a7a-4b1f-9d3d-f97f3e65a21e")
 		(property "Reference" "R701"
 			(at 36.83 97.79 0)
@@ -1252,7 +1252,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b3bffead-6ee1-459b-8c16-9836524378fb")
 		(property "Reference" "R702"
 			(at 67.31 97.79 0)
@@ -1337,7 +1337,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "f23f6bc4-ff50-4c2d-9926-bf017ecc12df")
 		(property "Reference" "R703"
 			(at 100.33 97.79 0)
@@ -1425,7 +1425,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "328530ec-0679-4cc3-a37a-904dbc8ce155")
 		(property "Reference" "C701"
 			(at 135.89 97.79 0)
@@ -1515,7 +1515,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "86f5a46e-6c76-4f22-b20a-ffc9d5303c02")
 		(property "Reference" "C702"
 			(at 168.91 97.79 0)
@@ -1602,7 +1602,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "d9db335c-af23-42b7-b43d-7a93e72b701b")
 		(property "Reference" "U702"
 			(at 231.14 52.07 0)
@@ -1726,7 +1726,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0048a091-c4d6-4469-9b10-e7c920781384")
 		(property "Reference" "C703"
 			(at 247.65 97.79 0)
@@ -1849,7 +1849,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2907034.html"
 			(at 33.02 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -1871,10 +1871,10 @@
 				)
 			)
 		)
-    (property "MPN" "RC0603FR-074K7L" (at 33.02 147.32 0)
+    (property "MPN" "FRC0603F4701TS" (at 33.02 147.32 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "Manufacturer" "Yageo" (at 33.02 147.32 0)
+    (property "Manufacturer" "安徽富捷" (at 33.02 147.32 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -1891,7 +1891,7 @@
 				)
 			)
 		)
-	)
+	(property "LCSC" "C2907034" (at 33.02 147.32 0) (effects (font (size 1.016 1.016)) (hide yes))))
 	(symbol
 		(lib_id "Device:R")
 		(at 66.04 147.32 0)
@@ -1934,7 +1934,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2907034.html"
 			(at 66.04 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -1956,10 +1956,10 @@
 				)
 			)
 		)
-    (property "MPN" "RC0603FR-074K7L" (at 66.04 147.32 0)
+    (property "MPN" "FRC0603F4701TS" (at 66.04 147.32 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "Manufacturer" "Yageo" (at 66.04 147.32 0)
+    (property "Manufacturer" "安徽富捷" (at 66.04 147.32 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -1976,7 +1976,7 @@
 				)
 			)
 		)
-	)
+	(property "LCSC" "C2907034" (at 66.04 147.32 0) (effects (font (size 1.016 1.016)) (hide yes))))
 	(symbol
 		(lib_id "Device:R")
 		(at 99.06 147.32 0)
@@ -1986,7 +1986,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "82680941-601b-4406-9214-884e00015285")
 		(property "Reference" "R706"
 			(at 105.41 146.04999999999998 0)
@@ -2074,7 +2074,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "81da1bd5-dc73-4686-8302-3ae5341bca17")
 		(property "Reference" "R707"
 			(at 138.43 146.04999999999998 0)
@@ -2162,7 +2162,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "601c6e20-a8be-4bcb-bcd3-1711c96d0fde")
 		(property "Reference" "J701"
 			(at 190.5 125.73 0)
@@ -2280,7 +2280,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "5f3e6eb8-f4c5-4a3e-a98e-a914cb7cfa85")
 		(property "Reference" "J702"
 			(at 251.46 130.81 0)

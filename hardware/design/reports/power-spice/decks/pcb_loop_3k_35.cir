@@ -1,0 +1,103 @@
+HiSpark pilot power / pcb_loop_3k_35
+* Generated from the checked CAD values. Run ngspice -b on this self-contained deck.
+.param c210_relative=1
+.param cap_scale=0.35
+.param esr3=0.025
+.param f3eq=3000
+.param kff_c=1
+.param module_cap=3.34e-05
+.param p_c101=1e-05
+.param p_c102=2.2e-05
+.param p_c103=1e-06
+.param p_c104=1e-05
+.param p_c105=1e-07
+.param p_c106=1e-07
+.param p_c107=1e-07
+.param p_c108=4.7e-09
+.param p_c109=1e-06
+.param p_c201=1e-05
+.param p_c202=2.2e-05
+.param p_c203=1e-05
+.param p_c204=2.2e-05
+.param p_c205=2.2e-05
+.param p_c206=1e-07
+.param p_c209=4.7e-09
+.param p_c210=4.7e-05
+.param p_c511=1e-06
+.param p_c512=4.7e-06
+.param p_c513=1e-07
+.param p_c514=1e-07
+.param p_c516=1e-07
+.param p_l101=2.2e-06
+.param p_l201=2.2e-06
+.param p_l202=2.2e-06
+.param p_r101=47000
+.param p_r102=10000
+.param p_r103=5100
+.param p_r104=5100
+.param p_r105=10000
+.param p_r106=1000
+.param p_r107=68000
+.param p_r108=100000
+.param p_r109=10000
+.param p_r110=8200
+.param p_r111=10000
+.param p_r112=0
+.param p_r113=34800
+.param p_r114=10000
+.param p_r115=10000
+.param p_r116=68000
+.param p_r201=100000
+.param p_r202=100000
+.param p_r204=22100
+.param p_r207=887000
+.param p_r208=100000
+.param p_r209=100000
+.param p_r210=8200
+.param p_r501=5100
+.param p_r502=5100
+.param r_chg_common=0.00222215
+.param r_chg_high=0.00358252
+.param r_chg_low=0.04184025
+.param r_low_feed=0.00092969
+.param r_vbus_common=0.01956523
+.param r_vbus_high=0.00134605
+.param r_vbus_low=0.01942551
+.param rtrace=0.0195468379306
+.options reltol=0.0003 abstol=1e-10 vntol=1u method=gear temp=25 tnom=25
+* Linearized U203 surrogate around regulation. Inject one AC volt into the opened
+* voltage error summing node and measure the positive return ratio (feedback sign omitted).
+* PI coefficients match regulators.inc. C210 is a separate local ESR branch.
+.param w={6.283185307*f3eq} cref={p_c204+p_c205+module_cap}
+Vinj error 0 dc 0 ac 1
+Eprop prop 0 error 0 {1.8*w*cref}
+Gint 0 integ error 0 {w*w*cref}
+Cint integ 0 1
+Rdc integ 0 1e10
+Bcmd cmd 0 V=v(prop)+v(integ)
+Rinner cmd io 1
+Cinner io 0 0.45u
+Gout 0 sys io 0 1
+R202 sys fb {p_r202}
+R204 fb 0 {p_r204}
+R210 sys ff {p_r210}
+C209 ff fb {p_c209*kff_c}
+Rcout sys cbase {esr3}
+Cout cbase 0 {(p_c204+p_c205)*cap_scale}
+Rcextra sys cextra {esr3}
+C210 cextra 0 {p_c210*cap_scale*c210_relative}
+Rtrace sys mod {rtrace}
+Rcm mod cm {esr3}
+Cmod cm 0 {module_cap*cap_scale}
+Ereturn ret 0 fb 0 {1+p_r202/p_r204}
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=9
+ac dec 120 100 1meg
+let gain_db = db(v(ret))
+let phase_deg = 180/pi*cph(v(ret))
+wrdata pcb_loop_3k_35.dat gain_db phase_deg
+quit
+.endc
+.end

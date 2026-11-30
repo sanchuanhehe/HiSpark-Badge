@@ -1,0 +1,289 @@
+{
+  "kicad": "10.0.7",
+  "cad_sha256": "28a608f023014be3410d4081faa51061ba04072c81b64b862c916eca22edfedc",
+  "factory_stencil": {
+    "factory_footprints": 127,
+    "factory_paste_pad_count": 433,
+    "excluded_openings": {
+      "U301": 44,
+      "C310": 2,
+      "C311": 2,
+      "J702": 6,
+      "C701": 2,
+      "R703": 2,
+      "R707": 2,
+      "R702": 2,
+      "U702": 8,
+      "R112": 2,
+      "U701": 6,
+      "R701": 2,
+      "C703": 2,
+      "R706": 2,
+      "C702": 2
+    },
+    "four_window_ep": [
+      "U101",
+      "U105",
+      "U202",
+      "U511"
+    ]
+  },
+  "gerber_layers": 11,
+  "drill_files": 2,
+  "cam_matches_design_excluding_fitted_stencil": true,
+  "order_package_sha256": "2a56f3057ccaf469a4d100faf327123661cf8bc7a97643a2d23865f83bbd7986",
+  "gerber_zip_sha256": "d2f14889ea7e42c22b92d6cf22fe4b2b7df6b25bc6ccccde68294f0e30d917cd",
+  "per_board_placements": 127,
+  "unique_order_codes": 55,
+  "placements_by_side": {
+    "Bottom": 107,
+    "Top": 20
+  },
+  "netlist_endpoints": 516,
+  "board_inspection": {
+    "outline_mm": [
+      84.99873,
+      86.0
+    ],
+    "edge_strokes_bbox_mm": [
+      85.048846,
+      86.05
+    ],
+    "cutouts": 7,
+    "copper_layers": 4,
+    "pad_sites": 153,
+    "segments": 4422,
+    "vias": 369,
+    "via_drills_mm": [
+      0.3
+    ],
+    "placement": {
+      "J501": [
+        138.0,
+        142.37
+      ],
+      "L101": [
+        149.45,
+        133.1
+      ],
+      "U513": [
+        125.5,
+        127.4
+      ],
+      "U201": [
+        125.3,
+        79.45
+      ],
+      "U203": [
+        123.8,
+        69.9
+      ],
+      "L201": [
+        125.3,
+        84.0
+      ],
+      "L202": [
+        129.199999,
+        71.0
+      ],
+      "C201": [
+        130.15,
+        77.95
+      ],
+      "C203": [
+        123.4,
+        73.25
+      ],
+      "C204": [
+        133.75,
+        71.0
+      ],
+      "U101": [
+        151.3,
+        139.5
+      ],
+      "U511": [
+        127.2,
+        137.6
+      ]
+    },
+    "J501_copper_and_drills_preserved": true,
+    "rf_feed_segments": [
+      [
+        "/2.4 GHz printed antenna/ANT_FEED",
+        "F.Cu",
+        [
+          [
+            148.09,
+            66.98
+          ],
+          [
+            148.09,
+            68.03
+          ]
+        ],
+        0.32,
+        true
+      ],
+      [
+        "/2.4 GHz printed antenna/ANT_FEED",
+        "F.Cu",
+        [
+          [
+            148.09,
+            66.98
+          ],
+          [
+            148.6,
+            66.47
+          ]
+        ],
+        0.32,
+        true
+      ],
+      [
+        "/2.4 GHz printed antenna/ANT_FEED",
+        "F.Cu",
+        [
+          [
+            148.6,
+            66.099999
+          ],
+          [
+            148.6,
+            66.47
+          ]
+        ],
+        0.32,
+        true
+      ],
+      [
+        "RF_ANT",
+        "F.Cu",
+        [
+          [
+            148.6,
+            69.55
+          ],
+          [
+            148.6,
+            70.625
+          ]
+        ],
+        0.32,
+        true
+      ],
+      [
+        "RF_ANT",
+        "F.Cu",
+        [
+          [
+            148.6,
+            69.55
+          ],
+          [
+            149.11,
+            69.04
+          ]
+        ],
+        0.32,
+        true
+      ],
+      [
+        "RF_ANT",
+        "F.Cu",
+        [
+          [
+            149.11,
+            68.03
+          ],
+          [
+            149.11,
+            69.04
+          ]
+        ],
+        0.32,
+        true
+      ]
+    ],
+    "rf_reference_centerline": {
+      "samples": 126,
+      "outside_ground": []
+    },
+    "switch_nodes": {
+      "/System power and battery gauge/BOOST_SW": {
+        "track_mm": 3.996,
+        "vias": 0,
+        "layers": [
+          "B.Cu"
+        ]
+      },
+      "/System power and battery gauge/BUCK_SW": {
+        "track_mm": 2.075,
+        "vias": 0,
+        "layers": [
+          "B.Cu"
+        ]
+      },
+      "/USB charging and power path/CHG_SW": {
+        "track_mm": 4.818,
+        "vias": 0,
+        "layers": [
+          "B.Cu"
+        ]
+      }
+    },
+    "dnp_refs": [
+      "C310",
+      "C311",
+      "C701",
+      "C702",
+      "C703",
+      "J701",
+      "J702",
+      "R701",
+      "R702",
+      "R703",
+      "R706",
+      "R707",
+      "U701",
+      "U702"
+    ],
+    "shunt_pinout": {
+      "1": "REF / CC_DIV",
+      "2": "anode / GND",
+      "3": "cathode / CC_DIV"
+    },
+    "schematic_pins_matched_to_copper_pads": 516,
+    "local_5v_consumers": [
+      "C201.1",
+      "C203.1",
+      "R207.1",
+      "R209.1",
+      "U201.5",
+      "U203.4"
+    ],
+    "unchanged_footprint_lands_on_original_coordinates": 143
+  },
+  "power_parts_smt_stock": {
+    "date": "2026-12-01",
+    "reserved": false,
+    "source": "库存为不同渠道的公开数据；本次未查询国内 SMT 订单可用量。",
+    "parts_evidence": {
+      "C5153392": "https://jlcpcb.com/partdetail/SGMICRO-SGM2531AXPS8GTR/C5153392",
+      "C667700": "https://jlcpcb.com/partdetail/697000-TD03G3482FT/C667700",
+      "C8549": "https://www.lcsc.com/product-detail/C8549.html",
+      "C95330": "https://jlcpcb.com/partdetail/96532-RS03K6802FT/C95330",
+      "C53987": "https://item.szlcsc.com/55004.html",
+      "C487903": "https://www.lcsc.com/product-detail/C487903.html",
+      "C328419": "https://www.lcsc.com/product-detail/C328419.html",
+      "C5382621": "https://www.lcsc.com/product-detail/C5382621.html",
+      "C5126163": "https://www.lcsc.com/product-detail/C5126163.html",
+      "C310288": "https://www.lcsc.com/product-detail/C310288.html",
+      "C140098": "https://www.lcsc.com/product-detail/C140098.html",
+      "C2906982": "https://www.lcsc.com/product-detail/C2906982.html",
+      "C5448950": "https://item.szlcsc.com/6350913.html",
+      "C6119994": "https://www.lcsc.com/product-detail/C6119994.html"
+    }
+  }
+}

@@ -1475,7 +1475,7 @@
 				)
 			)
 		)
-		(property "Value" "FH12-24S-0.5SH(55)"
+		(property "Value" "FPC-05F-24PH20"
 			(at 78.74 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1485,7 +1485,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_FFC-FPC:Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal"
+		(property "Footprint" "Badge:XUNPU-FPC-05F-24PH20"
 			(at 78.74 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -1496,7 +1496,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0ee18373cdadd5e6c8c1fa51e58ba102.pdf?productCode=C2856805"
 			(at 78.74 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -1518,7 +1518,7 @@
 				)
 			)
 		)
-		(property "MPN" "FH12-24S-0.5SH(55)"
+		(property "MPN" "FPC-05F-24PH20"
 			(at 78.74 81.28 0)
 			(effects
 				(font
@@ -1527,7 +1527,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C202112"
+		(property "LCSC" "C2856805"
 			(at 78.74 81.28 0)
 			(effects
 				(font
@@ -1536,7 +1536,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Hirose"
+		(property "Manufacturer" "讯普"
 			(at 78.74 81.28 0)
 			(effects
 				(font
@@ -1657,7 +1657,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Bourns-SRN4018"
+		(property "Footprint" "Badge:SCNR4018"
 			(at 167.64 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -1668,7 +1668,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/458fc544b366522acb3174315dfb70a8.pdf?productCode=C702785"
 			(at 167.64 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -1690,7 +1690,7 @@
 				)
 			)
 		)
-		(property "MPN" "SRN4018-100M"
+		(property "MPN" "SCNR4018-100MT"
 			(at 167.64 60.96 0)
 			(effects
 				(font
@@ -1699,7 +1699,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C503307"
+		(property "LCSC" "C702785"
 			(at 167.64 60.96 0)
 			(effects
 				(font
@@ -1708,7 +1708,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Bourns"
+		(property "Manufacturer" "研创"
 			(at 167.64 60.96 0)
 			(effects
 				(font
@@ -1753,7 +1753,7 @@
 				)
 			)
 		)
-		(property "Value" "MBR0530T1G"
+		(property "Value" "MBR0530"
 			(at 226.06 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1774,7 +1774,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/8d647b709d5440b4976f135071ba6493.pdf?productCode=C77336"
 			(at 226.06 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -1796,7 +1796,7 @@
 				)
 			)
 		)
-		(property "MPN" "MBR0530T1G"
+		(property "MPN" "MBR0530"
 			(at 226.06 60.96 0)
 			(effects
 				(font
@@ -1805,7 +1805,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C82046"
+		(property "LCSC" "C77336"
 			(at 226.06 60.96 0)
 			(effects
 				(font
@@ -1814,7 +1814,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "江苏长晶"
 			(at 226.06 60.96 0)
 			(effects
 				(font
@@ -1882,7 +1882,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C215803.html"
 			(at 261.62 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -1904,7 +1904,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H105KA12L"
+		(property "MPN" "0805B105K500NT"
 			(at 261.62 78.74 0)
 			(effects
 				(font
@@ -1913,7 +1913,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77083"
+		(property "LCSC" "C215803"
 			(at 261.62 78.74 0)
 			(effects
 				(font
@@ -1922,7 +1922,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "风华高科"
 			(at 261.62 78.74 0)
 			(effects
 				(font
@@ -1968,7 +1968,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Si1308EDL"
+		(property "Value" "CJ3400A"
 			(at 203.2 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1979,7 +1979,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 195.58 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -1990,7 +1990,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/354d084749c54a5f96728c06c1546191.pdf?productCode=C91103"
 			(at 190.5 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -2012,7 +2012,7 @@
 				)
 			)
 		)
-		(property "MPN" "Si1308EDL-T1-GE3"
+		(property "MPN" "CJ3400A"
 			(at 190.5 83.82 0)
 			(effects
 				(font
@@ -2021,7 +2021,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C469327"
+		(property "LCSC" "C91103"
 			(at 190.5 83.82 0)
 			(effects
 				(font
@@ -2030,7 +2030,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Vishay"
+		(property "Manufacturer" "江苏长晶"
 			(at 190.5 83.82 0)
 			(effects
 				(font
@@ -2099,7 +2099,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C55348530.html"
 			(at 193.04 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -2121,7 +2121,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC1206FR-073RL"
+		(property "MPN" "FSC1206F3R00TS"
 			(at 193.04 109.22 0)
 			(effects
 				(font
@@ -2130,7 +2130,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C137279"
+		(property "LCSC" "C55348530"
 			(at 193.04 109.22 0)
 			(effects
 				(font
@@ -2139,7 +2139,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "安徽富捷"
 			(at 193.04 109.22 0)
 			(effects
 				(font
@@ -2205,7 +2205,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2906982.html"
 			(at 152.4 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -2227,7 +2227,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "FRC0603F1002TS"
 			(at 152.4 104.14 0)
 			(effects
 				(font
@@ -2236,7 +2236,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C2906982"
 			(at 152.4 104.14 0)
 			(effects
 				(font
@@ -2245,7 +2245,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "安徽富捷"
 			(at 152.4 104.14 0)
 			(effects
 				(font
@@ -2313,7 +2313,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C29823.html"
 			(at 215.9 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -2335,7 +2335,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71H475KA12L"
+		(property "MPN" "1206B475K500NT"
 			(at 215.9 86.36 0)
 			(effects
 				(font
@@ -2344,7 +2344,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77096"
+		(property "LCSC" "C29823"
 			(at 215.9 86.36 0)
 			(effects
 				(font
@@ -2353,7 +2353,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "风华高科"
 			(at 215.9 86.36 0)
 			(effects
 				(font
@@ -2398,7 +2398,7 @@
 				)
 			)
 		)
-		(property "Value" "MBR0530T1G"
+		(property "Value" "MBR0530"
 			(at 256.54 102.87 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2419,7 +2419,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/8d647b709d5440b4976f135071ba6493.pdf?productCode=C77336"
 			(at 241.3 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -2441,7 +2441,7 @@
 				)
 			)
 		)
-		(property "MPN" "MBR0530T1G"
+		(property "MPN" "MBR0530"
 			(at 241.3 96.52 0)
 			(effects
 				(font
@@ -2450,7 +2450,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C82046"
+		(property "LCSC" "C77336"
 			(at 241.3 96.52 0)
 			(effects
 				(font
@@ -2459,7 +2459,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "江苏长晶"
 			(at 241.3 96.52 0)
 			(effects
 				(font
@@ -2504,7 +2504,7 @@
 				)
 			)
 		)
-		(property "Value" "MBR0530T1G"
+		(property "Value" "MBR0530"
 			(at 233.68 111.75999999999999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2525,7 +2525,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/8d647b709d5440b4976f135071ba6493.pdf?productCode=C77336"
 			(at 233.68 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -2547,7 +2547,7 @@
 				)
 			)
 		)
-		(property "MPN" "MBR0530T1G"
+		(property "MPN" "MBR0530"
 			(at 233.68 114.3 0)
 			(effects
 				(font
@@ -2556,7 +2556,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C82046"
+		(property "LCSC" "C77336"
 			(at 233.68 114.3 0)
 			(effects
 				(font
@@ -2565,7 +2565,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "江苏长晶"
 			(at 233.68 114.3 0)
 			(effects
 				(font
@@ -2633,7 +2633,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C215803.html"
 			(at 264.16 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -2655,7 +2655,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H105KA12L"
+		(property "MPN" "0805B105K500NT"
 			(at 264.16 129.54 0)
 			(effects
 				(font
@@ -2664,7 +2664,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77083"
+		(property "LCSC" "C215803"
 			(at 264.16 129.54 0)
 			(effects
 				(font
@@ -2673,7 +2673,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "风华高科"
 			(at 264.16 129.54 0)
 			(effects
 				(font
@@ -2741,7 +2741,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C215803.html"
 			(at 35.56 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -2763,7 +2763,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H105KA12L"
+		(property "MPN" "0805B105K500NT"
 			(at 35.56 152.4 0)
 			(effects
 				(font
@@ -2772,7 +2772,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77083"
+		(property "LCSC" "C215803"
 			(at 35.56 152.4 0)
 			(effects
 				(font
@@ -2781,7 +2781,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "风华高科"
 			(at 35.56 152.4 0)
 			(effects
 				(font
@@ -2849,7 +2849,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C29823.html"
 			(at 66.04 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -2871,7 +2871,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR71H475KA12L"
+		(property "MPN" "1206B475K500NT"
 			(at 66.04 152.4 0)
 			(effects
 				(font
@@ -2880,7 +2880,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77096"
+		(property "LCSC" "C29823"
 			(at 66.04 152.4 0)
 			(effects
 				(font
@@ -2889,7 +2889,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "风华高科"
 			(at 66.04 152.4 0)
 			(effects
 				(font
@@ -2957,7 +2957,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C215803.html"
 			(at 96.52 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -2979,7 +2979,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H105KA12L"
+		(property "MPN" "0805B105K500NT"
 			(at 96.52 152.4 0)
 			(effects
 				(font
@@ -2988,7 +2988,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77083"
+		(property "LCSC" "C215803"
 			(at 96.52 152.4 0)
 			(effects
 				(font
@@ -2997,7 +2997,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "风华高科"
 			(at 96.52 152.4 0)
 			(effects
 				(font
@@ -3065,7 +3065,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C215803.html"
 			(at 127 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -3087,7 +3087,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H105KA12L"
+		(property "MPN" "0805B105K500NT"
 			(at 127.0 152.4 0)
 			(effects
 				(font
@@ -3096,7 +3096,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77083"
+		(property "LCSC" "C215803"
 			(at 127.0 152.4 0)
 			(effects
 				(font
@@ -3105,7 +3105,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "风华高科"
 			(at 127.0 152.4 0)
 			(effects
 				(font
@@ -3173,7 +3173,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C215803.html"
 			(at 157.48 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -3195,7 +3195,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H105KA12L"
+		(property "MPN" "0805B105K500NT"
 			(at 157.48 152.4 0)
 			(effects
 				(font
@@ -3204,7 +3204,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77083"
+		(property "LCSC" "C215803"
 			(at 157.48 152.4 0)
 			(effects
 				(font
@@ -3213,7 +3213,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "风华高科"
 			(at 157.48 152.4 0)
 			(effects
 				(font
@@ -3281,7 +3281,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C215803.html"
 			(at 187.96 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -3303,7 +3303,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H105KA12L"
+		(property "MPN" "0805B105K500NT"
 			(at 187.96 152.4 0)
 			(effects
 				(font
@@ -3312,7 +3312,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77083"
+		(property "LCSC" "C215803"
 			(at 187.96 152.4 0)
 			(effects
 				(font
@@ -3321,7 +3321,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "风华高科"
 			(at 187.96 152.4 0)
 			(effects
 				(font
@@ -3389,7 +3389,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C215803.html"
 			(at 218.44 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -3411,7 +3411,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR71H105KA12L"
+		(property "MPN" "0805B105K500NT"
 			(at 218.44 152.4 0)
 			(effects
 				(font
@@ -3420,7 +3420,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77083"
+		(property "LCSC" "C215803"
 			(at 218.44 152.4 0)
 			(effects
 				(font
@@ -3429,7 +3429,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "风华高科"
 			(at 218.44 152.4 0)
 			(effects
 				(font

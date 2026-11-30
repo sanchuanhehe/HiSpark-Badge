@@ -1357,7 +1357,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Badge:SKRPACE010"
+		(symbol "Badge:GT-TC048B-H025-L1B"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1373,7 +1373,7 @@
 					)
 				)
 			)
-			(property "Value" "SKRPACE010"
+			(property "Value" "GT-TC048B-H025-L1B"
 				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1383,7 +1383,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Badge:SKRPACE010"
+			(property "Footprint" "Badge:GT-TC048B-H025"
 				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1394,7 +1394,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/b1745c8b9f3d7270a7b27e995f04182a.pdf?productCode=C2896624"
 				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1405,7 +1405,7 @@
 					)
 				)
 			)
-			(property "Description" "SKRPACE010 | HiSpark Badge"
+			(property "Description" "G-Switch vertical tactile; 1/2 internally common and 3/4 internally common"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1416,7 +1416,7 @@
 					)
 				)
 			)
-			(symbol "SKRPACE010_0_1"
+			(symbol "GT-TC048B-H025-L1B_0_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -1429,7 +1429,7 @@
 					)
 				)
 			)
-			(symbol "SKRPACE010_1_1"
+			(symbol "GT-TC048B-H025-L1B_1_1"
 				(pin passive line
 					(at -10.16 2.54 0)
 					(length 2.54)
@@ -1759,7 +1759,7 @@
 				)
 			)
 		)
-		(property "Value" "32.768 kHz"
+		(property "Value" "32.768kHz 7pF"
 			(at 220.98 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1769,7 +1769,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm"
+		(property "Footprint" "Badge:TROQ-RNE3215"
 			(at 220.98 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -1780,7 +1780,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0276b383add4455edbe7d8ca176662ed.pdf?productCode=C19173095"
 			(at 220.98 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -1802,7 +1802,7 @@
 				)
 			)
 		)
-		(property "MPN" "SXTF321532768C20F"
+		(property "MPN" "RNE32768064"
 			(at 220.98 60.96 0)
 			(effects
 				(font
@@ -1811,7 +1811,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "SCTF"
+		(property "Manufacturer" "金华创捷"
 			(at 220.98 60.96 0)
 			(effects
 				(font
@@ -1820,7 +1820,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C22386772"
+		(property "LCSC" "C19173095"
 			(at 220.98 60.96 0)
 			(effects
 				(font
@@ -1888,7 +1888,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C91367.html"
 			(at 195.58 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -1910,10 +1910,10 @@
 				)
 			)
 		)
-    (property "MPN" "GRM1885C1H100JA01D" (at 195.58 81.28 0)
+    (property "MPN" "0603CG100J500NT" (at 195.58 81.28 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "Manufacturer" "Murata" (at 195.58 81.28 0)
+    (property "Manufacturer" "风华高科" (at 195.58 81.28 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -1930,7 +1930,7 @@
 				)
 			)
 		)
-	)
+	(property "LCSC" "C91367" (at 195.58 81.28 0) (effects (font (size 1.016 1.016)) (hide yes))))
 	(symbol
 		(lib_id "Device:C")
 		(at 246.38 81.28 0)
@@ -1975,7 +1975,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C91367.html"
 			(at 246.38 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -1997,10 +1997,10 @@
 				)
 			)
 		)
-    (property "MPN" "GRM1885C1H100JA01D" (at 246.38 81.28 0)
+    (property "MPN" "0603CG100J500NT" (at 246.38 81.28 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "Manufacturer" "Murata" (at 246.38 81.28 0)
+    (property "Manufacturer" "风华高科" (at 246.38 81.28 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -2017,7 +2017,7 @@
 				)
 			)
 		)
-	)
+	(property "LCSC" "C91367" (at 246.38 81.28 0) (effects (font (size 1.016 1.016)) (hide yes))))
 	(symbol
 		(lib_id "Device:R")
 		(at 190.5 127 0)
@@ -2060,7 +2060,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2906982.html"
 			(at 190.5 127 0)
 			(hide yes)
 			(show_name no)
@@ -2082,13 +2082,13 @@
 				)
 			)
 		)
-    (property "MPN" "0603WAF1002T5E" (at 190.5 127.0 0)
+    (property "MPN" "FRC0603F1002TS" (at 190.5 127.0 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "Manufacturer" "UNI-ROYAL" (at 190.5 127.0 0)
+    (property "Manufacturer" "安徽富捷" (at 190.5 127.0 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "LCSC" "C25804" (at 190.5 127.0 0)
+    (property "LCSC" "C2906982" (at 190.5 127.0 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -2148,7 +2148,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2906982.html"
 			(at 218.44 127 0)
 			(hide yes)
 			(show_name no)
@@ -2170,13 +2170,13 @@
 				)
 			)
 		)
-    (property "MPN" "0603WAF1002T5E" (at 218.44 127.0 0)
+    (property "MPN" "FRC0603F1002TS" (at 218.44 127.0 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "Manufacturer" "UNI-ROYAL" (at 218.44 127.0 0)
+    (property "Manufacturer" "安徽富捷" (at 218.44 127.0 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "LCSC" "C25804" (at 218.44 127.0 0)
+    (property "LCSC" "C2906982" (at 218.44 127.0 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -2236,7 +2236,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2906982.html"
 			(at 251.46 127 0)
 			(hide yes)
 			(show_name no)
@@ -2258,13 +2258,13 @@
 				)
 			)
 		)
-    (property "MPN" "0603WAF1002T5E" (at 251.46 127.0 0)
+    (property "MPN" "FRC0603F1002TS" (at 251.46 127.0 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "Manufacturer" "UNI-ROYAL" (at 251.46 127.0 0)
+    (property "Manufacturer" "安徽富捷" (at 251.46 127.0 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "LCSC" "C25804" (at 251.46 127.0 0)
+    (property "LCSC" "C2906982" (at 251.46 127.0 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -2283,7 +2283,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Badge:SKRPACE010")
+		(lib_id "Badge:GT-TC048B-H025-L1B")
 		(at 241.3 157.48 0)
 		(unit 1)
 		(body_style 1)
@@ -2303,7 +2303,7 @@
 				)
 			)
 		)
-		(property "Value" "Reset"
+		(property "Value" "GT-TC048B-H025-L1B"
 			(at 241.3 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2313,7 +2313,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Badge:SKRPACE010"
+		(property "Footprint" "Badge:GT-TC048B-H025"
 			(at 241.3 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -2324,7 +2324,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/b1745c8b9f3d7270a7b27e995f04182a.pdf?productCode=C2896624"
 			(at 241.3 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -2335,7 +2335,7 @@
 				)
 			)
 		)
-		(property "Description" "SKRPACE010 | HiSpark Badge"
+		(property "Description" "G-Switch vertical tactile; 1/2 internally common and 3/4 internally common"
 			(at 241.3 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -2346,7 +2346,7 @@
 				)
 			)
 		)
-		(property "MPN" "SKRPACE010"
+		(property "MPN" "GT-TC048B-H025-L1B"
 			(at 241.3 157.48 0)
 			(effects
 				(font
@@ -2355,7 +2355,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Alps Alpine"
+		(property "Manufacturer" "品赞"
 			(at 241.3 157.48 0)
 			(effects
 				(font
@@ -2364,7 +2364,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C139797"
+		(property "LCSC" "C2896624"
 			(at 241.3 157.48 0)
 			(effects
 				(font
@@ -2438,7 +2438,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C30926.html"
 			(at 48.26 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -2460,13 +2460,13 @@
 				)
 			)
 		)
-    (property "MPN" "CC0603KRX7R9BB104" (at 48.26 165.1 0)
+    (property "MPN" "0603B104K500NT" (at 48.26 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "Manufacturer" "Yageo" (at 48.26 165.1 0)
+    (property "Manufacturer" "风华高科" (at 48.26 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "LCSC" "C14663" (at 48.26 165.1 0)
+    (property "LCSC" "C30926" (at 48.26 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -2528,7 +2528,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C30926.html"
 			(at 76.2 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -2550,13 +2550,13 @@
 				)
 			)
 		)
-    (property "MPN" "CC0603KRX7R9BB104" (at 76.2 165.1 0)
+    (property "MPN" "0603B104K500NT" (at 76.2 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "Manufacturer" "Yageo" (at 76.2 165.1 0)
+    (property "Manufacturer" "风华高科" (at 76.2 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "LCSC" "C14663" (at 76.2 165.1 0)
+    (property "LCSC" "C30926" (at 76.2 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -2618,7 +2618,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C92341.html"
 			(at 104.14 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -2640,10 +2640,10 @@
 				)
 			)
 		)
-    (property "MPN" "GRM21BR71A106KE51L" (at 104.14 165.1 0)
+    (property "MPN" "0805B106K160NT" (at 104.14 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "Manufacturer" "Murata" (at 104.14 165.1 0)
+    (property "Manufacturer" "风华高科" (at 104.14 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -2660,7 +2660,7 @@
 				)
 			)
 		)
-	)
+	(property "LCSC" "C92341" (at 104.14 165.1 0) (effects (font (size 1.016 1.016)) (hide yes))))
 	(symbol
 		(lib_id "Device:C")
 		(at 132.08 165.1 0)
@@ -2705,7 +2705,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C6119994.html"
 			(at 132.08 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -2727,10 +2727,10 @@
 				)
 			)
 		)
-    (property "MPN" "GRM31CR71A226KE15L" (at 132.08 165.1 0)
+    (property "MPN" "CGA1206X7R226K100NT" (at 132.08 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "Manufacturer" "Murata" (at 132.08 165.1 0)
+    (property "Manufacturer" "江苏芯声" (at 132.08 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -2747,7 +2747,7 @@
 				)
 			)
 		)
-	)
+	(property "LCSC" "C6119994" (at 132.08 165.1 0) (effects (font (size 1.016 1.016)) (hide yes))))
 	(wire
 		(pts
 			(xy 195.58 85.09) (xy 195.58 91.44)

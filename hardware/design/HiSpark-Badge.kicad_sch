@@ -1,205 +1,11 @@
 (kicad_sch
-	(version 20260101)
+	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid 8303901e-0ccf-456c-baf0-444ab296422b)
+	(uuid "8303901e-0ccf-456c-baf0-444ab296422b")
 	(paper "A4")
 	(lib_symbols)
-  (sheet (at 25.4 43.18) (size 109.22 13.97) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "899a9728-6413-485a-90b0-ce440f91fc6e")
-    (property "Sheetname" "USB charging and power path" (at 27.94 41.91 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "Charge.kicad_sch" (at 27.94 58.42 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "HiSpark-Badge"
-        (path "/8303901e-0ccf-456c-baf0-444ab296422b" (page "2"))
-      )
-    )
-  )
-  (sheet (at 154.94 43.18) (size 109.22 13.97) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "2773e99c-f7ac-4638-9980-d6cfddb0e8b9")
-    (property "Sheetname" "System power and battery gauge" (at 157.48 41.91 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "Power.kicad_sch" (at 157.48 58.42 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "HiSpark-Badge"
-        (path "/8303901e-0ccf-456c-baf0-444ab296422b" (page "3"))
-      )
-    )
-  )
-  (sheet (at 25.4 69.342) (size 109.22 13.97) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "04053ade-483d-4829-a16b-7894c1687bba")
-    (property "Sheetname" "Wireless module and timebase" (at 27.94 68.072 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "Core.kicad_sch" (at 27.94 84.582 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "HiSpark-Badge"
-        (path "/8303901e-0ccf-456c-baf0-444ab296422b" (page "4"))
-      )
-    )
-  )
-  (sheet (at 154.94 69.342) (size 109.22 13.97) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "2a343d12-fe19-42ce-a01b-8f5130682806")
-    (property "Sheetname" "2.4 GHz printed antenna" (at 157.48 68.072 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "Radio.kicad_sch" (at 157.48 84.582 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "HiSpark-Badge"
-        (path "/8303901e-0ccf-456c-baf0-444ab296422b" (page "5"))
-      )
-    )
-  )
-  (sheet (at 25.4 95.504) (size 109.22 13.97) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "6239a1db-ddaf-4b86-9c5b-83c54d732335")
-    (property "Sheetname" "USB-C and interface protection" (at 27.94 94.234 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "USB.kicad_sch" (at 27.94 110.744 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "HiSpark-Badge"
-        (path "/8303901e-0ccf-456c-baf0-444ab296422b" (page "6"))
-      )
-    )
-  )
-  (sheet (at 154.94 95.504) (size 109.22 13.97) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "3186cdfd-f61c-4953-848e-e9f61828cd09")
-    (property "Sheetname" "USB serial and power isolation" (at 157.48 94.234 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "UART.kicad_sch" (at 157.48 110.744 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "HiSpark-Badge"
-        (path "/8303901e-0ccf-456c-baf0-444ab296422b" (page "7"))
-      )
-    )
-  )
-  (sheet (at 25.4 121.666) (size 109.22 13.97) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "3a52f937-2ad8-467e-b298-ee5786245030")
-    (property "Sheetname" "Electronic paper interface" (at 27.94 120.396 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "Display.kicad_sch" (at 27.94 136.906 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "HiSpark-Badge"
-        (path "/8303901e-0ccf-456c-baf0-444ab296422b" (page "8"))
-      )
-    )
-  )
-  (sheet (at 154.94 121.666) (size 109.22 13.97) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "1dcd7bbf-e8a5-4ba7-b371-768b7f506e40")
-    (property "Sheetname" "SSD1681 panel and bias supply" (at 157.48 120.396 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "EPD.kicad_sch" (at 157.48 136.906 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "HiSpark-Badge"
-        (path "/8303901e-0ccf-456c-baf0-444ab296422b" (page "9"))
-      )
-    )
-  )
-  (sheet (at 25.4 147.828) (size 109.22 13.97) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "a7f699e6-4119-4573-b36b-984ad50f9e17")
-    (property "Sheetname" "Front-panel controls" (at 27.94 146.558 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "Controls.kicad_sch" (at 27.94 163.068 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "HiSpark-Badge"
-        (path "/8303901e-0ccf-456c-baf0-444ab296422b" (page "10"))
-      )
-    )
-  )
-  (sheet (at 154.94 147.828) (size 109.22 13.97) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "63314008-ff6b-4a48-966a-577ce696b425")
-    (property "Sheetname" "Accessory power and data" (at 157.48 146.558 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "Expansion.kicad_sch" (at 157.48 163.068 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "HiSpark-Badge"
-        (path "/8303901e-0ccf-456c-baf0-444ab296422b" (page "11"))
-      )
-    )
-  )
-	(text "HiSpark Badge   /   System schematic"
-		(exclude_from_sim no)
-		(at 17.78 17.78 0)
-		(effects
-			(font
-				(size 2.7 2.7)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "b81fc563-46a7-4e63-8bbe-aca5ebb44dd4")
-	)
-	(text "BL-M353233XT1   +   1.54-inch monochrome electronic paper     |     CORE hardware design"
-		(exclude_from_sim no)
-		(at 17.78 25.4 0)
-		(effects
-			(font
-				(size 1.22 1.22)
-			)
-			(justify left bottom)
-		)
-		(uuid "b7618090-81a8-4c00-9e24-a2e78ce20fc6")
-	)
-	(text "BQ24074  /  1S protected pack  /  200 mA charging"
-		(exclude_from_sim no)
-		(at 29.21 51.308 0)
-		(effects
-			(font
-				(size 1.15 1.15)
-			)
-			(justify left bottom)
-		)
-		(uuid "c75e9fbb-9c6f-478c-b623-5de93c440adc")
-	)
-	(text "TPS631000 buck-boost  /  3.3 V  /  MAX17048"
+	(text "SGM66051 + TMI3408  /  3.3 V  /  CW2015"
 		(exclude_from_sim no)
 		(at 158.75 51.308 0)
 		(effects
@@ -209,17 +15,6 @@
 			(justify left bottom)
 		)
 		(uuid "00f7a7cc-8255-46fb-ab01-bbac4becf654")
-	)
-	(text "BL-M353233XT1  /  boot straps  /  32.768 kHz crystal"
-		(exclude_from_sim no)
-		(at 29.21 77.47 0)
-		(effects
-			(font
-				(size 1.15 1.15)
-			)
-			(justify left bottom)
-		)
-		(uuid "6733ef7d-e741-4f7c-9b2e-900c697fdf7f")
 	)
 	(text "Copper MIFA  /  50 ohm feed  /  pi matching"
 		(exclude_from_sim no)
@@ -232,18 +27,18 @@
 		)
 		(uuid "1b86fa88-fd9d-4442-9e35-3bf44edac11b")
 	)
-	(text "USB 2.0 sink  /  independent CC terminations"
+	(text "BL-M353233XT1  /  boot straps  /  32.768 kHz crystal"
 		(exclude_from_sim no)
-		(at 29.21 103.632 0)
+		(at 29.21 77.47 0)
 		(effects
 			(font
 				(size 1.15 1.15)
 			)
 			(justify left bottom)
 		)
-		(uuid "faa8fd41-e434-40ec-99d3-f421505657f1")
+		(uuid "6733ef7d-e741-4f7c-9b2e-900c697fdf7f")
 	)
-	(text "CP2102N  /  USB-powered bridge  /  TXU0202"
+	(text "CH9102F  /  USB-powered bridge  /  2 x LVC1T45"
 		(exclude_from_sim no)
 		(at 158.75 103.632 0)
 		(effects
@@ -265,6 +60,17 @@
 		)
 		(uuid "a56ae42b-eed6-4e33-8eb0-59f9614aa872")
 	)
+	(text "Power path    USB-C / battery  →  VSYS_RAW  →  5 V  →  SYS_3V3  →  display and accessory switches"
+		(exclude_from_sim no)
+		(at 25.4 180.34 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "b072f210-9b0d-4df0-93c0-ce7b2a74b38b")
+	)
 	(text "24-contact FPC  /  boost switch  /  inverting charge pump"
 		(exclude_from_sim no)
 		(at 158.75 129.794 0)
@@ -275,6 +81,29 @@
 			(justify left bottom)
 		)
 		(uuid "b59ea931-6487-483e-95c8-f6294c070e4d")
+	)
+	(text "BL-M353233XT1   +   1.54-inch monochrome electronic paper     |     CORE hardware design"
+		(exclude_from_sim no)
+		(at 17.78 25.4 0)
+		(effects
+			(font
+				(size 1.22 1.22)
+			)
+			(justify left bottom)
+		)
+		(uuid "b7618090-81a8-4c00-9e24-a2e78ce20fc6")
+	)
+	(text "HiSpark Badge   /   System schematic"
+		(exclude_from_sim no)
+		(at 17.78 17.78 0)
+		(effects
+			(font
+				(size 2.7 2.7)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b81fc563-46a7-4e63-8bbe-aca5ebb44dd4")
 	)
 	(text "Five-way switch  /  A and B keys  /  RGB indicator"
 		(exclude_from_sim no)
@@ -287,6 +116,17 @@
 		)
 		(uuid "c2094855-1456-470a-8444-12480c6f8db0")
 	)
+	(text "ETA6003  /  1S protected pack  /  200 mA charging"
+		(exclude_from_sim no)
+		(at 29.21 51.308 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left bottom)
+		)
+		(uuid "c75e9fbb-9c6f-478c-b623-5de93c440adc")
+	)
 	(text "200 mA shared budget  /  switched I2C  /  SAO and Qwiic"
 		(exclude_from_sim no)
 		(at 158.75 155.956 0)
@@ -298,16 +138,476 @@
 		)
 		(uuid "c792697d-18fa-434c-a420-7ed0302757e9")
 	)
-	(text "Power path    USB-C / battery  →  VSYS_RAW  →  SYS_3V3  →  display and accessory switches"
+	(text "USB 2.0 sink  /  independent CC terminations"
 		(exclude_from_sim no)
-		(at 25.4 180.34 0)
+		(at 29.21 103.632 0)
 		(effects
 			(font
-				(size 1.2 1.2)
+				(size 1.15 1.15)
 			)
 			(justify left bottom)
 		)
-		(uuid "b072f210-9b0d-4df0-93c0-ce7b2a74b38b")
+		(uuid "faa8fd41-e434-40ec-99d3-f421505657f1")
+	)
+	(sheet
+		(at 25.4 69.342)
+		(size 109.22 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "04053ade-483d-4829-a16b-7894c1687bba")
+		(property "Sheetname" "Wireless module and timebase"
+			(at 27.94 68.072 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Core.kicad_sch"
+			(at 27.94 84.582 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "HiSpark-Badge"
+				(path "/8303901e-0ccf-456c-baf0-444ab296422b"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 154.94 121.666)
+		(size 109.22 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1dcd7bbf-e8a5-4ba7-b371-768b7f506e40")
+		(property "Sheetname" "SSD1681 panel and bias supply"
+			(at 157.48 120.396 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "EPD.kicad_sch"
+			(at 157.48 136.906 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "HiSpark-Badge"
+				(path "/8303901e-0ccf-456c-baf0-444ab296422b"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 154.94 43.18)
+		(size 109.22 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2773e99c-f7ac-4638-9980-d6cfddb0e8b9")
+		(property "Sheetname" "System power and battery gauge"
+			(at 157.48 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Power.kicad_sch"
+			(at 157.48 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "HiSpark-Badge"
+				(path "/8303901e-0ccf-456c-baf0-444ab296422b"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 154.94 69.342)
+		(size 109.22 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2a343d12-fe19-42ce-a01b-8f5130682806")
+		(property "Sheetname" "2.4 GHz printed antenna"
+			(at 157.48 68.072 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Radio.kicad_sch"
+			(at 157.48 84.582 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "HiSpark-Badge"
+				(path "/8303901e-0ccf-456c-baf0-444ab296422b"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 154.94 95.504)
+		(size 109.22 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3186cdfd-f61c-4953-848e-e9f61828cd09")
+		(property "Sheetname" "USB serial and power isolation"
+			(at 157.48 94.234 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "UART.kicad_sch"
+			(at 157.48 110.744 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "HiSpark-Badge"
+				(path "/8303901e-0ccf-456c-baf0-444ab296422b"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 121.666)
+		(size 109.22 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3a52f937-2ad8-467e-b298-ee5786245030")
+		(property "Sheetname" "Electronic paper interface"
+			(at 27.94 120.396 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Display.kicad_sch"
+			(at 27.94 136.906 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "HiSpark-Badge"
+				(path "/8303901e-0ccf-456c-baf0-444ab296422b"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 95.504)
+		(size 109.22 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "6239a1db-ddaf-4b86-9c5b-83c54d732335")
+		(property "Sheetname" "USB-C and interface protection"
+			(at 27.94 94.234 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "USB.kicad_sch"
+			(at 27.94 110.744 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "HiSpark-Badge"
+				(path "/8303901e-0ccf-456c-baf0-444ab296422b"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 154.94 147.828)
+		(size 109.22 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "63314008-ff6b-4a48-966a-577ce696b425")
+		(property "Sheetname" "Accessory power and data"
+			(at 157.48 146.558 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Expansion.kicad_sch"
+			(at 157.48 163.068 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "HiSpark-Badge"
+				(path "/8303901e-0ccf-456c-baf0-444ab296422b"
+					(page "11")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 43.18)
+		(size 109.22 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "899a9728-6413-485a-90b0-ce440f91fc6e")
+		(property "Sheetname" "USB charging and power path"
+			(at 27.94 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Charge.kicad_sch"
+			(at 27.94 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "HiSpark-Badge"
+				(path "/8303901e-0ccf-456c-baf0-444ab296422b"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 147.828)
+		(size 109.22 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a7f699e6-4119-4573-b36b-984ad50f9e17")
+		(property "Sheetname" "Front-panel controls"
+			(at 27.94 146.558 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Controls.kicad_sch"
+			(at 27.94 163.068 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "HiSpark-Badge"
+				(path "/8303901e-0ccf-456c-baf0-444ab296422b"
+					(page "10")
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"

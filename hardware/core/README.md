@@ -1,5 +1,10 @@
 # 芯火胸牌核心硬件
 
+当前国产版使用 ETA6003 管理充电，SGM66051-ADJ 与 TMI3408 依次产生标称 4.886 V 和 3.315 V，ME432AXG 为 USB-C 电流声明检测提供独立基准，CW2015 计量电池，CH9102F 提供下载串口。[当前工程与验证](../design/README.md)
+
+## Y26 原理与调试记录
+
+
 [整机框图与电子纸偏压图](hardware-block-diagram.pdf) · [可编辑框图 SVG](hardware-block-diagram.svg) · [分模块 BOM](../bom/hardware-module-bom.xlsx) · [核心物料与立创编码](../bom/core-parts.csv) · [模组 44 脚分配](module-pinmap.csv) · [KiCad 工程](../design/HiSpark-Badge.kicad_pro)
 
 米白 CORE 胸牌采用正面裸屏、板上驱动、底部 USB-C 和背面电池。屏上 SSD1681 负责行列波形，主板提供 SPI、可关断的 3.3 V 和刷新所需正负偏压。整机分为 11 页原理图。[完整原理图](../design/reports/HiSpark-Badge-schematic.pdf) · [天线铜形及净空](../design/reports/pcb-antenna.pdf) · [逐位号 BOM](../bom/schematic-bom.csv)

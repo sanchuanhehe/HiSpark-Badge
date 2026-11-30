@@ -1,0 +1,77 @@
+HiSpark pilot power / ntc_window
+* Generated from the checked CAD values. Run ngspice -b on this self-contained deck.
+.param module_cap=3.34e-05
+.param p_c101=1e-05
+.param p_c102=2.2e-05
+.param p_c103=1e-06
+.param p_c104=1e-05
+.param p_c105=1e-07
+.param p_c106=1e-07
+.param p_c107=1e-07
+.param p_c108=4.7e-09
+.param p_c109=1e-06
+.param p_c201=1e-05
+.param p_c202=2.2e-05
+.param p_c203=1e-05
+.param p_c204=2.2e-05
+.param p_c205=2.2e-05
+.param p_c206=1e-07
+.param p_c209=4.7e-09
+.param p_c210=4.7e-05
+.param p_c511=1e-06
+.param p_c512=4.7e-06
+.param p_c513=1e-07
+.param p_c514=1e-07
+.param p_c516=1e-07
+.param p_l101=2.2e-06
+.param p_l201=2.2e-06
+.param p_l202=2.2e-06
+.param p_r101=47000
+.param p_r102=10000
+.param p_r103=5100
+.param p_r104=5100
+.param p_r105=10000
+.param p_r106=1000
+.param p_r107=68000
+.param p_r108=100000
+.param p_r109=10000
+.param p_r110=8200
+.param p_r111=10000
+.param p_r112=0
+.param p_r113=34800
+.param p_r114=10000
+.param p_r115=10000
+.param p_r116=68000
+.param p_r201=100000
+.param p_r202=100000
+.param p_r204=22100
+.param p_r207=887000
+.param p_r208=100000
+.param p_r209=100000
+.param p_r210=8200
+.param p_r501=5100
+.param p_r502=5100
+.param r_chg_common=0.00222215
+.param r_chg_high=0.00358252
+.param r_chg_low=0.04184025
+.param r_low_feed=0.00092969
+.param r_vbus_common=0.01956523
+.param r_vbus_high=0.00134605
+.param r_vbus_low=0.01942551
+.options reltol=0.0003 abstol=1e-10 vntol=1u method=gear temp=25 tnom=25
+Vin chg_in 0 5
+R105 chg_in sense {p_r105}
+R106 sense ts {p_r106}
+Vsweep logr 0 0
+Beq rohm 0 V=exp(2.302585093*v(logr))
+Bntc ts 0 I=v(ts)/v(rohm)
+Bwindow ok 0 V=(v(sense)<0.1 ? 1 : ((v(sense)>0.35*v(chg_in)) && (v(sense)<0.765*v(chg_in)) ? 1 : 0))
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=9
+dc Vsweep -3 9 0.002
+wrdata ntc_window.dat v(rohm) v(sense) v(ok)
+quit
+.endc
+.end

@@ -1,0 +1,95 @@
+HiSpark pilot power / setpoints
+* Generated from the checked CAD values. Run ngspice -b on this self-contained deck.
+.param module_cap=3.34e-05
+.param p_c101=1e-05
+.param p_c102=2.2e-05
+.param p_c103=1e-06
+.param p_c104=1e-05
+.param p_c105=1e-07
+.param p_c106=1e-07
+.param p_c107=1e-07
+.param p_c108=4.7e-09
+.param p_c109=1e-06
+.param p_c201=1e-05
+.param p_c202=2.2e-05
+.param p_c203=1e-05
+.param p_c204=2.2e-05
+.param p_c205=2.2e-05
+.param p_c206=1e-07
+.param p_c209=4.7e-09
+.param p_c210=4.7e-05
+.param p_c511=1e-06
+.param p_c512=4.7e-06
+.param p_c513=1e-07
+.param p_c514=1e-07
+.param p_c516=1e-07
+.param p_l101=2.2e-06
+.param p_l201=2.2e-06
+.param p_l202=2.2e-06
+.param p_r101=47000
+.param p_r102=10000
+.param p_r103=5100
+.param p_r104=5100
+.param p_r105=10000
+.param p_r106=1000
+.param p_r107=68000
+.param p_r108=100000
+.param p_r109=10000
+.param p_r110=8200
+.param p_r111=10000
+.param p_r112=0
+.param p_r113=34800
+.param p_r114=10000
+.param p_r115=10000
+.param p_r116=68000
+.param p_r201=100000
+.param p_r202=100000
+.param p_r204=22100
+.param p_r207=887000
+.param p_r208=100000
+.param p_r209=100000
+.param p_r210=8200
+.param p_r501=5100
+.param p_r502=5100
+.param r_chg_common=0.00222215
+.param r_chg_high=0.00358252
+.param r_chg_low=0.04184025
+.param r_low_feed=0.00092969
+.param r_vbus_common=0.01956523
+.param r_vbus_high=0.00134605
+.param r_vbus_low=0.01942551
+.options reltol=0.0003 abstol=1e-10 vntol=1u method=gear temp=25 tnom=25
+Vdummy dummy 0 0
+Vrefb0 refb0 0 0.588
+Eb0 b0 0 refb0 fbb0 1e7
+Rhib0 b0 fbb0 {p_r202*0.999}
+Rlob0 fbb0 0 {p_r204*1.001}
+Vrefa0 refa0 0 0.478
+Ea0 a0 0 refa0 fba0 1e7
+Rhia0 a0 fba0 {p_r207*0.99}
+Rloa0 fba0 0 {p_r208*1.001}
+Vrefb1 refb1 0 0.6
+Eb1 b1 0 refb1 fbb1 1e7
+Rhib1 b1 fbb1 {p_r202*1.0}
+Rlob1 fbb1 0 {p_r204*1.0}
+Vrefa1 refa1 0 0.495
+Ea1 a1 0 refa1 fba1 1e7
+Rhia1 a1 fba1 {p_r207*1}
+Rloa1 fba1 0 {p_r208*1.0}
+Vrefb2 refb2 0 0.612
+Eb2 b2 0 refb2 fbb2 1e7
+Rhib2 b2 fbb2 {p_r202*1.001}
+Rlob2 fbb2 0 {p_r204*0.999}
+Vrefa2 refa2 0 0.51
+Ea2 a2 0 refa2 fba2 1e7
+Rhia2 a2 fba2 {p_r207*1.01}
+Rloa2 fba2 0 {p_r208*0.999}
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=9
+dc Vdummy 0 1 1
+wrdata setpoints.dat v(a0) v(a1) v(a2) v(b0) v(b1) v(b2)
+quit
+.endc
+.end

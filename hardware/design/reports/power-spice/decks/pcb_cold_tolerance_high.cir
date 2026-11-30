@@ -1,0 +1,281 @@
+HiSpark pilot power / pcb_cold_tolerance_high
+* Generated from the checked CAD values. Run ngspice -b on this self-contained deck.
+.param bridge_run=0.018
+.param bridge_sleep=0.00035
+.param c210_relative=1
+.param cable_r=0.15
+.param cap_scale=0.35
+.param en_trip=1.1
+.param esr3=0.025
+.param esr5=0.025
+.param eta3=0.9
+.param eta5=0.88
+.param f3eq=6000
+.param f5eq=4000
+.param has_pack=1
+.param ilim_scale=1
+.param imax3=1.35
+.param imax5=2.7
+.param k3bot=0.9975
+.param k3top=1.0025
+.param k5bot=0.999
+.param k5top=1.01
+.param k_bias=1
+.param k_bottom=1
+.param k_top=1
+.param kff_c=0.75
+.param kff_r=1.01
+.param l_scale=1
+.param low_scale=1
+.param module_cap=3.34e-05
+.param p_c101=1e-05
+.param p_c102=2.2e-05
+.param p_c103=1e-06
+.param p_c104=1e-05
+.param p_c105=1e-07
+.param p_c106=1e-07
+.param p_c107=1e-07
+.param p_c108=4.7e-09
+.param p_c109=1e-06
+.param p_c201=1e-05
+.param p_c202=2.2e-05
+.param p_c203=1e-05
+.param p_c204=2.2e-05
+.param p_c205=2.2e-05
+.param p_c206=1e-07
+.param p_c209=4.7e-09
+.param p_c210=4.7e-05
+.param p_c511=1e-06
+.param p_c512=4.7e-06
+.param p_c513=1e-07
+.param p_c514=1e-07
+.param p_c516=1e-07
+.param p_l101=2.2e-06
+.param p_l201=2.2e-06
+.param p_l202=2.2e-06
+.param p_r101=47000
+.param p_r102=10000
+.param p_r103=5100
+.param p_r104=5100
+.param p_r105=10000
+.param p_r106=1000
+.param p_r107=68000
+.param p_r108=100000
+.param p_r109=10000
+.param p_r110=8200
+.param p_r111=10000
+.param p_r112=0
+.param p_r113=34800
+.param p_r114=10000
+.param p_r115=10000
+.param p_r116=68000
+.param p_r201=100000
+.param p_r202=100000
+.param p_r204=22100
+.param p_r207=887000
+.param p_r208=100000
+.param p_r209=100000
+.param p_r210=8200
+.param p_r501=5100
+.param p_r502=5100
+.param pack_r=0.12
+.param pack_v=3.7
+.param r_chg_common=0.00222215
+.param r_chg_high=0.00358252
+.param r_chg_low=0.04184025
+.param r_low_feed=0.00092969
+.param r_vbus_common=0.01956523
+.param r_vbus_high=0.00134605
+.param r_vbus_low=0.01942551
+.param rc_c=1
+.param rc_r=1
+.param ref3=0.612
+.param ref5=0.51
+.param rguard=0.06
+.param rl=0.052
+.param rp=22000
+.param rpass=0.09
+.param rtrace=0.0195468379306
+.param shunt_v=1.25
+.param tss3=0.0005
+.param tss5=0.0008
+.param usb_tfac=1
+.param usb_v=5
+.param vos=0
+.options reltol=0.0003 abstol=1e-10 vntol=1u method=gear temp=25 tnom=25
+Vbus port 0 0
+Vgrant grant 0 0
+Vsleep sleep 0 0
+Vdegrade degrade 0 0
+Rcable port vbus {cable_r}
+Vslide slide 0 PWL(0 0 0.2m 0 0.201m 1)
+Vload_cmd load_cmd 0 PWL(0 0.1 14m 0.1 14.010000m 0.72 22m 0.72 22.010000m 0.1)
+* U102 pass element with ILIM. Input/output storage and DPPM are explicit.
+* LDO supply current includes the local capacitors, pull-ups and the USB bridge.
+Bldo v3_drive 0 V=min(3.3,max(0,v(vbus)-0.25))
+Rldo v3_drive v3_sense 2
+Vaux v3_sense usb3 0
+Cusb3 usb3 0 {p_c512+p_c513+p_c514+p_c516}
+Cusb_in vbus 0 {p_c106+p_c107+p_c511}
+Bauxdraw vbus 0 I=max(0,i(Vaux))
+Bbridge vbus 0 I=min(1,max(0,v(vbus)/2))*(bridge_run*(1-v(sleep)) + bridge_sleep*v(sleep))
+* Rp is powered by the remote source. Its CC current is outside the VBUS ammeter.
+Brp_source cc_supply 0 V=v(port)
+Brp cc_supply cc1 I=(v(cc_supply)-v(cc1))*((1-v(degrade))/rp+v(degrade)/56k)
+Bact act_n 0 V=v(usb3)*(1-v(grant)*(1-v(sleep))) + 0.10*v(grant)*(1-v(sleep))*min(1,max(0,v(usb3)))
+Rrd1 cc1 0 {p_r501}
+Rrd2 cc2 0 {p_r502}
+* U103 gates the high-current bypass independently of USB configuration.
+* cc1/cc2 are connector voltages referenced to the sink ground.
+R109 vbus cc_div {p_r109*k_bias}
+* ME432AXG REF and cathode shorted. Finite-slope shunt, zero current below regulation.
+Vshunt cc_div cathode 0
+Bme432 cathode 0 I=max(0,(v(cathode)-shunt_v)/0.15)
+R110 cc_div cc_ref {p_r110*k_top}
+R111 cc_ref 0 {p_r111*k_bottom}
+Bcmp1 diff1 0 V=v(cc1)-v(cc_ref)-vos
+Bcmp2 diff2 0 V=v(cc2)-v(cc_ref)-vos
+Scc1 cc_high_n 0 diff1 0 comp
+Scc2 cc_high_n 0 diff2 0 comp
+.model comp sw(ron=18 roff=1e10 vt=0 vh=0.00005)
+R114 usb3 cc_high_n {p_r114}
+D102 qual_n cc_high_n schottky
+D101 qual_n host_link schottky
+R112 host_link act_n {max(0.01,p_r112)}
+.model schottky D(IS=0.2u N=1.10 RS=.25)
+* Q102 is a P-channel logic switch driven by the diode-OR. Its output enables U105 and U106.
+Bqsg sg_drive 0 V=v(usb3)-v(qual_n)
+Sq102 usb3 low_allow sg_drive 0 logic_p
+.model logic_p sw(ron=.1 roff=1e10 vt=.7 vh=.05)
+R115 low_allow 0 {p_r115}
+R102 usb3 qual_n {p_r102}
+Sq101 allow 0 cc_high_n 0 nfet
+.model nfet sw(ron=6 roff=1e10 vt=1.4 vh=0.05)
+R101 usb3 allow {p_r101}
+R108 allow 0 {p_r108}
+C105 allow 0 {p_c105}
+* SGM2551A turn-on and turn-off are independently bounded in this averaged model.
+Vunit one 0 1
+Bhigh_req hi_req 0 V=(v(allow)>1.2 ? 1 : 0)
+Blow_req lo_req 0 V=(v(low_allow)>1.2 ? 1 : 0)
+Rhi_gate hi_req hi_gain 1k
+Rlo_gate lo_req lo_gain 1k
+Chi_gate hi_gain 0 .55u
+Clo_gate lo_gain 0 .55u
+* Positive copper network for the actual two three-terminal stars and the low path.
+Vusense vbus bus_in 0
+Rvcommon bus_in vb_star {max(1u,r_vbus_common*usb_tfac)}
+Rvhi vb_star vb_hi {max(1u,r_vbus_high*usb_tfac)}
+Rvlo vb_star vb_lo {max(1u,r_vbus_low*usb_tfac)}
+Rohigh hi_out out_star {max(1u,r_chg_high*usb_tfac)}
+Rolow lo_out out_star {max(1u,r_chg_low*usb_tfac)}
+Rocommon out_star chg_in {max(1u,r_chg_common*usb_tfac)}
+* U102 directly feeds U101 after CC qualifies. Both switches block reverse current.
+Bhigh vb_hi hi_out I=max(0,min(ilim_scale*39/(p_r107/1k+3)*v(hi_gain),(v(vb_hi)-v(hi_out))/rpass))
+Blow vb_lo gated_src I=max(0,min(ilim_scale*39/(p_r116/1k+3)*v(lo_gain),(v(vb_lo)-v(gated_src))/rpass))
+Rboard gated_src gated {max(1u,r_low_feed*usb_tfac)}
+C109 gated 0 {p_c109*cap_scale}
+Rdischarge gated 0 100k
+* SGM2531A slew profile tSS = 195000 * VIN * CSS; ENUV falling deglitch is typically 1 us.
+Css ss_int 0 {p_c108} ic=0
+Bss_charge 0 ss_int I=((v(gated)>3.85)&&(v(low_allow)>1.2) ? (v(ss_int)<v(gated) ? 1/195000 : 0) : -v(ss_int)/10)
+Bss host_ss 0 V=min(max(0,v(gated)),max(0,v(ss_int)))
+Bprecision gated lo_out I=((v(gated)>3.8)&&(v(low_allow)>1.2) ? max(0,min(low_scale*(.017+.0103*p_r113/1k),min((v(gated)-v(lo_out))/rguard,(v(host_ss)-v(lo_out))/.06))) : 0)
+Bguard_iq gated 0 I=min(1,max(0,v(gated)/3.8))*.0005
+Dbody lo_out gated body
+.model body D(IS=10n N=1.15 RS=.04)
+Ccin chg_in 0 {(p_c101+p_c104)*cap_scale}
+Rcin chg_in 0 100k
+* U101 averaged USB buck / charge arbitration. DPPM holds CHG_IN near 4.5V.
+* 0.20V SYS headroom, DPPM interpolation and 90% efficiency are scenario assumptions.
+Bsys_target syst 0 V=min(4.5,max(3.6,v(bat)+0.2))
+Bcharger_cmd usb_out_a 0 V=max(0,min(3.0,(v(syst)-v(raw))/0.04))*min(1,max(0,(v(chg_in)-4.47)/0.03))
+Busb_sys 0 raw I=v(usb_out_a)
+Beta_in chg_in 0 I=v(usb_out_a)*max(0,v(raw))/(0.90*max(v(chg_in),1))
+* BAT ideal-diode path with ETA6003's typical 50 mOhm; pack current positive on discharge.
+Vcell cell 0 {pack_v}
+Rpack cell wire_end {pack_r}
+Vpack wire_end bat 0
+C103 bat 0 {p_c103*cap_scale}
+Bbat_path bat raw I=has_pack*max(0,(v(bat)-v(raw))/0.05)
+* At 25 C: pack 10k NTC. NTC electrical boundary tests use a separate fixture.
+R105 chg_in ntc {p_r105}
+R106 ntc ts {p_r106}
+Rpack_ntc ts 0 10k
+Bichg ichg 0 V=has_pack*(1000/p_r104)*min(1,max(0,(v(raw)-v(bat)-0.04)/0.08))*min(1,max(0,(v(chg_in)-4.47)/0.03))
+Bcharge raw bat I=v(ichg)
+Craw raw 0 {(p_c102+p_c202)*cap_scale}
+Rraw raw 0 1meg
+* Average current-mode cascaded converters. Actual dividers and C209 close each loop.
+* Compensator gains below are parametrized surrogates, NOT vendor silicon models.
+.param c5nom={p_c201+p_c203} c3nom={p_c204+p_c205+module_cap}
+.param w5={6.283185307*f5eq} w3={6.283185307*f3eq}
+.param kp5={1.8*w5*c5nom} ki5={w5*w5*c5nom}
+.param kp3={1.8*w3*c3nom} ki3={w3*w3*c3nom}
+Bswitch reg_en 0 V=v(slide)*v(raw)
+R201 reg_en 0 {p_r201}
+R207 mid fb5 {p_r207*k5top}
+R208 fb5 0 {p_r208*k5bot}
+R202 sys fb3 {p_r202*k3top}
+R204 fb3 0 {p_r204*k3bot}
+R210 sys ff {p_r210*kff_r}
+C209 ff fb3 {p_c209*kff_c}
+R209 mid en3 {p_r209*rc_r}
+C206 en3 0 {p_c206*rc_c}
+* B.Cu-to-module lumped distribution; sense at the regulator and at the load.
+Resr5 mid cap5 {esr5}
+Cmid cap5 0 {c5nom*cap_scale}
+Resr3 sys cap3 {esr3}
+Cout cap3 0 {(p_c204+p_c205)*cap_scale}
+Rextra sys cap_extra {esr3}
+C210 cap_extra 0 {p_c210*cap_scale*c210_relative}
+Rdist sys mod {rtrace}
+Resrm mod capm {esr3}
+Cmodule capm 0 {module_cap*cap_scale}
+Rmid_bleed mid 0 1meg
+Rsys_bleed sys 0 1meg
+* Voltage range gate on raw marks the lower modelling boundary, not a measured UVLO.
+Bena5 ena5 0 V=(v(reg_en)>1.0 ? 1 : 0)*min(1,max(0,(v(raw)-2.12)/0.08))
+Sbuck one on3 en3 0 en_buck
+.model en_buck sw(ron=0.01 roff=1e12 vt={en_trip-0.10} vh=0.10)
+Ron3 on3 0 10k
+Bena3 ena3 0 V=v(on3)*min(1,max(0,(v(mid)-2.25)/0.05))
+* Linear reference ramps. Boost start limit 500 mA typ, duration is a sensitivity input.
+Csoft5 ss5 0 1
+Bsoft5 0 ss5 I=v(ena5)*max(0,min(1/tss5,(1-v(ss5))*1e6))-(1-v(ena5))*v(ss5)/5u
+Csoft3 ss3 0 1
+Bsoft3 0 ss3 I=v(ena3)*max(0,min(1/tss3,(1-v(ss3))*1e6))-(1-v(ena3))*v(ss3)/5u
+Berr5 err5 0 V=(ref5*v(ss5)-v(fb5))*(1+p_r207*k5top/(p_r208*k5bot))
+Berr3 err3 0 V=(ref3*v(ss3)-v(fb3))*(1+p_r202*k3top/(p_r204*k3bot))
+* Operating input current limit minus half the CCM ripple; duty estimate only for this limiter.
+Bi5limit ilimit5 0 V=(0.5+(imax5-0.5)*min(1,max(0,(v(ss5)-0.95)/0.05))
++ -0.5*max(0,v(raw))*(1-min(1,max(0,v(raw))/max(v(mid),0.3)))/(p_l201*l_scale*1.1meg))*eta5*max(0,v(raw))/max(0.30,max(v(raw),v(mid)))
+Bi3limit ilimit3 0 V=min(imax3,max(0,(v(mid)-v(sys))/(0.25+rl)))
+* Back-calculation anti-windup and finite inner current-response time.
+Bpre5 pre5 0 V=kp5*v(err5)+v(int5)
+Bcmd5 cmd5 0 V=v(ena5)*max(0,min(v(pre5),v(ilimit5)))
+Cint5 int5 0 1
+Bint5 0 int5 I=v(ena5)*(ki5*v(err5)+w5*(v(cmd5)-v(pre5)))-(1-v(ena5))*v(int5)/5u
+Rinner5 cmd5 io5 1
+Cinner5 io5 0 0.65u
+Bout5 0 mid I=max(0,v(io5))
+Binput5 raw 0 I=max(0,v(io5))*max(v(raw),v(mid))/(eta5*max(v(raw),0.5))+20u*v(ena5)
+Bpre3 pre3 0 V=kp3*v(err3)+v(int3)
+Bcmd3 cmd3 0 V=v(ena3)*max(0,min(v(pre3),v(ilimit3)))
+Cint3 int3 0 1
+Bint3 0 int3 I=v(ena3)*(ki3*v(err3)+w3*(v(cmd3)-v(pre3)))-(1-v(ena3))*v(int3)/5u
+Rinner3 cmd3 io3 1
+Cinner3 io3 0 0.45u
+Bout3 0 sys I=max(0,v(io3))
+Binput3 mid 0 I=max(0,v(io3))*max(0,v(sys))/(eta3*max(v(mid),0.5))+40u*v(ena3)
+* Piecewise load, constant current above 3.0 V, resistive below to avoid a nonphysical sink.
+Bload mod 0 I=v(load_cmd)*max(0,min(1,v(mod)/3.0))
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=9
+tran 1u 25m 0 1u uic
+wrdata pcb_cold_tolerance_high.dat v(raw) v(mid) v(sys) v(mod) v(en3) v(chg_in) v(allow) v(ichg) i(Vpack) i(Vusense) v(load_cmd) i(Vbus) v(vbus) v(gated) v(cc_high_n) v(act_n) v(cc1) v(low_allow) v(lo_gain) v(hi_gain)
+quit
+.endc
+.end

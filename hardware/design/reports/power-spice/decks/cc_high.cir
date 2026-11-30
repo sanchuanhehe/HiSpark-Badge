@@ -1,0 +1,111 @@
+HiSpark pilot power / cc_high
+* Generated from the checked CAD values. Run ngspice -b on this self-contained deck.
+.param k_bias=1.01
+.param k_bottom=1.01
+.param k_top=0.99
+.param module_cap=3.34e-05
+.param p_c101=1e-05
+.param p_c102=2.2e-05
+.param p_c103=1e-06
+.param p_c104=1e-05
+.param p_c105=1e-07
+.param p_c106=1e-07
+.param p_c107=1e-07
+.param p_c108=4.7e-09
+.param p_c109=1e-06
+.param p_c201=1e-05
+.param p_c202=2.2e-05
+.param p_c203=1e-05
+.param p_c204=2.2e-05
+.param p_c205=2.2e-05
+.param p_c206=1e-07
+.param p_c209=4.7e-09
+.param p_c210=4.7e-05
+.param p_c511=1e-06
+.param p_c512=4.7e-06
+.param p_c513=1e-07
+.param p_c514=1e-07
+.param p_c516=1e-07
+.param p_l101=2.2e-06
+.param p_l201=2.2e-06
+.param p_l202=2.2e-06
+.param p_r101=47000
+.param p_r102=10000
+.param p_r103=5100
+.param p_r104=5100
+.param p_r105=10000
+.param p_r106=1000
+.param p_r107=68000
+.param p_r108=100000
+.param p_r109=10000
+.param p_r110=8200
+.param p_r111=10000
+.param p_r112=0
+.param p_r113=34800
+.param p_r114=10000
+.param p_r115=10000
+.param p_r116=68000
+.param p_r201=100000
+.param p_r202=100000
+.param p_r204=22100
+.param p_r207=887000
+.param p_r208=100000
+.param p_r209=100000
+.param p_r210=8200
+.param p_r501=5100
+.param p_r502=5100
+.param r_chg_common=0.00222215
+.param r_chg_high=0.00358252
+.param r_chg_low=0.04184025
+.param r_low_feed=0.00092969
+.param r_vbus_common=0.01956523
+.param r_vbus_high=0.00134605
+.param r_vbus_low=0.01942551
+.param shunt_v=1.273
+.param vos=0.004
+.options reltol=0.0003 abstol=1e-10 vntol=1u method=gear temp=25 tnom=25
+Vbus vbus 0 5.5
+V3 usb3 0 3.3
+Vact act_n 0 3.3
+Vcc cc2 0 0
+Rrd1 cc1 0 {p_r501}
+Rrd2 cc2 0 {p_r502}
+Rinactive cc1 0 1
+* U103 gates the high-current bypass independently of USB configuration.
+* cc1/cc2 are connector voltages referenced to the sink ground.
+R109 vbus cc_div {p_r109*k_bias}
+* ME432AXG REF and cathode shorted. Finite-slope shunt, zero current below regulation.
+Vshunt cc_div cathode 0
+Bme432 cathode 0 I=max(0,(v(cathode)-shunt_v)/0.15)
+R110 cc_div cc_ref {p_r110*k_top}
+R111 cc_ref 0 {p_r111*k_bottom}
+Bcmp1 diff1 0 V=v(cc1)-v(cc_ref)-vos
+Bcmp2 diff2 0 V=v(cc2)-v(cc_ref)-vos
+Scc1 cc_high_n 0 diff1 0 comp
+Scc2 cc_high_n 0 diff2 0 comp
+.model comp sw(ron=18 roff=1e10 vt=0 vh=0.00005)
+R114 usb3 cc_high_n {p_r114}
+D102 qual_n cc_high_n schottky
+D101 qual_n host_link schottky
+R112 host_link act_n {max(0.01,p_r112)}
+.model schottky D(IS=0.2u N=1.10 RS=.25)
+* Q102 is a P-channel logic switch driven by the diode-OR. Its output enables U105 and U106.
+Bqsg sg_drive 0 V=v(usb3)-v(qual_n)
+Sq102 usb3 low_allow sg_drive 0 logic_p
+.model logic_p sw(ron=.1 roff=1e10 vt=.7 vh=.05)
+R115 low_allow 0 {p_r115}
+R102 usb3 qual_n {p_r102}
+Sq101 allow 0 cc_high_n 0 nfet
+.model nfet sw(ron=6 roff=1e10 vt=1.4 vh=0.05)
+R101 usb3 allow {p_r101}
+R108 allow 0 {p_r108}
+C105 allow 0 {p_c105}
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=9
+dc Vcc 0.25 1.40 0.00025
+wrdata cc_high.dat v(cc_ref) v(allow) i(Vshunt)
+quit
+.endc
+.end

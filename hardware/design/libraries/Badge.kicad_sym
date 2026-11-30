@@ -6180,4 +6180,754 @@
 			)
 		)
 )
+
+(symbol "SGM62117" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "SGM62117" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Badge:SGM62117-TDFN-3x2-10" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Datasheet" "https://www.sg-micro.com/product/SGM62117" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Description" "0.5 V adjustable four-switch buck-boost, asymmetric TDFN-3x2-10L" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+(symbol "SGM62117_0_1" (rectangle (start -12.7 8.89) (end 12.7 -8.89) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "SGM62117_1_1" (pin power_in line (at -15.24 5.08 0) (length 2.54) (name "VIN" (effects (font (size 1.016 1.016)))) (number "10" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 2.54 0) (length 2.54) (name "EN" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 0 0) (length 2.54) (name "MODE" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at -15.24 -2.54 0) (length 2.54) (name "AGND" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at -15.24 -5.08 0) (length 2.54) (name "PGND" (effects (font (size 1.016 1.016)))) (number "8" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 5.08 180) (length 2.54) (name "SW1" (effects (font (size 1.016 1.016)))) (number "9" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 2.54 180) (length 2.54) (name "SW2" (effects (font (size 1.016 1.016)))) (number "7" (effects (font (size 1.016 1.016)))))
+(pin power_out line (at 15.24 0 180) (length 2.54) (name "VOUT" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))
+(pin input line (at 15.24 -2.54 180) (length 2.54) (name "FB" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+(pin open_collector line (at 15.24 -5.08 180) (length 2.54) (name "PG" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
+))
+(symbol "CW2015CHBD" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "CW2015CHBD" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Badge:CW2015-TDFN-2x3-8" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/79d345fcfd2ee12112c42f3bd7f90599.pdf?productCode=C881838" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Description" "System-side single-cell fuel gauge with filtered cell sense and supply" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+(symbol "CW2015CHBD_0_1" (rectangle (start -12.7 8.89) (end 12.7 -8.89) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "CW2015CHBD_1_1" (pin input line (at -15.24 5.08 0) (length 2.54) (name "CELL" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at -15.24 2.54 0) (length 2.54) (name "VDD" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 0 0) (length 2.54) (name "CTG" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at -15.24 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 -5.08 0) (length 2.54) (name "EP" (effects (font (size 1.016 1.016)))) (number "9" (effects (font (size 1.016 1.016)))))
+(pin input line (at 15.24 5.08 180) (length 2.54) (name "SCL" (effects (font (size 1.016 1.016)))) (number "7" (effects (font (size 1.016 1.016)))))
+(pin bidirectional line (at 15.24 2.54 180) (length 2.54) (name "SDA" (effects (font (size 1.016 1.016)))) (number "8" (effects (font (size 1.016 1.016)))))
+(pin open_collector line (at 15.24 0 180) (length 2.54) (name "ALRT#" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
+(pin input line (at 15.24 -2.54 180) (length 2.54) (name "QSTRT" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))
+))
+(symbol "CJ74LVC1T45R6N" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "CJ74LVC1T45R6N" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/741f9b32638f5a51cb0257b1396e83f8.pdf?productCode=C52145673" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Description" "Single-bit dual-supply bus translator with power-off isolation" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+(symbol "CJ74LVC1T45R6N_0_1" (rectangle (start -12.7 6.35) (end 12.7 -6.35) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "CJ74LVC1T45R6N_1_1" (pin power_in line (at -15.24 2.54 0) (length 2.54) (name "VCCA" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin bidirectional line (at -15.24 0 0) (length 2.54) (name "A" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -2.54 0) (length 2.54) (name "DIR" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at 15.24 2.54 180) (length 2.54) (name "VCCB" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))
+(pin bidirectional line (at 15.24 0 180) (length 2.54) (name "B" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at 15.24 -2.54 180) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+))
+(symbol "SGM2578" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "SGM2578" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Badge:SGM2578-WLCSP4" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/d69f4af907e0fa3dd9c33a2918982478.pdf?productCode=C403706" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Description" "Active-high display load switch with built-in discharge" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+(symbol "SGM2578_0_1" (rectangle (start -12.7 5.08) (end 12.7 -5.08) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "SGM2578_1_1" (pin power_in line (at -15.24 1.27 0) (length 2.54) (name "VIN" (effects (font (size 1.016 1.016)))) (number "A2" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -1.27 0) (length 2.54) (name "EN" (effects (font (size 1.016 1.016)))) (number "B2" (effects (font (size 1.016 1.016)))))
+(pin power_out line (at 15.24 1.27 180) (length 2.54) (name "VOUT" (effects (font (size 1.016 1.016)))) (number "A1" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at 15.24 -1.27 180) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "B1" (effects (font (size 1.016 1.016)))))
+))
+(symbol "74LVC245APW" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "74LVC245APW" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/a0ebfe1c8499419f84ee8a3b385396a4.pdf?productCode=C53552926" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Description" "Octal LVC transceiver used A-to-B for five display controls" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+(symbol "74LVC245APW_0_1" (rectangle (start -12.7 15.24) (end 12.7 -15.24) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "74LVC245APW_1_1" (pin input line (at -15.24 11.43 0) (length 2.54) (name "A0" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 8.89 0) (length 2.54) (name "A1" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 6.35 0) (length 2.54) (name "A2" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 3.81 0) (length 2.54) (name "A3" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 1.27 0) (length 2.54) (name "A4" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -1.27 0) (length 2.54) (name "A5" (effects (font (size 1.016 1.016)))) (number "7" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -3.81 0) (length 2.54) (name "A6" (effects (font (size 1.016 1.016)))) (number "8" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -6.35 0) (length 2.54) (name "A7" (effects (font (size 1.016 1.016)))) (number "9" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -8.89 0) (length 2.54) (name "DIR" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -11.43 0) (length 2.54) (name "OE#" (effects (font (size 1.016 1.016)))) (number "19" (effects (font (size 1.016 1.016)))))
+(pin tri_state line (at 15.24 11.43 180) (length 2.54) (name "B0" (effects (font (size 1.016 1.016)))) (number "18" (effects (font (size 1.016 1.016)))))
+(pin tri_state line (at 15.24 8.89 180) (length 2.54) (name "B1" (effects (font (size 1.016 1.016)))) (number "17" (effects (font (size 1.016 1.016)))))
+(pin tri_state line (at 15.24 6.35 180) (length 2.54) (name "B2" (effects (font (size 1.016 1.016)))) (number "16" (effects (font (size 1.016 1.016)))))
+(pin tri_state line (at 15.24 3.81 180) (length 2.54) (name "B3" (effects (font (size 1.016 1.016)))) (number "15" (effects (font (size 1.016 1.016)))))
+(pin tri_state line (at 15.24 1.27 180) (length 2.54) (name "B4" (effects (font (size 1.016 1.016)))) (number "14" (effects (font (size 1.016 1.016)))))
+(pin tri_state line (at 15.24 -1.27 180) (length 2.54) (name "B5" (effects (font (size 1.016 1.016)))) (number "13" (effects (font (size 1.016 1.016)))))
+(pin tri_state line (at 15.24 -3.81 180) (length 2.54) (name "B6" (effects (font (size 1.016 1.016)))) (number "12" (effects (font (size 1.016 1.016)))))
+(pin tri_state line (at 15.24 -6.35 180) (length 2.54) (name "B7" (effects (font (size 1.016 1.016)))) (number "11" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at 15.24 -8.89 180) (length 2.54) (name "VCC" (effects (font (size 1.016 1.016)))) (number "20" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at 15.24 -11.43 180) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "10" (effects (font (size 1.016 1.016)))))
+))
+(symbol "SHOUHAN-5-Way" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "S" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "SHOUHAN-5-Way" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Badge:SHOUHAN-7x7x5-6P-L" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/e620f035aab2f6fa656148010bc5e967.pdf?productCode=C2858287" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Description" "Five-way joystick; F1 push, F2/F3/F4/F5 directional contacts" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+(symbol "SHOUHAN-5-Way_0_1" (rectangle (start -12.7 6.35) (end 12.7 -6.35) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "SHOUHAN-5-Way_1_1" (pin passive line (at -15.24 2.54 0) (length 2.54) (name "COM" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 0 0) (length 2.54) (name "F1_PUSH" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 -2.54 0) (length 2.54) (name "F2" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 2.54 180) (length 2.54) (name "F3" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 0 180) (length 2.54) (name "F4" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 -2.54 180) (length 2.54) (name "F5" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+))
+(symbol "CT-1615URGBC-P6-1B" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "D" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "CT-1615URGBC-P6-1B" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Badge:CT-1615-RGB" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/1b864598189605113ac718b5dd59d059.pdf?productCode=C52676037" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Description" "Common-anode RGB LED, manufacturer drawing A2" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+(symbol "CT-1615URGBC-P6-1B_0_1" (rectangle (start -12.7 6.35) (end 12.7 -6.35) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "CT-1615URGBC-P6-1B_1_1" (pin passive line (at -15.24 2.54 0) (length 2.54) (name "A" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 2.54 180) (length 2.54) (name "R_K" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 0 180) (length 2.54) (name "G_K" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 -2.54 180) (length 2.54) (name "B_K" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+))
+(symbol "XKB-U262-161N-4BVC11" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "XKB-U262-161N-4BVC11" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Badge:XKB-U262-161N-4BVC11" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/6ab4574fae21ebac789092d44ed82bb5.pdf?productCode=C319148" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Description" "16-contact USB-C receptacle, 12 solder tails and four grounded shell stakes" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+(symbol "XKB-U262-161N-4BVC11_0_1" (rectangle (start -12.7 12.7) (end 12.7 -12.7) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "XKB-U262-161N-4BVC11_1_1" (pin passive line (at -15.24 8.89 0) (length 2.54) (name "VBUS" (effects (font (size 1.016 1.016)))) (number "A4B9" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 6.35 0) (length 2.54) (name "VBUS" (effects (font (size 1.016 1.016)))) (number "B4A9" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 3.81 0) (length 2.54) (name "CC1" (effects (font (size 1.016 1.016)))) (number "A5" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 1.27 0) (length 2.54) (name "CC2" (effects (font (size 1.016 1.016)))) (number "B5" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 -1.27 0) (length 2.54) (name "D+" (effects (font (size 1.016 1.016)))) (number "A6" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 -3.81 0) (length 2.54) (name "D+" (effects (font (size 1.016 1.016)))) (number "B6" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 -6.35 0) (length 2.54) (name "D-" (effects (font (size 1.016 1.016)))) (number "A7" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 -8.89 0) (length 2.54) (name "D-" (effects (font (size 1.016 1.016)))) (number "B7" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 8.89 180) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "A1B12" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 6.35 180) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "B1A12" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 3.81 180) (length 2.54) (name "SH1" (effects (font (size 1.016 1.016)))) (number "13" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 1.27 180) (length 2.54) (name "SH2" (effects (font (size 1.016 1.016)))) (number "14" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 -1.27 180) (length 2.54) (name "SH3" (effects (font (size 1.016 1.016)))) (number "15" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 -3.81 180) (length 2.54) (name "SH4" (effects (font (size 1.016 1.016)))) (number "16" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 -6.35 180) (length 2.54) (name "SBU1" (effects (font (size 1.016 1.016)))) (number "A8" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 -8.89 180) (length 2.54) (name "SBU2" (effects (font (size 1.016 1.016)))) (number "B8" (effects (font (size 1.016 1.016)))))
+))
+(symbol "CH9102F" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "CH9102F" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Badge:CH9102F-QFN24" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/f55392464765af6a493e3d4f966c474e.pdf?productCode=C2858418" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Description" "USB FS serial bridge, EEPROM-equipped lot required for 500 mA host configuration" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+(symbol "CH9102F_0_1" (rectangle (start -12.7 19.05) (end 12.7 -19.05) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "CH9102F_1_1" (pin power_in line (at -15.24 15.24 0) (length 2.54) (name "VDD5" (effects (font (size 1.016 1.016)))) (number "7" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 12.7 0) (length 2.54) (name "VBUS" (effects (font (size 1.016 1.016)))) (number "8" (effects (font (size 1.016 1.016)))))
+(pin power_out line (at -15.24 10.16 0) (length 2.54) (name "V3" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at -15.24 7.62 0) (length 2.54) (name "VIO" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
+(pin bidirectional line (at -15.24 5.08 0) (length 2.54) (name "UD+" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin bidirectional line (at -15.24 2.54 0) (length 2.54) (name "UD-" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 0 0) (length 2.54) (name "RST#" (effects (font (size 1.016 1.016)))) (number "9" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at -15.24 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 -5.08 0) (length 2.54) (name "EP_GND" (effects (font (size 1.016 1.016)))) (number "25" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -7.62 0) (length 2.54) (name "DCD#" (effects (font (size 1.016 1.016)))) (number "24" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -10.16 0) (length 2.54) (name "RI#" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -12.7 0) (length 2.54) (name "DSR#" (effects (font (size 1.016 1.016)))) (number "22" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -15.24 0) (length 2.54) (name "CTS#" (effects (font (size 1.016 1.016)))) (number "18" (effects (font (size 1.016 1.016)))))
+(pin output line (at 15.24 15.24 180) (length 2.54) (name "TXD" (effects (font (size 1.016 1.016)))) (number "21" (effects (font (size 1.016 1.016)))))
+(pin input line (at 15.24 12.7 180) (length 2.54) (name "RXD" (effects (font (size 1.016 1.016)))) (number "20" (effects (font (size 1.016 1.016)))))
+(pin output line (at 15.24 10.16 180) (length 2.54) (name "DTR#" (effects (font (size 1.016 1.016)))) (number "23" (effects (font (size 1.016 1.016)))))
+(pin output line (at 15.24 7.62 180) (length 2.54) (name "RTS#" (effects (font (size 1.016 1.016)))) (number "19" (effects (font (size 1.016 1.016)))))
+(pin output line (at 15.24 5.08 180) (length 2.54) (name "ACT#" (effects (font (size 1.016 1.016)))) (number "10" (effects (font (size 1.016 1.016)))))
+(pin output line (at 15.24 2.54 180) (length 2.54) (name "SUSPEND#" (effects (font (size 1.016 1.016)))) (number "15" (effects (font (size 1.016 1.016)))))
+(pin output line (at 15.24 0 180) (length 2.54) (name "SUSPEND" (effects (font (size 1.016 1.016)))) (number "17" (effects (font (size 1.016 1.016)))))
+(pin bidirectional line (at 15.24 -2.54 180) (length 2.54) (name "WAKEUP_GPIO3" (effects (font (size 1.016 1.016)))) (number "11" (effects (font (size 1.016 1.016)))))
+(pin bidirectional line (at 15.24 -5.08 180) (length 2.54) (name "TNOW_GPIO2" (effects (font (size 1.016 1.016)))) (number "12" (effects (font (size 1.016 1.016)))))
+(pin bidirectional line (at 15.24 -7.62 180) (length 2.54) (name "RXS_GPIO1" (effects (font (size 1.016 1.016)))) (number "13" (effects (font (size 1.016 1.016)))))
+(pin bidirectional line (at 15.24 -10.16 180) (length 2.54) (name "TXS_GPIO0" (effects (font (size 1.016 1.016)))) (number "14" (effects (font (size 1.016 1.016)))))
+(pin bidirectional line (at 15.24 -12.7 180) (length 2.54) (name "GPIO4" (effects (font (size 1.016 1.016)))) (number "16" (effects (font (size 1.016 1.016)))))
+))
+(symbol "ETA6003Q3Q" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "ETA6003Q3Q" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Badge:ETA6003-QFN16" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/08ea3471edbadef961acd36bc3a0ba79.pdf?productCode=C5455585" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Description" "1S switching charger with dynamic power path and protected pack thermistor input" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+(symbol "ETA6003Q3Q_0_1" (rectangle (start -12.7 13.969999999999999) (end 12.7 -13.969999999999999) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "ETA6003Q3Q_1_1" (pin power_in line (at -15.24 10.16 0) (length 2.54) (name "IN" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 7.62 0) (length 2.54) (name "USB_DET" (effects (font (size 1.016 1.016)))) (number "13" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 5.08 0) (length 2.54) (name "ENB" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 2.54 0) (length 2.54) (name "ENPPB" (effects (font (size 1.016 1.016)))) (number "8" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 0 0) (length 2.54) (name "NTC" (effects (font (size 1.016 1.016)))) (number "7" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 -2.54 0) (length 2.54) (name "ISET1" (effects (font (size 1.016 1.016)))) (number "11" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 -5.08 0) (length 2.54) (name "ISET2" (effects (font (size 1.016 1.016)))) (number "12" (effects (font (size 1.016 1.016)))))
+(pin open_collector line (at -15.24 -7.62 0) (length 2.54) (name "STAT" (effects (font (size 1.016 1.016)))) (number "9" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 10.16 180) (length 2.54) (name "SW" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 7.62 180) (length 2.54) (name "SW" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+(pin power_out line (at 15.24 5.08 180) (length 2.54) (name "SYS" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 2.54 180) (length 2.54) (name "SYS" (effects (font (size 1.016 1.016)))) (number "15" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 0 180) (length 2.54) (name "BATT" (effects (font (size 1.016 1.016)))) (number "14" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 -2.54 180) (length 2.54) (name "BATT" (effects (font (size 1.016 1.016)))) (number "16" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at 15.24 -5.08 180) (length 2.54) (name "PGND" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at 15.24 -7.62 180) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "10" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 -10.16 180) (length 2.54) (name "EP" (effects (font (size 1.016 1.016)))) (number "17" (effects (font (size 1.016 1.016)))))
+))
+(symbol "SGM2551A" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "SGM2551A" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Datasheet" "https://www.sg-micro.com/rect/assets/46f9936a-1c54-4045-952c-4e3647b9d7c5/SGM2551A_SGM2551C.pdf" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Description" "USB input power switch with external current limit" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+(symbol "SGM2551A_0_1" (rectangle (start -12.7 6.35) (end 12.7 -6.35) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "SGM2551A_1_1" (pin power_in line (at -15.24 2.54 0) (length 2.54) (name "IN" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 0 0) (length 2.54) (name "EN" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 -2.54 0) (length 2.54) (name "ILIM" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+(pin power_out line (at 15.24 2.54 180) (length 2.54) (name "OUT" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at 15.24 0 180) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+))
+(symbol "LMV393" (pin_names (offset 0.762)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "LMV393" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/181841e2154757b6d59685d2e9095df5.pdf?productCode=C41431766" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes))) (property "Description" "Dual open-drain comparator for either USB Type-C CC orientation" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+(symbol "LMV393_0_1" (rectangle (start -12.7 7.619999999999999) (end 12.7 -7.619999999999999) (stroke (width 0.254) (type default)) (fill (type background))))
+(symbol "LMV393_1_1" (pin input line (at -15.24 3.81 0) (length 2.54) (name "IN1-" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 1.27 0) (length 2.54) (name "IN1+" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -1.27 0) (length 2.54) (name "IN2-" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -3.81 0) (length 2.54) (name "IN2+" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
+(pin open_collector line (at 15.24 3.81 180) (length 2.54) (name "OUT1" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin open_collector line (at 15.24 1.27 180) (length 2.54) (name "OUT2" (effects (font (size 1.016 1.016)))) (number "7" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at 15.24 -1.27 180) (length 2.54) (name "VCC" (effects (font (size 1.016 1.016)))) (number "8" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at 15.24 -3.81 180) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+))
+
+(symbol "GT-TC048B-H025-L1B"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 2.54 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GT-TC048B-H025-L1B"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Badge:GT-TC048B-H025"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/b1745c8b9f3d7270a7b27e995f04182a.pdf?productCode=C2896624"
+			(at 0 -7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "G-Switch vertical tactile; 1/2 internally common and 3/4 internally common"
+			(at 0 -10.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GT-TC048B-H025-L1B_0_1"
+			(rectangle
+				(start -7.62 5.08)
+				(end 7.62 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "GT-TC048B-H025-L1B_1_1"
+			(pin passive line
+				(at -10.16 2.54 0)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -10.16 -2.54 0)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 10.16 -2.54 180)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "SHOUHAN-MSK12CO2"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 2.54 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SHOUHAN-MSK12CO2"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Badge:SHOUHAN-MSK12CO2"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/356968e41426db079a00542d922c6ffc.pdf?productCode=C2681570"
+			(at 0 -7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SPDT power slide switch; pin 2 common"
+			(at 0 -10.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SHOUHAN-MSK12CO2_0_1"
+			(rectangle
+				(start -7.62 5.08)
+				(end 7.62 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "SHOUHAN-MSK12CO2_1_1"
+			(pin passive line
+				(at -10.16 2.54 0)
+				(length 2.54)
+				(name "OFF"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(name "COM"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -10.16 -2.54 0)
+				(length 2.54)
+				(name "ON"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "2N7002DW" (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "Q" (at 5.08 2 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "2N7002DW" (at 5.08 0 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/40ca4ee0fb8b4d28944b642ec65c7877.pdf?productCode=C61840" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Dual N-channel MOSFET; pins 2/1/6 and 5/4/3 are G/S/D" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "2N7002DW_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 0.381) (xy 3.683 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+(symbol "2N7002DW_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+(symbol "2N7002DW_2_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+)
+
+(symbol "SGM66051-ADJ" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "SGM66051-ADJ" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Badge:SGM66051-TSOT23-6" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016)) (justify left))) (property "Datasheet" "https://www.sg-micro.com/rect/assets/eda31bac-7dd0-47c6-8b39-d7f833382093/SGM66051.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016)) (justify left))) (property "Description" "Synchronous boost converter with load disconnect" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016)) (justify left))) (symbol "SGM66051-ADJ_0_1" (rectangle (start -12.7 12.7) (end 12.7 -17.78) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "SGM66051-ADJ_1_1" (pin power_in line (at -15.24 0 0) (length 2.54) (name "VCC" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))
+(pin passive line (at -15.24 10.16 0) (length 2.54) (name "SW" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -10.16 0) (length 2.54) (name "EN" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin power_out line (at 15.24 10.16 180) (length 2.54) (name "VOUT" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
+(pin input line (at 15.24 -5.08 180) (length 2.54) (name "FB" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at 15.24 -15.24 180) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+))
+(symbol "TMI3408" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Value" "TMI3408" (at 0 0 0) (effects (font (size 1.016 1.016)) (justify left))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016)) (justify left))) (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/6a495e1bbf2f30e39d15b783a22317be.pdf?productCode=C478951" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016)) (justify left))) (property "Description" "1.2 A synchronous buck converter; 0.6 V feedback" (at 0 0 0) (hide yes) (effects (font (size 1.016 1.016)) (justify left))) (symbol "TMI3408_0_1" (rectangle (start -12.7 12.7) (end 12.7 -17.78) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "TMI3408_1_1" (pin power_in line (at -15.24 10.16 0) (length 2.54) (name "VIN" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+(pin input line (at -15.24 -5.08 0) (length 2.54) (name "EN" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at -15.24 -15.24 0) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+(pin passive line (at 15.24 10.16 180) (length 2.54) (name "LX" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin input line (at 15.24 -10.16 180) (length 2.54) (name "FB" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
+))
+
+(symbol "ME432AXG" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)))) (property "Value" "ME432AXG" (at 0 0 0) (effects (font (size 1.016 1.016)))) (property "Footprint" "Badge:ME432AXG-SOT23" (at 0 0 0) (effects (font (size 1.016 1.016)))) (property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20200225/C487903_E3295F2FC1DF641782268EA2BE52212C.pdf" (at 0 0 0) (effects (font (size 1.016 1.016)))) (property "Description" "1.25 V precision shunt; REF=1, A=2, K=3" (at 0 0 0) (effects (font (size 1.016 1.016)))) (symbol "ME432AXG_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "ME432AXG_1_1" (pin passive line (at -10.16 2.54 0) (length 2.54) (name "REF" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))(pin passive line (at -10.16 -2.54 0) (length 2.54) (name "K" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))(pin passive line (at 10.16 0 180) (length 2.54) (name "A" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))))
+
+(symbol "SGM2531A" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.016 1.016)))) (property "Value" "SGM2531A" (at 0 0 0) (effects (font (size 1.016 1.016)))) (property "Footprint" "Badge:SGM2531A-SOIC8EP" (at 0 0 0) (effects (font (size 1.016 1.016)))) (property "Datasheet" "https://www.sg-micro.com/rect/assets/08c56d27-c023-498c-abca-bdb5a3e4af99/SGM2531_SGM2531A.pdf" (at 0 0 0) (effects (font (size 1.016 1.016)))) (property "Description" "Precision current limit switch, SOIC8-EP, automatic thermal retry" (at 0 0 0) (effects (font (size 1.016 1.016)))) (symbol "SGM2531A_0_1" (rectangle (start -12.7 10.16) (end 12.7 -15.24) (stroke (width .254) (type default)) (fill (type background)))) (symbol "SGM2531A_1_1" (pin passive line (at -15.24 7.62 0) (length 2.54) (name "IN" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016))))) (pin passive line (at -15.24 2.54 0) (length 2.54) (name "ENUV" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016))))) (pin passive line (at -15.24 -2.54 0) (length 2.54) (name "SS" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016))))) (pin passive line (at -15.24 -7.62 0) (length 2.54) (name "ILIM" (effects (font (size 1.016 1.016)))) (number "7" (effects (font (size 1.016 1.016))))) (pin passive line (at 15.24 7.62 180) (length 2.54) (name "OUT" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016))))) (pin open_collector line (at 15.24 2.54 180) (length 2.54) (name "nFLT" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016))))) (pin passive line (at 15.24 -2.54 180) (length 2.54) (name "OVP" (effects (font (size 1.016 1.016)))) (number "8" (effects (font (size 1.016 1.016))))) (pin passive line (at 15.24 -7.62 180) (length 2.54) (name "GND" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016))))) (pin passive line (at 15.24 -12.7 180) (length 2.54) (name "EP" (effects (font (size 1.016 1.016)))) (number "9" (effects (font (size 1.016 1.016)))))))
 )

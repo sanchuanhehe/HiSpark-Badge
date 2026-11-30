@@ -469,7 +469,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2906858.html"
 			(at 132.08 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -491,10 +491,10 @@
 				)
 			)
 		)
-    (property "MPN" "RC0402JR-070RL" (at 132.08 81.28 0)
+    (property "MPN" "FRC0402F0000TS" (at 132.08 81.28 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
-    (property "Manufacturer" "Yageo" (at 132.08 81.28 0)
+    (property "Manufacturer" "安徽富捷" (at 132.08 81.28 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -511,7 +511,7 @@
 				)
 			)
 		)
-	)
+	(property "LCSC" "C2906858" (at 132.08 81.28 0) (effects (font (size 1.016 1.016)) (hide yes))))
 	(symbol
 		(lib_id "Device:C")
 		(at 63.5 106.68 0)

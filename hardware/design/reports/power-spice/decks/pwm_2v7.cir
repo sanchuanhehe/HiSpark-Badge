@@ -1,0 +1,153 @@
+HiSpark pilot power / pwm_2v7
+* Generated from the checked CAD values. Run ngspice -b on this self-contained deck.
+.param bridge_run=0.018
+.param bridge_sleep=0.00035
+.param c210_relative=1
+.param cable_r=0.15
+.param cap_scale=0.65
+.param dbst=0.479248586211
+.param dbuck=0.716748218621
+.param en_trip=1.1
+.param esr3=0.012
+.param esr5=0.01
+.param eta3=0.9
+.param eta5=0.88
+.param f3eq=14000
+.param f5eq=8000
+.param fboost=1100000
+.param fbuck=1500000
+.param has_pack=1
+.param i_bst=0.990988605586
+.param ilim_scale=1
+.param iload=0.72
+.param imax3=1.35
+.param imax5=2.7
+.param k3bot=1
+.param k3top=1
+.param k5bot=1
+.param k5top=1
+.param k_bias=1
+.param k_bottom=1
+.param k_top=1
+.param kff_c=1
+.param kff_r=1
+.param l_scale=1
+.param low_scale=1
+.param module_cap=3.34e-05
+.param p_c101=1e-05
+.param p_c102=2.2e-05
+.param p_c103=1e-06
+.param p_c104=1e-05
+.param p_c105=1e-07
+.param p_c106=1e-07
+.param p_c107=1e-07
+.param p_c108=4.7e-09
+.param p_c109=1e-06
+.param p_c201=1e-05
+.param p_c202=2.2e-05
+.param p_c203=1e-05
+.param p_c204=2.2e-05
+.param p_c205=2.2e-05
+.param p_c206=1e-07
+.param p_c209=4.7e-09
+.param p_c210=4.7e-05
+.param p_c511=1e-06
+.param p_c512=4.7e-06
+.param p_c513=1e-07
+.param p_c514=1e-07
+.param p_c516=1e-07
+.param p_l101=2.2e-06
+.param p_l201=2.2e-06
+.param p_l202=2.2e-06
+.param p_r101=47000
+.param p_r102=10000
+.param p_r103=5100
+.param p_r104=5100
+.param p_r105=10000
+.param p_r106=1000
+.param p_r107=68000
+.param p_r108=100000
+.param p_r109=10000
+.param p_r110=8200
+.param p_r111=10000
+.param p_r112=0
+.param p_r113=34800
+.param p_r114=10000
+.param p_r115=10000
+.param p_r116=68000
+.param p_r201=100000
+.param p_r202=100000
+.param p_r204=22100
+.param p_r207=887000
+.param p_r208=100000
+.param p_r209=100000
+.param p_r210=8200
+.param p_r501=5100
+.param p_r502=5100
+.param pack_r=0.12
+.param pack_v=3.7
+.param r_chg_common=0.00222215
+.param r_chg_high=0.00358252
+.param r_chg_low=0.04184025
+.param r_low_feed=0.00092969
+.param r_vbus_common=0.01956523
+.param r_vbus_high=0.00134605
+.param r_vbus_low=0.01942551
+.param rc_c=1
+.param rc_r=1
+.param ref3=0.6
+.param ref5=0.495
+.param rguard=0.06
+.param rhi=0.25
+.param rl=0.052
+.param rlo=0.1
+.param rp=22000
+.param rpass=0.09
+.param rtrace=0.035
+.param shunt_v=1.25
+.param tss3=0.0005
+.param tss5=0.0008
+.param usb_tfac=1
+.param usb_v=5
+.param vin=2.7
+.param vos=0
+.param vt3=3.3149321267
+.param vt5=4.88565
+.options reltol=0.0003 abstol=1e-10 vntol=1u method=gear temp=25 tnom=25
+* Continuous-conduction steady-state test. Duty chosen by volt-second and charge balance.
+* Simulates physical conductors, switching branches, inductor copper and capacitor ESR.
+* Control loop, dead time, switch capacitance, switching loss and EMI are outside this deck.
+Vraw raw 0 {vin}
+Rcoil1 raw l1 {rl}
+L201 l1 sw5 {p_l201*l_scale} ic={i_bst}
+Sboost_low sw5 0 g5 0 boost_low
+Sboost_high sw5 mid 0 g5 boost_high
+.model boost_low sw(ron=0.10 roff=10meg vt=0 vh=0.02)
+.model boost_high sw(ron=0.11 roff=10meg vt=0 vh=0.02)
+Vg5 g5 0 pulse(-1 1 0 1n 1n {dbst/fboost-1n} {1/fboost})
+Rcmid mid cmid {esr5}
+Cmid cmid 0 {(p_c201+p_c203)*cap_scale} ic={vt5}
+Sbuck_high mid sw3 g3 0 buck_high
+Sbuck_low sw3 0 0 g3 buck_low
+.model buck_high sw(ron={rhi} roff=10meg vt=0 vh=0.02)
+.model buck_low sw(ron={rlo} roff=10meg vt=0 vh=0.02)
+Vg3 g3 0 pulse(-1 1 0 1n 1n {dbuck/fbuck-1n} {1/fbuck})
+L202 sw3 l2 {p_l202*l_scale} ic={iload}
+Rcoil2 l2 sys {rl}
+Rcout sys cout {esr3}
+Cout cout 0 {(p_c204+p_c205)*cap_scale} ic={vt3}
+Rextra sys ce {esr3}
+C210 ce 0 {p_c210*cap_scale*c210_relative} ic={vt3}
+Rtrace sys mod {rtrace}
+Rcm mod cm {esr3}
+Cmod cm 0 {module_cap*cap_scale} ic={vt3-rtrace*iload}
+Ibadge mod 0 {iload}
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=9
+tran 5n 240u 220u 5n uic
+wrdata pwm_2v7.dat v(mid) v(mod) i(L201) i(L202) v(sw5) v(sw3)
+quit
+.endc
+.end

@@ -1,5 +1,12 @@
 # HiSpark 胸牌主板
 
+当前工作区为国产器件版。20 板贴装基线为每板 127 个位号、55 个料号。普通电脑枚举后提供限流慢充，声明高电流的 USB-C 电源自动开启并联支路。U201 输出标称 4.886 V，U203 输出系统 3.315 V。[电路变更、供电条件与首件检查](domestic-pilot.md) · [当前原理图](reports/domestic-pilot/原理图.pdf) · [当前 DRC](reports/domestic-pilot/drc.json)
+
+本版 PCB 已完成布线。ERC、DRC、未连接项和原理图一致性问题均为 0。打样使用同一套 Gerber、BOM 和坐标。[20 板国产器件版下单包](reports/jlc-20-domestic/HiSpark-Badge-Domestic-20板下单资料.zip)
+
+## Y26 已提交版本记录
+
+
 使用 KiCad 10 打开 HiSpark-Badge.kicad_pro。[整机原理图 PDF](reports/HiSpark-Badge-schematic.pdf) 第 1 页为分区索引，点击图框可在编辑器内进入子页。
 
 | 页 | 电路 | 查看重点 |
