@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>hardware/design/HiSpark-Badge.kicad_sch</source>
-    <date>2026-11-24T10:19:29</date>
+    <date>2026-11-29T15:15:10</date>
     <tool>Eeschema 10.0.7</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1706,6 +1706,43 @@
         </unit>
       </units>
     </comp>
+    <comp ref="Q511">
+      <value>BSS138PS</value>
+      <footprint>Package_TO_SOT_SMD:SOT-363_SC-70-6</footprint>
+      <datasheet>https://assets.nexperia.com/documents/data-sheet/BSS138PS.pdf</datasheet>
+      <fields>
+        <field name="MPN">BSS138PS,115</field>
+        <field name="Manufacturer">Nexperia</field>
+        <field name="LCSC">C193381</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Datasheet">https://assets.nexperia.com/documents/data-sheet/BSS138PS.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Badge" part="BSS138PS" description="Dual N-channel MOSFET, SOT363"/>
+      <property name="MPN" value="BSS138PS,115"/>
+      <property name="Manufacturer" value="Nexperia"/>
+      <property name="LCSC" value="C193381"/>
+      <property name="Sheetname" value="USB serial and power isolation"/>
+      <property name="Sheetfile" value="UART.kicad_sch"/>
+      <sheetpath names="/USB serial and power isolation/" tstamps="/3186cdfd-f61c-4953-848e-e9f61828cd09/"/>
+      <tstamps>75ce387e-a162-5f77-b550-3318e4a0eec1 36bfe070-d968-521b-918d-3442020c2d9c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="6"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="R511">
       <value>22.1k</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
@@ -1784,6 +1821,66 @@
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/USB serial and power isolation/" tstamps="/3186cdfd-f61c-4953-848e-e9f61828cd09/"/>
       <tstamps>91e963da-8d2b-4351-90c0-4a94c0625bf0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R514">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">0603WAF1002T5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25804</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="0603WAF1002T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25804"/>
+      <property name="Sheetname" value="USB serial and power isolation"/>
+      <property name="Sheetfile" value="UART.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/USB serial and power isolation/" tstamps="/3186cdfd-f61c-4953-848e-e9f61828cd09/"/>
+      <tstamps>a0025e4d-3ff7-5e39-9ca7-57ffe511edf2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R515">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">0603WAF1003T5E</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="LCSC">C25803</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="0603WAF1003T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="LCSC" value="C25803"/>
+      <property name="Sheetname" value="USB serial and power isolation"/>
+      <property name="Sheetfile" value="UART.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/USB serial and power isolation/" tstamps="/3186cdfd-f61c-4953-848e-e9f61828cd09/"/>
+      <tstamps>87821089-895d-5a6e-990b-c44ccc59a794</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3696,6 +3793,25 @@
         <pin num="17" name="EP" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Badge" part="BSS138PS">
+      <description>Dual N-channel MOSFET, SOT363</description>
+      <docs>https://assets.nexperia.com/documents/data-sheet/BSS138PS.pdf</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">BSS138PS</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Datasheet">https://assets.nexperia.com/documents/data-sheet/BSS138PS.pdf</field>
+        <field name="Description">Dual N-channel MOSFET, SOT363</field>
+      </fields>
+      <pins>
+        <pin num="1" name="S" type="passive"/>
+        <pin num="2" name="G" type="input"/>
+        <pin num="3" name="D" type="passive"/>
+        <pin num="4" name="S" type="passive"/>
+        <pin num="5" name="G" type="input"/>
+        <pin num="6" name="D" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Badge" part="CP2102N-QFN28">
       <description>CP2102N-QFN28 | HiSpark Badge</description>
       <fields>
@@ -4356,19 +4472,33 @@
       <node ref="J101" pin="2" pinfunction="NTC_2" pintype="passive"/>
       <node ref="U101" pin="1" pinfunction="TS_1" pintype="passive"/>
     </net>
-    <net code="28" name="/USB serial and power isolation/CP_RST_N" class="Default">
+    <net code="28" name="/USB serial and power isolation/CP_DTR_N" class="Default">
+      <node ref="R514" pin="1" pintype="passive"/>
+      <node ref="U511" pin="28" pinfunction="DTR_28" pintype="passive"/>
+    </net>
+    <net code="29" name="/USB serial and power isolation/CP_RST_N" class="Default">
       <node ref="R513" pin="2" pintype="passive"/>
       <node ref="U511" pin="9" pinfunction="RSTb_9" pintype="passive"/>
     </net>
-    <net code="29" name="/USB serial and power isolation/CP_RX" class="Default">
+    <net code="30" name="/USB serial and power isolation/CP_RTS_N" class="Default">
+      <node ref="Q511" pin="5" pinfunction="G_5" pintype="input"/>
+      <node ref="U511" pin="24" pinfunction="RTS_24" pintype="passive"/>
+    </net>
+    <net code="31" name="/USB serial and power isolation/CP_RX" class="Default">
       <node ref="U511" pin="25" pinfunction="RXD_25" pintype="input"/>
       <node ref="U512" pin="4" pinfunction="A2Y_4" pintype="output"/>
     </net>
-    <net code="30" name="/USB serial and power isolation/CP_TX" class="Default">
+    <net code="32" name="/USB serial and power isolation/CP_TX" class="Default">
       <node ref="U511" pin="26" pinfunction="TXD_26" pintype="output"/>
       <node ref="U512" pin="5" pinfunction="A1_5" pintype="input"/>
     </net>
-    <net code="31" name="/USB serial and power isolation/USB_3V3" class="Default">
+    <net code="33" name="/USB serial and power isolation/RST_GATE" class="Default">
+      <node ref="Q511" pin="2" pinfunction="G_2" pintype="input"/>
+      <node ref="Q511" pin="3" pinfunction="D_3" pintype="passive"/>
+      <node ref="R514" pin="2" pintype="passive"/>
+      <node ref="R515" pin="1" pintype="passive"/>
+    </net>
+    <net code="34" name="/USB serial and power isolation/USB_3V3" class="Default">
       <node ref="C512" pin="1" pintype="passive"/>
       <node ref="C513" pin="1" pintype="passive"/>
       <node ref="C514" pin="1" pintype="passive"/>
@@ -4377,61 +4507,55 @@
       <node ref="U512" pin="3" pinfunction="VCCA_3" pintype="power_in"/>
       <node ref="U512" pin="6" pinfunction="OE_6" pintype="passive"/>
     </net>
-    <net code="32" name="/USB serial and power isolation/VBUS_SENSE" class="Default">
+    <net code="35" name="/USB serial and power isolation/VBUS_SENSE" class="Default">
       <node ref="R511" pin="2" pintype="passive"/>
       <node ref="R512" pin="1" pintype="passive"/>
       <node ref="U511" pin="8" pinfunction="VBUS_8" pintype="passive"/>
     </net>
-    <net code="33" name="/USB-C and interface protection/CC1" class="Default">
+    <net code="36" name="/USB-C and interface protection/CC1" class="Default">
       <node ref="J501" pin="A5" pinfunction="CC1_A5" pintype="passive"/>
       <node ref="R501" pin="1" pintype="passive"/>
     </net>
-    <net code="34" name="/USB-C and interface protection/CC2" class="Default">
+    <net code="37" name="/USB-C and interface protection/CC2" class="Default">
       <node ref="J501" pin="B5" pinfunction="CC2_B5" pintype="passive"/>
       <node ref="R502" pin="1" pintype="passive"/>
     </net>
-    <net code="35" name="/Wireless module and timebase/RST_N" class="Default">
-      <node ref="R303" pin="2" pintype="passive"/>
-      <node ref="SW301" pin="1" pinfunction="A_1" pintype="passive"/>
-      <node ref="SW301" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="U301" pin="12" pinfunction="RST_N_12" pintype="passive"/>
-    </net>
-    <net code="36" name="/Wireless module and timebase/RTC_XIN" class="Default">
+    <net code="38" name="/Wireless module and timebase/RTC_XIN" class="Default">
       <node ref="C301" pin="1" pintype="passive"/>
       <node ref="U301" pin="24" pinfunction="32K_XIN_24" pintype="passive"/>
       <node ref="Y301" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="37" name="/Wireless module and timebase/RTC_XOUT" class="Default">
+    <net code="39" name="/Wireless module and timebase/RTC_XOUT" class="Default">
       <node ref="C302" pin="1" pintype="passive"/>
       <node ref="U301" pin="25" pinfunction="32K_XOUT_25" pintype="passive"/>
       <node ref="Y301" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="38" name="/Wireless module and timebase/STRAP14" class="Default">
+    <net code="40" name="/Wireless module and timebase/STRAP14" class="Default">
       <node ref="R301" pin="1" pintype="passive"/>
       <node ref="U301" pin="10" pinfunction="MIO_14_10" pintype="bidirectional"/>
     </net>
-    <net code="39" name="/Wireless module and timebase/STRAP15" class="Default">
+    <net code="41" name="/Wireless module and timebase/STRAP15" class="Default">
       <node ref="R302" pin="1" pintype="passive"/>
       <node ref="U301" pin="13" pinfunction="MIO_15_13" pintype="bidirectional"/>
     </net>
-    <net code="40" name="ACC_EN" class="Default">
+    <net code="42" name="ACC_EN" class="Default">
       <node ref="R701" pin="1" pintype="passive"/>
       <node ref="U301" pin="30" pinfunction="MIO_20_30" pintype="bidirectional"/>
       <node ref="U701" pin="3" pinfunction="EN_3" pintype="input"/>
       <node ref="U702" pin="3" pinfunction="2C_3" pintype="passive"/>
       <node ref="U702" pin="7" pinfunction="1C_7" pintype="passive"/>
     </net>
-    <net code="41" name="ACC_FAULT_N" class="Default">
+    <net code="43" name="ACC_FAULT_N" class="Default">
       <node ref="R703" pin="2" pintype="passive"/>
       <node ref="U301" pin="32" pinfunction="MIO_07_32" pintype="bidirectional"/>
       <node ref="U701" pin="4" pinfunction="/FAULT_4" pintype="open_collector"/>
     </net>
-    <net code="42" name="BAT_ALERT_N" class="Default">
+    <net code="44" name="BAT_ALERT_N" class="Default">
       <node ref="R203" pin="2" pintype="passive"/>
       <node ref="U202" pin="5" pinfunction="ALRT#_5" pintype="open_collector"/>
       <node ref="U301" pin="34" pinfunction="MIO_16_34" pintype="bidirectional"/>
     </net>
-    <net code="43" name="BAT_POS" class="Default">
+    <net code="45" name="BAT_POS" class="Default">
       <node ref="C103" pin="1" pintype="passive"/>
       <node ref="C207" pin="1" pintype="passive"/>
       <node ref="J101" pin="1" pinfunction="BAT+_1" pintype="passive"/>
@@ -4440,33 +4564,33 @@
       <node ref="U202" pin="2" pinfunction="CELL_2" pintype="passive"/>
       <node ref="U202" pin="3" pinfunction="VDD_3" pintype="power_in"/>
     </net>
-    <net code="44" name="DSP_BUSY" class="Default">
+    <net code="46" name="DSP_BUSY" class="Default">
       <node ref="J401" pin="9" pinfunction="BUSY_9" pintype="passive"/>
       <node ref="R404" pin="1" pintype="passive"/>
       <node ref="TP409" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U301" pin="5" pinfunction="MIO_11_5" pintype="bidirectional"/>
     </net>
-    <net code="45" name="DSP_CLK" class="Default">
+    <net code="47" name="DSP_CLK" class="Default">
       <node ref="J401" pin="13" pinfunction="SCLK_13" pintype="passive"/>
       <node ref="U402" pin="18" pinfunction="1Y1_18" pintype="output"/>
     </net>
-    <net code="46" name="DSP_CS_N" class="Default">
+    <net code="48" name="DSP_CS_N" class="Default">
       <node ref="J401" pin="12" pinfunction="CS#_12" pintype="passive"/>
       <node ref="U402" pin="14" pinfunction="1Y3_14" pintype="output"/>
     </net>
-    <net code="47" name="DSP_DC" class="Default">
+    <net code="49" name="DSP_DC" class="Default">
       <node ref="J401" pin="11" pinfunction="D/C#_11" pintype="passive"/>
       <node ref="U402" pin="12" pinfunction="1Y4_12" pintype="output"/>
     </net>
-    <net code="48" name="DSP_DIN" class="Default">
+    <net code="50" name="DSP_DIN" class="Default">
       <node ref="J401" pin="14" pinfunction="SDIN_14" pintype="passive"/>
       <node ref="U402" pin="16" pinfunction="1Y2_16" pintype="output"/>
     </net>
-    <net code="49" name="DSP_RST_N" class="Default">
+    <net code="51" name="DSP_RST_N" class="Default">
       <node ref="J401" pin="10" pinfunction="RES#_10" pintype="passive"/>
       <node ref="U402" pin="9" pinfunction="2Y1_9" pintype="output"/>
     </net>
-    <net code="50" name="EPD_3V3" class="Default">
+    <net code="52" name="EPD_3V3" class="Default">
       <node ref="C404" pin="1" pintype="passive"/>
       <node ref="C406" pin="1" pintype="passive"/>
       <node ref="C421" pin="1" pintype="passive"/>
@@ -4478,7 +4602,7 @@
       <node ref="U401" pin="6" pinfunction="OUT_6" pintype="power_out"/>
       <node ref="U402" pin="20" pinfunction="VCC_20" pintype="power_in"/>
     </net>
-    <net code="51" name="GND" class="Default">
+    <net code="53" name="GND" class="Default">
       <node ref="AE301" pin="2" pintype="passive"/>
       <node ref="C101" pin="2" pintype="passive"/>
       <node ref="C102" pin="2" pintype="passive"/>
@@ -4528,6 +4652,8 @@
       <node ref="J701" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="J702" pin="1" pinfunction="GND_1" pintype="passive"/>
       <node ref="Q101" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="Q511" pin="1" pinfunction="S_1" pintype="passive"/>
+      <node ref="Q511" pin="4" pinfunction="S_4" pintype="passive"/>
       <node ref="R102" pin="2" pintype="passive"/>
       <node ref="R103" pin="2" pintype="passive"/>
       <node ref="R104" pin="2" pintype="passive"/>
@@ -4542,6 +4668,7 @@
       <node ref="R501" pin="2" pintype="passive"/>
       <node ref="R502" pin="2" pintype="passive"/>
       <node ref="R512" pin="2" pintype="passive"/>
+      <node ref="R515" pin="2" pintype="passive"/>
       <node ref="R701" pin="2" pintype="passive"/>
       <node ref="R702" pin="2" pintype="passive"/>
       <node ref="SW201" pin="1" pinfunction="OFF_1" pintype="passive"/>
@@ -4582,106 +4709,106 @@
       <node ref="U701" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="U702" pin="4" pinfunction="GND_4" pintype="passive"/>
     </net>
-    <net code="52" name="I2C1_SCL" class="Default">
+    <net code="54" name="I2C1_SCL" class="Default">
       <node ref="R705" pin="2" pintype="passive"/>
       <node ref="U202" pin="7" pinfunction="SCL_7" pintype="input"/>
       <node ref="U301" pin="4" pinfunction="MIO_08_4" pintype="bidirectional"/>
       <node ref="U702" pin="5" pinfunction="2A_5" pintype="passive"/>
     </net>
-    <net code="53" name="I2C1_SDA" class="Default">
+    <net code="55" name="I2C1_SDA" class="Default">
       <node ref="R704" pin="2" pintype="passive"/>
       <node ref="U202" pin="8" pinfunction="SDA_8" pintype="bidirectional"/>
       <node ref="U301" pin="11" pinfunction="MIO_09_11" pintype="bidirectional"/>
       <node ref="U702" pin="1" pinfunction="1A_1" pintype="passive"/>
     </net>
-    <net code="54" name="JOY_CENTER" class="Default">
+    <net code="56" name="JOY_CENTER" class="Default">
       <node ref="SW601" pin="2" pinfunction="Center_2" pintype="passive"/>
       <node ref="U301" pin="21" pinfunction="MIO_06_21" pintype="bidirectional"/>
     </net>
-    <net code="55" name="JOY_DOWN" class="Default">
+    <net code="57" name="JOY_DOWN" class="Default">
       <node ref="SW601" pin="6" pinfunction="D_/_down_6" pintype="passive"/>
       <node ref="U301" pin="15" pinfunction="MIO_01_15" pintype="bidirectional"/>
     </net>
-    <net code="56" name="JOY_LEFT" class="Default">
+    <net code="58" name="JOY_LEFT" class="Default">
       <node ref="SW601" pin="3" pinfunction="C_/_left_3" pintype="passive"/>
       <node ref="U301" pin="16" pinfunction="MIO_02_16" pintype="bidirectional"/>
     </net>
-    <net code="57" name="JOY_RIGHT" class="Default">
+    <net code="59" name="JOY_RIGHT" class="Default">
       <node ref="SW601" pin="4" pinfunction="B_/_right_4" pintype="passive"/>
       <node ref="U301" pin="41" pinfunction="MIO_05_41" pintype="bidirectional"/>
     </net>
-    <net code="58" name="JOY_UP" class="Default">
+    <net code="60" name="JOY_UP" class="Default">
       <node ref="SW601" pin="1" pinfunction="A_/_up_1" pintype="passive"/>
       <node ref="U301" pin="14" pinfunction="MIO_00_14" pintype="bidirectional"/>
     </net>
-    <net code="59" name="KEY_A" class="Default">
+    <net code="61" name="KEY_A" class="Default">
       <node ref="SW602" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="SW602" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="U301" pin="39" pinfunction="AIO_03_39" pintype="bidirectional"/>
     </net>
-    <net code="60" name="KEY_B" class="Default">
+    <net code="62" name="KEY_B" class="Default">
       <node ref="SW603" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="SW603" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="U301" pin="40" pinfunction="AIO_04_40" pintype="bidirectional"/>
     </net>
-    <net code="61" name="LED_B" class="Default">
+    <net code="63" name="LED_B" class="Default">
       <node ref="R603" pin="1" pintype="passive"/>
       <node ref="U301" pin="29" pinfunction="MIO_19_29" pintype="bidirectional"/>
     </net>
-    <net code="62" name="LED_G" class="Default">
+    <net code="64" name="LED_G" class="Default">
       <node ref="R602" pin="1" pintype="passive"/>
       <node ref="U301" pin="28" pinfunction="MIO_18_28" pintype="bidirectional"/>
     </net>
-    <net code="63" name="LED_R" class="Default">
+    <net code="65" name="LED_R" class="Default">
       <node ref="R601" pin="1" pintype="passive"/>
       <node ref="U301" pin="27" pinfunction="MIO_17_27" pintype="bidirectional"/>
     </net>
-    <net code="64" name="MCU_CLK" class="Default">
+    <net code="66" name="MCU_CLK" class="Default">
       <node ref="TP404" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U301" pin="17" pinfunction="MIO_03_17" pintype="bidirectional"/>
       <node ref="U402" pin="2" pinfunction="1A1_2" pintype="passive"/>
     </net>
-    <net code="65" name="MCU_CS_N" class="Default">
+    <net code="67" name="MCU_CS_N" class="Default">
       <node ref="R405" pin="1" pintype="passive"/>
       <node ref="TP406" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U301" pin="8" pinfunction="MIO_10_8" pintype="bidirectional"/>
       <node ref="U402" pin="6" pinfunction="1A3_6" pintype="passive"/>
     </net>
-    <net code="66" name="MCU_DC" class="Default">
+    <net code="68" name="MCU_DC" class="Default">
       <node ref="TP407" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U301" pin="6" pinfunction="MIO_12_6" pintype="bidirectional"/>
       <node ref="U402" pin="8" pinfunction="1A4_8" pintype="passive"/>
     </net>
-    <net code="67" name="MCU_DIN" class="Default">
+    <net code="69" name="MCU_DIN" class="Default">
       <node ref="TP405" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U301" pin="18" pinfunction="MIO_04_18" pintype="bidirectional"/>
       <node ref="U402" pin="4" pinfunction="1A2_4" pintype="passive"/>
     </net>
-    <net code="68" name="MCU_EPD_EN" class="Default">
+    <net code="70" name="MCU_EPD_EN" class="Default">
       <node ref="R403" pin="1" pintype="passive"/>
       <node ref="TP403" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U301" pin="19" pinfunction="AIO_05_19" pintype="bidirectional"/>
       <node ref="U401" pin="3" pinfunction="ON_3" pintype="input"/>
     </net>
-    <net code="69" name="MCU_RST_N" class="Default">
+    <net code="71" name="MCU_RST_N" class="Default">
       <node ref="TP408" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U301" pin="7" pinfunction="MIO_13_7" pintype="bidirectional"/>
       <node ref="U402" pin="11" pinfunction="2A1_11" pintype="passive"/>
     </net>
-    <net code="70" name="RF_ANT" class="Default">
+    <net code="72" name="RF_ANT" class="Default">
       <node ref="C310" pin="1" pintype="passive"/>
       <node ref="R310" pin="1" pintype="passive"/>
       <node ref="U301" pin="2" pinfunction="ANT_2" pintype="passive"/>
     </net>
-    <net code="71" name="SAO_IO1" class="Default">
+    <net code="73" name="SAO_IO1" class="Default">
       <node ref="J701" pin="5" pinfunction="IO1_5" pintype="passive"/>
       <node ref="U301" pin="26" pinfunction="MIO_21_26" pintype="bidirectional"/>
     </net>
-    <net code="72" name="SAO_IO2" class="Default">
+    <net code="74" name="SAO_IO2" class="Default">
       <node ref="J701" pin="6" pinfunction="IO2_6" pintype="passive"/>
       <node ref="U301" pin="23" pinfunction="MIO_22_23" pintype="bidirectional"/>
     </net>
-    <net code="73" name="SYS_3V3" class="Default">
+    <net code="75" name="SYS_3V3" class="Default">
       <node ref="C204" pin="1" pintype="passive"/>
       <node ref="C205" pin="1" pintype="passive"/>
       <node ref="C303" pin="1" pintype="passive"/>
@@ -4709,34 +4836,34 @@
       <node ref="U701" pin="1" pinfunction="IN_1" pintype="power_in"/>
       <node ref="U702" pin="8" pinfunction="VCC_8" pintype="passive"/>
     </net>
-    <net code="74" name="UART0_RX" class="Default">
+    <net code="76" name="UART0_RX" class="Default">
       <node ref="U301" pin="38" pinfunction="UART_L0_RXD_38" pintype="input"/>
       <node ref="U512" pin="8" pinfunction="B1Y_8" pintype="output"/>
     </net>
-    <net code="75" name="UART0_TX" class="Default">
+    <net code="77" name="UART0_TX" class="Default">
       <node ref="U301" pin="37" pinfunction="UART_L0_TXD_37" pintype="output"/>
       <node ref="U512" pin="1" pinfunction="B2_1" pintype="input"/>
     </net>
-    <net code="76" name="USB_CHR0" class="Default">
+    <net code="78" name="USB_CHR0" class="Default">
       <node ref="Q101" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R102" pin="1" pintype="passive"/>
       <node ref="U511" pin="15" pinfunction="CHR0_15" pintype="output"/>
     </net>
-    <net code="77" name="USB_DM" class="Default">
+    <net code="79" name="USB_DM" class="Default">
       <node ref="D501" pin="3" pinfunction="IO2_3" pintype="passive"/>
       <node ref="D501" pin="4" pinfunction="IO2_4" pintype="passive"/>
       <node ref="J501" pin="A7" pinfunction="D-_A7" pintype="passive"/>
       <node ref="J501" pin="B7" pinfunction="D-_B7" pintype="passive"/>
       <node ref="U511" pin="5" pinfunction="D-_5" pintype="bidirectional"/>
     </net>
-    <net code="78" name="USB_DP" class="Default">
+    <net code="80" name="USB_DP" class="Default">
       <node ref="D501" pin="1" pinfunction="IO1_1" pintype="passive"/>
       <node ref="D501" pin="6" pinfunction="IO1_6" pintype="passive"/>
       <node ref="J501" pin="A6" pinfunction="D+_A6" pintype="passive"/>
       <node ref="J501" pin="B6" pinfunction="D+_B6" pintype="passive"/>
       <node ref="U511" pin="4" pinfunction="D+_4" pintype="bidirectional"/>
     </net>
-    <net code="79" name="VBUS_5V" class="Default">
+    <net code="81" name="VBUS_5V" class="Default">
       <node ref="C101" pin="1" pintype="passive"/>
       <node ref="C511" pin="1" pintype="passive"/>
       <node ref="D501" pin="5" pinfunction="VBUS_5" pintype="passive"/>
@@ -4750,7 +4877,7 @@
       <node ref="U101" pin="5" pinfunction="EN2_5" pintype="passive"/>
       <node ref="U511" pin="7" pinfunction="VREGIN_7" pintype="power_in"/>
     </net>
-    <net code="80" name="VSYS_RAW" class="Default">
+    <net code="82" name="VSYS_RAW" class="Default">
       <node ref="C102" pin="1" pintype="passive"/>
       <node ref="C202" pin="1" pintype="passive"/>
       <node ref="SW201" pin="3" pinfunction="ON_3" pintype="passive"/>
@@ -4758,112 +4885,113 @@
       <node ref="U101" pin="11" pinfunction="OUT_11" pintype="passive"/>
       <node ref="U201" pin="4" pinfunction="VIN_4" pintype="power_in"/>
     </net>
-    <net code="81" name="unconnected-(J401-NC-Pad1)" class="Default">
+    <net code="83" name="WS53_RST_N" class="Default">
+      <node ref="Q511" pin="6" pinfunction="D_6" pintype="passive"/>
+      <node ref="R303" pin="2" pintype="passive"/>
+      <node ref="SW301" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="SW301" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="U301" pin="12" pinfunction="RST_N_12" pintype="passive"/>
+    </net>
+    <net code="84" name="unconnected-(J401-NC-Pad1)" class="Default">
       <node ref="J401" pin="1" pinfunction="NC_1" pintype="passive+no_connect"/>
     </net>
-    <net code="82" name="unconnected-(J401-NC-Pad4)" class="Default">
+    <net code="85" name="unconnected-(J401-NC-Pad4)" class="Default">
       <node ref="J401" pin="4" pinfunction="NC_4" pintype="passive+no_connect"/>
     </net>
-    <net code="83" name="unconnected-(J401-NC-Pad6)" class="Default">
+    <net code="86" name="unconnected-(J401-NC-Pad6)" class="Default">
       <node ref="J401" pin="6" pinfunction="NC_6" pintype="passive+no_connect"/>
     </net>
-    <net code="84" name="unconnected-(J401-NC-Pad7)" class="Default">
+    <net code="87" name="unconnected-(J401-NC-Pad7)" class="Default">
       <node ref="J401" pin="7" pinfunction="NC_7" pintype="passive+no_connect"/>
     </net>
-    <net code="85" name="unconnected-(J401-VPP-Pad19)" class="Default">
+    <net code="88" name="unconnected-(J401-VPP-Pad19)" class="Default">
       <node ref="J401" pin="19" pinfunction="VPP_19" pintype="passive+no_connect"/>
     </net>
-    <net code="86" name="unconnected-(J501-SBU1-PadA8)" class="Default">
+    <net code="89" name="unconnected-(J501-SBU1-PadA8)" class="Default">
       <node ref="J501" pin="A8" pinfunction="SBU1_A8" pintype="passive+no_connect"/>
     </net>
-    <net code="87" name="unconnected-(J501-SBU2-PadB8)" class="Default">
+    <net code="90" name="unconnected-(J501-SBU2-PadB8)" class="Default">
       <node ref="J501" pin="B8" pinfunction="SBU2_B8" pintype="passive+no_connect"/>
     </net>
-    <net code="88" name="unconnected-(U101-CHG#-Pad9)" class="Default">
+    <net code="91" name="unconnected-(U101-CHG#-Pad9)" class="Default">
       <node ref="U101" pin="9" pinfunction="CHG#_9" pintype="open_collector+no_connect"/>
     </net>
-    <net code="89" name="unconnected-(U101-ITERM-Pad15)" class="Default">
+    <net code="92" name="unconnected-(U101-ITERM-Pad15)" class="Default">
       <node ref="U101" pin="15" pinfunction="ITERM_15" pintype="passive+no_connect"/>
     </net>
-    <net code="90" name="unconnected-(U101-PGOOD#-Pad7)" class="Default">
+    <net code="93" name="unconnected-(U101-PGOOD#-Pad7)" class="Default">
       <node ref="U101" pin="7" pinfunction="PGOOD#_7" pintype="open_collector+no_connect"/>
     </net>
-    <net code="91" name="unconnected-(U101-TMR-Pad14)" class="Default">
+    <net code="94" name="unconnected-(U101-TMR-Pad14)" class="Default">
       <node ref="U101" pin="14" pinfunction="TMR_14" pintype="passive+no_connect"/>
     </net>
-    <net code="92" name="unconnected-(U301-NC-Pad35)" class="Default">
+    <net code="95" name="unconnected-(U301-NC-Pad35)" class="Default">
       <node ref="U301" pin="35" pinfunction="NC_35" pintype="passive+no_connect"/>
     </net>
-    <net code="93" name="unconnected-(U301-NC-Pad42)" class="Default">
+    <net code="96" name="unconnected-(U301-NC-Pad42)" class="Default">
       <node ref="U301" pin="42" pinfunction="NC_42" pintype="passive+no_connect"/>
     </net>
-    <net code="94" name="unconnected-(U301-NC-Pad44)" class="Default">
+    <net code="97" name="unconnected-(U301-NC-Pad44)" class="Default">
       <node ref="U301" pin="44" pinfunction="NC_44" pintype="passive+no_connect"/>
     </net>
-    <net code="95" name="unconnected-(U401-NC-Pad4)" class="Default">
+    <net code="98" name="unconnected-(U401-NC-Pad4)" class="Default">
       <node ref="U401" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
-    <net code="96" name="unconnected-(U402-2Y2-Pad7)" class="Default">
+    <net code="99" name="unconnected-(U402-2Y2-Pad7)" class="Default">
       <node ref="U402" pin="7" pinfunction="2Y2_7" pintype="output+no_connect"/>
     </net>
-    <net code="97" name="unconnected-(U402-2Y3-Pad5)" class="Default">
+    <net code="100" name="unconnected-(U402-2Y3-Pad5)" class="Default">
       <node ref="U402" pin="5" pinfunction="2Y3_5" pintype="output+no_connect"/>
     </net>
-    <net code="98" name="unconnected-(U402-2Y4-Pad3)" class="Default">
+    <net code="101" name="unconnected-(U402-2Y4-Pad3)" class="Default">
       <node ref="U402" pin="3" pinfunction="2Y4_3" pintype="output+no_connect"/>
     </net>
-    <net code="99" name="unconnected-(U511-CHR1-Pad14)" class="Default">
+    <net code="102" name="unconnected-(U511-CHR1-Pad14)" class="Default">
       <node ref="U511" pin="14" pinfunction="CHR1_14" pintype="passive+no_connect"/>
     </net>
-    <net code="100" name="unconnected-(U511-CHREN-Pad13)" class="Default">
+    <net code="103" name="unconnected-(U511-CHREN-Pad13)" class="Default">
       <node ref="U511" pin="13" pinfunction="CHREN_13" pintype="passive+no_connect"/>
     </net>
-    <net code="101" name="unconnected-(U511-CTS-Pad23)" class="Default">
+    <net code="104" name="unconnected-(U511-CTS-Pad23)" class="Default">
       <node ref="U511" pin="23" pinfunction="CTS_23" pintype="passive+no_connect"/>
     </net>
-    <net code="102" name="unconnected-(U511-DCD-Pad1)" class="Default">
+    <net code="105" name="unconnected-(U511-DCD-Pad1)" class="Default">
       <node ref="U511" pin="1" pinfunction="DCD_1" pintype="passive+no_connect"/>
     </net>
-    <net code="103" name="unconnected-(U511-DSR-Pad27)" class="Default">
+    <net code="106" name="unconnected-(U511-DSR-Pad27)" class="Default">
       <node ref="U511" pin="27" pinfunction="DSR_27" pintype="passive+no_connect"/>
     </net>
-    <net code="104" name="unconnected-(U511-DTR-Pad28)" class="Default">
-      <node ref="U511" pin="28" pinfunction="DTR_28" pintype="passive+no_connect"/>
-    </net>
-    <net code="105" name="unconnected-(U511-GPIO.0/TXT-Pad19)" class="Default">
+    <net code="107" name="unconnected-(U511-GPIO.0/TXT-Pad19)" class="Default">
       <node ref="U511" pin="19" pinfunction="GPIO.0/TXT_19" pintype="passive+no_connect"/>
     </net>
-    <net code="106" name="unconnected-(U511-GPIO.1/RXT-Pad18)" class="Default">
+    <net code="108" name="unconnected-(U511-GPIO.1/RXT-Pad18)" class="Default">
       <node ref="U511" pin="18" pinfunction="GPIO.1/RXT_18" pintype="passive+no_connect"/>
     </net>
-    <net code="107" name="unconnected-(U511-GPIO.2/RS485-Pad17)" class="Default">
+    <net code="109" name="unconnected-(U511-GPIO.2/RS485-Pad17)" class="Default">
       <node ref="U511" pin="17" pinfunction="GPIO.2/RS485_17" pintype="passive+no_connect"/>
     </net>
-    <net code="108" name="unconnected-(U511-GPIO.3/WAKEUP-Pad16)" class="Default">
+    <net code="110" name="unconnected-(U511-GPIO.3/WAKEUP-Pad16)" class="Default">
       <node ref="U511" pin="16" pinfunction="GPIO.3/WAKEUP_16" pintype="passive+no_connect"/>
     </net>
-    <net code="109" name="unconnected-(U511-GPIO.4-Pad22)" class="Default">
+    <net code="111" name="unconnected-(U511-GPIO.4-Pad22)" class="Default">
       <node ref="U511" pin="22" pinfunction="GPIO.4_22" pintype="passive+no_connect"/>
     </net>
-    <net code="110" name="unconnected-(U511-GPIO.5-Pad21)" class="Default">
+    <net code="112" name="unconnected-(U511-GPIO.5-Pad21)" class="Default">
       <node ref="U511" pin="21" pinfunction="GPIO.5_21" pintype="passive+no_connect"/>
     </net>
-    <net code="111" name="unconnected-(U511-GPIO.6-Pad20)" class="Default">
+    <net code="113" name="unconnected-(U511-GPIO.6-Pad20)" class="Default">
       <node ref="U511" pin="20" pinfunction="GPIO.6_20" pintype="passive+no_connect"/>
     </net>
-    <net code="112" name="unconnected-(U511-NC-Pad10)" class="Default">
+    <net code="114" name="unconnected-(U511-NC-Pad10)" class="Default">
       <node ref="U511" pin="10" pinfunction="NC_10" pintype="passive+no_connect"/>
     </net>
-    <net code="113" name="unconnected-(U511-RI/CLK-Pad2)" class="Default">
+    <net code="115" name="unconnected-(U511-RI/CLK-Pad2)" class="Default">
       <node ref="U511" pin="2" pinfunction="RI/CLK_2" pintype="passive+no_connect"/>
     </net>
-    <net code="114" name="unconnected-(U511-RTS-Pad24)" class="Default">
-      <node ref="U511" pin="24" pinfunction="RTS_24" pintype="passive+no_connect"/>
-    </net>
-    <net code="115" name="unconnected-(U511-SUSPEND-Pad12)" class="Default">
+    <net code="116" name="unconnected-(U511-SUSPEND-Pad12)" class="Default">
       <node ref="U511" pin="12" pinfunction="SUSPEND_12" pintype="passive+no_connect"/>
     </net>
-    <net code="116" name="unconnected-(U511-SUSPENDb-Pad11)" class="Default">
+    <net code="117" name="unconnected-(U511-SUSPENDb-Pad11)" class="Default">
       <node ref="U511" pin="11" pinfunction="SUSPENDb_11" pintype="passive+no_connect"/>
     </net>
   </nets>

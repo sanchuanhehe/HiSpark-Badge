@@ -3,8 +3,294 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid b0979365-16c7-400c-ba6a-9d5efec3bf1f)
-	(paper "A4")
+	(paper "A3")
 	(lib_symbols
+(symbol "Badge:BSS138PS" (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "Q" (at 5.08 2 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "BSS138PS" (at 5.08 0 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BSS138PS.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "Dual N-channel MOSFET, SOT363" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "BSS138PS_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 0.381) (xy 3.683 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+(symbol "BSS138PS_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+(symbol "BSS138PS_2_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+)
 		(symbol "Badge:CP2102N-QFN28"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -2900,18 +3186,12 @@
 		(at 116.84 106.67999999999999)
 		(uuid "b7b551b7-eaef-4504-bd50-6039fa4ba886")
 	)
-	(no_connect
-		(at 116.84 111.75999999999999)
-		(uuid "0fb3ae3e-50a5-4f43-a309-a380a3402ba5")
-	)
+
 	(no_connect
 		(at 116.84 116.84)
 		(uuid "06ecfabc-9a03-4410-9ccb-264fe839b2a0")
 	)
-	(no_connect
-		(at 116.84 121.92)
-		(uuid "e6470063-cceb-4fb5-818a-2a3e5c8a0416")
-	)
+
 	(text "USB serial and power isolation"
 		(exclude_from_sim no)
 		(at 17.78 17.78 0)
@@ -2970,6 +3250,79 @@
 		)
 		(uuid "5487e0c6-311e-409c-a73a-29e8653eee1d")
 	)
+(wire (pts (xy 116.84 111.76) (xy 124.46 111.76)) (stroke (width 0) (type default)) (uuid "af0a09fb-d433-5fcb-b944-23b5ae0ad9f0"))
+(label "CP_RTS_N" (at 124.46 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8019ec1e-2f94-573e-bab7-787dcac54257"))
+(wire (pts (xy 116.84 121.92) (xy 124.46 121.92)) (stroke (width 0) (type default)) (uuid "f37575c7-7d91-5696-b4df-19c9bfed90f4"))
+(label "CP_DTR_N" (at 124.46 121.92 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1c0f9644-04ae-5de5-898b-2ea803780e86"))
+(symbol (lib_id "Device:R") (at 295.91 69.85 0) (unit 1) (in_bom yes) (on_board yes) (uuid "a0025e4d-3ff7-5e39-9ca7-57ffe511edf2")
+(property "Reference" "R514" (at 300.99 67.31 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "10k" (at 300.99 69.85 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 300.99 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 300.99 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "MPN" "0603WAF1002T5E" (at 300.99 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Manufacturer" "UNI-ROYAL" (at 300.99 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C25804" (at 300.99 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "8531a183-a809-565e-8ce4-5d140eae3d42"))
+(pin "2" (uuid "351398a1-7e71-56de-94e7-5992b624d97c"))
+(instances (project "HiSpark-Badge" (path "/8303901e-0ccf-456c-baf0-444ab296422b/3186cdfd-f61c-4953-848e-e9f61828cd09" (reference "R514") (unit 1)))) )
+(symbol (lib_id "Device:R") (at 316.23 99.06 0) (unit 1) (in_bom yes) (on_board yes) (uuid "87821089-895d-5a6e-990b-c44ccc59a794")
+(property "Reference" "R515" (at 321.31 96.52 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "100k" (at 321.31 99.06 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 321.31 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 321.31 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "MPN" "0603WAF1003T5E" (at 321.31 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Manufacturer" "UNI-ROYAL" (at 321.31 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C25803" (at 321.31 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "b24cc98d-28f5-571f-b015-76a222b20354"))
+(pin "2" (uuid "6a7a3edf-c7ae-5c41-974a-3b326e1af08c"))
+(instances (project "HiSpark-Badge" (path "/8303901e-0ccf-456c-baf0-444ab296422b/3186cdfd-f61c-4953-848e-e9f61828cd09" (reference "R515") (unit 1)))) )
+(symbol (lib_id "Badge:BSS138PS") (at 345.44 83.82 0) (unit 1) (in_bom yes) (on_board yes) (uuid "36bfe070-d968-521b-918d-3442020c2d9c")
+(property "Reference" "Q511" (at 350.52 81.28 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "BSS138PS" (at 350.52 83.82 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 350.52 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BSS138PS.pdf" (at 350.52 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "MPN" "BSS138PS,115" (at 350.52 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Manufacturer" "Nexperia" (at 350.52 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C193381" (at 350.52 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "257a8b55-fecc-5e66-98a2-6b1c661ff174"))
+(pin "2" (uuid "24bdf7c5-380c-5fb2-899d-8817122a29ec"))
+(pin "6" (uuid "24fe45dc-be3c-5cd6-aa89-0fce0ccc3042"))
+(instances (project "HiSpark-Badge" (path "/8303901e-0ccf-456c-baf0-444ab296422b/3186cdfd-f61c-4953-848e-e9f61828cd09" (reference "Q511") (unit 1)))) )
+(symbol (lib_id "Badge:BSS138PS") (at 292.1 99.06 0) (unit 2) (in_bom yes) (on_board yes) (uuid "75ce387e-a162-5f77-b550-3318e4a0eec1")
+(property "Reference" "Q511" (at 297.18 96.52 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "BSS138PS" (at 297.18 99.06 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 297.18 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BSS138PS.pdf" (at 297.18 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "MPN" "BSS138PS,115" (at 297.18 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Manufacturer" "Nexperia" (at 297.18 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C193381" (at 297.18 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "3" (uuid "46a89358-88a5-5e50-8caf-96608668cdfd"))
+(pin "4" (uuid "f0102257-20fc-5e0e-96cd-72f70cfb2ace"))
+(pin "5" (uuid "cccd8ba3-94df-5cfc-a489-667cbb2a6980"))
+(instances (project "HiSpark-Badge" (path "/8303901e-0ccf-456c-baf0-444ab296422b/3186cdfd-f61c-4953-848e-e9f61828cd09" (reference "Q511") (unit 2)))) )
+(wire (pts (xy 295.91 66.04) (xy 295.91 60.96)) (stroke (width 0) (type default)) (uuid "9ef11da2-00bf-5027-80a7-55ab705056c3"))
+(label "CP_DTR_N" (at 295.91 60.96 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c30980b8-6d6c-5fc7-bba9-f88104fac577"))
+(wire (pts (xy 295.91 73.66) (xy 295.91 83.82)) (stroke (width 0) (type default)) (uuid "afb0b515-0e76-538b-9ca3-d2576bdb952d"))
+(wire (pts (xy 294.64 83.82) (xy 295.91 83.82)) (stroke (width 0) (type default)) (uuid "b4495cc7-cb3e-54d2-89f5-7df83b5d7d70"))
+(wire (pts (xy 295.91 83.82) (xy 316.23 83.82)) (stroke (width 0) (type default)) (uuid "5fb750ea-9e99-5c60-917a-c1ef78d46092"))
+(wire (pts (xy 316.23 83.82) (xy 340.36 83.82)) (stroke (width 0) (type default)) (uuid "bb459fc9-cccb-542b-9c06-417fc6b67cf9"))
+(wire (pts (xy 294.64 83.82) (xy 294.64 93.98)) (stroke (width 0) (type default)) (uuid "cfe15a26-114e-5555-b637-d6d34d77c99b"))
+(wire (pts (xy 316.23 83.82) (xy 316.23 95.25)) (stroke (width 0) (type default)) (uuid "81e03c14-9727-56a9-b31b-548218742bc5"))
+(junction (at 295.91 83.82) (diameter 0) (color 0 0 0 0) (uuid "0d6a7c6e-9489-543f-8bb5-7ae31647c2d3"))
+(junction (at 316.23 83.82) (diameter 0) (color 0 0 0 0) (uuid "6f62a03f-7103-5d8f-b2dd-b98513e3a541"))
+(label "RST_GATE" (at 316.23 83.82 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b48dd13f-0ad1-5e50-86ef-f27483911e08"))
+(wire (pts (xy 287.02 99.06) (xy 276.86 99.06)) (stroke (width 0) (type default)) (uuid "758deb21-0470-557a-804b-dbf361d218a8"))
+(label "CP_RTS_N" (at 276.86 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "341cc829-07ef-5c92-ac8b-105d7d740e63"))
+(wire (pts (xy 294.64 104.14) (xy 294.64 109.22)) (stroke (width 0) (type default)) (uuid "20319f72-6444-51f4-b6af-aadc9615bdff"))
+(global_label "GND" (at 294.64 109.22 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4e39d18e-e35c-56dc-8392-74a9db66b7ea"))
+(wire (pts (xy 316.23 102.87) (xy 316.23 107.95)) (stroke (width 0) (type default)) (uuid "306f335b-789b-557f-8a51-0d67843cad9f"))
+(global_label "GND" (at 316.23 107.95 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f7179763-baf8-5c7c-b200-05cca2d35831"))
+(wire (pts (xy 347.98 88.9) (xy 347.98 93.98)) (stroke (width 0) (type default)) (uuid "746266b2-b033-519e-a60f-f71c5c2e4aa7"))
+(global_label "GND" (at 347.98 93.98 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "34b7c79e-25a9-5772-be8a-c13e53e1c3f2"))
+(wire (pts (xy 347.98 78.74) (xy 347.98 69.85)) (stroke (width 0) (type default)) (uuid "13c2c212-232c-57eb-ad0d-ca3b176d212b"))
+(global_label "WS53_RST_N" (at 347.98 69.85 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1d5b267d-e822-59ad-a24d-e26d39970ecf"))
+(text "USB serial reset / module pad 12" (at 274.32 44.45 0) (effects (font (size 2.0 2.0)) (justify left bottom)) (uuid "dc6d7095-41d4-591d-9586-67c75d130b12"))
+(text "Physical lines: DTR high + RTS low = reset. Both equal = released." (at 274.32 51.0 0) (effects (font (size 1.25 1.25)) (justify left bottom)) (uuid "c4251264-108a-5351-a882-23b48eb0a97d"))
 	(sheet_instances
 		(path "/"
 			(page "1")

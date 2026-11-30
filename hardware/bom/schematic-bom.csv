@@ -50,6 +50,7 @@ L201,1,首版贴装,1uH,DFE252012P-1R0M=P2,Murata,C882955,Badge:DFE252012P,Syste
 L401,1,首版贴装,10uH,SRN4018-100M,Bourns,C503307,Inductor_SMD:L_Bourns-SRN4018,SSD1681 panel and bias supply
 Q101,1,首版贴装,2N7002,"2N7002,215",Nexperia,C65189,Package_TO_SOT_SMD:SOT-23,USB charging and power path
 Q401,1,首版贴装,Si1308EDL,Si1308EDL-T1-GE3,Vishay,C469327,Package_TO_SOT_SMD:SOT-323_SC-70,SSD1681 panel and bias supply
+Q511,1,首版贴装,BSS138PS,"BSS138PS,115",Nexperia,C193381,Package_TO_SOT_SMD:SOT-363_SC-70-6,USB serial and power isolation
 R101,1,首版贴装,47k,0603WAF4702T5E,UNI-ROYAL,C25819,Resistor_SMD:R_0603_1608Metric,USB charging and power path
 R102,1,首版贴装,10k,0603WAF1002T5E,UNI-ROYAL,C25804,Resistor_SMD:R_0603_1608Metric,USB charging and power path
 R103,1,首版贴装,4.12k,RC0603FR-074K12L,Yageo,C165750,Resistor_SMD:R_0603_1608Metric,USB charging and power path
@@ -72,6 +73,8 @@ R502,1,首版贴装,5.1k,RC0603FR-075K1L,Yageo,C105580,Resistor_SMD:R_0603_1608M
 R511,1,首版贴装,22.1k,RC0603FR-0722K1L,Yageo,C137768,Resistor_SMD:R_0603_1608Metric,USB serial and power isolation
 R512,1,首版贴装,47.5k,RC0603FR-0747K5L,Yageo,C137715,Resistor_SMD:R_0603_1608Metric,USB serial and power isolation
 R513,1,首版贴装,1k,RC0603FR-071KL,Yageo,C22548,Resistor_SMD:R_0603_1608Metric,USB serial and power isolation
+R514,1,首版贴装,10k,0603WAF1002T5E,UNI-ROYAL,C25804,Resistor_SMD:R_0603_1608Metric,USB serial and power isolation
+R515,1,首版贴装,100k,0603WAF1003T5E,UNI-ROYAL,C25803,Resistor_SMD:R_0603_1608Metric,USB serial and power isolation
 R601,1,首版贴装,680R,RC0603FR-07680RL,Yageo,C112310,Resistor_SMD:R_0603_1608Metric,Front-panel controls
 R602,1,首版贴装,330R,RC0603FR-07330RL,Yageo,C105881,Resistor_SMD:R_0603_1608Metric,Front-panel controls
 R603,1,首版贴装,330R,RC0603FR-07330RL,Yageo,C105881,Resistor_SMD:R_0603_1608Metric,Front-panel controls

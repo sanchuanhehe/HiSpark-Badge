@@ -7,3 +7,5 @@ J501 使用 HRO 专用封装，沿用已有 USB 2.0 同脚号符号。U201 使�
 Alps SKRHABE010 使用原厂电路图的 1=A、4=B、3=C、6=D、2=中心、5=公共端。板上旋转 −45° 对应 A 上、B 右、C 左、D 下。机械焊脚不接 GPIO。SKRPACE010 的 1/2 与 3/4 分别是内部同组。Everlight 19-137 的 4 为共阳，1/2/3 分别为红、绿、蓝阴极。[Alps 五向开关](https://tech.alpsalpine.com/e/products/detail/SKRHABE010/) · [Everlight 外形和端子图](https://en.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/19-137-R6GHBHC-A01-2T.pdf)
 
 其余项目专用焊盘以核心 BOM 的精确订货号、配套封装图及立创 EDA 封装数据核对。量产前还须确认首件方向标识、散热焊盘钢网分窗、摇杆定位柱与线束插合方向。
+
+Q511 采用 Nexperia BSS138PS,115，SOT363 六焊盘。A 单元 G/S/D 对应 2/1/6，B 单元对应 5/4/3，符号采用 KiCad 通用 NMOS 图形。两个单元共用一只封装。[原厂引脚表及顶视图](https://assets.nexperia.com/documents/data-sheet/BSS138PS.pdf)

@@ -2858,13 +2858,13 @@
 		)
 		(uuid "ed52a1bc-3ff4-4c14-a6ea-39385dc815c5")
 	)
-	(label "RST_N"
+	(global_label "WS53_RST_N"
 		(at 223.52 154.94 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
 		(uuid "93b9a7c7-10f7-4a72-bb2d-9a668c52f811")
 	)
@@ -3382,13 +3382,13 @@
 		)
 		(uuid "c78888ec-a5c4-4c62-9375-8201925924d7")
 	)
-	(label "RST_N"
+	(global_label "WS53_RST_N"
 		(at 76.2 82.55 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
 		(uuid "70b49356-3695-4bc4-bcbe-e6e58a0844fe")
 	)
@@ -4042,13 +4042,13 @@
 		)
 		(uuid "6f5a7a17-6c6f-44e8-9816-7026ef3bf041")
 	)
-	(label "RST_N"
+	(global_label "WS53_RST_N"
 		(at 251.46 134.62 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "e3c3e9d0-1a48-4f33-872e-49e16124f4a4")
 	)

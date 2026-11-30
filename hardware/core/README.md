@@ -1,6 +1,6 @@
 # 芯火胸牌核心硬件
 
-[整机框图与电子纸偏压图](hardware-block-diagram.pdf) · [核心物料与立创编码](../bom/core-parts.csv) · [模组 44 脚分配](module-pinmap.csv) · [KiCad 工程](../design/HiSpark-Badge.kicad_pro)
+[整机框图与电子纸偏压图](hardware-block-diagram.pdf) · [可编辑框图 SVG](hardware-block-diagram.svg) · [分模块 BOM](../bom/hardware-module-bom.xlsx) · [核心物料与立创编码](../bom/core-parts.csv) · [模组 44 脚分配](module-pinmap.csv) · [KiCad 工程](../design/HiSpark-Badge.kicad_pro)
 
 米白 CORE 胸牌采用正面裸屏、板上驱动、底部 USB-C 和背面电池。屏上 SSD1681 负责行列波形，主板提供 SPI、可关断的 3.3 V 和刷新所需正负偏压。整机分为 11 页原理图。[完整原理图](../design/reports/HiSpark-Badge-schematic.pdf) · [天线铜形及净空](../design/reports/pcb-antenna.pdf) · [逐位号 BOM](../bom/schematic-bom.csv)
 
@@ -11,7 +11,7 @@
 - 焊盘 9 VDD33 与 22 VDDIO 共用 SYS_3V3，分别就近布 100 nF 去耦，模组入口预留 10 µF 与 22 µF。主电源以 3.16–3.46 V 和 600 mA 供电能力校核。检查上升时间、发射时瞬态和锂电低压时的最差压降。
 - 焊盘 10、13 各 10 kΩ 下拉，启动阶段保持低电平，专用保留。焊盘 12 为低有效复位，手动复位拉低至少 10 ms，预留测点。37/38 为默认 UART_L0 TX/RX，连接 USB 桥的 RX/TX。量产前实测冷启动、下载和恢复。
 - 内置 32 MHz，低功耗 RTC 在 24/25 脚外接 32.768 kHz 无源晶体。首选 SXTF321532768C20F，CL 7 pF。两侧初值 10 pF，假设每侧相等且等效杂散 2 pF，负载约为 10/2 + 2 = 7 pF。验证起振裕量、驱动功率、低温冷启动及走时，再确定负载和驱动挡位。
-- 模组 2 脚经 R310 接板顶右侧的 2.4 GHz 印制倒 F 天线 AE301。相邻的 1、3 脚就近接地，天线短路臂由 AE301.2 接地。R310 首装 0 Ω，C310/C311 是并联调试位。顶层铜形采用 KiCad 随附的 Texas_SWRA117D_2.4GHz_Right。四层净空覆盖辐射臂，馈线下方有内层参考地。0.28 mm 馈线宽为初值，50 Ω 阻抗须用板厂实际叠层复核。天线周围避开挂绳扣、屏框、电池和装饰铜边。实板测裸板、装壳以及实际佩戴三种状态的 S11 和通信距离。[TI SWRA117D 参考设计](https://www.ti.com/lit/an/swra117d/swra117d.pdf)
+- 模组 2 脚经 R310 接板顶右侧的 2.4 GHz 印制倒 F 天线 AE301。相邻的 1、3 脚就近接地，天线短路臂由 AE301.2 接地。R310 首装 0 Ω，C310/C311 是并联调试位。顶层铜形采用 KiCad 随附的 Texas_SWRA117D_2.4GHz_Right。四层净空覆盖辐射臂，馈线下方有内层参考地。JLC04161H-7628 的 L1–L2 介质厚 0.2104 mm。馈线宽 0.32 mm、常规直段同层地间距 0.25 mm，名义截面估算约 49.4 Ω。成品阻抗待板厂核对。天线周围避开挂绳扣、屏框、电池和装饰铜边。实板测裸板、装壳以及实际佩戴三种状态的 S11 和通信距离。[TI SWRA117D 参考设计](https://www.ti.com/lit/an/swra117d/swra117d.pdf)
 
 ## 供电与 USB
 
@@ -47,4 +47,18 @@ PCB 按 85 × 86 mm 原图等比外廓布置屏座、正面按键、扩展接口
 
 ## 当前设计检查
 
-原生网表含 108 个位号，369 个有效引脚端点已逐项核对。 模组全部 44 脚及显示支路原有 97 个有效端点均在核对范围内。ERC 保留 U401 的 QOD 与 OUT 直连一项，这是 TI 直接放电接法与标准库引脚类型之间的 ERC error（旧版同项）。PCB 已完成四层布线与原图圆肩外框，按当前工程规则检查，板级违规、飞线、装配属性差异均为 0 项。盘外扇出、制造工艺与首件待测项目见[主板说明](../design/README.md)。
+原生网表含 111 个位号，381 个有效引脚端点已逐项核对。 模组全部 44 脚及显示支路原有 97 个有效端点均在核对范围内。ERC 保留 U401 的 QOD 与 OUT 直连一项，这是 TI 直接放电接法与标准库引脚类型之间的 ERC error（旧版同项）。PCB 已完成四层布线与原图圆肩外框，按当前工程规则检查，板级违规、飞线、装配属性差异均为 0 项。盘外扇出、制造工艺与首件待测项目见[主板说明](../design/README.md)。
+
+## USB 串口复位
+USB_3V3 由 CP2102N 从 USB 产生，SYS_3V3 由主板稳压器产生，两者共地。拔掉 USB 后电池可以继续供主控，关闭主板电源时 USB 桥仍能枚举。Q511 使用一个双 N 沟道 MOS 封装，两个源极接地。通道 1 的漏极与手动键 SW301 并接到模组 U301 第 12 脚。复位释放电压由系统侧已有的 R303（10 kΩ）提供。
+
+DTR 经 R514（10 kΩ）接通道 1 栅极，R515（100 kΩ）把该栅极下拉。RTS 为高时通道 2 导通并压低通道 1 栅极。下表为 CP2102N 管脚的实际电平，前提是系统已供电、复位键已松开。
+
+| DTR（U511.28） | RTS（U511.24） | 模组 WS53_RST_N |
+|---|---|---|
+| 高 | 高 | 释放 |
+| 高 | 低 | 拉低复位 |
+| 低 | 高 | 释放 |
+| 低 | 低 | 释放 |
+
+主机关闭硬件流控，设置 pySerial 的 `dtr=False`，再将 `rts=True` 保持 50 ms，最后设 `rts=False`。API 的 True 对应控制线管脚低电平。两条线同时有效时复位释放，可避免终端长期按住主控。UART 下载另由 WS53 烧录工具握手完成。[Espressif 自动复位逻辑](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html) · [双 MOS 管引脚表](https://assets.nexperia.com/documents/data-sheet/BSS138PS.pdf) · [模组复位时序](../reference/datasheets/BL-M353233XT1-v1.0.2.pdf)

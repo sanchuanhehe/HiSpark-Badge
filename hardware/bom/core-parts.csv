@@ -39,3 +39,4 @@ U702,SN74LVC2G66DCUR,TI,C181970,1,DCU VSSOP-8,已入 CAD,ACC_EN 开关附件 SDA
 R202,RC0603FR-07511KL,Yageo,C188257,1,511 kΩ ±1%，0603,已入 CAD,反馈上臂,https://www.lcsc.com/product-detail/C188257.html
 R204,0603WAF9102T5E,UNI-ROYAL,C23265,1,91 kΩ ±1%，0603,已入 CAD,反馈下臂,https://www.lcsc.com/product-detail/C23265.html
 C202 C204 C205,GRM31CR71A226KE15L,Murata,C91604,3,22 µF ±10%，10 V X7R，1206,已入 CAD,输入一只，输出两只；偏压下有效容量见首件文档,https://www.lcsc.com/product-detail/C91604.html
+Q511,"BSS138PS,115",Nexperia,C193381,1,双 N 沟道 MOS，SOT363,已入 CAD,共地开漏复位，R514 和 R515 复用板上电阻料号,https://www.lcsc.com/product-detail/C193381.html

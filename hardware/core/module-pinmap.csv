@@ -10,7 +10,7 @@
 9,VDD33,SYS_3V3,专用,两路共用 3.3 V，分别就近去耦
 10,MIO_14,STRAP14,Function 0 / GPIO,10 kΩ 下拉，启动时保持低，留示波器测点
 11,MIO_09,I2C1_SDA,Function 3 / I2C1,参考手册及主板接口分配
-12,RST_N,RST_N,专用,参考手册及主板接口分配
+12,RST_N,WS53_RST_N,专用,参考手册及主板接口分配
 13,MIO_15,STRAP15,Function 0 / GPIO,10 kΩ 下拉，启动时保持低，留示波器测点
 14,MIO_00,JOY_UP,Function 0 / GPIO,参考手册及主板接口分配
 15,MIO_01,JOY_DOWN,Function 0 / GPIO,参考手册及主板接口分配

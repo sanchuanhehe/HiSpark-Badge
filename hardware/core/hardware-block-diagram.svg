@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000pt" height="650pt" viewBox="0 0 1500 975" role="img" aria-labelledby="title desc">
+<title id="title">HiSpark 芯火胸牌硬件系统框图</title>
+<desc id="desc">上半部显示 USB 和电池供电，下半部以无线模组为中心，连接复位、射频、显示、按键和附件。模块 A 至 K 对应分模块物料表。</desc>
+<defs>
+<marker id="pend" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8.5" refY="5" viewBox="0 0 10 10"><path d="M0 0L9 5L0 10Z" fill="#AF3244"/></marker>
+<marker id="send" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8.5" refY="5" viewBox="0 0 10 10"><path d="M0 0L9 5L0 10Z" fill="#51606A"/></marker>
+</defs><rect width="1500" height="975" fill="white"/><g font-family="HarmonyOS Sans SC, Microsoft YaHei, Heiti SC, sans-serif">
+<rect x="44" y="40" width="7" height="43" rx="2" fill="#AB2437" stroke="none" stroke-width="1.4"/>
+<text x="66" y="74" font-size="38" font-weight="700" fill="#20252B" text-anchor="start">HiSpark 芯火胸牌</text>
+<text x="414" y="74" font-size="33" font-weight="500" fill="#20252B" text-anchor="start">硬件系统框图</text>
+<path d="M1083 62H1126" fill="none" stroke="#AF3244" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#pend)"/>
+<text x="1137" y="69" font-size="18" font-weight="550" fill="#20252B" text-anchor="start">供电</text>
+<path d="M1231 62H1274" fill="none" stroke="#51606A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#send)"/>
+<text x="1285" y="69" font-size="18" font-weight="550" fill="#20252B" text-anchor="start">数据 / 控制</text>
+<rect x="32" y="104" width="1436" height="280" rx="10" fill="#F6F7F8" stroke="none" stroke-width="1.4"/>
+<text x="54" y="135" font-size="22" font-weight="700" fill="#20252B" text-anchor="start">供电路径</text>
+<rect x="54" y="153" width="245" height="84" rx="8" fill="#FFFFFF" stroke="#CBD0D3" stroke-width="1.4"/>
+<rect x="69" y="166" width="28" height="26" rx="4" fill="#E9ECEE" stroke="none" stroke-width="1.4"/>
+<text x="83" y="185" font-size="17" font-weight="700" fill="#48535E" text-anchor="middle">A</text>
+<text x="108" y="187" font-size="22" font-weight="700" fill="#20252B" text-anchor="start">USB-C 接口</text>
+<text x="71" y="214" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">J501 接口 · D501 静电保护</text>
+<rect x="392" y="153" width="254" height="84" rx="8" fill="#FFFFFF" stroke="#CBD0D3" stroke-width="1.4"/>
+<rect x="407" y="166" width="28" height="26" rx="4" fill="#E9ECEE" stroke="none" stroke-width="1.4"/>
+<text x="421" y="185" font-size="17" font-weight="700" fill="#48535E" text-anchor="middle">B</text>
+<text x="446" y="187" font-size="22" font-weight="700" fill="#20252B" text-anchor="start">充电与电池</text>
+<text x="409" y="214" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">U101 BQ24074 · 电源切换</text>
+<rect x="753" y="153" width="255" height="84" rx="8" fill="#FFFFFF" stroke="#CBD0D3" stroke-width="1.4"/>
+<rect x="768" y="166" width="28" height="26" rx="4" fill="#E9ECEE" stroke="none" stroke-width="1.4"/>
+<text x="782" y="185" font-size="17" font-weight="700" fill="#48535E" text-anchor="middle">C</text>
+<text x="807" y="187" font-size="22" font-weight="700" fill="#20252B" text-anchor="start">主稳压</text>
+<text x="770" y="214" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">U201 TPS631000 · 滑键使能</text>
+<rect x="1125" y="153" width="302" height="84" rx="8" fill="#FBECEE" stroke="#DCAAAD" stroke-width="1.4"/>
+<text x="1144" y="188" font-size="26" font-weight="700" fill="#AB2437" text-anchor="start">SYS_3V3</text>
+<text x="1144" y="216" font-size="16" font-weight="400" fill="#20252B" text-anchor="start">主控、串口系统侧、屏及附件开关</text>
+<path d="M301 200H389" fill="none" stroke="#AF3244" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#pend)"/>
+<text x="346" y="187" font-size="16" font-weight="550" fill="#AB2437" text-anchor="middle">VBUS 5 V</text>
+<path d="M648 200H750" fill="none" stroke="#AF3244" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#pend)"/>
+<text x="699" y="187" font-size="16" font-weight="550" fill="#AB2437" text-anchor="middle">VSYS_RAW</text>
+<path d="M1010 200H1122" fill="none" stroke="#AF3244" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#pend)"/>
+<text x="1067" y="187" font-size="16" font-weight="550" fill="#AB2437" text-anchor="middle">3.3 V</text>
+<rect x="54" y="282" width="245" height="77" rx="8" fill="#FBECEE" stroke="#DCAAAD" stroke-width="1.4"/>
+<text x="70" y="313" font-size="23" font-weight="700" fill="#AB2437" text-anchor="start">USB_3V3</text>
+<text x="70" y="341" font-size="16" font-weight="400" fill="#20252B" text-anchor="start">U511 内置稳压 · 串口 USB 侧</text>
+<path d="M176 239V279" fill="none" stroke="#AF3244" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#pend)"/>
+<text x="188" y="265" font-size="15" font-weight="400" fill="#AB2437" text-anchor="start">VBUS 供 U511</text>
+<rect x="392" y="282" width="254" height="77" rx="8" fill="#FFFFFF" stroke="#CBD0D3" stroke-width="1.4"/>
+<text x="409" y="313" font-size="21" font-weight="700" fill="#20252B" text-anchor="start">外接 1S 保护锂电池</text>
+<text x="409" y="341" font-size="16" font-weight="400" fill="#48535E" text-anchor="start">J101 三针 · 10 kΩ NTC</text>
+<path d="M518 241V278" fill="none" stroke="#AF3244" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#pend)" marker-start="url(#pend)"/>
+<text x="531" y="266" font-size="15" font-weight="400" fill="#AB2437" text-anchor="start">充电 / 放电</text>
+<rect x="753" y="271" width="255" height="96" rx="8" fill="#FFFFFF" stroke="#CBD0D3" stroke-width="1.4"/>
+<rect x="768" y="284" width="28" height="26" rx="4" fill="#E9ECEE" stroke="none" stroke-width="1.4"/>
+<text x="782" y="303" font-size="17" font-weight="700" fill="#48535E" text-anchor="middle">D</text>
+<text x="807" y="305" font-size="22" font-weight="700" fill="#20252B" text-anchor="start">电量监测</text>
+<text x="770" y="332" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">U202 MAX17048 · 电量告警</text>
+<text x="770" y="354" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">板内 I²C 上拉 R704 / R705</text>
+<path d="M648 322H750" fill="none" stroke="#AF3244" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#pend)"/>
+<text x="699" y="310" font-size="16" font-weight="550" fill="#AB2437" text-anchor="middle">BAT_POS</text>
+<text x="1125" y="303" font-size="19" font-weight="700" fill="#20252B" text-anchor="start">两路 3.3 V 共地</text>
+<text x="1125" y="330" font-size="16" font-weight="400" fill="#48535E" text-anchor="start">拔掉 USB 后，电池经 B、C 供主控。</text>
+<text x="1125" y="353" font-size="16" font-weight="400" fill="#48535E" text-anchor="start">插入 USB 时，串口桥从 VBUS 取电。</text>
+<text x="49" y="427" font-size="24" font-weight="700" fill="#20252B" text-anchor="start">主控与外设</text>
+<rect x="53" y="484" width="292" height="125" rx="8" fill="#FFFFFF" stroke="#CBD0D3" stroke-width="1.4"/>
+<rect x="68" y="497" width="28" height="26" rx="4" fill="#E9ECEE" stroke="none" stroke-width="1.4"/>
+<text x="82" y="516" font-size="17" font-weight="700" fill="#48535E" text-anchor="middle">E</text>
+<text x="107" y="518" font-size="22" font-weight="700" fill="#20252B" text-anchor="start">USB 串口</text>
+<text x="70" y="545" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">A 的 D+ / D− 接 U511 CP2102N</text>
+<text x="70" y="567" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">U512 TXU0202 跨两路 3.3 V</text>
+<text x="70" y="589" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">CHR0 送 B，控制 USB 输入限流档</text>
+<rect x="53" y="694" width="292" height="143" rx="8" fill="#FFFFFF" stroke="#CBD0D3" stroke-width="1.4"/>
+<rect x="68" y="707" width="28" height="26" rx="4" fill="#E9ECEE" stroke="none" stroke-width="1.4"/>
+<text x="82" y="726" font-size="17" font-weight="700" fill="#48535E" text-anchor="middle">F</text>
+<text x="107" y="728" font-size="22" font-weight="700" fill="#20252B" text-anchor="start">主控复位</text>
+<text x="70" y="755" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">Q511 BSS138PS · 双 MOS 管</text>
+<text x="70" y="777" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">R514 / R515 控制栅极电平</text>
+<text x="70" y="799" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">SW301 手动复位</text>
+<text x="70" y="821" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">R303 上拉至 SYS_3V3</text>
+<path d="M196 611V691" fill="none" stroke="#51606A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#send)"/>
+<text x="211" y="654" font-size="18" font-weight="550" fill="#48535E" text-anchor="start">DTR / RTS</text>
+<rect x="518" y="486" width="288" height="348" rx="8" fill="#FDF4F5" stroke="#BD5864" stroke-width="1.4"/>
+<rect x="538" y="507" width="30" height="27" rx="4" fill="#AB2437" stroke="none" stroke-width="1.4"/>
+<text x="553" y="527" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">G</text>
+<text x="580" y="530" font-size="23" font-weight="700" fill="#20252B" text-anchor="start">无线主控与时钟</text>
+<text x="539" y="579" font-size="17" font-weight="700" fill="#AB2437" text-anchor="start">U301</text>
+<text x="539" y="613" font-size="27" font-weight="700" fill="#20252B" text-anchor="start">BL-M353233XT1</text>
+<text x="539" y="646" font-size="17" font-weight="500" fill="#20252B" text-anchor="start">Q353233N1100 · 4 MB Flash</text>
+<path d="M539 669H783" stroke="#DEC5C8"/>
+<text x="539" y="700" font-size="17" font-weight="500" fill="#20252B" text-anchor="start">Y301 外接 32.768 kHz 晶体</text>
+<text x="539" y="735" font-size="17" font-weight="400" fill="#48535E" text-anchor="start">I²C1 读取 D 的电量数据</text>
+<text x="539" y="762" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">BAT_ALERT_N 接模组第 34 脚</text>
+<text x="539" y="806" font-size="17" font-weight="650" fill="#AB2437" text-anchor="start">电源  SYS_3V3</text>
+<path d="M348 549H515" fill="none" stroke="#51606A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#send)" marker-start="url(#send)"/>
+<text x="431" y="533" font-size="16" font-weight="550" fill="#48535E" text-anchor="middle">UART0 TX / RX</text>
+<path d="M348 750H515" fill="none" stroke="#51606A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#send)"/>
+<text x="431" y="734" font-size="16" font-weight="550" fill="#48535E" text-anchor="middle">WS53_RST_N</text>
+<text x="431" y="777" font-size="15" font-weight="400" fill="#58646F" text-anchor="middle">模组第 12 脚</text>
+<rect x="1021" y="446" width="423" height="91" rx="8" fill="#FFFFFF" stroke="#CBD0D3" stroke-width="1.4"/>
+<rect x="1036" y="459" width="28" height="26" rx="4" fill="#E9ECEE" stroke="none" stroke-width="1.4"/>
+<text x="1050" y="478" font-size="17" font-weight="700" fill="#48535E" text-anchor="middle">H</text>
+<text x="1075" y="480" font-size="22" font-weight="700" fill="#20252B" text-anchor="start">射频与天线</text>
+<text x="1038" y="507" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">R310 串联匹配 · AE301 印制倒 F 天线</text>
+<text x="1038" y="529" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">2.4 GHz · C310 / C311 首版空贴</text>
+<rect x="1021" y="552" width="423" height="112" rx="8" fill="#FFFFFF" stroke="#CBD0D3" stroke-width="1.4"/>
+<rect x="1036" y="565" width="28" height="26" rx="4" fill="#E9ECEE" stroke="none" stroke-width="1.4"/>
+<text x="1050" y="584" font-size="17" font-weight="700" fill="#48535E" text-anchor="middle">I</text>
+<text x="1075" y="586" font-size="22" font-weight="700" fill="#20252B" text-anchor="start">电子纸显示</text>
+<text x="1038" y="613" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">U401 开关屏电源 · U402 缓冲五路信号</text>
+<text x="1038" y="635" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">Q401 / L401 / D401–D403 产生面板偏压</text>
+<text x="1038" y="657" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">J401 接 1.54″ 裸屏 · SSD1681 · 200 × 200</text>
+<rect x="1021" y="680" width="423" height="91" rx="8" fill="#FFFFFF" stroke="#CBD0D3" stroke-width="1.4"/>
+<rect x="1036" y="693" width="28" height="26" rx="4" fill="#E9ECEE" stroke="none" stroke-width="1.4"/>
+<text x="1050" y="712" font-size="17" font-weight="700" fill="#48535E" text-anchor="middle">J</text>
+<text x="1075" y="714" font-size="22" font-weight="700" fill="#20252B" text-anchor="start">按键与指示</text>
+<text x="1038" y="741" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">SW601 五向摇杆 · SW602 / SW603 为 A / B</text>
+<text x="1038" y="763" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">D601 三色状态灯</text>
+<rect x="1021" y="786" width="423" height="116" rx="8" fill="#FFFFFF" stroke="#CBD0D3" stroke-width="1.4"/>
+<rect x="1036" y="799" width="28" height="26" rx="4" fill="#E9ECEE" stroke="none" stroke-width="1.4"/>
+<text x="1050" y="818" font-size="17" font-weight="700" fill="#48535E" text-anchor="middle">K</text>
+<text x="1075" y="820" font-size="22" font-weight="700" fill="#20252B" text-anchor="start">附件扩展</text>
+<text x="1038" y="847" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">J701 SAO 子板接口 · J702 四针 I²C 接口</text>
+<text x="1038" y="869" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">U701 限流供电 · U702 切换附件 I²C</text>
+<text x="1038" y="891" font-size="16.5" font-weight="400" fill="#48535E" text-anchor="start">大会建议预留焊盘，12 个专用器件空贴。</text>
+<rect x="1021" y="786" width="423" height="116" rx="8" fill="#F3F4F5" fill-opacity=".13" stroke="#838D94" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1419" y="819" font-size="17" font-weight="650" fill="#58646F" text-anchor="end">选配</text>
+<path d="M809 508H858V490H1018" fill="none" stroke="#51606A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#send)" marker-start="url(#send)"/>
+<text x="930" y="478" font-size="16" font-weight="550" fill="#48535E" text-anchor="middle">ANT · 2.4 GHz</text>
+<path d="M809 583H1018" fill="none" stroke="#51606A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#send)"/>
+<text x="912" y="571" font-size="16" font-weight="550" fill="#48535E" text-anchor="middle">SPI / GPIO / EPD_EN</text>
+<path d="M1018 627H809" fill="none" stroke="#51606A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#send)"/>
+<text x="913" y="615" font-size="16" font-weight="550" fill="#48535E" text-anchor="middle">BUSY</text>
+<path d="M809 714H1018" fill="none" stroke="#51606A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#send)" marker-start="url(#send)"/>
+<text x="913" y="702" font-size="16" font-weight="550" fill="#48535E" text-anchor="middle">按键输入 / RGB 输出</text>
+<path d="M809 799H866V836H1018" fill="none" stroke="#51606A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#send)" marker-start="url(#send)"/>
+<text x="941" y="822" font-size="16" font-weight="550" fill="#48535E" text-anchor="middle">I²C1 / GPIO</text>
+<path d="M48 916H1450" stroke="#CCD1D4" stroke-width="1.5"/>
+<text x="50" y="951" font-size="19" font-weight="650" fill="#20252B" text-anchor="start">A–K 对应分模块 BOM</text>
+<text x="358" y="951" font-size="18" font-weight="400" fill="#48535E" text-anchor="start">现版贴装 99 件  /  大会建议 87 件  /  裸屏、电池包另计</text>
+<text x="1445" y="951" font-size="17" font-weight="500" fill="#58646F" text-anchor="end">2026.11.29</text>
+</g></svg>

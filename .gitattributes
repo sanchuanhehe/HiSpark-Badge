@@ -4,3 +4,6 @@
 *.step binary
 *.stl binary
 *.zip binary
+
+# Keep the files delivered to the board house byte-identical on checkout.
+hardware/design/reports/jlc-20-rf/* -text
