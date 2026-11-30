@@ -12,7 +12,9 @@
 
 - [完整 UI/UX 设计稿](docs/design/HiSpark-WS53-UIUX-Design.html)
 - [本版板面与佩戴设计](docs/design/finish-and-handling.md) · [胸牌交互原型](host/prototype/index.html) · [彩色装配 STEP](hardware/design/mechanical/CORE-assembly.step)
-- [已选定的 CORE 外观](docs/design/assets/core.png)
+- [Y26 装配渲染图](docs/design/assets/HiSpark芯火胸牌_Y26_彩色装配渲染.png) · [已选定的 CORE 外观](docs/design/assets/core.png)
+- [45 分钟 AI 编程实操课件](docs/workshops/HiSpark芯火胸牌_AI编程工作坊_45分钟实操课件.pptx) · [像素胸牌练习](docs/workshops/01-我的像素胸牌.md) · [星闪名片交换练习](docs/workshops/02-星闪名片交换.md)
+- [20 块 Y26 打样资料包](hardware/design/reports/HiSpark-Badge-RF-20套换稿资料.zip)，含 Gerber、SMT 物料清单、贴片坐标和下单备注。
 - [交互演示](host/prototype/index.html)：浏览器直接打开，A/B、摇杆、名牌编辑、交换确认与集章均为本地模拟。
 - [需求基线](docs/requirements.md)、[架构](docs/architecture.md)、[下一阶段](docs/roadmap.md)
 - [KiCad 工程](hardware/design/HiSpark-Badge.kicad_pro)
