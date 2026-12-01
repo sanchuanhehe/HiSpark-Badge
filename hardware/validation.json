@@ -604,7 +604,7 @@
   },
   "current_domestic_pilot": {
     "date": "2026-12-01",
-    "status": "Y29 原型号 55 种料均已配足。嘉立创追加确认 PCB 只按文件及所选工艺制板，贴片单待 PCB 审核放行，未付款。",
+    "status": "Y29 已审核通过，按上传的 Gerber 和订单所选工艺制板。20 块双面贴片单 SMT2612013021 已提交，合并合同待付款。PCB 生产稿确认两次，贴片 DFM 和钢网待人工确认。",
     "prototype_files_ready": true,
     "volume_production_validated": false,
     "assembly_sites": 127,
@@ -831,6 +831,7 @@
       "portal_status_at_submission": "等待审核",
       "payment_status_at_submission": "未支付",
       "fabrication_note": "JLC04161H-7628，L1 馈线 0.320 mm 参考 L2 地。J101 两耳中心距 9.50 mm、耳排到信号排 5.70 mm。使用本版双面钢网，U301、R112 及空贴位不开口，J401 正常贴装，四颗裸露焊盘各分四窗。需人工确认生产稿。",
+      "portal_status_after_smt_submission": "待付款，已下SMT订单",
       "impedance_review": {
         "vendor_question_at_local": "2026-12-01T10:53:57+08:00",
         "question": "确认已按所选层压结构设计，是否按文件生产，是否需要额外收费的阻抗计算调试。",
@@ -839,12 +840,20 @@
         "ordered_process": "JLC04161H-7628，阻抗管控 ±20%（免费）",
         "followup_at_local": "2026-12-01T11:37:34+08:00",
         "followup": "嘉立创要求确认忽略订单备注，直接按 Gerber 和订单所选工艺制板。",
-        "pcb_production_files_review": "需要（确认2次）"
+        "pcb_production_files_review": "需要（确认2次）",
+        "followup_customer_reply_at_local": "2026-12-01T14:16+08:00",
+        "followup_customer_reply": "同意 Y29 按已上传的 Gerber 文件和订单所选工艺制板，制板时可忽略订单备注。无需额外收费的阻抗调试，生产稿按订单所选流程确认两次。谢谢。"
       }
     },
     "smt_order_preparation": {
       "pcb_order": "Y29",
-      "submitted": false,
+      "submitted": true,
+      "smt_order": "SMT2612013021",
+      "submitted_at_local": "2026-12-01T14:36:46+08:00",
+      "portal_status": "等待您支付",
+      "smt_total_cny": "2226.13",
+      "pcb_total_cny": "459.39",
+      "combined_contract_total_cny": "2685.52",
       "uploaded_bom": "HiSpark-Badge-PH3-BOM.csv",
       "uploaded_cpl": "HiSpark-Badge-PH3-CPL.csv",
       "quantity": 20,
@@ -854,13 +863,15 @@
       "private_stock_line_items": 0,
       "dfm_confirmation": "人工确认，不允许系统自动确认",
       "stencil_confirmation": true,
+      "polarity_confirmation": "嘉立创工程师依据丝印协助确认或修正方向（10 元，已计入贴片价）",
       "payment_status": "未支付",
       "reviewed_parts": 55,
       "portal_positions_matched_to_bom": 127,
       "portal_parts_including_attrition": 2867,
       "selected_production_days": 3,
       "stock_covered_all_portal_quantities_at_match": true,
-      "portal_gate": "PCB 订单入口提示审核问题尚待处理。贴片订单草稿已重载核对，全部 55 种料可覆盖含损耗用量。",
+      "portal_material_status_at_submission": "器件占用完成，55 种料共 127 个位号，全部沿用上传 BOM 的料号。",
+      "stock_hold_notice_at_submission": "库存占用倒计时：6天23小时",
       "switch_availability": {
         "refs": [
           "SW301",
@@ -870,8 +881,12 @@
         "original_sku": "C2896624",
         "needed_with_attrition": 64,
         "original_stock_at_initial_shortage": 36,
-        "original_available_for_this_order": 78,
-        "stock_check_at_local": "2026-12-01T11:35+08:00",
+        "previous_stock_check": {
+          "at_local": "2026-12-01T11:35+08:00",
+          "available": 78
+        },
+        "original_available_for_this_order": 100,
+        "submitted_sku": "C2896624",
         "alternate_sku_checked": "C778165",
         "alternate_warehouse_stock_observed": 6544,
         "alternate_used": false,
