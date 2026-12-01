@@ -1,6 +1,7 @@
 #include "panel_task.h"
 #include "board_io.h"
 #include "epd.h"
+#include "radio.h"
 #include "gauge.h"
 #include "soc_osal.h"
 #include "tcxo.h"
@@ -36,12 +37,14 @@ static int panel_loop(void *arg)
     }
     bool gauge_ready = gauge_wake();
     uint64_t battery_due = 0, led_until = 0;
+    unsigned previous_led = 0;
     epd_request(PAGE_CARD);
     unsigned long flags = osal_irq_lock();
     ready = true;
     osal_irq_restore(flags);
     for (;;) {
         uint64_t now = uapi_tcxo_get_ms();
+        radio_tick(now);
         enum panel_command cmd = DIAG_CARD;
         if (take_command(&cmd)) {
             switch (cmd) {
@@ -53,6 +56,13 @@ static int panel_loop(void *arg)
                 case DIAG_GAUGE: battery_due = 0; break;
                 case DIAG_ACC_ON: case DIAG_ACC_OFF:
                     osal_printk("[accessory] enable=%u\r\n", (unsigned)board_accessory(cmd == DIAG_ACC_ON)); break;
+                case DIAG_INVITE: radio_command(RADIO_INVITE, now); break;
+                case DIAG_LISTEN: radio_command(RADIO_LISTEN, now); break;
+                case DIAG_ACCEPT: radio_command(RADIO_ACCEPT, now); break;
+                case DIAG_CANCEL: radio_command(RADIO_B, now); break;
+                case DIAG_NEXT: radio_command(RADIO_NEXT, now); break;
+                case DIAG_STATUS: radio_command(RADIO_STATUS, now); break;
+                case DIAG_PEER: radio_command(RADIO_PEER, now); break;
                 case DIAG_SAO: {
                     bool first = false, second = false;
                     if (board_sao(0, &first) && board_sao(1, &second))
@@ -67,13 +77,21 @@ static int panel_loop(void *arg)
             osal_printk("[badge] keys=%02x\r\n", keys);
             board_rgb((keys & (1U << KEY_B)) ? 4 : 2);
             led_until = now + 180;
-            if (keys & ((1U << KEY_A) | (1U << KEY_CENTER) | (1U << KEY_UP))) epd_request(PAGE_CARD);
-            if (keys & (1U << KEY_LEFT)) epd_request(PAGE_WHITE);
-            if (keys & (1U << KEY_RIGHT)) epd_request(PAGE_BLACK);
+            if (keys & ((1U << KEY_CENTER) | (1U << KEY_UP))) epd_request(PAGE_CARD);
+            if (keys & (1U << KEY_LEFT)) radio_command(RADIO_PEER, now);
+            if (keys & (1U << KEY_RIGHT)) radio_command(RADIO_RIGHT, now);
             if (keys & (1U << KEY_DOWN)) battery_due = 0;
-            if (keys & (1U << KEY_B)) board_accessory(false);
+            if (keys & (1U << KEY_B)) {
+                board_accessory(false);
+                radio_command(RADIO_B, now);
+            } else if (keys & (1U << KEY_A)) radio_command(RADIO_A, now);
         }
-        if (led_until && now >= led_until) { board_rgb(0); led_until = 0; }
+        if (now >= led_until) {
+            unsigned led = radio_led(now);
+            if (led_until || led != previous_led) board_rgb(led);
+            previous_led = led;
+            led_until = 0;
+        }
         if (board_accessory_fault()) board_accessory(false);
         enum epd_result display = epd_tick(now);
         if (display == EPD_SHOWN) osal_printk("[epd] refresh complete\r\n");

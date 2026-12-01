@@ -4,9 +4,6 @@
 #include "board.h"
 #include "panel_task.h"
 #include "card.h"
-#include "exchange.h"
-
-static badge_exchange_t exchange;
 
 static at_ret_t show_card(void)
 {
@@ -23,26 +20,6 @@ static at_ret_t show_card(void)
     return AT_RET_OK;
 }
 
-static at_ret_t show_state(void)
-{
-    uapi_at_report(badge_state_name(exchange.state));
-    uapi_at_report("\r\n");
-    return AT_RET_OK;
-}
-
-/* 单机串口调试入口。无线对端确认须由后续 SLE 适配器提供。 */
-static at_ret_t local_invite(void)
-{
-    badge_apply(&exchange, INVITE, exchange.invitation);
-    return show_state();
-}
-
-static at_ret_t local_cancel(void)
-{
-    badge_apply(&exchange, CANCEL, exchange.invitation);
-    return show_state();
-}
-
 /* 无参数的板级检查命令仅排队，耗时操作在 panel_loop 完成。 */
 #define PANEL_COMMAND(name, action) \
     static at_ret_t name(void) { return panel_post(action) ? AT_RET_OK : AT_RET_CMD_IN_PROGRESS_BLOCK; }
@@ -57,6 +34,14 @@ PANEL_COMMAND(test_acc_on, DIAG_ACC_ON)
 PANEL_COMMAND(test_acc_off, DIAG_ACC_OFF)
 PANEL_COMMAND(test_sao, DIAG_SAO)
 
+PANEL_COMMAND(show_state, DIAG_STATUS)
+PANEL_COMMAND(invite_peer, DIAG_INVITE)
+PANEL_COMMAND(open_receiver, DIAG_LISTEN)
+PANEL_COMMAND(accept_peer, DIAG_ACCEPT)
+PANEL_COMMAND(cancel_peer, DIAG_CANCEL)
+PANEL_COMMAND(next_peer, DIAG_NEXT)
+PANEL_COMMAND(show_peer, DIAG_PEER)
+
 static const at_cmd_entry_t workshop_commands[] = {
     { .name = "BDRED", .cmd_id = 0x7b10, .cmd = test_red },
     { .name = "BDGREEN", .cmd_id = 0x7b11, .cmd = test_green },
@@ -70,13 +55,16 @@ static const at_cmd_entry_t workshop_commands[] = {
     { .name = "BDSAO", .cmd_id = 0x7b19, .cmd = test_sao },
     { .name = "BDCARD", .cmd_id = 0x7B00, .cmd = show_card },
     { .name = "BDSTATE", .cmd_id = 0x7B01, .cmd = show_state },
-    { .name = "BDINVITE", .cmd_id = 0x7B02, .cmd = local_invite },
-    { .name = "BDCANCEL", .cmd_id = 0x7B03, .cmd = local_cancel },
+    { .name = "BDINVITE", .cmd_id = 0x7B02, .cmd = invite_peer },
+    { .name = "BDCANCEL", .cmd_id = 0x7B03, .cmd = cancel_peer },
+    { .name = "BDLISTEN", .cmd_id = 0x7B04, .cmd = open_receiver },
+    { .name = "BDACCEPT", .cmd_id = 0x7B05, .cmd = accept_peer },
+    { .name = "BDNEXT", .cmd_id = 0x7B06, .cmd = next_peer },
+    { .name = "BDPEER", .cmd_id = 0x7B07, .cmd = show_peer },
 };
 
 static void badge_entry(void)
 {
-    badge_exchange_init(&exchange);
     panel_start();
     errcode_t status = uapi_at_cmd_table_register(workshop_commands,
         sizeof(workshop_commands) / sizeof(workshop_commands[0]), 0);

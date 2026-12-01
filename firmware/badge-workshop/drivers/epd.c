@@ -10,6 +10,9 @@ static enum phase phase;
 static enum epd_page wanted, active, last;
 static bool pending, has_last, saw_busy;
 static uint64_t deadline, next_full;
+static uint8_t peer_pixels[5000], refresh_pixels[5000];
+static bool peer_saved;
+static unsigned peer_revision, active_revision, last_revision;
 static unsigned offset, plane;
 enum { FRAME_BYTES = 5000, BURST = 100, BUSY_LIMIT_MS = 10000, FULL_INTERVAL_MS = 180000 };
 
@@ -50,8 +53,17 @@ static void power_off(void)
     phase = OFF;
 }
 
+void epd_save_peer(const uint8_t pixels[5000])
+{
+    memcpy(peer_pixels, pixels, sizeof(peer_pixels));
+    peer_saved = true;
+    peer_revision++;
+    epd_request(PAGE_PEER);
+}
+
 void epd_request(enum epd_page page)
 {
+    if (page == PAGE_PEER && !peer_saved) return;
     wanted = page;
     pending = true;
 }
@@ -63,7 +75,11 @@ enum epd_result epd_tick(uint64_t now)
         case OFF:
             if (!pending || now < next_full) return EPD_IDLE;
             pending = false;
-            if (has_last && wanted == last) return EPD_IDLE;
+            if (has_last && wanted == last && (wanted != PAGE_PEER || peer_revision == last_revision)) return EPD_IDLE;
+            if (wanted == PAGE_PEER) {
+                memcpy(refresh_pixels, peer_pixels, sizeof(refresh_pixels));
+                active_revision = peer_revision;
+            }
             active = wanted;
             board_epd_line(EPD_SELECT, true);
             board_epd_line(EPD_RESET, true);
@@ -107,6 +123,7 @@ enum epd_result epd_tick(uint64_t now)
         case WRITE_PLANE: {
             uint8_t block[BURST];
             if (plane == 0 && active == PAGE_CARD) memcpy(block, badge_pixels + offset, BURST);
+            else if (plane == 0 && active == PAGE_PEER) memcpy(block, refresh_pixels + offset, BURST);
             else memset(block, plane == 0 && active == PAGE_BLACK ? 0 : 0xFF, BURST);
             transfer(true, block, BURST);
             offset += BURST;
@@ -129,7 +146,7 @@ enum epd_result epd_tick(uint64_t now)
             break;
         case SLEEP_WAIT:
             if (now < deadline) break;
-            power_off(); has_last = true; last = active; next_full = now + FULL_INTERVAL_MS;
+            power_off(); has_last = true; last = active; last_revision = active_revision; next_full = now + FULL_INTERVAL_MS;
             return EPD_SHOWN;
     }
     return EPD_RUNNING;

@@ -20,6 +20,7 @@ void board_epd_bytes(const uint8_t *src, unsigned len)
     if (cmd == 0x24) {
         if (starts == 0) assert(memcmp(src, badge_pixels + frames[0], len) == 0);
         if (starts == 1) for (unsigned i = 0; i < len; ++i) assert(src[i] == 0);
+        if (starts >= 3) for (unsigned i=0;i<len;i++) assert(src[i] == (starts == 3 ? 0x35 : 0xCA));
         frames[0] += len;
     }
     if (cmd == 0x26) frames[1] += len;
@@ -62,6 +63,20 @@ int main(void)
     enum epd_result result=EPD_IDLE;
     for(unsigned i=0;i<1500 && result!=EPD_TIMEOUT;i++) result=step();
     assert(result==EPD_TIMEOUT && !lines[EPD_POWER]); /* BUSY stuck low */
+    /* 上一张对端图在刷新途中收到新图：两次整刷各自使用一张完整快照。 */
+    uint8_t peer[5000];
+    memset(peer, 0x35, sizeof(peer)); epd_save_peer(peer);
+    for (starts=3; starts<=4; starts++) {
+        now+=180000; frames[0]=frames[1]=0; busy=false;
+        for (unsigned i=0;i<350 && frames[1]<5000;i++) {
+            step();
+            if (starts==3 && frames[0]==100) {
+                memset(peer, 0xCA, sizeof(peer)); epd_save_peer(peer);
+            }
+        }
+        assert(frames[0]==5000 && frames[1]==5000);
+        busy=true; step(); busy=false; step(); step(); assert(step()==EPD_SHOWN);
+    }
     puts("PASS  SSD1681 帧数据、忙时合并与断电，七键去抖，CW2015 读数及告警");
     return 0;
 }

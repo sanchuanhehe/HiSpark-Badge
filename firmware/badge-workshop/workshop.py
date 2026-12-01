@@ -97,12 +97,30 @@ class Buttons(HTMLParser):
             self.events.add(dict(attrs).get("data-event"))
 
 
+def check_radio_pair(demo):
+    flags = [demo.compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", "-Imain", "-Idrivers", "-Itests/port"]
+    objects = []
+    for prefix in ("a", "b"):
+        obj = demo.folder / (prefix + "_radio.o")
+        exports = {name: prefix + "_" + suffix for name, suffix in (
+            ("radio_command", "command"), ("radio_tick", "tick"), ("radio_enqueue", "enqueue"),
+            ("radio_led", "led"), ("radio_address", "address"), ("badge_pixels", "pixels"))}
+        subprocess.run([*flags, *(f"-D{k}={v}" for k, v in exports.items()),
+                        "-c", "main/radio.c", "-o", str(obj)], cwd=ROOT, check=True)
+        objects.append(str(obj))
+    exe = demo.folder / ("radio_pair.exe" if os.name == "nt" else "radio_pair")
+    subprocess.run([*flags, *objects, "main/card_transfer.c", "tests/radio_pair.c", "-o", str(exe)],
+                   cwd=ROOT, check=True)
+    subprocess.run([str(exe)], check=True)
+
+
 def checks(demo, lesson):
     test = demo.folder / ("drivers.exe" if os.name == "nt" else "drivers")
     subprocess.run([demo.compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", "-Idrivers", "-Imain",
                     "tests/drivers.c", "drivers/keys.c", "drivers/gauge.c", "drivers/epd.c",
                     str(demo.folder / "card_data.c"), "-o", str(test)], cwd=ROOT, check=True)
     subprocess.run([str(test)], check=True)
+    check_radio_pair(demo)
     def expect(state, count):
         actual = demo.snapshot()
         if (actual["state"], actual["count"]) != (state, count):

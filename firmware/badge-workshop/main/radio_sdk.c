@@ -1,0 +1,287 @@
+#include "radio_sdk.h"
+#include "sle_device_manager.h"
+#include "sle_device_discovery.h"
+#include "sle_connection_manager.h"
+#include "sle_ssap_client.h"
+#include "sle_ssap_server.h"
+#include "sle_errcode.h"
+#include "soc_osal.h"
+#include <string.h>
+
+enum { ADV_HANDLE = 1, CLASSROOM_MTU = 256, AD_NAME = 0x0B };
+static bool sdk_ok(errcode_t result, const char *operation)
+{
+    if (result) osal_printk("[sle] %s failed: %x\r\n", operation, (unsigned)result);
+    return result == 0;
+}
+#define SDK_OK(call) sdk_ok((call), #call)
+
+/* 同一个私有 128 位命名空间内分配应用、服务、属性 UUID。 */
+static sle_uuid_t uuid(uint8_t endpoint)
+{
+    sle_uuid_t u = { .len = 16, .uuid = {0x83,0x5b,0x8d,0x04,0xaf,0x52,0x4b,0x1a,
+                                         0xa9,0xdc,0x68,0x69,0x62,0x61,0x64,0x00} };
+    u.uuid[15] = endpoint;
+    return u;
+}
+
+static uint8_t client, server;
+static uint16_t service_handle, property_handle;
+badge_address_t radio_address;
+static sle_addr_t local_addr;
+
+static badge_address_t address(const sle_addr_t *a)
+{
+    badge_address_t copy = {.type = a->type};
+    memcpy(copy.addr, a->addr, sizeof(copy.addr));
+    return copy;
+}
+
+static sle_addr_t sdk_address(const badge_address_t *a)
+{
+    sle_addr_t copy = {.type = a->type};
+    memcpy(copy.addr, a->addr, sizeof(copy.addr));
+    return copy;
+}
+
+static const char advertised_name[] = "HiSpark-Card/1";
+static void signal_event(enum radio_event_kind kind, errcode_t status, uint16_t conn, uint16_t arg)
+{
+    radio_event_t e = {.kind = kind, .status = status, .conn = conn, .argument = arg};
+    radio_enqueue(&e);
+}
+
+static void enabled(uint8_t status) { signal_event(R_ENABLED, status, 0, 0); }
+static void started(uint8_t id, uint16_t handle, errcode_t status)
+{
+    if (id == server && handle == service_handle) signal_event(R_SERVICE, status, 0, 0);
+}
+static void advertised(uint32_t id, errcode_t status)
+{
+    if (id == ADV_HANDLE) signal_event(R_ADVERT, status, 0, 0);
+}
+static void advert_off(uint32_t id, errcode_t status)
+{
+    if (id == ADV_HANDLE) signal_event(R_ADVERT_OFF, status, 0, 0);
+}
+static void scan_on(errcode_t status) { signal_event(R_SCAN_ON, status, 0, 0); }
+static void scan_off(errcode_t status) { signal_event(R_SCAN_OFF, status, 0, 0); }
+
+static void found(sle_seek_result_info_t *r)
+{
+    if (!r || !r->data) return;
+    for (unsigned i = 0; i < r->data_length;) {
+        unsigned len = r->data[i++];
+        if (!len || len > r->data_length - i) return;
+        if (len == sizeof(advertised_name) && r->data[i] == AD_NAME &&
+            !memcmp(r->data + i + 1, advertised_name, len - 1)) {
+            radio_event_t e = {.kind = R_FOUND, .addr = address(&r->addr)};
+            radio_enqueue(&e);
+            return;
+        }
+        i += len;
+    }
+}
+
+static void connected(uint16_t conn, const sle_addr_t *peer, sle_acb_state_t state,
+                      sle_pair_state_t pair, sle_disc_reason_t reason)
+{
+    if (!peer || (state != SLE_ACB_STATE_CONNECTED && state != SLE_ACB_STATE_DISCONNECTED)) return;
+    radio_event_t e = {.kind = state == SLE_ACB_STATE_CONNECTED ? R_CONNECTED : R_LOST,
+                       .conn = conn, .addr = address(peer), .argument = pair == SLE_PAIR_PAIRED ? BADGE_PAIRED :
+                           pair == SLE_PAIR_PAIRING ? BADGE_PAIRING : BADGE_UNPAIRED, .status = (errcode_t)reason};
+    radio_enqueue(&e);
+}
+
+static void paired(uint16_t conn, const sle_addr_t *peer, errcode_t status)
+{
+    if (!peer) return;
+    radio_event_t e = {.kind = R_PAIRED, .conn = conn, .addr = address(peer), .status = status};
+    radio_enqueue(&e);
+}
+
+static void mtu(uint8_t id, uint16_t conn, ssap_exchange_info_t *info, errcode_t status)
+{
+    if (id == client) signal_event(R_MTU, status, conn, info ? info->mtu_size : 0);
+}
+
+static void service_range(uint8_t id, uint16_t conn, ssapc_find_service_result_t *s, errcode_t status)
+{
+    sle_uuid_t expected = uuid(2);
+    if (id != client || status || !s || s->uuid.len != expected.len ||
+        memcmp(s->uuid.uuid, expected.uuid, expected.len)) return;
+    radio_event_t e = {.kind = R_SERVICE_RANGE, .conn = conn, .handle = s->start_hdl, .argument = s->end_hdl};
+    radio_enqueue(&e);
+}
+
+static void property(uint8_t id, uint16_t conn, ssapc_find_property_result_t *result, errcode_t status)
+{
+    sle_uuid_t expected = uuid(3);
+    unsigned rw = SSAP_OPERATE_INDICATION_BIT_READ | SSAP_OPERATE_INDICATION_BIT_WRITE;
+    if (id == client && !status && result && result->uuid.len == expected.len &&
+        !memcmp(result->uuid.uuid, expected.uuid, expected.len) && (result->operate_indication & rw) == rw)
+        signal_event(R_PROPERTY, 0, conn, result->handle);
+}
+
+static void discovered(uint8_t id, uint16_t conn, ssapc_find_structure_result_t *result, errcode_t status)
+{
+    if (id != client) return;
+    if (result && result->type == SSAP_FIND_TYPE_PRIMARY_SERVICE)
+        signal_event(R_SERVICES_DONE, status, conn, 0);
+    else if (status || (result && result->type == SSAP_FIND_TYPE_PROPERTY))
+        signal_event(R_DISCOVERED, status, conn, 0);
+}
+
+static void copy_frame(radio_event_t *e, const uint8_t *data, uint16_t n)
+{
+    if (data && n <= sizeof(e->frame.bytes)) {
+        memcpy(e->frame.bytes, data, n);
+        e->frame.size = n;
+    }
+}
+
+static void read_done(uint8_t id, uint16_t conn, ssapc_handle_value_t *result, errcode_t status)
+{
+    if (id != client) return;
+    radio_event_t e = {.kind = R_READ, .conn = conn, .status = status};
+    if (result) {
+        e.handle = result->handle;
+        if (result->type == SSAP_PROPERTY_TYPE_VALUE) copy_frame(&e, result->data, result->data_len);
+    }
+    radio_enqueue(&e);
+}
+
+static void write_done(uint8_t id, uint16_t conn, ssapc_write_result_t *result, errcode_t status)
+{
+    if (id != client) return;
+    radio_event_t e = {.kind = R_WRITTEN, .conn = conn, .status = status,
+                       .handle = result ? result->handle : 0};
+    radio_enqueue(&e);
+}
+
+static void server_read(uint8_t id, uint16_t conn, ssaps_req_read_cb_t *r, errcode_t status)
+{
+    if (id != server || !r || !r->need_rsp) return;
+    radio_event_t e = {.kind = R_SERVER_READ, .conn = conn, .argument = r->request_id,
+                       .handle = r->handle, .status = status};
+    if (r->type != SSAP_PROPERTY_TYPE_VALUE || r->handle != property_handle) e.status = ERRCODE_SSAP_INVALID_HANDLE;
+    radio_enqueue(&e);
+}
+
+static void server_write(uint8_t id, uint16_t conn, ssaps_req_write_cb_t *r, errcode_t status)
+{
+    if (id != server || !r || !r->need_rsp) return;
+    radio_event_t e = {.kind = R_SERVER_WRITE, .conn = conn, .argument = r->request_id,
+                       .handle = r->handle, .status = status};
+    if (r->type != SSAP_PROPERTY_TYPE_VALUE || r->handle != property_handle) e.status = ERRCODE_SSAP_INVALID_HANDLE;
+    copy_frame(&e, r->value, r->length);
+    radio_enqueue(&e);
+}
+
+bool radio_sdk_enable(void)
+{
+    static sle_dev_manager_callbacks_t callbacks = {.sle_enable_cb = enabled};
+    return SDK_OK(sle_dev_manager_register_callbacks(&callbacks)) && SDK_OK(enable_sle());
+}
+
+bool radio_sdk_service(void)
+{
+    static sle_announce_seek_callbacks_t discovery = {.announce_enable_cb = advertised, .announce_disable_cb = advert_off,
+        .seek_enable_cb = scan_on, .seek_disable_cb = scan_off, .seek_result_cb = found};
+    static sle_connection_callbacks_t link = {.connect_state_changed_cb = connected, .pair_complete_cb = paired};
+    static ssapc_callbacks_t c = {.exchange_info_cb = mtu, .find_structure_cb = service_range,
+        .ssapc_find_property_cbk = property,
+        .find_structure_cmp_cb = discovered, .read_cfm_cb = read_done, .write_cfm_cb = write_done};
+    static ssaps_callbacks_t s = {.start_service_cb = started, .read_request_cb = server_read,
+                                  .write_request_cb = server_write};
+    sle_uuid_t app = uuid(1), service = uuid(2);
+    static uint8_t empty[CARD_FRAME];
+    ssaps_property_info_t p = {.permissions = SSAP_PERMISSION_READ | SSAP_PERMISSION_WRITE |
+        SSAP_PERMISSION_AUTHORIZATION_NEED, .operate_indication = SSAP_OPERATE_INDICATION_BIT_READ |
+        SSAP_OPERATE_INDICATION_BIT_WRITE, .value = empty, .value_len = sizeof(empty), .uuid = uuid(3)};
+    ssap_exchange_info_t info = {.mtu_size = CLASSROOM_MTU, .version = 1};
+    if (!SDK_OK(sle_get_local_addr(&local_addr))) return false;
+    static const uint8_t unset[6] = {0}, erased[6] = {255,255,255,255,255,255};
+    if (!memcmp(unset, local_addr.addr, sizeof(unset)) || !memcmp(erased, local_addr.addr, sizeof(erased))) {
+        osal_printk("[sle] invalid local address; check module address provisioning\r\n");
+        return false;
+    }
+    radio_address = address(&local_addr);
+    return SDK_OK(sle_announce_seek_register_callbacks(&discovery)) && SDK_OK(sle_connection_register_callbacks(&link)) &&
+           SDK_OK(ssapc_register_callbacks(&c)) && SDK_OK(ssaps_register_callbacks(&s)) &&
+           SDK_OK(ssapc_register_client(&app, &client)) && SDK_OK(ssaps_register_server(&app, &server)) &&
+           SDK_OK(ssaps_set_info(server, &info)) && SDK_OK(ssaps_add_service_sync(server, &service, 1, &service_handle)) &&
+           SDK_OK(ssaps_add_property_sync(server, service_handle, &p, &property_handle)) &&
+           SDK_OK(ssaps_start_service(server, service_handle));
+}
+
+bool radio_sdk_advertise(void)
+{
+    sle_announce_param_t p = {.announce_handle = ADV_HANDLE, .announce_mode = SLE_ANNOUNCE_MODE_CONNECTABLE_SCANABLE,
+        .announce_gt_role = SLE_ANNOUNCE_ROLE_T_CAN_NEGO, .announce_level = SLE_ANNOUNCE_LEVEL_NORMAL,
+        .announce_channel_map = 7, .announce_interval_min = 200, .announce_interval_max = 200,
+        .conn_interval_min = 100, .conn_interval_max = 100, .conn_supervision_timeout = 500, .own_addr = local_addr};
+    static uint8_t payload[8 + sizeof(advertised_name) - 1] = {2,1,1, 2,2,0, sizeof(advertised_name),AD_NAME};
+    memcpy(payload + 8, advertised_name, sizeof(advertised_name) - 1);
+    sle_announce_data_t data = {.announce_data = payload, .announce_data_len = sizeof(payload)};
+    return !sle_set_announce_param(ADV_HANDLE, &p) && !sle_set_announce_data(ADV_HANDLE, &data) &&
+           !sle_start_announce(ADV_HANDLE);
+}
+
+bool radio_sdk_scan(void)
+{
+    sle_seek_param_t p = {.own_addr_type = local_addr.type, .filter_duplicates = 1, .seek_phys = 1,
+                          .seek_interval = {100}, .seek_window = {100}, .seek_type = {1}};
+    return !sle_set_seek_param(&p) && !sle_start_seek();
+}
+
+bool radio_sdk_discover(uint16_t conn)
+{
+    ssapc_find_structure_param_t find = {.type = SSAP_FIND_TYPE_PRIMARY_SERVICE, .uuid = uuid(2),
+                                          .start_hdl = 1, .end_hdl = 0xffff};
+    return !ssapc_find_structure(client, conn, &find);
+}
+
+bool radio_sdk_find_property(uint16_t conn, uint16_t start, uint16_t end)
+{
+    ssapc_find_structure_param_t find = {.type = SSAP_FIND_TYPE_PROPERTY, .start_hdl = start, .end_hdl = end};
+    return !ssapc_find_structure(client, conn, &find);
+}
+bool radio_sdk_mtu(uint16_t conn)
+{
+    ssap_exchange_info_t info = {.mtu_size = CLASSROOM_MTU, .version = 1};
+    return !ssapc_exchange_info_req(client, conn, &info);
+}
+bool radio_sdk_read(uint16_t conn, uint16_t handle)
+{
+    return !ssapc_read_req(client, conn, handle, SSAP_PROPERTY_TYPE_VALUE);
+}
+bool radio_sdk_write(uint16_t conn, uint16_t handle, card_frame_t *f)
+{
+    ssapc_write_param_t p = {.handle = handle, .type = SSAP_PROPERTY_TYPE_VALUE, .data = f->bytes, .data_len = f->size};
+    return !ssapc_write_req(client, conn, &p);
+}
+bool radio_sdk_reply(const radio_event_t *e, bool ok, card_frame_t *f)
+{
+    ssaps_send_rsp_t r = {.request_id = e->argument, .status = ok ? 0 : (uint8_t)ERRCODE_SSAP_INVALID_PDU};
+    if (ok && f) { r.value = f->bytes; r.value_len = f->size; }
+    return !ssaps_send_response(server, e->conn, &r);
+}
+
+bool radio_sdk_connect(const badge_address_t *a)
+{
+    sle_addr_t dest = sdk_address(a);
+    return !sle_connect_remote_device(&dest);
+}
+bool radio_sdk_pair(const badge_address_t *a)
+{
+    sle_addr_t dest = sdk_address(a);
+    return !sle_pair_remote_device(&dest);
+}
+void radio_sdk_disconnect(const badge_address_t *a)
+{
+    sle_addr_t dest = sdk_address(a);
+    (void)sle_disconnect_remote_device(&dest);
+}
+void radio_sdk_stop_advertising(void) { (void)sle_stop_announce(ADV_HANDLE); }
+bool radio_sdk_stop_scan(void) { return !sle_stop_seek(); }

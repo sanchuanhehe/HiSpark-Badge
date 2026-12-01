@@ -11,10 +11,14 @@ set(SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/../drivers/gauge.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../drivers/epd.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../drivers/panel_task.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/radio.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/radio_sdk.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/card_transfer.c
     ${CARD_SOURCE}
     ${CMAKE_CURRENT_SOURCE_DIR}/exchange.c
 )
 set(PRIVATE_HEADER
+    ${FBB_SDK_DIR}/include/middleware/services/bts/sle
     ${CMAKE_CURRENT_SOURCE_DIR}/../drivers
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/../boards/hispark_badge
