@@ -1,0 +1,6 @@
+#ifndef HISPARK_BADGE_BOARD_H
+#define HISPARK_BADGE_BOARD_H
+#define BADGE_BOARD_ID "hispark_badge"
+#define BADGE_SCREEN_WIDTH 200
+#define BADGE_SCREEN_HEIGHT 200
+#endif

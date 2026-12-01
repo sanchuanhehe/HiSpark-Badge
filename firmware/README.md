@@ -1,10 +1,10 @@
 # 固件
 
-当前仅有板型配置与目录规划，没有可编译应用、SDK、工具链或可烧录产物。
+[badge-workshop](badge-workshop/README.md) 是芯火工作坊的可编译 FBB 离树工程。主机预览和目标固件共用名片数据和交换状态机。板级驱动、接线依据、诊断命令及硬件验收范围见[板型说明](badge-workshop/boards/hispark_badge/README.md)。
 
-- boards/hispark_badge/board.json：平台和外设能力目标；所有实际 GPIO 均为 null。
-- app/：后续业务状态机，消费 docs/design/ 的 UI 资源。
-- sdk/：后续固定版本 SDK；引入时记录提交、许可证和工具链。
-- upstream/：按需引入且锁定的参考驱动，当前为空。
+- `badge-workshop/main/` 包含 LiteOS 入口、名片和邀请状态机。
+- `badge-workshop/boards/hispark_badge/` 与 `badge-workshop/drivers/` 对应国产器件版原理图和主控 SDK。
+- `boards/hispark_badge/board.json` 保留早期能力规划与待实测标记。实际编译的引脚定义在课程板型的 `io.c`。
+- `sdk/` 和 `upstream/` 为原工程规划目录；课堂通过子工程的构建脚本读取锁定的外置 SDK。
 
-先完成原厂样例的构建/烧录/恢复，再验证电子纸、按键、电源和两板 SLE。不要从此文件推断已完成 SDK 兼容性测试。
+当前验证覆盖主机测试、编译、链接和打包。电子纸、串口、按键、电源与两板无线的结果以首件记录为准。

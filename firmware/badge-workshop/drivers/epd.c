@@ -1,0 +1,139 @@
+#include "epd.h"
+#include "board_io.h"
+#include "card.h"
+#include <stdbool.h>
+#include <string.h>
+
+enum phase { OFF, POWER_WAIT, RESET_LOW, RESET_HIGH, SOFT_RESET, LOAD_OTP,
+             WRITE_PLANE, REFRESH, SLEEP_WAIT };
+static enum phase phase;
+static enum epd_page wanted, active, last;
+static bool pending, has_last, saw_busy;
+static uint64_t deadline, next_full;
+static unsigned offset, plane;
+enum { FRAME_BYTES = 5000, BURST = 100, BUSY_LIMIT_MS = 10000, FULL_INTERVAL_MS = 180000 };
+
+static void transfer(bool data, const uint8_t *bytes, unsigned len)
+{
+    board_epd_line(EPD_DC, data);
+    board_epd_line(EPD_SELECT, false);
+    board_epd_bytes(bytes, len);
+    board_epd_line(EPD_SELECT, true);
+}
+
+static void command(uint8_t code, const uint8_t *data, unsigned length)
+{
+    transfer(false, &code, 1);
+    if (length) transfer(true, data, length);
+}
+
+static void update(uint8_t control)
+{
+    command(0x22, &control, 1);
+    command(0x20, NULL, 0);
+}
+
+static void select_plane(void)
+{
+    command(0x4E, (const uint8_t[]){0}, 1);
+    command(0x4F, (const uint8_t[]){199, 0}, 2);
+    command(plane == 0 ? 0x24 : 0x26, NULL, 0);
+    offset = 0;
+}
+
+static void power_off(void)
+{
+    board_epd_line(EPD_POWER, false);
+    board_epd_line(EPD_RESET, false);
+    board_epd_line(EPD_SELECT, false);
+    board_epd_line(EPD_DC, false);
+    phase = OFF;
+}
+
+void epd_request(enum epd_page page)
+{
+    wanted = page;
+    pending = true;
+}
+
+enum epd_result epd_tick(uint64_t now)
+{
+    bool busy;
+    switch (phase) {
+        case OFF:
+            if (!pending || now < next_full) return EPD_IDLE;
+            pending = false;
+            if (has_last && wanted == last) return EPD_IDLE;
+            active = wanted;
+            board_epd_line(EPD_SELECT, true);
+            board_epd_line(EPD_RESET, true);
+            board_epd_line(EPD_POWER, true);
+            phase = POWER_WAIT; deadline = now + 20;
+            break;
+        case POWER_WAIT:
+            if (now < deadline) break;
+            board_epd_line(EPD_RESET, false);
+            phase = RESET_LOW; deadline = now + 10;
+            break;
+        case RESET_LOW:
+            if (now < deadline) break;
+            board_epd_line(EPD_RESET, true);
+            phase = RESET_HIGH; deadline = now + 10;
+            break;
+        case RESET_HIGH:
+            if (now < deadline) break;
+            if (board_epd_busy()) {
+                if (now < deadline + BUSY_LIMIT_MS) break;
+                goto timeout;
+            }
+            command(0x12, NULL, 0);
+            phase = SOFT_RESET; deadline = now + BUSY_LIMIT_MS;
+            break;
+        case SOFT_RESET:
+            if (board_epd_busy()) { if (now >= deadline) goto timeout; break; }
+            command(0x01, (const uint8_t[]){199,0,0}, 3);
+            command(0x11, (const uint8_t[]){1}, 1);
+            command(0x44, (const uint8_t[]){0,24}, 2);
+            command(0x45, (const uint8_t[]){199,0,0,0}, 4);
+            command(0x3C, (const uint8_t[]){0x05}, 1);
+            command(0x18, (const uint8_t[]){0x80}, 1); /* 内部温度传感器 */
+            update(0xB1);
+            phase = LOAD_OTP; deadline = now + BUSY_LIMIT_MS;
+            break;
+        case LOAD_OTP:
+            if (board_epd_busy()) { if (now >= deadline) goto timeout; break; }
+            plane = 0; select_plane(); phase = WRITE_PLANE;
+            break;
+        case WRITE_PLANE: {
+            uint8_t block[BURST];
+            if (plane == 0 && active == PAGE_CARD) memcpy(block, badge_pixels + offset, BURST);
+            else memset(block, plane == 0 && active == PAGE_BLACK ? 0 : 0xFF, BURST);
+            transfer(true, block, BURST);
+            offset += BURST;
+            if (offset == FRAME_BYTES) {
+                if (plane == 0) { plane = 1; select_plane(); }
+                else {
+                    update(0xC7); saw_busy = board_epd_busy(); phase = REFRESH;
+                    deadline = now + BUSY_LIMIT_MS;
+                }
+            }
+            break;
+        }
+        case REFRESH:
+            busy = board_epd_busy();
+            if (busy) saw_busy = true;
+            if (!busy && saw_busy) {
+                command(0x10, (const uint8_t[]){1}, 1);
+                phase = SLEEP_WAIT; deadline = now + 20;
+            } else if (now >= deadline) goto timeout;
+            break;
+        case SLEEP_WAIT:
+            if (now < deadline) break;
+            power_off(); has_last = true; last = active; next_full = now + FULL_INTERVAL_MS;
+            return EPD_SHOWN;
+    }
+    return EPD_RUNNING;
+timeout:
+    power_off(); has_last = false; next_full = now + FULL_INTERVAL_MS;
+    return EPD_TIMEOUT;
+}

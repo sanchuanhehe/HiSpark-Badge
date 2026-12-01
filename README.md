@@ -47,4 +47,4 @@ uv run --project tools python tools/build_prototype.py
 
 屏幕脚本默认使用 macOS 的 STHeiti 字体；其他系统通过 `BADGE_FONT_PATH` 指定含中文字符的字体。界面素材为概念样例，不是已接入固件的字库或驱动。
 
-SDK 尚未下载、锁定或集成，当前没有固件构建命令。开发顺序见 [roadmap](docs/roadmap.md)。品牌图形仍是位置与风格示意，生产稿须替换为标准品牌资产。许可与第三方素材处理见 [NOTICE](NOTICE.md)。
+[课程固件](firmware/badge-workshop/README.md)是独立 FBB 离树工程，已锁定 WS53 SDK，支持 Apple Silicon 原生交叉编译和打包。在子工程运行 `uv run tools/firmware.py`。开发顺序见 [roadmap](docs/roadmap.md)。品牌图形仍是位置与风格示意，生产稿须替换为标准品牌资产。许可与第三方素材处理见 [NOTICE](NOTICE.md)。

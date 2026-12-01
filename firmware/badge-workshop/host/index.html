@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>芯火胸牌工作坊</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#28282a;background:#f5f4f1}*{box-sizing:border-box}
+body{margin:0}main{margin:0 auto;max-width:1060px;padding:32px 24px}h1{font-size:clamp(26px,4vw,38px);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+.board{position:relative;width:100%;aspect-ratio:850/860;background:url(/face.svg) center/100% no-repeat}
+canvas{position:absolute;left:34.14%;top:32.91%;width:31.76%;aspect-ratio:1;image-rendering:pixelated}
+.controls{background:white;border:1px solid #dedbd6;border-radius:16px;padding:24px}
+h2{font-size:19px;margin:0 0 8px}.row{display:flex;flex-wrap:wrap;gap:8px}
+section+section{border-top:1px solid #e9e7e3;margin-top:18px;padding-top:18px}
+button{font:inherit;background:white;color:#27272b;border:1px solid #bcbab6;border-radius:7px;padding:8px 12px;cursor:pointer}
+button.primary{background:#a73134;border-color:#a73134;color:white}
+button:disabled{opacity:.45;cursor:default}p{line-height:1.55;margin:6px 0 10px}
+#status{font-size:17px}#details{color:#58585d;font-size:14px}#download{margin-top:10px}
+@media(max-width:700px){main{padding:18px}.grid{grid-template-columns:1fr;gap:10px}.board{max-width:390px;margin:auto}.controls{padding:17px}}
+</style>
+<main>
+<h1>芯火胸牌工作坊</h1><div class="grid">
+<div><div class="board"><canvas id="screen" width="200" height="200" aria-label="名片预览"></canvas></div></div>
+<div class="controls">
+<section><h2>我的名片</h2><p id="profile"></p><button id="download">保存名片 PNG</button></section>
+<section><h2>我来发邀请</h2><div class="row"><button class="primary" data-event="invite">邀请小林</button><button data-event="cancel">取消</button></div></section>
+<section><h2>同桌来回应</h2><div class="row"><button data-event="write_ok">模拟写入成功</button><button data-event="accept">接受</button>
+<!-- 练习：在“接受”旁加一个“婉拒”按钮。 -->
+</div></section>
+<section aria-live="polite"><h2>交换记录</h2><p id="status">正在读取本机预览…</p><p id="details"></p></section>
+</div></div></main>
+<script>
+const canvas = document.getElementById('screen');
+let model;
+function paint(card) {
+  const picture=new Image();
+  picture.onload=()=>{ canvas.width=card.width; canvas.height=card.height; canvas.getContext("2d").drawImage(picture,0,0); };
+  picture.src="/card.png";
+}
+function render(next) {
+  if (!model || JSON.stringify(model.card)!==JSON.stringify(next.card)) paint(next.card);
+  model=next;
+  document.getElementById('profile').textContent=[next.card.name,next.card.tag,next.card.topic].join(' / ');
+  document.getElementById('status').textContent=next.message;
+  const waiting=next.state==='wait_peer';
+  const code=String(1000 + ((4821-1000+next.invitation-1)%9000));
+  document.getElementById('details').textContent=(waiting ? '本轮短码 '+code+'　' : '')+'已收名片 '+next.count+' 张';
+  document.querySelectorAll('[data-event]').forEach(button => {
+    button.disabled=button.dataset.event!=='invite' && !waiting;
+  });
+}
+async function refresh() {
+  const response=await fetch('/state'); if (!response.ok) throw Error(); render(await response.json());
+}
+async function clickEvent(button) {
+  const response=await fetch('/event',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({event:button.dataset.event,invitation:model.invitation})});
+  if (!response.ok) throw Error(); render(await response.json());
+}
+function disconnected(){document.getElementById('status').textContent='预览服务已停止。请重新运行 uv run workshop.py，再刷新。';}
+document.querySelectorAll('[data-event]').forEach(button=>{
+  button.onclick=()=>model && clickEvent(button).catch(disconnected);
+});
+document.getElementById('download').onclick=()=>{
+  if (!model) return;
+  const link=document.createElement('a');link.href='/card.png';link.download='芯火名片.png';link.click();
+};
+refresh().catch(disconnected); setInterval(()=>refresh().catch(disconnected),1000);
+</script>
+</html>
