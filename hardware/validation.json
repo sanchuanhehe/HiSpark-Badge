@@ -604,7 +604,7 @@
   },
   "current_domestic_pilot": {
     "date": "2026-12-01",
-    "status": "新版 PCB Y29 已送审。旧 PCB Y28 和贴片单 SMT2612010038 已取消。Y29 贴片匹配中，未付款。",
+    "status": "Y29 原型号 55 种料均已配足。嘉立创追加确认 PCB 只按文件及所选工艺制板，贴片单待 PCB 审核放行，未付款。",
     "prototype_files_ready": true,
     "volume_production_validated": false,
     "assembly_sites": 127,
@@ -830,7 +830,17 @@
       "quantity": 20,
       "portal_status_at_submission": "等待审核",
       "payment_status_at_submission": "未支付",
-      "fabrication_note": "JLC04161H-7628，L1 馈线 0.320 mm 参考 L2 地。J101 两耳中心距 9.50 mm、耳排到信号排 5.70 mm。使用本版双面钢网，U301、R112 及空贴位不开口，J401 正常贴装，四颗裸露焊盘各分四窗。需人工确认生产稿。"
+      "fabrication_note": "JLC04161H-7628，L1 馈线 0.320 mm 参考 L2 地。J101 两耳中心距 9.50 mm、耳排到信号排 5.70 mm。使用本版双面钢网，U301、R112 及空贴位不开口，J401 正常贴装，四颗裸露焊盘各分四窗。需人工确认生产稿。",
+      "impedance_review": {
+        "vendor_question_at_local": "2026-12-01T10:53:57+08:00",
+        "question": "确认已按所选层压结构设计，是否按文件生产，是否需要额外收费的阻抗计算调试。",
+        "customer_reply_at_local": "2026-12-01T11:26+08:00",
+        "customer_reply": "已经设计好",
+        "ordered_process": "JLC04161H-7628，阻抗管控 ±20%（免费）",
+        "followup_at_local": "2026-12-01T11:37:34+08:00",
+        "followup": "嘉立创要求确认忽略订单备注，直接按 Gerber 和订单所选工艺制板。",
+        "pcb_production_files_review": "需要（确认2次）"
+      }
     },
     "smt_order_preparation": {
       "pcb_order": "Y29",
@@ -849,8 +859,8 @@
       "portal_positions_matched_to_bom": 127,
       "portal_parts_including_attrition": 2867,
       "selected_production_days": 3,
-      "stock_covered_all_portal_quantities_at_match": false,
-      "portal_gate": "缺料页仅列 C2896624。订单还在备料，未生成新 SMT 单号。",
+      "stock_covered_all_portal_quantities_at_match": true,
+      "portal_gate": "PCB 订单入口提示审核问题尚待处理。贴片订单草稿已重载核对，全部 55 种料可覆盖含损耗用量。",
       "switch_availability": {
         "refs": [
           "SW301",
@@ -859,7 +869,9 @@
         ],
         "original_sku": "C2896624",
         "needed_with_attrition": 64,
-        "original_available_for_this_order": 36,
+        "original_stock_at_initial_shortage": 36,
+        "original_available_for_this_order": 78,
+        "stock_check_at_local": "2026-12-01T11:35+08:00",
         "alternate_sku_checked": "C778165",
         "alternate_warehouse_stock_observed": 6544,
         "alternate_used": false,
