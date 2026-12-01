@@ -1,0 +1,285 @@
+{
+  "kicad": "10.0.7",
+  "board_sha256": "30c52162814ac27d7e8b1f8a5dfbe52e9a8fdf9024caf82b5b8262b3acccda3e",
+  "erc": 0,
+  "drc": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "netlist_endpoints": 516,
+  "gerbers": 11,
+  "drill_files": 2,
+  "board_outline_and_npth_geometry_equal_to_y28": true,
+  "j501_pad_positions_equal_to_y28": true,
+  "j101_manufacturer_pdf_sha256": "8187053ccaee5a243a34eb684fd73b3570a79fece12292a261621344a9eabeb0",
+  "j101_cam_layers": {
+    "B_Cu": [
+      {
+        "pad": "",
+        "net": "",
+        "center_mm": [
+          152.5,
+          -127.7
+        ],
+        "aperture_mm": [
+          1.5,
+          3.4
+        ]
+      },
+      {
+        "pad": "",
+        "net": "",
+        "center_mm": [
+          162.0,
+          -127.7
+        ],
+        "aperture_mm": [
+          1.5,
+          3.4
+        ]
+      },
+      {
+        "pad": "1",
+        "net": "BAT_POS",
+        "center_mm": [
+          155.25,
+          -133.4
+        ],
+        "aperture_mm": [
+          1.0,
+          4.2
+        ]
+      },
+      {
+        "pad": "2",
+        "net": "/USB charging and power path/PACK_TS",
+        "center_mm": [
+          157.25,
+          -133.4
+        ],
+        "aperture_mm": [
+          1.0,
+          4.2
+        ]
+      },
+      {
+        "pad": "3",
+        "net": "GND",
+        "center_mm": [
+          159.25,
+          -133.4
+        ],
+        "aperture_mm": [
+          1.0,
+          4.2
+        ]
+      }
+    ],
+    "B_Mask": [
+      {
+        "pad": null,
+        "net": null,
+        "center_mm": [
+          152.5,
+          -127.7
+        ],
+        "aperture_mm": [
+          1.5,
+          3.4
+        ]
+      },
+      {
+        "pad": null,
+        "net": null,
+        "center_mm": [
+          162.0,
+          -127.7
+        ],
+        "aperture_mm": [
+          1.5,
+          3.4
+        ]
+      },
+      {
+        "pad": null,
+        "net": null,
+        "center_mm": [
+          155.25,
+          -133.4
+        ],
+        "aperture_mm": [
+          1.0,
+          4.2
+        ]
+      },
+      {
+        "pad": null,
+        "net": null,
+        "center_mm": [
+          157.25,
+          -133.4
+        ],
+        "aperture_mm": [
+          1.0,
+          4.2
+        ]
+      },
+      {
+        "pad": null,
+        "net": null,
+        "center_mm": [
+          159.25,
+          -133.4
+        ],
+        "aperture_mm": [
+          1.0,
+          4.2
+        ]
+      }
+    ],
+    "B_Paste": [
+      {
+        "pad": null,
+        "net": null,
+        "center_mm": [
+          152.5,
+          -127.7
+        ],
+        "aperture_mm": [
+          1.5,
+          3.4
+        ]
+      },
+      {
+        "pad": null,
+        "net": null,
+        "center_mm": [
+          162.0,
+          -127.7
+        ],
+        "aperture_mm": [
+          1.5,
+          3.4
+        ]
+      },
+      {
+        "pad": null,
+        "net": null,
+        "center_mm": [
+          155.25,
+          -133.4
+        ],
+        "aperture_mm": [
+          1.0,
+          4.2
+        ]
+      },
+      {
+        "pad": null,
+        "net": null,
+        "center_mm": [
+          157.25,
+          -133.4
+        ],
+        "aperture_mm": [
+          1.0,
+          4.2
+        ]
+      },
+      {
+        "pad": null,
+        "net": null,
+        "center_mm": [
+          159.25,
+          -133.4
+        ],
+        "aperture_mm": [
+          1.0,
+          4.2
+        ]
+      }
+    ]
+  },
+  "pad_1_2_3": [
+    "BAT_POS",
+    "/USB charging and power path/PACK_TS",
+    "GND"
+  ],
+  "assembly": {
+    "sites": 127,
+    "skus": 55,
+    "top": 20,
+    "bottom": 107,
+    "fitted_paste_openings": 433,
+    "ep_windows": {
+      "U511": 4,
+      "U105": 4,
+      "U202": 4,
+      "U101": 4
+    },
+    "omitted_paste_pads": {
+      "U301": 44,
+      "C310": 2,
+      "C311": 2,
+      "J702": 6,
+      "C701": 2,
+      "R703": 2,
+      "R707": 2,
+      "R702": 2,
+      "U702": 8,
+      "R112": 2,
+      "U701": 6,
+      "R701": 2,
+      "C703": 2,
+      "R706": 2,
+      "C702": 2
+    }
+  },
+  "placement_review": {
+    "matched_other_public_numbered_packages": 122,
+    "hanxia_numbered_pins_and_both_mounting_ears": 1,
+    "physical_or_axis_review": [
+      "D601",
+      "R204",
+      "R402",
+      "Y301"
+    ],
+    "rotations_modified": [
+      "D401",
+      "D402",
+      "D403",
+      "D501",
+      "J101",
+      "J401",
+      "SW301",
+      "U101",
+      "U103",
+      "U105",
+      "U106",
+      "U202",
+      "U401",
+      "U402",
+      "U512",
+      "U513"
+    ],
+    "j501_max_centered_land_residual_mm": 0.0298,
+    "j501_residual_center_shift_xy_mm": [
+      0.0,
+      0.0019
+    ],
+    "vendor_photo_alignment_pending": true
+  },
+  "files": {
+    "HiSpark-Badge-PH3-Gerber.zip": "bbf9cb358a13443858b460bcacced90ee205bd052cd39a21847e16a0e02545fa",
+    "HiSpark-Badge-PH3-BOM.csv": "2079ce81223fbecfca61bbe11513bb0385a0ed4315d98d1769b59d8502ddff12",
+    "HiSpark-Badge-PH3-CPL.csv": "458f948a458f80e5934d5c1f8296adf74b71ee9c70885508d278e0718d6d644f",
+    "下单说明.txt": "c1d93659e7782e85b631b164425978e94a72aad8883038cfb5b09bc39de15340",
+    "J101-背面贴装图.svg": "e2836c780f6a1bb8989332334ac3fb53ba386c00cd191f8e5c89e16bb4e23502",
+    "HiSpark-Badge-PH3-20板下单资料.zip": "d172c0b88e18ec292442fb34ee2e532b301ce43d23af09123c716f0811e93043"
+  },
+  "spice": {
+    "all_cases": 58,
+    "half_step": 26,
+    "independent_comparisons": 27,
+    "hardware_measured": false
+  }
+}

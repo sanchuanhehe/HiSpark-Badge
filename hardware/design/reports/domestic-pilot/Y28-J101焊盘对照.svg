@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="410" viewBox="0 0 700 410" role="img" aria-labelledby="title desc">
+  <title id="title">J101 电池座焊盘叠图</title>
+  <desc id="desc">从板背面看，将三只信号焊盘的中心对齐。蓝色为 Y28 铜盘，橙色虚线为韩下三针版推荐焊盘。两只固定耳在两个方向上均有偏差。图为等比例放大。</desc>
+  <rect width="700" height="410" fill="#ffffff"/>
+  <g font-family="'PingFang SC','Noto Sans CJK SC','Heiti SC',sans-serif" fill="#192c39">
+    <text x="32" y="42" font-size="24" font-weight="650">J101 三线电池座焊盘叠图</text>
+    <text x="32" y="68" font-size="14">背面贴装视图 · 将三只信号焊盘的中心对齐 · 等比例放大</text>
+    <path d="M32 84H668" stroke="#d5dfe5"/>
+    <g transform="translate(174 294) scale(21)">
+      <g stroke="#bfccd2" fill="none" stroke-width=".035" stroke-dasharray=".16 .12">
+        <path d="M0 -9.4V2.4M-5.9 0H5.9"/>
+      </g>
+      <g fill="#c2ddec" stroke="#185579" stroke-width=".075">
+        <rect x="-5.05" y="-9.26" width="1.5" height="3.6"/>
+        <rect x="3.55" y="-9.26" width="1.5" height="3.6"/>
+        <rect x="-2.5" y="-1.75" width="1" height="3.5"/>
+        <rect x="-.5" y="-1.75" width="1" height="3.5"/>
+        <rect x="1.5" y="-1.75" width="1" height="3.5"/>
+      </g>
+      <g fill="none" stroke="#ad4c19" stroke-width=".11" stroke-dasharray=".31 .16">
+        <rect x="-5.5" y="-7.4" width="1.5" height="3.4"/>
+        <rect x="4" y="-7.4" width="1.5" height="3.4"/>
+        <rect x="-2.5" y="-2.1" width="1" height="4.2"/>
+        <rect x="-.5" y="-2.1" width="1" height="4.2"/>
+        <rect x="1.5" y="-2.1" width="1" height="4.2"/>
+      </g>
+    </g>
+    <g text-anchor="middle" font-size="12">
+      <text x="132" y="362">3 GND</text>
+      <text x="174" y="362">2 TS</text>
+      <text x="216" y="362">1 BAT+</text>
+    </g>
+    <path d="M320 102V371" stroke="#d5dfe5"/>
+    <rect x="342" y="108" width="19" height="13" fill="#c2ddec" stroke="#185579" stroke-width="1.5"/>
+    <text x="372" y="120" font-size="15">Y28 铜盘及钢网开口</text>
+    <rect x="342" y="139" width="19" height="13" fill="none" stroke="#ad4c19" stroke-width="2" stroke-dasharray="4 2"/>
+    <text x="372" y="151" font-size="15">韩下 HX-PH2.0-3AWB 推荐焊盘</text>
+    <text x="342" y="207" font-size="16" font-weight="600">两只固定耳的中心距</text>
+    <text x="342" y="234" font-size="15">Y28　8.60 mm　　 原厂　9.50 mm</text>
+    <text x="342" y="281" font-size="16" font-weight="600">固定耳到信号脚的排中心距</text>
+    <text x="342" y="308" font-size="15">Y28　7.46 mm　　 原厂　5.70 mm</text>
+    <path d="M32 378H668" stroke="#d5dfe5"/>
+    <text x="32" y="398" font-size="12" fill="#53636d">图中对照两套焊盘的尺寸与位置。实际可焊面积需要用本批次器件的金属焊脚核定。</text>
+  </g>
+</svg>

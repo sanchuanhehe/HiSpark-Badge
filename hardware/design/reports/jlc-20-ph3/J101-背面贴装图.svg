@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="770" height="570" viewBox="0 0 770 570" role="img" aria-labelledby="t d">
+<title id="t">J101 韩下三线电池座背面贴装图</title><desc id="d">从器件安装面看，按制造文件等比例放大。上方为两个固定耳，下排从左到右为地、温度和正极。</desc>
+<rect width="770" height="570" fill="#fff"/><g font-family="PingFang SC, Noto Sans CJK SC, Heiti SC, sans-serif" fill="#182e3a">
+<text x="35" y="48" font-size="26" font-weight="650">J101 韩下三线电池座</text>
+<text x="35" y="79" font-size="15">HX-PH2.0-3AWB　·　C52016427　·　背面贴装视图　·　单位 mm</text>
+<path d="M35 100H735" stroke="#ccd8df"/>
+<rect x="402.000" y="145.500" width="45.000" height="102.000" fill="#c9e6e5" stroke="#237573" stroke-width="1.5"/><path d="M421.5,196.50000000000009h6 M424.5,193.50000000000009v6" stroke="#237573"/>
+<rect x="117.000" y="145.500" width="45.000" height="102.000" fill="#c9e6e5" stroke="#237573" stroke-width="1.5"/><path d="M136.5,196.50000000000009h6 M139.5,193.50000000000009v6" stroke="#237573"/>
+<rect x="327.000" y="304.500" width="30.000" height="126.000" fill="#f7c7b3" stroke="#a3432a" stroke-width="1.5"/><path d="M339.0,367.50000000000017h6 M342.0,364.50000000000017v6" stroke="#a3432a"/>
+<text x="342.0" y="464" text-anchor="middle" font-size="13" fill="#a3432a" font-weight="600">1  BAT+</text>
+<rect x="267.000" y="304.500" width="30.000" height="126.000" fill="#c9e6e5" stroke="#237573" stroke-width="1.5"/><path d="M279.0,367.50000000000017h6 M282.0,364.50000000000017v6" stroke="#237573"/>
+<text x="282.0" y="464" text-anchor="middle" font-size="13" fill="#237573" font-weight="600">2  NTC</text>
+<rect x="207.000" y="304.500" width="30.000" height="126.000" fill="#c9e6e5" stroke="#237573" stroke-width="1.5"/><path d="M219.0,367.50000000000017h6 M222.0,364.50000000000017v6" stroke="#237573"/>
+<text x="222.0" y="464" text-anchor="middle" font-size="13" fill="#237573" font-weight="600">3  GND</text>
+<g fill="none" stroke="#71808a" stroke-width="1">
+<path d="M139.5 143V122 M424.5 143V122 M139.5 130H424.5 M136.5 133L142.5 127 M421.5 133L427.5 127"/>
+<path d="M445 196.5H474 M379 367.5H474 M463 196.5V367.5 M460 199.5L466 193.5 M460 370.5L466 364.5"/>
+<path d="M222 436V449 M282 436V449 M222 441H282"/>
+<path d="M274 288H290 M282 280V296" stroke="#425660"/></g>
+<text x="282" y="124" font-size="15" text-anchor="middle">9.50</text>
+<text x="470" y="287" font-size="14">5.70</text><text x="252" y="437" text-anchor="middle" font-size="12">2.00</text>
+<text x="524" y="171" font-size="17" font-weight="650">五点对位</text>
+<text x="524" y="207" font-size="15">固定耳　1.50 × 3.40</text><text x="524" y="234" font-size="15">信号脚　1.00 × 4.20</text>
+<text x="524" y="290" font-size="17" font-weight="650">贴片坐标</text><text x="524" y="324" font-size="15">X　157.250 mm</text><text x="524" y="350" font-size="15">Y　−130.750 mm</text><text x="524" y="376" font-size="15">背面　180°</text>
+<path d="M35 490H735" stroke="#ccd8df"/><text x="35" y="522" font-size="15">五个矩形取自制板 Gerber。背面铜层、阻焊及钢网已逐一对位。</text>
+<text x="35" y="548" font-size="14">首件核对实际器件的三只焊尾、两个固定耳和线束极性，再接电池。</text></g></svg>

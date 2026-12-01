@@ -1,8 +1,10 @@
 # HiSpark 胸牌国产器件版 · 20 板试点
 
-本版工厂每板贴 127 个位号，共 55 个立创料号。BL-M353233XT1 模组收板后自行焊接，200×200 黑白墨水屏和三线保护电池包另行装配。附件区、天线调谐电容 C310/C311 留空。R112 在串口配置验收后补焊。[工程原理图](reports/domestic-pilot/原理图.pdf) · [完整装配明细](../bom/schematic-bom.csv) · [贴片坐标](reports/domestic-pilot/HiSpark-Badge-Domestic-CPL.csv)
+本版工厂每板贴 127 个位号，共 55 个立创料号。BL-M353233XT1 模组收板后自行焊接，200×200 黑白墨水屏和三线保护电池包另行装配。附件区、天线调谐电容 C310/C311 留空。R112 在串口配置验收后补焊。[工程原理图](reports/domestic-pilot/原理图.pdf) · [完整装配明细](../bom/schematic-bom.csv) · [贴片坐标](reports/jlc-20-ph3/HiSpark-Badge-PH3-CPL.csv)
 
-**20 板下单资料**　压缩包含 Gerber、钻孔、SMT BOM、坐标和双面贴装说明。KiCad 10.0.7 的 ERC、DRC、未连接项和板图一致性问题均为 0。已逐位号核对钢网开口，正面 20 个、背面 107 个。升压和降压的开关线均在背面，长度分别为 3.996 mm 和 2.075 mm，各使用 0.65 mm 线宽和 0 个过孔。功能、充电温升和射频性能待首件实测。[下载同版下单包](reports/jlc-20-domestic/HiSpark-Badge-Domestic-20板下单资料.zip) · [制造文件核对](reports/domestic-pilot/制造文件核对.json)
+**20 板下单资料**　压缩包含 Gerber、钻孔、SMT BOM、坐标和双面贴装说明。KiCad 10.0.7 的 ERC、DRC、未连接项和板图一致性问题均为 0。已逐位号核对钢网开口，正面 20 个、背面 107 个。升压和降压的开关线均在背面，长度分别为 3.996 mm 和 2.075 mm，各使用 0.65 mm 线宽和 0 个过孔。功能、充电温升和射频性能待首件实测。[下载同版下单包](reports/jlc-20-ph3/HiSpark-Badge-PH3-20板下单资料.zip) · [制造文件核对](reports/jlc-20-ph3/制造核对.json)
+
+**电池座与贴装方向**　J101 的两只固定耳中心相距 9.50 mm，耳排和信号排中心相距 5.70 mm。背面贴装图的下排从左往右为 GND、NTC、BAT+。J501 的贴装中心按两定位柱校准为 (138.000, −140.970) mm，开口朝板外。贴片坐标已按器件安装面转换，导入时由工厂核对实际机台模板。若重新导出，先用 KiCad 按绝对坐标导出双面毫米 CSV，再用 KiCad 自带 Python 运行坐标工具，依次传入 PCB、该 CSV、工厂 BOM 及输出路径。[J101 背面贴装图](reports/jlc-20-ph3/J101-背面贴装图.svg) · [坐标导出工具](../../tools/export_jlc_positions.py)
 
 | 电路 | 本版器件与设计 | 首件检查 |
 | --- | --- | --- |

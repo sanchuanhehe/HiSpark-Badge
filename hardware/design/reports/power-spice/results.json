@@ -1,6 +1,6 @@
 {
   "simulator": "ngspice-46",
-  "netlist_provenance": "explicit netlist",
+  "netlist_provenance": "hash-matched KiCad export",
   "netlist_sha256": "811f03b9e27e974846f59ae40cf1fc4db60806915c776d880b1d3972ad41df63",
   "cad_sha256": {
     "hardware/design/Charge.kicad_sch": "e82c21f53f13478317a8d479908e4d94939e755039e5cfaf79df06b5e6ea06e0",
@@ -15,7 +15,7 @@
     "hardware/design/UART.kicad_sch": "a9089c2736b87e24681ece4a899ba90f337f1c6b12ce5c6b0785ca61e60c6af5",
     "hardware/design/USB.kicad_sch": "33a7c27b51e9a2149a97585130ccd6db462524ae35aecc015f68c88aceea5545",
     "hardware/design/libraries/Badge.kicad_sym": "c6b2ad0f86b69c5b545036d6906e970ef801a471d628f6771aaced78cc3876af",
-    "hardware/design/HiSpark-Badge.kicad_pcb": "28a608f023014be3410d4081faa51061ba04072c81b64b862c916eca22edfedc"
+    "hardware/design/HiSpark-Badge.kicad_pcb": "30c52162814ac27d7e8b1f8a5dfbe52e9a8fdf9024caf82b5b8262b3acccda3e"
   },
   "model_sha256": {
     "control.inc": "55a131ee7458108cd70d6adb026ca7d28974b292c9e467b20d2bdb6c768f26e1",
@@ -115,7 +115,7 @@
         "drop_epd_max_v": 0.03442497833,
         "drop_epd_at_half_v": 0.03442497833
       },
-      "deck_sha256": "de7e853ed5dcfe71cbbe07b59e25e45c4b1de666de31ae955b251beac439272f",
+      "deck_sha256": "baa83a549e74c453a1f012fa8f68aabb36f685c223862428c974d7893250eb8d",
       "wave_sha256": "97fe92657b513e7c077f6972c41f43214cd84fd1ac37e60694de89319eccdd46"
     },
     "pcb_feed_60c": {
@@ -135,7 +135,7 @@
         "drop_epd_max_v": 0.03983658493,
         "drop_epd_at_half_v": 0.03983658493
       },
-      "deck_sha256": "7a312aa9a475bebde5da17d4fab6ac62d782e942811bce55c4f54e657f8ba9f0",
+      "deck_sha256": "6311e2ae57a8718d2b84306612ab6629039528b13e9416cad788ceddd396e2b8",
       "wave_sha256": "55082598af23eb3e2c91a4bb9715600982e88b55d5217c4a5aae436713e6b7e2"
     },
     "battery_nom": {

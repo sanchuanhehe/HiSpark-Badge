@@ -100,7 +100,7 @@
       "hardware/design/Display.kicad_sch": "c5c72d66ec2584187e03ea642fc3fa52718afa85fd3cce6478aae6d8029fcf38",
       "hardware/design/EPD.kicad_sch": "bfbda1f995bc5bcbb32a29cf256eb3bbd845cf463a17e2dc7cc3f17be96e3196",
       "hardware/design/Expansion.kicad_sch": "fe5d59e35a1027a24d65c2408175e312d3b82f6243020a634867cb4a005b1129",
-      "hardware/design/HiSpark-Badge.kicad_pcb": "28a608f023014be3410d4081faa51061ba04072c81b64b862c916eca22edfedc",
+      "hardware/design/HiSpark-Badge.kicad_pcb": "30c52162814ac27d7e8b1f8a5dfbe52e9a8fdf9024caf82b5b8262b3acccda3e",
       "hardware/design/HiSpark-Badge.kicad_sch": "4d5b4abc700f8415fa9faee88387c8e3eb67d99022c70fe1e18996845601b2ca",
       "hardware/design/Power.kicad_sch": "1952a033655cbbe284490eb006e128a5655d21b224eeb1eac2448d958ac6b24c",
       "hardware/design/Radio.kicad_sch": "817c4255513b022f93fcfdc92aeb3c77708aa6166c18b03542460e45322882fe",
@@ -127,11 +127,11 @@
       "hardware/design/reports/power-spice/开关与输入判定.png": "f8158b45be5dacf340b2de6ab30261956a8e6db3ff1a27814621fbab4137706b",
       "hardware/design/reports/power-spice/课堂电脑口电流.png": "ac9363e3cca5bb42a71828d5b3d505b17f73f8800f5c96a189ae3bff266eb39b",
       "hardware/design/reports/power-spice/仿真报告.md": "394523b745b435a59eb00892a6a1257f1f12377457960327642c046528bbaf61",
-      "hardware/design/reports/power-spice/results.json": "c46b5f61cbbc699af449c473e222cf9347bbef0cce551a9553d3cc089b703dec",
+      "hardware/design/reports/power-spice/results.json": "7afb3b6aee912b55fbe54fdbccd8d67d8874a1d3b89825984a4a9588b0c77ac9",
       "hardware/design/reports/power-spice/电源瞬态.png": "81524a3c139967eb6468b7e4d546da57ab1b31e3fb591c22c68d481b3ce1407e",
-      "hardware/design/reports/power-spice/pcb_feed.inc": "b5d53fb86e55d73a81e6e5e98e1245e3a95246ea2e71210055a7b486bd50ddfe",
+      "hardware/design/reports/power-spice/pcb_feed.inc": "bb9b3fbe2f9308d97721d0b623863bdabaf218757e8baa3047b3aea15618a916",
       "hardware/design/reports/power-spice/netlist.xml": "811f03b9e27e974846f59ae40cf1fc4db60806915c776d880b1d3972ad41df63",
-      "hardware/design/reports/power-spice/verification.json": "49805861c7403dc09abce9dfd755455ed102e8f222992e79f7961819b46b7f22"
+      "hardware/design/reports/power-spice/verification.json": "cf471b183414377292a7393308a3a6bfaadaccf4899f48617d4cfd31e1f3486f"
     }
   },
   "y26_domestic_smt_sourcing": {
@@ -188,7 +188,7 @@
     "erc_errors": 0,
     "erc_warnings": 0,
     "netlist": "hardware/design/reports/domestic-pilot/netlist.xml",
-    "erc": "hardware/design/reports/domestic-pilot/erc.json"
+    "erc": "hardware/design/reports/jlc-20-ph3/erc.json"
   },
   "pcb": {
     "status": "domestic_pilot_routed_drc_clear",
@@ -198,8 +198,8 @@
     ],
     "copper_layers": 4,
     "footprints": 153,
-    "track_segments": 4422,
-    "vias": 369,
+    "track_segments": 4386,
+    "vias": 370,
     "via_drills_mm": [
       0.3
     ],
@@ -235,7 +235,7 @@
         ]
       }
     },
-    "drc": "hardware/design/reports/domestic-pilot/drc.json"
+    "drc": "hardware/design/reports/jlc-20-ph3/drc.json"
   },
   "firmware": {
     "status": "unimplemented",
@@ -280,7 +280,7 @@
     "hardware/design/EPD.kicad_sch": "bfbda1f995bc5bcbb32a29cf256eb3bbd845cf463a17e2dc7cc3f17be96e3196",
     "hardware/design/Expansion.kicad_sch": "fe5d59e35a1027a24d65c2408175e312d3b82f6243020a634867cb4a005b1129",
     "hardware/design/HiSpark-Badge.kicad_dru": "087ae631132298aaca669c8099c9c9a92d9818fd3bec74312f4f1b91813d28f6",
-    "hardware/design/HiSpark-Badge.kicad_pcb": "28a608f023014be3410d4081faa51061ba04072c81b64b862c916eca22edfedc",
+    "hardware/design/HiSpark-Badge.kicad_pcb": "30c52162814ac27d7e8b1f8a5dfbe52e9a8fdf9024caf82b5b8262b3acccda3e",
     "hardware/design/HiSpark-Badge.kicad_pro": "a13394ef369c3f30d0ca99ac04440b210871fb42c763011e9f6685d6a6123680",
     "hardware/design/HiSpark-Badge.kicad_sch": "4d5b4abc700f8415fa9faee88387c8e3eb67d99022c70fe1e18996845601b2ca",
     "hardware/design/Power.kicad_sch": "1952a033655cbbe284490eb006e128a5655d21b224eeb1eac2448d958ac6b24c",
@@ -299,7 +299,7 @@
     "hardware/design/libraries/Badge.pretty/ETA6003-QFN16.kicad_mod": "4d15f472122e36f8f9e5fb28d6a0bb8a02bc924402e0eb68d567b876b903d092",
     "hardware/design/libraries/Badge.pretty/GT-TC048B-H025.kicad_mod": "c060cc3b9b094e5bbe67fe57fa1f3aac551169ba1a7d20344be4dca6a3a6f16b",
     "hardware/design/libraries/Badge.pretty/HRO_TYPE-C-31-M-12.kicad_mod": "5a3d03f489fb78e308554a49e6cf4a99f0c10d834a089e039ad51cf138a7b4f1",
-    "hardware/design/libraries/Badge.pretty/HX-PH2-3AWB.kicad_mod": "4247f3b190be6092e53196393c816a2b319b9f3f2a0aa783cdce31a3de67ef3c",
+    "hardware/design/libraries/Badge.pretty/HX-PH2-3AWB.kicad_mod": "61c705fd85c4a1763deab70ce1c5b21d82f4cd27dcce7b0b561d4a450885a690",
     "hardware/design/libraries/Badge.pretty/MAX17048.kicad_mod": "a6a33e0e40f7e5c495ebfa3a84204107b34c16eceac6045ae6ee972ae25e82df",
     "hardware/design/libraries/Badge.pretty/ME432AXG-SOT23.kicad_mod": "22428dd056fef2c05418648ced35013f5a8be567af52f921d73e85f6e6cb77d0",
     "hardware/design/libraries/Badge.pretty/RGB-19137.kicad_mod": "9fdd8c5ef59fd59b972d3e00ee912c4d86c193a44faa0279ef8afb8aea5981cb",
@@ -334,7 +334,20 @@
     "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-CPL.csv": "77d6b139e1af7cacd3020837672782bc7bc331c02c74ba28216571eb33d79cbf",
     "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-Gerber.zip": "d2f14889ea7e42c22b92d6cf22fe4b2b7df6b25bc6ccccde68294f0e30d917cd",
     "hardware/design/reports/jlc-20-domestic/下单说明.txt": "89cbd5bd38fc2efddcbee60f6b0a2c30486fdc7fe9dd93a15884d7771edcb911",
-    "hardware/design/sym-lib-table": "25ac8a8bd049e22671eb0398efdd21a1bb0303a20a9b30853ebfef62b2ebdc57"
+    "hardware/design/sym-lib-table": "25ac8a8bd049e22671eb0398efdd21a1bb0303a20a9b30853ebfef62b2ebdc57",
+    "hardware/design/reports/jlc-20-ph3/下单说明.txt": "c1d93659e7782e85b631b164425978e94a72aad8883038cfb5b09bc39de15340",
+    "hardware/design/reports/jlc-20-ph3/HiSpark-Badge-PH3-CPL.csv": "458f948a458f80e5934d5c1f8296adf74b71ee9c70885508d278e0718d6d644f",
+    "hardware/design/reports/jlc-20-ph3/erc.json": "804edb91ec66aa196cb59e1a9acee32c94e75d92a51bc70ea5ab285de94ad3e2",
+    "hardware/design/reports/jlc-20-ph3/HiSpark-Badge-PH3-BOM.csv": "2079ce81223fbecfca61bbe11513bb0385a0ed4315d98d1769b59d8502ddff12",
+    "hardware/design/reports/jlc-20-ph3/HiSpark-Badge-PH3-Gerber.zip": "bbf9cb358a13443858b460bcacced90ee205bd052cd39a21847e16a0e02545fa",
+    "hardware/design/reports/jlc-20-ph3/J101-背面贴装图.svg": "e2836c780f6a1bb8989332334ac3fb53ba386c00cd191f8e5c89e16bb4e23502",
+    "hardware/design/reports/jlc-20-ph3/制造核对.json": "d70782dff2676de0772c066cf80613a88a0127736b03b010945943347e74ef6f",
+    "hardware/design/reports/jlc-20-ph3/HiSpark-Badge-PH3-20板下单资料.zip": "d172c0b88e18ec292442fb34ee2e532b301ce43d23af09123c716f0811e93043",
+    "hardware/design/reports/jlc-20-ph3/drc.json": "042cbe5276d3f41fe5c47526016f079521369d6dcac2651690b8b7cba4cb39f1",
+    "tools/export_jlc_positions.py": "45c9d64046a76da7cb95eb3fa77b6f4899a0f90cc9e82530d87e37a8691ef6d1",
+    "hardware/design/reports/domestic-pilot/Y28-逐位号复核.csv": "403542307f4fd75153fec23266eef2ed3be3cd4bf7ca028c2a978f139a10f659",
+    "hardware/design/reports/domestic-pilot/Y28-SMT贴片复核.md": "15fcc73cc1495290c2d9f74dcd386d876107c07accd963eab31f073e6cd5cb71",
+    "hardware/design/reports/domestic-pilot/Y28-J101焊盘对照.svg": "fcdbf74ec8b3537c6db62b5dd06eb9a8f0b0ec8139ce84cee649fb0e5383438a"
   },
   "mechanical": {
     "source_image": "docs/design/assets/core.png",
@@ -591,7 +604,7 @@
   },
   "current_domestic_pilot": {
     "date": "2026-12-01",
-    "status": "PCB 订单 Y28 已通过审核。20 板双面贴片订单 SMT2612010038 已提交，嘉立创显示等待审核。首件待测。",
+    "status": "新版 PCB Y29 已送审。旧 PCB Y28 和贴片单 SMT2612010038 已取消。Y29 贴片匹配中，未付款。",
     "prototype_files_ready": true,
     "volume_production_validated": false,
     "assembly_sites": 127,
@@ -608,53 +621,11 @@
     ],
     "u201_supply": "嘉立创中国 SMT 搜索页 2026-11-30 显示 U201 C699554 库存 2,649，U203 C478951 库存 17,152。每种 20 板净需 20 颗，未锁料。",
     "r112": "工厂留空，逐板写入并回读 CH9102F 500 mA 配置，再补焊零欧姆。",
-    "pcb_sha256": "28a608f023014be3410d4081faa51061ba04072c81b64b862c916eca22edfedc",
+    "pcb_sha256": "30c52162814ac27d7e8b1f8a5dfbe52e9a8fdf9024caf82b5b8262b3acccda3e",
     "y26_original_pcb_sha256": "0db5757bb85ee66119308d31c65f632a3e384180c202dcbcbecb8c61caaa25e3",
-    "manufacturing_audit": "hardware/design/reports/domestic-pilot/制造文件核对.json",
-    "order_package": "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-20板下单资料.zip",
+    "manufacturing_audit": "hardware/design/reports/jlc-20-ph3/制造核对.json",
+    "order_package": "hardware/design/reports/jlc-20-ph3/HiSpark-Badge-PH3-20板下单资料.zip",
     "pcb_or_smt_order_submitted_for_this_revision": true,
-    "pcb_order_replacement": {
-      "submitted_at_local": "2026-12-01T00:59:36+08:00",
-      "previous_order": "Y26",
-      "previous_status": "已取消",
-      "intermediate_order": {
-        "order": "Y27",
-        "status": "已取消",
-        "reason": "换稿沿用了旧备注中的 0.28 mm 天线馈线。Y28 已在工程备注中改为 0.320 mm。"
-      },
-      "current_order": "Y28",
-      "portal_filename": "HiSpark-Badge-Domestic-Gerber",
-      "quantity": 20,
-      "verified_fabrication_note": "JLC04161H-7628 叠层，L1 天线馈线宽 0.320 mm，以 L2 地为参考，目标单端 50 Ω。钢网使用本版双面 Paste，U301、R112 和空贴位不开口，J401 正常贴装。U101、U105、U202、U511 裸露焊盘各分四窗。",
-      "portal_status_at_submission": "等待审核",
-      "payment_status_at_submission": "未支付"
-    },
-    "smt_order_preparation": {
-      "pcb_order": "Y28",
-      "pcb_portal_status_at_smt_submission": "我方已确认",
-      "submitted": true,
-      "smt_order": "SMT2612010038",
-      "submitted_at_local": "2026-12-01T09:15:08+08:00",
-      "portal_status": "等待审核",
-      "smt_total_cny": "3238.88",
-      "pcb_total_cny": "459.39",
-      "combined_contract_total_cny": "3698.27",
-      "uploaded_bom": "HiSpark-Badge-Domestic-BOM.csv",
-      "uploaded_cpl": "HiSpark-Badge-Domestic-CPL.csv",
-      "quantity": 20,
-      "assembly": "标准型，顶层和底层全贴",
-      "selected_production_days": 3,
-      "matched_parts": 55,
-      "reviewed_parts": 55,
-      "portal_positions_matched_to_bom": 127,
-      "jlc_stock_line_items": 55,
-      "private_stock_line_items": 0,
-      "portal_parts_including_attrition": 2867,
-      "stock_covered_all_portal_quantities_at_match": true,
-      "dfm_confirmation": "人工确认，不允许系统自动确认",
-      "stencil_confirmation": true,
-      "portal_order_note": "人工确认极性"
-    },
     "physical_tests": "pending",
     "system_power": {
       "source": "VSYS_RAW",
@@ -701,6 +672,179 @@
         "default_suspend_budget_A": 0.0025,
         "physical_results": null
       }
+    },
+    "previous_y28": {
+      "pcb_order_replacement": {
+        "submitted_at_local": "2026-12-01T00:59:36+08:00",
+        "previous_order": "Y26",
+        "previous_status": "已取消",
+        "intermediate_order": {
+          "order": "Y27",
+          "status": "已取消",
+          "reason": "换稿沿用了旧备注中的 0.28 mm 天线馈线。Y28 已在工程备注中改为 0.320 mm。"
+        },
+        "current_order": "Y28",
+        "portal_filename": "HiSpark-Badge-Domestic-Gerber",
+        "quantity": 20,
+        "verified_fabrication_note": "JLC04161H-7628 叠层，L1 天线馈线宽 0.320 mm，以 L2 地为参考，目标单端 50 Ω。钢网使用本版双面 Paste，U301、R112 和空贴位不开口，J401 正常贴装。U101、U105、U202、U511 裸露焊盘各分四窗。",
+        "portal_status_at_submission": "等待审核",
+        "payment_status_at_submission": "未支付"
+      },
+      "smt_order_preparation": {
+        "pcb_order": "Y28",
+        "pcb_portal_status_at_smt_submission": "我方已确认",
+        "submitted": true,
+        "smt_order": "SMT2612010038",
+        "submitted_at_local": "2026-12-01T09:15:08+08:00",
+        "portal_status": "等待审核",
+        "smt_total_cny": "3238.88",
+        "pcb_total_cny": "459.39",
+        "combined_contract_total_cny": "3698.27",
+        "uploaded_bom": "HiSpark-Badge-Domestic-BOM.csv",
+        "uploaded_cpl": "HiSpark-Badge-Domestic-CPL.csv",
+        "quantity": 20,
+        "assembly": "标准型，顶层和底层全贴",
+        "selected_production_days": 3,
+        "matched_parts": 55,
+        "reviewed_parts": 55,
+        "portal_positions_matched_to_bom": 127,
+        "jlc_stock_line_items": 55,
+        "private_stock_line_items": 0,
+        "portal_parts_including_attrition": 2867,
+        "stock_covered_all_portal_quantities_at_match": true,
+        "dfm_confirmation": "人工确认，不允许系统自动确认",
+        "stencil_confirmation": true,
+        "portal_order_note": "人工确认极性"
+      },
+      "smt_placement_review": {
+        "checked_at_local": "2026-12-01T09:31+08:00",
+        "order": "SMT2612010038",
+        "pcb_order": "Y28",
+        "observed_portal_status": "等待审核",
+        "review_scope": "下单 BOM、CPL、Gerber 铜层/钻孔/板边/钢网、四张订单预览截图、立创编号封装及连接器原厂图",
+        "release_recommendation": "暂缓确认贴片生产稿，待方向及原点修订回图，并核实 J101 本批实物的可焊覆盖。",
+        "bom_models": 55,
+        "placement_sites": 127,
+        "models_with_public_numbered_footprints": 51,
+        "distinct_public_footprint_revisions": 29,
+        "sites_with_public_numbered_footprints": 123,
+        "photo_translation": {
+          "ref": "J501",
+          "side": "Top",
+          "rotation_deg": 0,
+          "delta_y_toward_board_in_cpl_mm": 1.4,
+          "candidate_xy_for_checked_library_origin_mm": [
+            138.0,
+            -140.97
+          ]
+        },
+        "photo_rotation_mismatch": [
+          "D501",
+          "J401",
+          "D401",
+          "D402",
+          "U402",
+          "U103",
+          "J101"
+        ],
+        "additional_library_rotation_flags": [
+          "U101",
+          "U105",
+          "U106",
+          "U202",
+          "U401",
+          "U512",
+          "U513",
+          "D403"
+        ],
+        "missing_public_numbered_footprints": [
+          "D601",
+          "Y301",
+          "R204",
+          "R402"
+        ],
+        "j101_mechanical_review": {
+          "ordered_mpn": "HX-PH2.0-3AWB",
+          "lcsc": "C52016427",
+          "fixed_ear_center_pitch_mm": {
+            "y28": 8.6,
+            "manufacturer_recommended": 9.5
+          },
+          "signal_to_ear_row_pitch_mm": {
+            "y28": 7.46,
+            "manufacturer_recommended": 5.7
+          },
+          "physical_fit": "待本批次实物与 Y28 铜层、钢网 1:1 核对，五处焊点及电池线序待首件验证。"
+        },
+        "input_sha256": {
+          "hardware/design/HiSpark-Badge.kicad_pcb": "28a608f023014be3410d4081faa51061ba04072c81b64b862c916eca22edfedc",
+          "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-Gerber.zip": "d2f14889ea7e42c22b92d6cf22fe4b2b7df6b25bc6ccccde68294f0e30d917cd",
+          "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-BOM.csv": "2079ce81223fbecfca61bbe11513bb0385a0ed4315d98d1769b59d8502ddff12",
+          "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-CPL.csv": "77d6b139e1af7cacd3020837672782bc7bc331c02c74ba28216571eb33d79cbf",
+          "hardware/design/reports/domestic-pilot/netlist.xml": "811f03b9e27e974846f59ae40cf1fc4db60806915c776d880b1d3972ad41df63"
+        },
+        "manufacturer_drawing_sha256": {
+          "XKB_C319148": "c12cbf7cc3de99cb6542e22a68a35969e45562d0cdaa882d4b8bb36e33d1ba0b",
+          "XUNPU_C2856805": "6a9542752ceb7f82784b86ffd684487e4bc84eb51626d020c23b4006c4571283",
+          "Hanxia_C52016427": "8187053ccaee5a243a34eb684fd73b3570a79fece12292a261621344a9eabeb0",
+          "Chongtian_C52676037": "4d7fe726a730f2cd271bd98d1084e180866f7d293e56b215bfc8e5400455ab13"
+        },
+        "output_sha256": {
+          "hardware/design/reports/domestic-pilot/Y28-SMT贴片复核.md": "15fcc73cc1495290c2d9f74dcd386d876107c07accd963eab31f073e6cd5cb71",
+          "hardware/design/reports/domestic-pilot/Y28-逐位号复核.csv": "403542307f4fd75153fec23266eef2ed3be3cd4bf7ca028c2a978f139a10f659",
+          "hardware/design/reports/domestic-pilot/Y28-J101焊盘对照.svg": "fcdbf74ec8b3537c6db62b5dd06eb9a8f0b0ec8139ce84cee649fb0e5383438a"
+        }
+      },
+      "pcb_sha256": "28a608f023014be3410d4081faa51061ba04072c81b64b862c916eca22edfedc",
+      "order_package": "hardware/design/reports/jlc-20-domestic/HiSpark-Badge-Domestic-20板下单资料.zip"
+    },
+    "j101": {
+      "mpn": "HX-PH2.0-3AWB",
+      "lcsc": "C52016427",
+      "drawing": "https://datasheet.lcsc.com/datasheet/pdf/3288c0ccfd5bececbb660d2be534ccda.pdf?productCode=C52016427",
+      "ear_pitch_mm": 9.5,
+      "row_to_row_mm": 5.7,
+      "signal_land_mm": [
+        1.0,
+        4.2
+      ],
+      "anchor_land_mm": [
+        1.5,
+        3.4
+      ],
+      "cpl_land_envelope_center_mm": [
+        157.25,
+        -130.75
+      ],
+      "physical_tests": "五处焊点、插拔与线束极性待首件核对"
+    },
+    "pcb_order_replacement": {
+      "current_order": "Y29",
+      "previous_order": "Y28",
+      "previous_order_status": "已取消",
+      "previous_smt_order": "SMT2612010038",
+      "previous_smt_status": "已取消",
+      "submitted_at_local": "2026-12-01T10:20:13+08:00",
+      "portal_filename": "HiSpark-Badge-PH3-Gerber",
+      "uploaded_gerber": "HiSpark-Badge-PH3-Gerber.zip",
+      "quantity": 20,
+      "portal_status_at_submission": "等待审核",
+      "payment_status_at_submission": "未支付",
+      "fabrication_note": "JLC04161H-7628，L1 馈线 0.320 mm 参考 L2 地。J101 两耳中心距 9.50 mm、耳排到信号排 5.70 mm。使用本版双面钢网，U301、R112 及空贴位不开口，J401 正常贴装，四颗裸露焊盘各分四窗。需人工确认生产稿。"
+    },
+    "smt_order_preparation": {
+      "pcb_order": "Y29",
+      "submitted": false,
+      "uploaded_bom": "HiSpark-Badge-PH3-BOM.csv",
+      "uploaded_cpl": "HiSpark-Badge-PH3-CPL.csv",
+      "quantity": 20,
+      "assembly": "标准型，顶层和底层全贴",
+      "matched_parts": 55,
+      "jlc_stock_line_items": 55,
+      "private_stock_line_items": 0,
+      "dfm_confirmation": "人工确认，不允许系统自动确认",
+      "stencil_confirmation": true,
+      "payment_status": "未支付"
     }
   },
   "y26_previous_cad_validation": {
