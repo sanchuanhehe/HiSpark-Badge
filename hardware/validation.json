@@ -844,7 +844,28 @@
       "private_stock_line_items": 0,
       "dfm_confirmation": "人工确认，不允许系统自动确认",
       "stencil_confirmation": true,
-      "payment_status": "未支付"
+      "payment_status": "未支付",
+      "reviewed_parts": 55,
+      "portal_positions_matched_to_bom": 127,
+      "portal_parts_including_attrition": 2867,
+      "selected_production_days": 3,
+      "stock_covered_all_portal_quantities_at_match": false,
+      "portal_gate": "缺料页仅列 C2896624。订单还在备料，未生成新 SMT 单号。",
+      "switch_availability": {
+        "refs": [
+          "SW301",
+          "SW602",
+          "SW603"
+        ],
+        "original_sku": "C2896624",
+        "needed_with_attrition": 64,
+        "original_available_for_this_order": 36,
+        "alternate_sku_checked": "C778165",
+        "alternate_warehouse_stock_observed": 6544,
+        "alternate_used": false,
+        "mechanical_check": "同厂品赞、2.50 mm 高、250 gf。原厂编号触点对 1–2 和 3–4 相同，现有焊盘覆盖备用原厂推荐焊盘。两款立创库按焊盘号对齐的最大坐标分量差 0.000127 mm。白色款行程 0.20 mm，原蓝色款行程 0.35 mm。",
+        "alternate_datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200902/C778165_2810DCC4D1EBA6F7284FA56D913C6012.pdf"
+      }
     }
   },
   "y26_previous_cad_validation": {
