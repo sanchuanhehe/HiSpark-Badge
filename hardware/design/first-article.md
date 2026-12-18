@@ -1,5 +1,7 @@
 # 主稳压与连接器首件验收
 
+只接 USB 能识别 CH9102F 却无主控电压时，先看 [PH3 快速上手](../../docs/ph3-quick-start.md) 和 [测点图](../../docs/HiSpark-PH3-USB快速上手与测点图.pdf)。下方 Y26 为历史记录。
+
 国产器件版的首件检查按充电、稳压、电量计、USB 和屏幕列出。[本版检查项目](domestic-pilot.md) · [本版原理图](reports/domestic-pilot/原理图.pdf)
 
 ### 两级电源首件测量

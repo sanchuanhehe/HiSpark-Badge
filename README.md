@@ -10,6 +10,7 @@
 
 ## 从这里开始
 
+- [PH3 首次上电与串口排查](docs/ph3-quick-start.md) · [正反面测点和 R112 补焊图](docs/HiSpark-PH3-USB快速上手与测点图.pdf)。普通电脑口首次使用前，逐板核对 CH9102F 的 500 mA 配置，再断电补焊 R112。
 - [完整 UI/UX 设计稿](docs/design/HiSpark-WS53-UIUX-Design.html)
 - [本版板面与佩戴设计](docs/design/finish-and-handling.md) · [胸牌交互原型](host/prototype/index.html) · [彩色装配 STEP](hardware/design/mechanical/CORE-assembly.step)
 - [Y26 装配渲染图](docs/design/assets/HiSpark芯火胸牌_Y26_彩色装配渲染.png) · [已选定的 CORE 外观](docs/design/assets/core.png)
