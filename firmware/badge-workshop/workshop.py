@@ -43,7 +43,7 @@ class Workshop:
         picture.save(stream, format="PNG")
         self.png = stream.getvalue()
         subprocess.run([compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", *mode,
-                        "-Imain", "-Iboards/hispark_badge", str(card_source), "main/exchange.c",
+                        "-Imain", "-Iboards/hispark_badge", str(card_source), "host/exchange.c",
                         "host/bridge.c", "-o", str(lib)], cwd=ROOT, check=True)
         self.lib = ctypes.CDLL(str(lib))
         for name in ("state", "name", "tag", "topic", "icon"):

@@ -6,4 +6,4 @@ HiSpark / HiSilicon 海思是相关品牌标识；概念图由 image_gen 生成�
 
 hardware/reference/bornhack-2026 中的参考素材来自 Badge.Team 官方页面，原始出处记录在 sources.json。素材权利归原权利人，未假定与本项目未来许可证一致；对外分发前核对原项目许可与署名要求。
 
-HSLink-LP 仅作为目录组织与开发约定参考，未复制其电路、固件、第三方依赖或生产文件。将来引入 SDK、驱动、字库和上游源码时，应分别保留其许可。脚本使用本机字体渲染，工程不分发字体文件。
+HSLink-LP 仅作为目录组织与开发约定参考，未复制其电路、固件、第三方依赖或生产文件。[工作坊固件](firmware/badge-workshop/README.md)使用外置 WS53 SDK，版本见 [依赖记录](upstream.lock.json)。SDK、驱动和上游源码分别遵循各自许可。脚本使用本机字体渲染，工程不分发字体文件。

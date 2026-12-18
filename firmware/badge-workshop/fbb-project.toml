@@ -1,7 +1,4 @@
-# fbb out-of-tree project manifest.
-# Edit chip / target to match your board.
-
 [project]
-name   = "badge-workshop"
+name = "badge-workshop"
 chip = "ws53"
 target = "ws53_liteos_app"

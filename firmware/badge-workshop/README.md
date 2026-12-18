@@ -14,6 +14,8 @@
 
 ## 编译目标固件
 
+先运行 `fbb --version`。本工程锁定的 SDK 要求 FBB CLI 至少为 1.1.0。
+
 本机已验证 Apple Silicon、FBB CLI 1.3.0、Python 3.12、CMake 3.31.10、本地构建的 HiSpark HCC 7.3.0 和 OpenSSL 3。SDK 和交叉编译器分别准备。首次构建需要 Git、tar、make、FBB 已激活的构建环境和存放 SDK 副本的空间。在 FBB 自己的构建 Python 环境安装 Pillow 11.3.0，用于 CMake 生成中文位图。
 
 ```sh
@@ -64,7 +66,7 @@ SLE 广播只带工作坊标记。连接和配对完成后，发起方协商 SSA
 | --- | --- |
 | `fbb-project.toml`、`main/CMakeLists.txt` | FBB 目标、编译单元和位图生成 |
 | `main/card.json`、`tools/card_image.py` | 名片内容和单色布局。白像素为 1，逐行 MSB 在前，共 5000 字节 |
-| `main/exchange.c` | 浏览器课堂练习的邀请状态机 |
+| `host/exchange.c` | 浏览器练习的邀请状态机，仅在电脑上编译 |
 | `main/radio.c`、`main/radio_sdk.c` | 固件交互、超时与 WS53 SLE / SSAP 回调 |
 | `main/card_transfer.c` | 两端共用的邀请帧、分块收发和整图校验 |
 | `main/app.c` | LiteOS 入口、板级和星闪 AT 命令 |

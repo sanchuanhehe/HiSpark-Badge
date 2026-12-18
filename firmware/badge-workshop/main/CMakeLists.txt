@@ -15,7 +15,6 @@ set(SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/radio_sdk.c
     ${CMAKE_CURRENT_SOURCE_DIR}/card_transfer.c
     ${CARD_SOURCE}
-    ${CMAKE_CURRENT_SOURCE_DIR}/exchange.c
 )
 set(PRIVATE_HEADER
     ${FBB_SDK_DIR}/include/middleware/services/bts/sle

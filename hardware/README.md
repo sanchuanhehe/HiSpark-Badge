@@ -1,5 +1,8 @@
-# 硬件
+# PH3 胸牌硬件
 
-[11 页整机原理图](design/reports/HiSpark-Badge-schematic.pdf)覆盖供电、模组、射频、USB、裸屏、按键和扩展。射频铜形及净空见[天线详图](design/reports/pcb-antenna.pdf)。
+- [上电、复位和串口排查](../docs/ph3-quick-start.md) · [板级驱动](../firmware/badge-workshop/boards/hispark_badge/README.md)
+- [当前主板](design/README.md) · [供电设计](design/domestic-pilot.md) · [KiCad 工程](design/HiSpark-Badge.kicad_pro) · [原理图](design/reports/domestic-pilot/原理图.pdf)
+- [模组 44 脚分配](core/module-pinmap.csv) · [逐位号 BOM](bom/schematic-bom.csv) · [PH3 装配要求](design/reports/jlc-20-ph3/下单说明.txt)
+- [首件验收](design/first-article.md) · [验证和订单记录](validation.json)
 
-[核心设计说明](core/README.md) · [整机硬件框图](core/hardware-block-diagram.pdf) · [逐位号 BOM](bom/schematic-bom.csv) · [KiCad 工程](design/HiSpark-Badge.kicad_pro) · [检查结果](validation.json)
+[早期框图和调试记录](core/README.md)保留用于版本对照。制板与贴片统一使用 [PH3 下单包](design/reports/jlc-20-ph3/HiSpark-Badge-PH3-20板下单资料.zip)。

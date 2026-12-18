@@ -6,4 +6,6 @@
 - build_design_book.py：使用已有资源生成自包含设计书及功能示意 SVG。
 - build_prototype.py：将模板、实际正面印层 SVG 和屏幕数据打包成可直接打开的交互演示。
 
-Pillow / reportlab 版本来自前期实际渲染环境；尚未在本工程新建 uv 虚拟环境或生成 uv.lock。软件依赖不包含 WS53 SDK。
+设计资源工具的依赖见 [pyproject.toml](pyproject.toml)。[工作坊固件](../firmware/README.md)使用独立构建环境。
+
+[export_jlc_positions.py](export_jlc_positions.py) 用于导出嘉立创贴装坐标，需使用 KiCad 10 自带的 Python 和 pcbnew。

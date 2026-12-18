@@ -1,26 +1,21 @@
 # 系统架构
 
-## 硬件分区（规划）
+## PH3 主板
 
-USB-C 输入接充电/电源路径与 USB-UART；受保护电池经电源管理供 WS53、电子纸和交互器件。附件通过可关断、限流的电源支路供电。主控、射频、屏幕、电池与人体之间的净空由实际器件和天线要求确定。
+[主板设计](../hardware/design/README.md)使用 CH9102F 提供下载串口。USB 和电池经电源管理为主控、电子纸和交互器件供电，20 板试点的附件区留空。查线时对照[模组焊盘](../hardware/core/module-pinmap.csv)和[板级 GPIO](../firmware/badge-workshop/boards/hispark_badge/io.c)，模组脚号和 SDK 枚举值分开使用。
 
-功能分区为 Power、Core/RF、Display/Input、Expansion/Debug。整机 KiCad 原理图分为 11 页，显示与印制天线支路已接入 PCB。整机电源域以及模组 44 脚分配见[核心设计](../hardware/core/README.md)。
+## WS53 应用
 
-## 固件分层（规划）
+[固件工程](../firmware/README.md)的构建入口是 [main/CMakeLists.txt](../firmware/badge-workshop/main/CMakeLists.txt)。以下路径相对 `firmware/badge-workshop/`。
 
-| 层 | 职责 |
-| --- | --- |
-| board | 精确板型、引脚、上电默认状态、可选外设能力 |
-| drivers | 电子纸、按键、灯、电池与附件供电 |
-| services | 资源存储、设备配置、低功耗、BLE 编辑、SLE 发现与交换 |
-| app | 名牌、伙伴、集章、日程、工具、设置及状态机 |
+- `main/app.c` 启动面板任务并注册 AT 命令。`drivers/panel_task.c` 处理按键、命令、显示、指示灯和电量采样。
+- `boards/hispark_badge/` 维护引脚定义、外设操作和串口配置。`drivers/` 负责按键去抖、SSD1681 刷新和 CW2015 读数。
+- `main/radio.c` 管理邀请、同意、取消和超时。`main/radio_sdk.c` 接入 SLE 和 SSAP。`main/card_transfer.c` 分块传输并校验位图。收到的最近一张对方名片保存在 RAM，重启清空。
+- `tools/card_image.py` 将 `main/card.json` 转为 200×200 黑白位图。浏览器预览和固件共用位图生成逻辑，修改后需要重新构建和烧录才能更新实板。
 
-[工作坊固件](../firmware/badge-workshop/README.md)已锁定 WS53 SDK。同一份程序可发起或接收邀请，通过 SSAP 交换整张名片，校验后替换 RAM 中的对端图。两块实板的射频、配对和屏显列入首件验收。
+## 两种本地演示
 
-## 配套工具
+- [课堂预览](../firmware/badge-workshop/README.md#学员上手)通过 `workshop.py` 启动，使用子工程的 `host/exchange.c` 模拟邀请。此文件只在电脑上编译。
+- [整机交互原型](../host/README.md)展示菜单、模拟手机编辑和集章等设计。根目录 `tools/build_prototype.py` 将 `docs/design/screens.json` 嵌入 `host/prototype/template.html` 生成页面。
 
-host/prototype 是交互设计模拟；当前无蓝牙、串口、网络通信及设备权限请求。未来真实手机端负责编辑、预览、资源写入和维护，胸牌负责常显与短交互。协议确定之前不新增虚假的设备驱动接口。
-
-## 资源源头
-
-docs/design/screens.json 与 assets/screens 提供 UI 交接资源；tools/build_screens.py 是屏幕绘图源。host/prototype/template.html 为交互模板，tools/build_prototype.py 将同一份 screens.json 嵌入原型。docs/design/HiSpark-WS53-UIUX-Design.html 为自包含设计书。
+两种演示均不连接设备。手机改卡、名片持久化、集章和日程仍属产品规划。串口、屏幕、配对和双板传输按[首件计划](validation.md)单独验收。

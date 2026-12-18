@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-18",
   "stage": "domestic_pilot_cad_and_cam_verified",
   "power_spice": {
     "date": "2026-12-01",
@@ -238,8 +238,16 @@
     "drc": "hardware/design/reports/jlc-20-ph3/drc.json"
   },
   "firmware": {
-    "status": "unimplemented",
-    "build": "not_run"
+    "status": "compiled_pending_board_validation",
+    "project": "firmware/badge-workshop",
+    "date": "2026-12-18",
+    "build": "passed",
+    "target": "ws53_liteos_app",
+    "dependencies": "upstream.lock.json",
+    "host_check": "passed",
+    "host_check_command": "uv run workshop.py check",
+    "signed_application_sha256": "1a4a67c75234fc9a56d17a47c6f2d8557329334fa06e050b92970c7a0badb7ee",
+    "physical_tests": "pending"
   },
   "hardware_tests": {
     "power": "not_run",

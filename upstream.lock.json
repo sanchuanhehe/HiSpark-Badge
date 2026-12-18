@@ -1,26 +1,17 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-16",
-  "dependencies": {},
-  "pending_dependencies": [
-    {
-      "id": "ws53-sdk",
-      "path": "firmware/sdk",
-      "url": null,
-      "ref": null,
-      "status": "not_selected_or_fetched"
-    },
-    {
-      "id": "ws53-hardware-reference",
-      "path": "hardware/reference",
-      "url": null,
-      "ref": null,
-      "status": "exact_part_pending"
+  "recorded_at": "2026-12-18",
+  "dependencies": {
+    "ws53-sdk": {
+      "url": "https://github.com/sanchuanhehe/fbb_ws53.git",
+      "ref": "3602c850a69e67a7670db00e91223da47622e2df",
+      "status": "external_git_checkout",
+      "build_script": "firmware/badge-workshop/tools/firmware.py"
     }
-  ],
+  },
+  "pending_dependencies": [],
   "organization_reference": {
     "name": "HSLink-LP",
-    "local_path_at_initialization": "/Users/sanchuanhehe/Documents/HSLink-LP",
     "revision": "24bed6b4fb9e44ee2f56c3dee35949f8d1f2457a",
     "usage": "directory_and_workflow_reference_only"
   },
@@ -72,6 +63,13 @@
     }
   ],
   "toolchain": {
-    "status": "not_selected_or_installed"
+    "status": "verified_for_workshop_build",
+    "compiler": "HiSpark HCC 7.3.0",
+    "fbb_cli": "1.3.0",
+    "cmake": "3.31.10"
+  },
+  "hardware_reference": {
+    "module": "BL-M353233XT1",
+    "sources": "hardware/reference/datasheets/README.md"
   }
 }

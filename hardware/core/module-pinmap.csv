@@ -32,7 +32,7 @@
 31,GND,GND,专用,低阻接地，1/3 为 RF 参考地
 32,MIO_07,ACC_FAULT_N,Function 0 / GPIO,参考手册及主板接口分配
 33,GND,GND,专用,低阻接地，1/3 为 RF 参考地
-34,MIO_16,BAT_ALERT_N,Function 0 / GPIO,MAX17048 低有效中断，外部 10 kΩ 上拉到 SYS_3V3
+34,MIO_16,BAT_ALERT_N,Function 0 / GPIO,CW2015 低有效中断，外部 10 kΩ 上拉到 SYS_3V3
 35,NC,NC,专用,悬空
 36,GND,GND,专用,低阻接地，1/3 为 RF 参考地
 37,UART_L0_TXD,UART0_TX,默认 UART_L0,参考手册及主板接口分配

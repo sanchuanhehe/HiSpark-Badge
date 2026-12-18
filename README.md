@@ -2,24 +2,21 @@
 
 基于 WS53 的墨水屏开发者胸牌，选定米白 CORE 芯片轮廓，突出 HiSpark 与 HiSilicon 海思元素。
 
-**CORE 首版结构和四层 PCB 已完成，KiCad 板级 DRC、未连接及原理图与 PCB 一致性检查均为 0 项。** [原图轮廓对照](docs/design/core-outline-overlay.png) · [结构与实尺图](hardware/design/mechanical/CORE-assembly-drawing.pdf) · [KiCad 主板](hardware/design/HiSpark-Badge.kicad_pcb) · [四层铜图](hardware/design/reports/routed-layers.pdf) · [11 页原理图](hardware/design/reports/HiSpark-Badge-schematic.pdf) · [系统框图](hardware/core/hardware-block-diagram.pdf)。首件插合、电源、USB 和装壳射频待实测。已有 34 个屏幕状态资源和本地交互演示。
-
-工程组织参考本机 HSLink-LP；硬件、代码及验证结果独立维护。当前设计只保留一份，使用 Git 追踪历史。
-
-[当前成本与逐项价差](hardware/bom/cost-estimate.md) · [连接器与电源首件验收](hardware/design/first-article.md)
+当前版本为 **PH3，20 板试点**。WS53 工作坊应用已通过主机测试和目标编译打包。实板功能、射频和续航按[验证计划](docs/validation.md)分别验收。
 
 ## 从这里开始
 
-- [PH3 首次上电与串口排查](docs/ph3-quick-start.md) · [正反面测点和 R112 补焊图](docs/HiSpark-PH3-USB快速上手与测点图.pdf)。普通电脑口首次使用前，逐板核对 CH9102F 的 500 mA 配置，再断电补焊 R112。
-- [完整 UI/UX 设计稿](docs/design/HiSpark-WS53-UIUX-Design.html)
-- [本版板面与佩戴设计](docs/design/finish-and-handling.md) · [胸牌交互原型](host/prototype/index.html) · [彩色装配 STEP](hardware/design/mechanical/CORE-assembly.step)
-- [Y26 装配渲染图](docs/design/assets/HiSpark芯火胸牌_Y26_彩色装配渲染.png) · [已选定的 CORE 外观](docs/design/assets/core.png)
-- [45 分钟 AI 编程实操课件](docs/workshops/HiSpark芯火胸牌_AI编程工作坊_45分钟实操课件.pptx) · [像素胸牌练习](docs/workshops/01-我的像素胸牌.md) · [星闪名片交换练习](docs/workshops/02-星闪名片交换.md)
-- 20 块试点已按韩下三线电池座图纸改板并修订贴装坐标。制板、双面钢网及 SMT 使用同一包。[当前下单资料](hardware/design/reports/jlc-20-ph3/HiSpark-Badge-PH3-20板下单资料.zip) · [订单与核对记录](hardware/validation.json)
-- [交互演示](host/prototype/index.html)：浏览器直接打开，A/B、摇杆、名牌编辑、交换确认与集章均为本地模拟。
-- [需求基线](docs/requirements.md)、[架构](docs/architecture.md)、[下一阶段](docs/roadmap.md)
-- [KiCad 工程](hardware/design/HiSpark-Badge.kicad_pro)
-- [编辑器工作区](HiSpark-Badge.code-workspace)
+- **开发固件**　[工程入口与代码导航](firmware/README.md) · [应用入口](firmware/badge-workshop/main/app.c) · [板级引脚](firmware/badge-workshop/boards/hispark_badge/io.c) · [编译与双板练习](firmware/badge-workshop/README.md)
+- **首次上电**　[PH3 供电与串口排查](docs/ph3-quick-start.md) · [正反面测点和 R112 补焊图](docs/HiSpark-PH3-USB快速上手与测点图.pdf) · [首件验收](hardware/design/first-article.md)
+- **查看主板**　[KiCad 工程](hardware/design/HiSpark-Badge.kicad_pro) · [当前原理图](hardware/design/reports/domestic-pilot/原理图.pdf) · [供电与 USB](hardware/design/domestic-pilot.md) · [模组 44 脚](hardware/core/module-pinmap.csv)
+- **制板与贴片**　[PH3 下单包](hardware/design/reports/jlc-20-ph3/HiSpark-Badge-PH3-20板下单资料.zip) · [装配说明](hardware/design/reports/jlc-20-ph3/下单说明.txt) · [检查与订单记录](hardware/validation.json)
+- **项目进度**　[需求基线](docs/requirements.md) · [系统架构](docs/architecture.md) · [下一阶段](docs/roadmap.md) · [编辑器工作区](HiSpark-Badge.code-workspace)
+
+## 设计与教学资料
+
+- [CORE 外观](docs/design/assets/core.png) · [轮廓对照](docs/design/core-outline-overlay.png) · [佩戴设计](docs/design/finish-and-handling.md) · [UI/UX 设计稿](docs/design/HiSpark-WS53-UIUX-Design.html)
+- [浏览器原型](host/prototype/index.html) · [45 分钟原型课件](docs/workshops/HiSpark芯火胸牌_AI编程工作坊_45分钟实操课件.pptx) · [像素胸牌练习](docs/workshops/01-我的像素胸牌.md) · [交换模拟练习](docs/workshops/02-星闪名片交换.md)
+- 早期版本对照　[核价记录](hardware/bom/cost-estimate.md) · [系统框图](hardware/core/hardware-block-diagram.pdf) · [原理图](hardware/design/reports/HiSpark-Badge-schematic.pdf) · [铜层图](hardware/design/reports/routed-layers.pdf) · [结构图](hardware/design/mechanical/CORE-assembly-drawing.pdf) · [装配 STEP](hardware/design/mechanical/CORE-assembly.step) · [Y26 渲染](docs/design/assets/HiSpark芯火胸牌_Y26_彩色装配渲染.png)
 
 ## 目录
 
@@ -31,10 +28,10 @@
 | `hardware/reference/` | 外部参考图及来源，不直接改为本板电路 |
 | `hardware/bom/` | 核心元器件完整料号、立创编码与装配状态 |
 | `hardware/validation.json` | 文件检查及电气、RF、整板验证状态 |
-| `firmware/` | 独立板型配置、应用分层与 SDK 接入位置 |
-| `host/` | 交互原型及未来手机/桌面配套工具 |
+| `firmware/` | [badge-workshop](firmware/badge-workshop/) 为唯一 FBB 工程，含应用、板型、驱动与测试 |
+| `host/` | 整机交互原型，仅在浏览器本地运行 |
 | `tools/` | 可重复使用的设计书、屏幕与原型构建脚本 |
-| `upstream.lock.json` | 参考版本、待引入依赖及来源记录 |
+| `upstream.lock.json` | 外置 WS53 SDK 提交、工具链版本及参考来源 |
 
 ## 重新生成设计资源
 
@@ -48,4 +45,4 @@ uv run --project tools python tools/build_prototype.py
 
 屏幕脚本默认使用 macOS 的 STHeiti 字体；其他系统通过 `BADGE_FONT_PATH` 指定含中文字符的字体。界面素材为概念样例，不是已接入固件的字库或驱动。
 
-[课程固件](firmware/badge-workshop/README.md)是独立 FBB 离树工程，已锁定 WS53 SDK，支持 Apple Silicon 原生交叉编译和打包。在子工程运行 `uv run tools/firmware.py`。开发顺序见 [roadmap](docs/roadmap.md)。品牌图形仍是位置与风格示意，生产稿须替换为标准品牌资产。许可与第三方素材处理见 [NOTICE](NOTICE.md)。
+许可与第三方素材处理见 [NOTICE](NOTICE.md)。

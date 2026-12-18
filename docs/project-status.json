@@ -1,14 +1,17 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-24",
-  "stage": "routed_prototype_with_reference_profile",
+  "updated_at": "2026-12-18",
+  "stage": "ph3_first_article_validation",
   "selected_visual": "CORE",
   "design_book_version": "0.2",
-  "firmware": "unimplemented",
+  "firmware": "ws53_workshop_built_host_tests_passed",
   "host": "local_ux_simulation",
-  "sdk": "not_integrated",
+  "sdk": "external_git_revision_pinned",
   "schematic": "full_badge_11_pages",
   "pcb": "four_layer_routed_drc_clear",
   "production_ready": false,
-  "mechanical": "native_step_and_print_meshes_static_fit_passed"
+  "mechanical": "y26_static_fit_only_ph3_fit_pending",
+  "firmware_project": "firmware/badge-workshop",
+  "hardware_verification": "pending",
+  "validation": "hardware/validation.json"
 }

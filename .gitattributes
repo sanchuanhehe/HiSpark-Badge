@@ -5,5 +5,8 @@
 *.stl binary
 *.zip binary
 
+# The pin table uses CRLF for spreadsheet import.
+hardware/core/module-pinmap.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
 # Keep the files delivered to the board house byte-identical on checkout.
 hardware/design/reports/jlc-20-rf/* -text

@@ -1,5 +1,5 @@
 #===============================================================================
-# fbb sample project — out-of-tree project entry.
+# HiSpark Badge — WS53 out-of-tree project entry.
 #
 # The SDK is located via the FBB_SDK_DIR environment variable (set by
 # `fbb build`). project.cmake defines a project() macro override that
