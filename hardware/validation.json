@@ -1,6 +1,36 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-19",
+  "ph3_d601_orientation": {
+    "date": "2026-12-19",
+    "part": "D601 / CT-1615URGBC-P6-1B / C52676037",
+    "field_report": "正面挂孔向上，绿标在右，红蓝互换，绿色不亮。",
+    "finding": "该板灯珠方向偏转 180°。成品应绿标在左，左上 1 脚接 SYS_3V3，顺时针 2、3、4 脚分别接红、绿、蓝阴极支路。",
+    "physical_rework_verified": false,
+    "factory_zero_orientation": "unknown",
+    "cpl_check": "仅限机台 0° 绿标在右且未补偿。与 PH3 原始 127 个位号逐字段对比，仅 D601 Rotation 从 0° 改为 180°。原始下单资料保留。",
+    "method": "从 PH3 正面 Gerber 提取 D601 四焊盘及网络，在 KiCad 9.0.8 Python 内存中重建四焊盘，检查左右零度的方向换算。未用该版本加载整板或重新导出整板。",
+    "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20260826/9C172B21BA82C5B3528B12BB2EA995B3.pdf#page=3",
+    "datasheet_sha256": "4d7fe726a730f2cd271bd98d1084e180866f7d293e56b215bfc8e5400455ab13",
+    "input_sha256": {
+      "hardware/design/HiSpark-Badge.kicad_pcb": "30c52162814ac27d7e8b1f8a5dfbe52e9a8fdf9024caf82b5b8262b3acccda3e",
+      "hardware/design/reports/jlc-20-ph3/HiSpark-Badge-PH3-BOM.csv": "2079ce81223fbecfca61bbe11513bb0385a0ed4315d98d1769b59d8502ddff12",
+      "hardware/design/reports/jlc-20-ph3/HiSpark-Badge-PH3-CPL.csv": "458f948a458f80e5934d5c1f8296adf74b71ee9c70885508d278e0718d6d644f",
+      "hardware/design/reports/jlc-20-ph3/HiSpark-Badge-PH3-Gerber.zip": "bbf9cb358a13443858b460bcacced90ee205bd052cd39a21847e16a0e02545fa",
+      "hardware/design/reports/jlc-20-ph3/下单说明.txt": "c1d93659e7782e85b631b164425978e94a72aad8883038cfb5b09bc39de15340",
+      "tools/export_jlc_positions.py": "bfa7f43455984339cf63cfc82b82f09877585dfaf5c89b6e28e5ad9c6ecb35c5",
+      "firmware/badge-workshop/boards/hispark_badge/io.c": "228a4404472f3220bf8e02ff4360e4bf0d8aa9e25b72993fa2e2813e86a4e0fd",
+      "firmware/badge-workshop/drivers/panel_task.c": "61a06c2fa6dee282c3ea47536e92ca704a1d0b6414243524606720832b357414",
+      "firmware/badge-workshop/drivers/panel_task.h": "06348982dfbf09930ba596a914570ba8b5050aec8e9f4998e42be9a68927bd04",
+      "firmware/badge-workshop/main/app.c": "ce57d66d0b8a3a1a516f1a5d41ecfb9fde4c210a422a4764c26a1d2e9111b070",
+      "hardware/design/mechanical/core-profile.json": "62a770f45f5683ca1009dae0566c28068458f47da0b471ece0a3a69b886220e9"
+    },
+    "output_sha256": {
+      "hardware/design/reports/jlc-20-ph3-d601/D601-rework.pdf": "7bae93d9c55d46e772f0ec71d00e4a48114068838882e8332546d7304ede38f1",
+      "hardware/design/reports/jlc-20-ph3-d601/PH3-CPL-D601-zero-mark-right.csv": "62a16dcee38f543de5eaa2713ceb75c3d5160d462784fd63efcab7a828e0a60e",
+      "hardware/design/reports/jlc-20-ph3-d601/README.md": "0684f2499ffc3b2477984706ae27ae21b41ce009a1c446ebba2f43108c806c8a"
+    }
+  },
   "stage": "domestic_pilot_cad_and_cam_verified",
   "power_spice": {
     "date": "2026-12-01",
@@ -619,7 +649,7 @@
     "hardware/design/reports/jlc-20-ph3/制造核对.json": "d70782dff2676de0772c066cf80613a88a0127736b03b010945943347e74ef6f",
     "hardware/design/reports/jlc-20-ph3/HiSpark-Badge-PH3-20板下单资料.zip": "d172c0b88e18ec292442fb34ee2e532b301ce43d23af09123c716f0811e93043",
     "hardware/design/reports/jlc-20-ph3/drc.json": "042cbe5276d3f41fe5c47526016f079521369d6dcac2651690b8b7cba4cb39f1",
-    "tools/export_jlc_positions.py": "45c9d64046a76da7cb95eb3fa77b6f4899a0f90cc9e82530d87e37a8691ef6d1",
+    "tools/export_jlc_positions.py": "bfa7f43455984339cf63cfc82b82f09877585dfaf5c89b6e28e5ad9c6ecb35c5",
     "hardware/design/reports/domestic-pilot/Y28-逐位号复核.csv": "403542307f4fd75153fec23266eef2ed3be3cd4bf7ca028c2a978f139a10f659",
     "hardware/design/reports/domestic-pilot/Y28-SMT贴片复核.md": "15fcc73cc1495290c2d9f74dcd386d876107c07accd963eab31f073e6cd5cb71",
     "hardware/design/reports/domestic-pilot/Y28-J101焊盘对照.svg": "fcdbf74ec8b3537c6db62b5dd06eb9a8f0b0ec8139ce84cee649fb0e5383438a"

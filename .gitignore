@@ -27,6 +27,11 @@ dist/
 .env.*
 !.env.example
 /hardware/production/
-/hardware/design/reports/
+/hardware/design/reports/*
+!/hardware/design/reports/jlc-20-ph3-d601/
+/hardware/design/reports/jlc-20-ph3-d601/*
+!/hardware/design/reports/jlc-20-ph3-d601/D601-rework.pdf
+!/hardware/design/reports/jlc-20-ph3-d601/PH3-CPL-D601-zero-mark-right.csv
+!/hardware/design/reports/jlc-20-ph3-d601/README.md
 /hardware/design/.history/
 /measurements/raw/

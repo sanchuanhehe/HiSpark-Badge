@@ -5,6 +5,7 @@ import cmath
 import csv
 import math
 import re
+import sys
 from pathlib import Path
 
 import pcbnew as pcb
@@ -51,7 +52,7 @@ def xy(position):
     return complex(position.x / 1e6, -position.y / 1e6)
 
 
-def placement(fp, raw, sku):
+def placement(fp, raw, sku, d601_zero_mark="left"):
     ref = fp.GetReference()
     package = str(fp.GetFPID().GetLibItemName())
     center = complex(float(raw["PosX"]), float(raw["PosY"]))
@@ -70,6 +71,10 @@ def placement(fp, raw, sku):
     ):
         raise ValueError(f"{ref} {sku}: 需要先复核该料号的贴装零度")
     first, last, zero = PAD_AXES.get(sku, ("1", "2", 0))
+    # PH3 的原厂顶视图绿标在左。有些贴片模板的 0° 绿标在右。
+    # 只按模板零度修正一次，不更换 GPIO、PCB 焊盘或器件中心。
+    if ref == "D601" and sku == "C52676037" and d601_zero_mark == "right":
+        zero = 180
     pads = list(fp.Pads())
 
     def anchor(label):
@@ -100,6 +105,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("board", "kicad_positions", "factory_bom", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--d601-zero-mark", choices=("left", "right"), default="left",
+                        help="D601 贴片模板顶视图在 0° 时的绿标位置。仅确认绿标在右时选 right。")
     args = parser.parse_args()
     board = pcb.LoadBoard(str(args.board))
     positions = {r["Ref"]: r for r in rows(args.kicad_positions)}
@@ -116,7 +123,10 @@ def main():
             if (fp.GetFieldText("LCSC") != sku or fp.GetFieldText("MPN") != row["Comment"]
                     or str(fp.GetFPID().GetLibItemName()) != row["Footprint"]):
                 raise ValueError(f"{ref}: 工厂 BOM 的料号或封装与 PCB 不一致")
-            output[ref] = placement(fp, positions[ref], sku)
+            output[ref] = placement(fp, positions[ref], sku, args.d601_zero_mark)
+            if ref == "D601" and sku == "C52676037":
+                print(f"D601 模板 0° 绿标 {args.d601_zero_mark}，输出 {output[ref][5]}°。"
+                      "PH3 正面挂孔向上时成品绿标应在左，1 脚在左上。核实首件，勿重复旋转。", file=sys.stderr)
     with args.output.open("w", encoding="utf-8-sig", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["Designator", "Footprint", "Mid X", "Mid Y", "Layer", "Rotation", "Comment"])
