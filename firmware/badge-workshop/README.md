@@ -29,6 +29,8 @@
 
 `uv run workshop.py check` 运行真实 LVGL I1 渲染测试，在 `build/ui-preview.png` 输出名片、菜单、焦点移动和确认结果。主机只验证渲染及模拟接口。LVGL 和 WS53 面板任务共用一个线程，在 UI 操作时调用 `lv_refr_now`，不启动动画或独立的周期刷新任务。
 
+[快速波形对照试验](boards/hispark_badge/README.md#快速波形对照试验)仅供实验样板使用。常规课程不需要输入波形试验命令。
+
 ## 编译目标固件
 
 先运行 `fbb --version`。本工程锁定的 SDK 要求 FBB CLI 至少为 1.1.0。

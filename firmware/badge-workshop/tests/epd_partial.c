@@ -5,6 +5,7 @@
 #include <string.h>
 #include "board_io.h"
 #include "epd.h"
+#include "epd_waveform.h"
 #include "card.h"
 
 static uint8_t ram[2][200][25], previous[5000], target[5000];
@@ -31,7 +32,8 @@ static void check_plane(unsigned plane, const uint8_t *image)
     }
 }
 
-static bool fail_write;
+static bool fail_write, analog;
+static unsigned shutdowns;
 
 bool board_epd_bytes(const uint8_t *s, unsigned len)
 {
@@ -43,19 +45,37 @@ bool board_epd_bytes(const uint8_t *s, unsigned len)
         if (cmd == 0x20) {
             if (control == 0xC0) { assert(lut); powered = true; }
             else if (control == 0xCF || control == 0xC7) triggered = true;
-            else assert(control == 0xB1);
+            else if (control == 0xFC) {
+                assert(!analog && !lut);
+                analog = triggered = true;
+            } else if (control == 0x0C || control == 0x1C) {
+                if (control == 0x0C && powered) analog = true;
+                assert(analog);
+                triggered = true;
+            } else if (control == 0x83) {
+                assert(analog);
+                analog = false;
+                ++shutdowns;
+            } else assert(control == 0xB1);
         }
         return true;
     }
     switch (cmd) {
+        case 0x10: assert(!analog); break;
         case 0x11: assert(s[0] == 1); break;
+        case 0x3F: assert(len == 1 && s[0] == partial_lut[153]); break;
+        case 0x03: assert(len == 1 && s[0] == partial_lut[154]); break;
+        case 0x04: assert(len == 3 && !memcmp(s, partial_lut + 155, 3)); break;
+        case 0x2C: assert(len == 1 && s[0] == partial_lut[158]); break;
         case 0x22: control = s[0]; break;
         case 0x44: assert(len == 2); x0 = s[0]; x1 = s[1]; break;
         case 0x45: assert(len == 4 && !s[1] && !s[3]); y0 = s[0]; y1 = s[2]; break;
         case 0x4E: x = s[0]; assert(x == x0); break;
         case 0x4F: y = s[0]; assert(y == y0); break;
         case 0x32:
-            assert(len == 153 && s[1] == 0x40 && s[144] == 0x22);
+            assert(len == 153 && partial_lut[60] == 15);
+            for (unsigned i = 0; i < len; ++i)
+                assert(s[i] == (i == 60 && epd_refresh_info().wave == EPD_PULSE9 ? 9 : partial_lut[i]));
             check_plane(0, previous);
             check_plane(1, previous);
             lut = true;
@@ -336,8 +356,12 @@ static void burst_frame(bool warm)
     memset(ram, 0x96, sizeof(ram));
     begin(0);
     for (unsigned i = 0; !triggered && i < 300; ++i) assert(step() == EPD_RUNNING);
-    assert(triggered && control == 0xCF && base[0] == 5000 && base[1] == 5000);
-    assert(lut == !warm && powered == !warm);
+    enum epd_wave wave = epd_refresh_info().wave;
+    unsigned expected = wave == EPD_OTP2 ? (warm ? 0x1C : 0xFC) : (wave == EPD_PULSE9 ? 0x0C : 0xCF);
+    /* OTP2 首帧在原始底图后再写一个新字节，没有外部 LUT 的 C0 步骤。 */
+    unsigned extra = wave == EPD_OTP2 && !warm ? 1 : 0;
+    assert(triggered && control == expected && base[0] == 5000 + extra && base[1] == 5000);
+    assert(lut == (!warm && wave != EPD_OTP2) && powered == lut);
     check_plane(0, target);
     check_plane(1, previous);
     busy = true; assert(step() == EPD_RUNNING);
@@ -395,6 +419,66 @@ static void test_burst(void)
     assert(epd_burst(false, now));
     drain();
     puts("PASS  连刷双 RAM、空闲断电、停止、温度、清屏上限及写失败恢复");
+}
+
+static void clean_base(void)
+{
+    epd_force_full();
+    begin(180000);
+    finish(0, 0, 0, 200, 200);
+    now += 2000;
+}
+
+static void test_waveforms(void)
+{
+    assert(!epd_trial(EPD_OTP2, now));
+    clean_base();
+    assert(!epd_trial(EPD_STANDARD, now));
+    assert(epd_trial(EPD_PULSE9, now));
+    now += 5000;
+    assert(step() == EPD_IDLE && epd_stats(now).wave == EPD_STANDARD);
+    assert(!epd_stats(now).rail && !epd_stats(now).burst);
+    epd_temperature(true, 36);
+    assert(!epd_trial(EPD_PULSE9, now));
+    epd_temperature(false, 0);
+    assert(epd_trial(EPD_OTP2, now));
+    assert(!epd_trial(EPD_PULSE9, now));
+    burst_frame(false);
+    burst_frame(true);
+    drain(); /* 80 ms 后应先关模拟电源，再进深睡。 */
+    assert(shutdowns == 1 && epd_stats(now).pending);
+    clean_base();
+    assert(epd_trial(EPD_OTP2, now));
+    burst_frame(false);
+    assert(epd_burst(false, now));
+    assert(step() == EPD_RUNNING && control == 0x83);
+    busy = true;
+    now += 1000;
+    assert(step() == EPD_TIMEOUT_DISCHARGE && !lines[EPD_POWER]);
+    assert(strstr(epd_timeout_detail(EPD_TIMEOUT_DISCHARGE), "DISCHARGE"));
+    busy = false;
+    clean_base();
+    assert(epd_trial(EPD_OTP2, now));
+    burst_frame(false);
+    memset(target, 0xA5, sizeof(target));
+    epd_save_peer(target);
+    drain(); /* 大面积替换不能跳过放电。 */
+    assert(shutdowns == 3);
+    clean_base();
+    assert(epd_trial(EPD_PULSE9, now));
+    for (unsigned i = 0; i < 5; ++i) {
+        burst_frame(i != 0);
+        assert(epd_refresh_info().count == i + 1 && epd_refresh_info().wave == EPD_PULSE9);
+    }
+    drain();
+    assert(shutdowns == 4 && !analog && epd_stats(now).pending);
+    clean_base();
+    assert(!epd_trial(EPD_PULSE9, now)); /* 同一次启动只能试一轮。 */
+    assert(epd_burst(true, now));
+    burst_frame(false);
+    assert(epd_refresh_info().wave == EPD_STANDARD);
+    drain();
+    puts("PASS  OTP2、限次短脉冲、原电压及补偿字节、放电超时与标准波形恢复");
 }
 
 int main(void)
@@ -460,6 +544,7 @@ int main(void)
     test_scattered();
     test_ui_pipeline();
     test_burst();
+    test_waveforms();
     puts("PASS  多窗口、全幅差分、温度限制、面积清屏、最新页合并和有限重试");
     puts("PASS  SSD1681 连续传输、分段计时、SPI 故障断电及整刷恢复");
     puts("PASS  SSD1681 局刷窗口、掉电恢复、合并、字节边界、强制及周期整刷、超时恢复");

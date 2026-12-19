@@ -31,7 +31,15 @@ enum epd_result {
     EPD_TIMEOUT_REFRESH_ASSERT,  /**< 触发刷新后未采到高电平。 */
     EPD_TIMEOUT_REFRESH_RELEASE, /**< 已采到高电平，未等到释放。 */
     EPD_TIMEOUT_PARTIAL_LUT,     /**< 局刷波形写入后仍忙。 */
-    EPD_TIMEOUT_PARTIAL_POWER    /**< 局刷电源启动后仍忙。 */
+    EPD_TIMEOUT_PARTIAL_POWER,   /**< 局刷电源启动后仍忙。 */
+    EPD_TIMEOUT_DISCHARGE        /**< 模拟电源关闭命令未完成。 */
+};
+
+/** @brief 单次连刷的波形来源。整刷和日常局刷始终使用默认策略。 */
+enum epd_wave {
+    EPD_STANDARD, /**< 微雪 V2 参考表。 */
+    EPD_OTP2,     /**< 控制器内置模式 2，仅加载，不编程。 */
+    EPD_PULSE9    /**< 实验短脉冲，每次启动最多一次会话。 */
 };
 
 /** @brief 当前刷新窗口，使用预览方向，横向扩展到整字节。 */
@@ -55,6 +63,7 @@ typedef struct {
     unsigned windows;  /**< 局刷窗口数量。 */
     unsigned pixels;   /**< 本次局刷窗口面积之和，单位像素。 */
     bool warm;         /**< 沿用本轮局刷初始化，双 RAM 全幅写入。 */
+    enum epd_wave wave; /**< 本次实际使用的波形。 */
     bool fast;         /**< 显式使用局刷波形更新全幅。 */
 } epd_refresh_t;
 
@@ -67,6 +76,7 @@ typedef struct {
     unsigned skipped; /**< 相同画面跳过次数。 */
     unsigned area; /**< 上次清屏以来的累计局刷像素面积。 */
     unsigned wait_ms; /**< 断电排队期间距最早可执行时间，单位毫秒。 */
+    enum epd_wave wave; /**< 当前允许的连刷波形。 */
     bool burst; /**< 已允许短时连刷。 */
     bool rail; /**< 屏幕供电控制输出已打开。 */
     bool pending; /**< 有请求排队。 */
@@ -97,6 +107,14 @@ void epd_temperature(bool known, int celsius);
  * @return 请求是否接受，连刷仅在已有底图且限频已结束时允许开启。
  */
 bool epd_burst(bool enable, uint64_t now);
+
+/**
+ * @brief 仅在刚完成普通整刷、无请求且冷却结束时启动一次对照测试。
+ * @param[in] wave 屏内模式 2 或九周期脉冲。
+ * @param[in] now 单调时钟毫秒值。
+ * @return 成功允许一轮测试时为 true。
+ */
+bool epd_trial(enum epd_wave wave, uint64_t now);
 
 /** @brief 申请一次全幅差分刷新。无底图、清屏到期或非室温时回退普通整刷。 */
 void epd_fast_frame(void);

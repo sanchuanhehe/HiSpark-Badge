@@ -139,6 +139,12 @@ static int panel_loop(void *arg)
                 case DIAG_CARD: ui_action(UI_CARD, now); break;
                 case DIAG_WHITE: epd_request(PAGE_WHITE); break;
                 case DIAG_BLACK: epd_request(PAGE_BLACK); break;
+                case DIAG_OTP2: case DIAG_PULSE9: {
+                    enum epd_wave wave = cmd == DIAG_OTP2 ? EPD_OTP2 : EPD_PULSE9;
+                    bool accepted = epd_trial(wave, now);
+                    osal_printk("[epd] wave=%u accepted=%u\r\n", (unsigned)wave, (unsigned)accepted);
+                    break;
+                }
                 case DIAG_BURST: case DIAG_STOP:
                     if (!epd_burst(cmd == DIAG_BURST, now)) osal_printk("[epd] burst rejected\r\n");
                     report_screen();
@@ -202,15 +208,22 @@ static int panel_loop(void *arg)
         if (display == EPD_SHOWN) {
             unsigned done = (unsigned)uapi_tcxo_get_ms();
             epd_refresh_t r = epd_refresh_info();
-            osal_printk("[epd] refresh complete mode=%s x=%u y=%u w=%u h=%u partial_count=%u\r\n",
-                        r.fast ? "fast" : (r.partial ? "partial" : "full"), r.x, r.y, r.width, r.height, r.count);
-            osal_printk("[epd] ms setup=%u base=%u start=%u busy=%u total=%u\r\n",
-                        r.setup_ms, r.base_ms, r.start_ms, r.busy_ms, r.total_ms);
-            osal_printk("[epd] queue_ms=%u spi_us=%u bytes=%u windows=%u pixels=%u elapsed_ms=%u\r\n",
-                        r.queue_ms, r.spi_us, r.bytes, r.windows, r.pixels, r.queue_ms + r.total_ms);
-            osal_printk("[epd] diff_bytes=%u snapshot_bytes=%u warm=%u done_ms=%u\r\n",
-                        r.compare_bytes, r.copy_bytes, (unsigned)r.warm, done);
-            if (epd_stats(now).pending) report_screen();
+            if (r.wave != EPD_STANDARD) {
+                /* 连刷时只打印一行，完成时刻采样先于串口输出。 */
+                osal_printk("[epd] wave=%u n=%u done_ms=%u busy=%u total=%u queue=%u spi_us=%u pixels=%u\r\n",
+                            (unsigned)r.wave, r.count, done, r.busy_ms, r.total_ms,
+                            r.queue_ms, r.spi_us, r.pixels);
+            } else {
+                osal_printk("[epd] refresh complete mode=%s x=%u y=%u w=%u h=%u partial_count=%u\r\n",
+                            r.fast ? "fast" : (r.partial ? "partial" : "full"), r.x, r.y, r.width, r.height, r.count);
+                osal_printk("[epd] ms setup=%u base=%u start=%u busy=%u total=%u\r\n",
+                            r.setup_ms, r.base_ms, r.start_ms, r.busy_ms, r.total_ms);
+                osal_printk("[epd] queue_ms=%u spi_us=%u bytes=%u windows=%u pixels=%u elapsed_ms=%u\r\n",
+                            r.queue_ms, r.spi_us, r.bytes, r.windows, r.pixels, r.queue_ms + r.total_ms);
+                osal_printk("[epd] diff_bytes=%u snapshot_bytes=%u warm=%u done_ms=%u\r\n",
+                            r.compare_bytes, r.copy_bytes, (unsigned)r.warm, done);
+                if (epd_stats(now).pending) report_screen();
+            }
         }
         const char *detail = epd_timeout_detail(display);
         if (detail) osal_printk("[epd] BUSY timeout %s; rail off mode=%s\r\n", detail,
@@ -234,7 +247,12 @@ static int panel_loop(void *arg)
             }
             battery_due = now + 30000;
         }
-        if (!epd_transfer_pending()) osal_msleep(10);
+        if (!epd_transfer_pending()) {
+            epd_stats_t screen = epd_stats(now);
+            /* 已有下一帧时立即再调度一次，等待硬件期间仍让出 CPU。 */
+            if (display == EPD_SHOWN && screen.wave != EPD_STANDARD && screen.pending) continue;
+            osal_msleep(screen.wave != EPD_STANDARD && screen.rail ? 1 : 10);
+        }
     }
     return 0;
 }

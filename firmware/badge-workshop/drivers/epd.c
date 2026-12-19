@@ -12,10 +12,11 @@
 
 /** @brief 单次刷新从冷启动到休眠断电的内部阶段。 */
 enum phase { OFF, POWER_WAIT, RESET_LOW, RESET_HIGH, SOFT_RESET, LOAD_OTP,
-             WRITE_PLANE, PARTIAL_LUT, PARTIAL_POWER, WRITE_WINDOW, REFRESH, WARM, DRAIN, SLEEP_WAIT };
+             WRITE_PLANE, PARTIAL_LUT, PARTIAL_POWER, WRITE_WINDOW, REFRESH, WARM, DISCHARGE, DRAIN, SLEEP_WAIT };
 enum { SIDE = 200, STRIDE = SIDE / 8, FRAME_BYTES = SIDE * STRIDE, BURST = 100,
        BUSY_LIMIT_MS = 10000, FULL_INTERVAL_MS = 180000, PARTIAL_INTERVAL_MS = 2000,
-       PARTIAL_LIMIT = 5, ARM_MS = 5000, IDLE_MS = 400 };
+       PARTIAL_LIMIT = 5, ARM_MS = 5000, IDLE_MS = 400,
+       TRIAL_IDLE_MS = 80, DISCHARGE_MS = 1000, PULSE_TPA = 9 };
 static enum phase phase;
 static bool pending, has_last, saw_busy, peer_saved, have_page, force_full, diagnostic;
 static uint64_t deadline, next_full, next_refresh, retry_at;
@@ -29,7 +30,8 @@ static bool composing, ui_page;
 static unsigned ui_rows;
 static unsigned offset, plane, partial_count;
 static epd_refresh_t info;
-static bool spi_error, armed;
+static bool spi_error, armed, pulse_used;
+static enum epd_wave requested_wave;
 static uint64_t arm_until;
 static uint64_t started, stage_started;
 
@@ -222,10 +224,19 @@ static bool clean_due(void)
 bool epd_burst(bool enable, uint64_t now)
 {
     if (!enable) { armed = false; return true; }
-    if (phase != OFF || composing || pending || clean_due() || full_only ||
+    if (armed || phase != OFF || composing || pending || clean_due() || full_only ||
         stats.stopped || stats.blocked || now < next_refresh) return false;
+    requested_wave = EPD_STANDARD;
     armed = true;
     arm_until = now + ARM_MS;
+    return true;
+}
+
+bool epd_trial(enum epd_wave wave, uint64_t now)
+{
+    if ((wave != EPD_OTP2 && wave != EPD_PULSE9) || (wave == EPD_PULSE9 && pulse_used) ||
+        partial_count || armed || !epd_burst(true, now)) return false;
+    requested_wave = wave;
     return true;
 }
 
@@ -234,6 +245,7 @@ epd_stats_t epd_stats(uint64_t now)
     epd_stats_t result = stats;
     result.pending = pending;
     result.burst = armed;
+    result.wave = armed ? requested_wave : EPD_STANDARD;
     result.rail = phase != OFF;
     uint64_t earliest = retry_at > next_refresh ? retry_at : next_refresh;
     if ((clean_due() || diagnostic || full_only) && next_full > earliest) earliest = next_full;
@@ -267,6 +279,9 @@ static bool prepare(uint64_t now)
         info = (epd_refresh_t){.width = SIDE, .height = SIDE, .count = partial_count};
     }
     info.warm = phase == WARM;
+    info.wave = armed ? requested_wave : EPD_STANDARD;
+    if (info.wave == EPD_PULSE9) pulse_used = true;
+    if (!armed) requested_wave = EPD_STANDARD;
     info.compare_bytes = compared;
     snapshot();
     info.queue_ms = now > queued_at ? (unsigned)(now - queued_at) : 0;
@@ -321,7 +336,12 @@ static void select_window(void)
 
 static void start_refresh(uint64_t now)
 {
-    update(info.partial ? 0xCF : 0xC7);
+    /* OTP2 首帧测温、加载和上电。后续只重载模式 2。
+     * 0x0C 仅执行已加载的外部波形，不能置 bit4 覆盖波形表。 */
+    uint8_t sequence = info.partial ? 0xCF : 0xC7;
+    if (info.wave == EPD_OTP2) sequence = info.warm ? 0x1C : 0xFC;
+    if (info.wave == EPD_PULSE9) sequence = 0x0C;
+    update(sequence);
     info.start_ms = (unsigned)(now - stage_started);
     stage_started = now;
     saw_busy = board_epd_busy();
@@ -366,6 +386,7 @@ const char *epd_timeout_detail(enum epd_result result)
         case EPD_TIMEOUT_REFRESH_RELEASE: return "stage=REFRESH busy=1 wait=low";
         case EPD_TIMEOUT_PARTIAL_LUT:     return "stage=PARTIAL_LUT busy=1 wait=low";
         case EPD_TIMEOUT_PARTIAL_POWER:   return "stage=PARTIAL_POWER busy=1 wait=low";
+        case EPD_TIMEOUT_DISCHARGE:       return "stage=DISCHARGE busy=1 wait=low";
         default: return NULL;
     }
 }
@@ -568,7 +589,21 @@ static enum epd_result advance(uint64_t now)
             info.base_ms = (unsigned)(now - stage_started);
             stage_started = now;
             if (!info.partial || info.warm) { start_refresh(now); break; }
-            command(0x32, partial_lut, 153);
+            if (info.wave == EPD_OTP2) {
+                command(0x3C, (const uint8_t[]){0x80}, 1);
+                select_window(); phase = WRITE_WINDOW;
+                break;
+            }
+            if (info.wave == EPD_PULSE9) {
+                /* SSD1681 的第 60 字节是首组 TPA。只缩短这一段，
+                 * 保留原厂极性、频率、补偿段、放电和所有电压参数。 */
+                uint8_t trial[153];
+                memcpy(trial, partial_lut, sizeof(trial));
+                trial[60] = PULSE_TPA;
+                command(0x32, trial, sizeof(trial));
+            } else {
+                command(0x32, partial_lut, 153);
+            }
             phase = PARTIAL_LUT; deadline = now + BUSY_LIMIT_MS;
             break;
         }
@@ -615,9 +650,9 @@ static enum epd_result advance(uint64_t now)
             if (busy) saw_busy = true;
             if (!busy && saw_busy) {
                 info.busy_ms = (unsigned)(now - stage_started);
-                if (armed && info.partial) {
+                if ((armed && info.partial) || info.wave != EPD_STANDARD) {
                     phase = WARM;
-                    deadline = now + IDLE_MS;
+                    deadline = now + (info.wave == EPD_STANDARD ? IDLE_MS : TRIAL_IDLE_MS);
                     next_refresh = now;
                     return complete(now);
                 }
@@ -639,6 +674,23 @@ static enum epd_result advance(uint64_t now)
                 if (armed) break;
             }
             armed = false;
+            /* prepare() 发现大面积更新时可覆盖 info，关电依据本轮选定的模式。 */
+            if (requested_wave != EPD_STANDARD) {
+                /* 这两种触发序列保留模拟电源。先执行微雪的关电序列，再进入深睡。 */
+                update(0x83);
+                phase = DISCHARGE;
+                deadline = now + DISCHARGE_MS;
+                if (!pending) queued_at = now;
+                force_full = pending = true;
+                break;
+            }
+            sleep_panel(now, DRAIN);
+            break;
+        case DISCHARGE:
+            if (board_epd_busy()) {
+                if (now >= deadline) return abort_refresh(now, EPD_TIMEOUT_DISCHARGE);
+                break;
+            }
             sleep_panel(now, DRAIN);
             break;
         case DRAIN:
