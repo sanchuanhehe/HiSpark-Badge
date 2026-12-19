@@ -1,3 +1,8 @@
+/**
+ * @file
+ * @brief 单个模拟同桌的邀请与确认规则。
+ * @ingroup preview
+ */
 #include "exchange.h"
 
 void badge_exchange_init(badge_exchange_t *exchange)

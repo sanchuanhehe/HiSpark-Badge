@@ -1,3 +1,8 @@
+/**
+ * @file
+ * @brief LiteOS 启动入口与工作坊 AT 命令表。
+ * @ingroup application
+ */
 #include "app_init.h"
 #include "at.h"
 #include "soc_osal.h"
@@ -20,7 +25,11 @@ static at_ret_t show_card(void)
     return AT_RET_OK;
 }
 
-/* 无参数的板级检查命令仅排队，耗时操作在 panel_loop 完成。 */
+/**
+ * @brief 生成无参数 AT 处理函数，耗时操作交给面板任务。
+ * @param name 处理函数名。
+ * @param action 送入信箱的命令。
+ */
 #define PANEL_COMMAND(name, action) \
     static at_ret_t name(void) { return panel_post(action) ? AT_RET_OK : AT_RET_CMD_IN_PROGRESS_BLOCK; }
 PANEL_COMMAND(test_red, DIAG_RED)

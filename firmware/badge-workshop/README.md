@@ -79,6 +79,12 @@ SLE 广播只带工作坊标记。连接和配对完成后，发起方协商 SSA
 | `host/`、`workshop.py` | 浏览器双人演练，程序只监听本机回环地址 |
 | `tests/` | 模拟 SPI、I²C 和双板星闪，在电脑上验证协议与驱动 |
 
+## 生成接口文档
+
+在本目录运行 `doxygen Doxyfile`，打开 `build/doxygen/html/index.html`。从[开发指南源文件](docs/overview.dox)进入七组接口，按任务查看参数、返回值、状态转换和源码。文档生成独立于固件编译，无需安装 WS53 SDK。配置见 [Doxyfile](Doxyfile)，不扫描构建目录、厂商 SDK 和测试桩。
+
+维护接口时，在头文件写明调用上下文、数据所有权、单位和失败行为。驱动测试使用 `boards/board_io.h` 替代真实 GPIO。星闪测试将 `radio/radio.c` 编译成两份独立实例，使用模拟 SDK 收发。修改目录时同步更新 `main/CMakeLists.txt` 和 `workshop.py`。
+
 ## 素材
 
 `host/core-face.svg` 来自 HiSpark-Badge 项目的 CORE 胸牌工程图。HiSpark、HiSilicon 标识归相关权利人所有。项目包不包含第三方 SDK、编译器、字体或私钥。标准阅读见 [OpenSparkLink 星闪标准](https://docs.opensparklink.com/sparklink-standards-myst/)。

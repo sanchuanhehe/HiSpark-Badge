@@ -13,6 +13,8 @@
 - `radio/radio.c` 管理邀请、同意、取消和超时。`radio/radio_sdk.c` 接入 SLE 和 SSAP。`radio/card_transfer.c` 分块传输并校验位图。收到的最近一张对方名片保存在 RAM，重启清空。
 - `tools/card_image.py` 将 `main/card.json` 转为 200×200 黑白位图。浏览器预览和固件共用位图生成逻辑，修改后需要重新构建和烧录才能更新实板。
 
+[Doxygen 开发指南](../firmware/badge-workshop/README.md#生成接口文档)按任务组织接口。AT 回调只投递命令，SDK 回调复制事件。面板任务推进星闪状态机和显示状态机。局刷坐标沿用预览方向，SPI 写入按行倒序，每行从左向右。
+
 ## 两种本地演示
 
 - [课堂预览](../firmware/badge-workshop/README.md#学员上手)通过 `workshop.py` 启动，使用子工程的 `host/exchange.c` 模拟邀请。此文件只在电脑上编译。

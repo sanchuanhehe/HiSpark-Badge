@@ -1,3 +1,8 @@
+/**
+ * @file
+ * @brief PH3 模组引脚映射与 WS53 外设实现。
+ * @ingroup board
+ */
 #include "board_io.h"
 #include "pinctrl.h"
 #include "gpio.h"

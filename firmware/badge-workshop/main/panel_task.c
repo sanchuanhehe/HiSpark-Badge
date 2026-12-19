@@ -1,3 +1,8 @@
+/**
+ * @file
+ * @brief 单任务调度按键、面板、星闪会话和电量采样。
+ * @ingroup application
+ */
 #include "panel_task.h"
 #include "board_io.h"
 #include "keys.h"

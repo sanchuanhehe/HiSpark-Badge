@@ -1,3 +1,8 @@
+/**
+ * @file
+ * @brief 将 SDK 回调转换为独立的事件副本。
+ * @ingroup wireless
+ */
 #include "radio_sdk.h"
 #include "sle_device_manager.h"
 #include "sle_device_discovery.h"
@@ -14,6 +19,10 @@ static bool sdk_ok(errcode_t result, const char *operation)
     if (result) osal_printk("[sle] %s failed: %x\r\n", operation, (unsigned)result);
     return result == 0;
 }
+/**
+ * @brief 检查 SDK 调用结果并在失败时打印操作名。
+ * @param call 仅执行一次的 SDK 表达式。
+ */
 #define SDK_OK(call) sdk_ok((call), #call)
 
 /* 同一个私有 128 位命名空间内分配应用、服务、属性 UUID。 */

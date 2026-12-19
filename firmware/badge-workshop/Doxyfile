@@ -1,0 +1,31 @@
+# 在 badge-workshop 目录执行 doxygen Doxyfile。只收录课程工程的 C 接口及实现。
+PROJECT_NAME           = "HiSpark Badge"
+PROJECT_BRIEF          = "PH3 · WS53 胸牌工作坊"
+OUTPUT_LANGUAGE        = Chinese
+OUTPUT_DIRECTORY       = build/doxygen
+INPUT_ENCODING         = UTF-8
+INPUT                  = docs/overview.dox main boards drivers radio host
+FILE_PATTERNS          = *.h *.c *.dox
+RECURSIVE              = YES
+EXCLUDE                = drivers/epd_waveform.h
+STRIP_FROM_PATH        = .
+FULL_PATH_NAMES        = YES
+OPTIMIZE_OUTPUT_FOR_C  = YES
+EXTRACT_ALL            = NO
+EXTRACT_STATIC         = NO
+SOURCE_BROWSER         = YES
+STRIP_CODE_COMMENTS    = NO
+HAVE_DOT               = NO
+GENERATE_HTML          = YES
+GENERATE_TREEVIEW      = YES
+GENERATE_LATEX         = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_NO_PARAMDOC       = YES
+WARN_AS_ERROR          = FAIL_ON_WARNINGS
+# SDK 启动注册宏不属于本工程的函数声明。
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = "app_run(entry)="

@@ -1,3 +1,8 @@
+/**
+ * @file
+ * @brief 维护待显示页、发送快照及上一次成功画面。上电后重建双 RAM。
+ * @ingroup display
+ */
 #include "epd.h"
 #include "epd_waveform.h"
 #include "board_io.h"
@@ -5,6 +10,7 @@
 #include <stdbool.h>
 #include <string.h>
 
+/** @brief 单次刷新从冷启动到休眠断电的内部阶段。 */
 enum phase { OFF, POWER_WAIT, RESET_LOW, RESET_HIGH, SOFT_RESET, LOAD_OTP,
              WRITE_PLANE, PARTIAL_LUT, PARTIAL_POWER, WRITE_WINDOW, REFRESH, SLEEP_WAIT };
 enum { SIDE = 200, STRIDE = SIDE / 8, FRAME_BYTES = SIDE * STRIDE, BURST = 100,

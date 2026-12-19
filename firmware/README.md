@@ -9,6 +9,7 @@
 | 查引脚、RGB 和串口 | [板型说明](badge-workshop/boards/hispark_badge/README.md) · [io.c](badge-workshop/boards/hispark_badge/io.c) · [uart.config](badge-workshop/boards/hispark_badge/uart.config) |
 | 查任务调度、按键和电量 | [面板任务](badge-workshop/main/panel_task.c) · [按键去抖](badge-workshop/drivers/keys.h) · [电量计](badge-workshop/drivers/gauge.h) |
 | 调试电子纸 | [整刷与局刷接口](badge-workshop/drivers/epd.h) · [窗口测试](badge-workshop/tests/epd_partial.c) |
+| 生成 Doxygen 接口手册 | [生成步骤](badge-workshop/README.md#生成接口文档) · [工程配置](badge-workshop/Doxyfile) |
 | 调试双板星闪交换 | [radio.c](badge-workshop/radio/radio.c) · [radio_sdk.c](badge-workshop/radio/radio_sdk.c) · [card_transfer.c](badge-workshop/radio/card_transfer.c) |
 | 修改浏览器练习 | [host/index.html](badge-workshop/host/index.html) · [host/exchange.c](badge-workshop/host/exchange.c) |
 

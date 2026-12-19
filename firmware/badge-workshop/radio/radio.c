@@ -1,3 +1,8 @@
+/**
+ * @file
+ * @brief 在面板任务中处理异步事件和双板会话超时。
+ * @ingroup wireless
+ */
 #include "radio.h"
 #include "radio_sdk.h"
 #include "card.h"
@@ -5,10 +10,12 @@
 #include "soc_osal.h"
 #include <string.h>
 
+/** @brief 从启用协议栈到断开连接的会话阶段。 */
 enum link_phase { BOOT, STARTING, OFFLINE, IDLE, LISTENING, SCANNING, SCAN_STOP,
                   CHOOSING, CONNECTING, PAIRING, NEGOTIATING, DISCOVERING, CLIENT, SERVER, CLOSING };
 static const char *const phase_name[] = {"boot","starting","offline","idle","listening","scanning","scan-stop",
     "choose-peer","connecting","pairing","mtu","discover","client","server","closing"};
+/** @brief 客户端同一时刻最多等待一笔读或写确认。 */
 enum operation { NO_REQUEST, READING, WRITING };
 enum { NO_CONN = 0xffff, MAX_PEERS = 24, QUEUE_SIZE = 16 };
 static enum link_phase phase;

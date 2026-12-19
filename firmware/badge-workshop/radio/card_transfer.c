@@ -1,3 +1,8 @@
+/**
+ * @file
+ * @brief 按小端序编解码应用帧并校验双方位图。
+ * @ingroup protocol
+ */
 #include "card_transfer.h"
 #include <string.h>
 

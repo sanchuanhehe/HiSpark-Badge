@@ -1,0 +1,62 @@
+/**
+ * @mainpage PH3 胸牌固件开发指南
+ *
+ * 先从 main/app.c 查看 AT 命令表。面板任务是硬件操作的入口，星闪 SDK
+ * 回调仅投递事件。课堂浏览器预览单独在电脑上运行。
+ *
+ * @section paths 按任务找接口
+ *
+ * 目标 | 入口 | 后续调用
+ * ---- | ---- | ----
+ * 新增按键或串口操作 | @ref application | panel_post() 、 keys_pressed() 、 radio_command()
+ * 更新一小块屏幕 | @ref display | epd_request() 、 epd_patch() 、 epd_tick()
+ * 排查电量和按键 | @ref peripherals | gauge_read() 、 board_raw_keys()
+ * 核对引脚与电平 | @ref board | board_init() 、 board_rgb() 、 board_epd_line()
+ * 调试发现和配对 | @ref wireless | radio_enqueue() 、 radio_tick()
+ * 调试分块和校验 | @ref protocol | transfer_server_write() 、 transfer_client_read()
+ * 修改浏览器练习 | @ref preview | badge_apply()
+ *
+ * @section render 从名片到屏幕
+ *
+ * 工具读取 main/card.json，生成 card.h 声明的只读数据。预览和无线传输
+ * 共用原始方向。写屏时只颠倒行序，横向字节和位序保持不变。面板断电后，下次局刷先恢复
+ * 底图，再写入变化窗口。连续局刷的次数和窗口可通过 epd_refresh_info() 查看。
+ *
+ * 在面板任务中选页后绘制右上角的 16×16 黑方块。位图每行 2 字节。
+ * @code{.c}
+ * static const uint8_t black[32] = {0};
+ * epd_request(PAGE_CARD);
+ * bool queued = epd_patch(168, 8, 16, 16, black, sizeof(black));
+ * @endcode
+ * 发送 AT+BDPART 可在当前页试画方块，AT+BDSHOW 恢复本机名片。
+ * 分别检查命令入队、刷新日志和实际显示。
+ *
+ * @section consent 从邀请到保存
+ *
+ * 发起方选择对端并邀请。接收方本人同意后双方交替收发，最后校验两张名片。
+ * 接收方在提交回复成功送交 SDK 后保存，发起方等待最终写确认。
+ * 最终应答丢失时两端可能保存不同版本，重新交换即可。
+ * 主机测试覆盖协议和异常分支，不能替代双板空口和面板验收。
+ */
+
+/** @defgroup application 应用与面板任务
+ * 入口、AT 命令、名片数据和任务间信箱。
+ */
+/** @defgroup display 电子纸显示
+ * 页面、局部更新、超时与掉电恢复。所有状态由面板任务拥有。
+ */
+/** @defgroup peripherals 按键与电量
+ * 输入去抖和 CW2015 读数转换。
+ */
+/** @defgroup board 板级接口
+ * 上层使用 boards/board_io.h，具体引脚和电平在 boards/hispark_badge/io.c。
+ */
+/** @defgroup wireless 星闪会话与 SDK 适配
+ * 回调投递事件副本，只有面板任务推进邀请和连接状态。
+ */
+/** @defgroup protocol 名片传输协议
+ * 版本、操作码、四字节邀请号和两字节偏移组成 8 字节帧头。多字节字段采用小端序。
+ */
+/** @defgroup preview 主机课堂演练
+ * 仅供本机演示，不访问实板或星闪 SDK。
+ */
