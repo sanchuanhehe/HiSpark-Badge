@@ -10,6 +10,19 @@ static bool lines[4], busy, saw_sleep, bus_ok = true;
 static unsigned cmd, frames[2], tick_count, starts;
 static uint8_t regs[16] = {[0x0A]=0xC0};
 static uint64_t now;
+static uint8_t peer_pattern[5000];
+
+/* 按像素坐标独立核对 SPI 数据，覆盖四角、字节内位序和跨块换行。 */
+static void check_rotation(const uint8_t *src, unsigned len, const uint8_t *image)
+{
+    assert(frames[0] + len <= 5000);
+    for (unsigned i = 0; i < len * 8; ++i) {
+        unsigned pixel = frames[0] * 8 + i;
+        unsigned x = 199 - pixel % 200, y = 199 - pixel / 200;
+        unsigned expected = (image[y * 25 + x / 8] >> (7 - x % 8)) & 1U;
+        assert(((src[i / 8] >> (7 - i % 8)) & 1U) == expected);
+    }
+}
 
 void board_epd_line(enum epd_line line, bool value) { lines[line] = value; }
 bool board_epd_busy(void) { return busy; }
@@ -18,12 +31,18 @@ void board_epd_bytes(const uint8_t *src, unsigned len)
     assert(lines[EPD_POWER] && !lines[EPD_SELECT]);
     if (!lines[EPD_DC]) { assert(len == 1); cmd = src[0]; return; }
     if (cmd == 0x24) {
-        if (starts == 0) assert(memcmp(src, badge_pixels + frames[0], len) == 0);
-        if (starts == 1) for (unsigned i = 0; i < len; ++i) assert(src[i] == 0);
-        if (starts >= 3) for (unsigned i=0;i<len;i++) assert(src[i] == (starts == 3 ? 0x35 : 0xCA));
+        if (starts == 0) check_rotation(src, len, badge_pixels);
+        else if (starts == 3) check_rotation(src, len, peer_pattern);
+        else {
+            uint8_t fill = starts == 1 ? 0 : starts == 2 ? 0xFF : 0x53; /* 0xCA 反序 */
+            for (unsigned i = 0; i < len; ++i) assert(src[i] == fill);
+        }
         frames[0] += len;
     }
-    if (cmd == 0x26) frames[1] += len;
+    if (cmd == 0x26) {
+        for (unsigned i = 0; i < len; ++i) assert(src[i] == 0xFF);
+        frames[1] += len;
+    }
     if (cmd == 0x10) saw_sleep = true;
 }
 bool board_i2c_read(uint8_t reg, uint8_t *dst, unsigned n)
@@ -97,19 +116,22 @@ int main(void)
     busy=false;
     puts("PASS  SSD1681 三个初始化阶段、刷新未见高电平和未释放共五种超时诊断");
     /* 上一张对端图在刷新途中收到新图：两次整刷各自使用一张完整快照。 */
-    uint8_t peer[5000];
-    memset(peer, 0x35, sizeof(peer)); epd_save_peer(peer);
+    for (unsigned i = 0; i < sizeof(peer_pattern); i++) peer_pattern[i] = (uint8_t)(i * 37 + i / 25);
+    peer_pattern[0] = 0x80; peer_pattern[24] = 0x03;
+    peer_pattern[4975] = 0xE0; peer_pattern[4999] = 0x0F;
+    epd_save_peer(peer_pattern);
     for (starts=3; starts<=4; starts++) {
         now+=180000; frames[0]=frames[1]=0; busy=false;
         for (unsigned i=0;i<350 && frames[1]<5000;i++) {
             step();
             if (starts==3 && frames[0]==100) {
-                memset(peer, 0xCA, sizeof(peer)); epd_save_peer(peer);
+                uint8_t next_peer[5000];
+                memset(next_peer, 0xCA, sizeof(next_peer)); epd_save_peer(next_peer);
             }
         }
         assert(frames[0]==5000 && frames[1]==5000);
         busy=true; step(); busy=false; step(); step(); assert(step()==EPD_SHOWN);
     }
-    puts("PASS  SSD1681 帧数据、忙时合并与断电，七键去抖，CW2015 读数及告警");
+    puts("PASS  SSD1681 本机和对端名片 180° 逐像素校验、黑白页、忙时合并与断电，七键去抖，CW2015 读数及告警");
     return 0;
 }

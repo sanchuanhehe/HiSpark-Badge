@@ -17,6 +17,10 @@
 
 [微雪面板数据手册 §4.2](https://files.waveshare.com/upload/e/e5/1.54inch_e-paper_V2_Datasheet.pdf) · [微雪整刷建议](https://www.waveshare.com/wiki/1.54inch_e-Paper_Module_Manual) · [赛微 CW2015 寄存器手册](https://datasheet.lcsc.com/datasheet/pdf/79d345fcfd2ee12112c42f3bd7f90599.pdf?productCode=C881838)
 
+## PH3 屏幕方向
+
+正面挂孔朝上、USB-C 朝下时，名片左上角应显示 HiSpark，右下角应显示像素图标。驱动在写屏时将本机和对端名片统一旋转 180°，即将像素 `(x, y)` 映射到 `(199 - x, 199 - y)`。预览、原始位图和星闪传输保持原方向。验收时先看上电名片，再用 `AT+BDPEER` 查看已收到的对端名片，注意 180 秒整刷间隔。
+
 ## 电子纸 BUSY 超时排查
 
 例如 `[epd] BUSY timeout stage=REFRESH busy=0 wait=high; rail off` 表示发出整刷命令后，驱动在 10 秒内未采到 BUSY 高电平，随后主动关闭屏幕电源。`busy` 是断电前最后一次采样，`wait` 是驱动等待的电平。短脉冲可能落在两次采样之间。

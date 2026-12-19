@@ -16,6 +16,18 @@ static unsigned peer_revision, active_revision, last_revision;
 static unsigned offset, plane;
 enum { FRAME_BYTES = 5000, BURST = 100, BUSY_LIMIT_MS = 10000, FULL_INTERVAL_MS = 180000 };
 
+/* PH3 面板相对名片旋转 180°。每行正好 25 字节，倒序读整帧并反转
+ * 字节内位序即可同时翻转 X、Y，保留预览和星闪交换用的原始图像。 */
+static void panel_block(uint8_t *block, const uint8_t *pixels, unsigned start)
+{
+    for (unsigned i = 0; i < BURST; ++i) {
+        unsigned v = pixels[FRAME_BYTES - 1 - start - i];
+        v = ((v & 0x55U) << 1) | ((v & 0xAAU) >> 1);
+        v = ((v & 0x33U) << 2) | ((v & 0xCCU) >> 2);
+        block[i] = (uint8_t)((v << 4) | (v >> 4));
+    }
+}
+
 static void transfer(bool data, const uint8_t *bytes, unsigned len)
 {
     board_epd_line(EPD_DC, data);
@@ -148,8 +160,8 @@ enum epd_result epd_tick(uint64_t now)
             break;
         case WRITE_PLANE: {
             uint8_t block[BURST];
-            if (plane == 0 && active == PAGE_CARD) memcpy(block, badge_pixels + offset, BURST);
-            else if (plane == 0 && active == PAGE_PEER) memcpy(block, refresh_pixels + offset, BURST);
+            if (plane == 0 && active == PAGE_CARD) panel_block(block, badge_pixels, offset);
+            else if (plane == 0 && active == PAGE_PEER) panel_block(block, refresh_pixels, offset);
             else memset(block, plane == 0 && active == PAGE_BLACK ? 0 : 0xFF, BURST);
             transfer(true, block, BURST);
             offset += BURST;

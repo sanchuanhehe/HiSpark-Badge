@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "stage": "domestic_pilot_cad_and_cam_verified",
   "power_spice": {
     "date": "2026-12-01",
@@ -240,14 +240,21 @@
   "firmware": {
     "status": "compiled_pending_board_validation",
     "project": "firmware/badge-workshop",
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "build": "passed",
     "target": "ws53_liteos_app",
     "dependencies": "upstream.lock.json",
     "host_check": "passed",
     "host_check_command": "uv run workshop.py check",
-    "signed_application_sha256": "1a4a67c75234fc9a56d17a47c6f2d8557329334fa06e050b92970c7a0badb7ee",
-    "physical_tests": "pending"
+    "signed_application_sha256": "46aa5cdd73dd8350223eaae38be8aa34bfcaad51bf1e71a0ab748c8f8132653e",
+    "physical_tests": "pending",
+    "package_sha256": "f0ee49b1252b9fe162a7f0556f32bbe41ea61b8ae58b50f54172d93bd3c540e9",
+    "epd_orientation": "PH3 仅写屏时旋转 180°。主机逐像素检查本机及对端名片、黑白页和刷新中更新，待实板验收。",
+    "epd_input_sha256": {
+      "firmware/badge-workshop/drivers/epd.c": "dcb50d08bb20edd78afb2c3ff48eb08a0b91e9d7dcd04927e64468c348a393d4",
+      "firmware/badge-workshop/tests/drivers.c": "333262eb867e01b6a16998b511eddc0530ea8aebbca82e5560dc545fb4de2ca9",
+      "firmware/badge-workshop/main/card.json": "5fb421704c810f83e374d1db2c9ebe1f38ed5147b229ca8ebe9f1db8819c6548"
+    }
   },
   "hardware_tests": {
     "power": "not_run",
