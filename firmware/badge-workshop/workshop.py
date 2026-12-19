@@ -103,13 +103,14 @@ def check_radio_pair(demo):
     for prefix in ("a", "b"):
         obj = demo.folder / (prefix + "_radio.o")
         exports = {name: prefix + "_" + suffix for name, suffix in (
-            ("radio_command", "command"), ("radio_tick", "tick"), ("radio_enqueue", "enqueue"),
+            ("radio_share", "share"), ("radio_browse", "browse"), ("radio_selected", "selected"),
+            ("radio_people", "people"), ("radio_command", "command"), ("radio_tick", "tick"), ("radio_enqueue", "enqueue"),
             ("radio_engaged", "engaged"), ("radio_led", "led"), ("radio_address", "address"), ("badge_pixels", "pixels"))}
         subprocess.run([*flags, *(f"-D{k}={v}" for k, v in exports.items()),
                         "-c", "radio/radio.c", "-o", str(obj)], cwd=ROOT, check=True)
         objects.append(str(obj))
     exe = demo.folder / ("radio_pair.exe" if os.name == "nt" else "radio_pair")
-    subprocess.run([*flags, *objects, "radio/card_transfer.c", "tests/radio_pair.c", "-o", str(exe)],
+    subprocess.run([*flags, *objects, "radio/presence.c", "radio/card_transfer.c", "tests/radio_pair.c", "-o", str(exe)],
                    cwd=ROOT, check=True)
     subprocess.run([str(exe)], check=True)
 

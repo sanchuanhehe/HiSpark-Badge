@@ -40,7 +40,11 @@ void radio_enqueue(const radio_event_t *e)
 {
     unsigned long flags = osal_irq_lock();
     unsigned next = (tail + 1) % QUEUE_SIZE;
-    if (next != head) { queue[tail] = *e; tail = next; }
+    /* 发现结果可以重收，给停止应答和连接事件预留四个槽。 */
+    if ((e->kind == R_PRESENCE || e->kind == R_FOUND) &&
+        (tail + QUEUE_SIZE - head) % QUEUE_SIZE >= QUEUE_SIZE - 5) {
+        if (e->kind == R_FOUND) missed_scan_result = true;
+    } else if (next != head) { queue[tail] = *e; tail = next; }
     else if (e->kind != R_FOUND) overflow = true;
     else missed_scan_result = true;
     osal_irq_restore(flags);
@@ -60,6 +64,158 @@ static bool same_peer(const badge_address_t *a, const badge_address_t *b)
     return a->type == b->type && !memcmp(a->addr, b->addr, sizeof(a->addr));
 }
 
+/** @brief 只有 IDLE 持有后台无线资源。串行停旧再开新，分享期间按地址错开收发窗口。 */
+enum background { QUIET, SHARING, BROWSING };
+/** @brief 必须等待异步结果，防止重用旧句柄。 */
+enum transition { READY, ENABLING, DISABLING };
+static enum background background;
+static enum transition transition;
+static enum radio_command deferred = RADIO_STATUS;
+static uint8_t wanted = PRESENCE_OFF, announced;
+static bool browsing, fault, next_scan;
+static uint64_t share_until, slice_until, ack_due, retry_at;
+static unsigned stop_failures;
+static people_t nearby;
+static badge_address_t sources[PEOPLE_MAX];
+static uint64_t seen[PEOPLE_MAX];
+
+static uint32_t short_id(const badge_address_t *a)
+{
+    uint32_t id = 2166136261U ^ a->type;
+    for (unsigned i = 0; i < sizeof(a->addr); ++i) id = (id ^ a->addr[i]) * 16777619U;
+    return id;
+}
+
+static void observe(const radio_event_t *e, uint64_t now)
+{
+    if (!browsing || background != BROWSING || e->argument >= PRESENCE_OFF ||
+        same_peer(&radio_address, &e->addr)) return;
+    unsigned i = 0;
+    while (i < nearby.count && !same_peer(&sources[i], &e->addr)) ++i;
+    if (i == PEOPLE_MAX) {
+        if (!nearby.full) { nearby.full = true; ++nearby.revision; }
+        return;
+    }
+    if (i == nearby.count || nearby.people[i].state != e->argument) {
+        if (i == nearby.count) ++nearby.count;
+        sources[i] = e->addr;
+        nearby.people[i] = (person_t){.id = short_id(&e->addr), .state = (uint8_t)e->argument};
+        ++nearby.revision;
+    }
+    seen[i] = now;
+}
+
+static void expire(uint64_t now)
+{
+    if (wanted != PRESENCE_OFF && now >= share_until) wanted = PRESENCE_OFF;
+    unsigned n = 0;
+    for (unsigned i = 0; i < nearby.count; ++i) {
+        if (now - seen[i] >= 12000) continue;
+        if (i != n) {
+            sources[n] = sources[i]; seen[n] = seen[i]; nearby.people[n] = nearby.people[i];
+        }
+        ++n;
+    }
+    if (n != nearby.count) {
+        nearby.count = n; nearby.full = false; ++nearby.revision;
+    }
+}
+
+void radio_share(unsigned state, uint64_t now)
+{
+    if (state > PRESENCE_OFF) return;
+    wanted = (uint8_t)state;
+    share_until = now + 45 * 60000;
+}
+
+void radio_browse(bool on)
+{
+    browsing = on;
+    if (!on) {
+        nearby.count = 0; nearby.full = false; ++nearby.revision;
+        memset(sources, 0, sizeof(sources));
+        memset(nearby.people, 0, sizeof(nearby.people));
+    }
+}
+
+unsigned radio_selected(void) { return wanted; }
+const people_t *radio_people(void)
+{
+    bool unavailable = phase == OFFLINE || fault;
+    uint32_t id = short_id(&radio_address);
+    if (nearby.unavailable != unavailable || nearby.self != id) {
+        nearby.unavailable = unavailable; nearby.self = id; ++nearby.revision;
+    }
+    return &nearby;
+}
+
+static void halt_background(uint64_t now)
+{
+    transition = DISABLING;
+    ack_due = now + 2000;
+    bool ok = background == SHARING ? radio_sdk_stop_advertising() : radio_sdk_stop_scan();
+    if (!ok) ack_due = now + 500;
+}
+
+static void background_event(const radio_event_t *e, uint64_t now)
+{
+    bool tx_mode = background == SHARING;
+    if (e->kind == (tx_mode ? R_ADVERT_OFF : R_SCAN_OFF)) {
+        if (e->status) { fault = true; return; }
+        background = QUIET; transition = READY; stop_failures = 0; fault = false;
+        osal_printk("[presence] %s off\r\n", tx_mode ? "share" : "scan");
+    } else if (transition == ENABLING && e->kind == (tx_mode ? R_ADVERT : R_SCAN_ON)) {
+        transition = READY;
+        fault = e->status != 0;
+        if (fault) { background = QUIET; retry_at = now + 3000; }
+        else slice_until = now + (tx_mode ? 670 : 1100) +
+                           ((short_id(&radio_address) ^ (uint32_t)now) % 401);
+        osal_printk("[presence] %s state=%u result=%x\r\n", tx_mode ? "share" : "scan",
+                    (unsigned)announced, (unsigned)e->status);
+    }
+}
+
+static void background_tick(uint64_t now)
+{
+    if (transition != READY) {
+        if (now < ack_due) return;
+        fault = true;
+        if (++stop_failures > 3) {
+            /* 停止应答丢失时不复用句柄，保留迟到的停止应答恢复路径。 */
+            osal_printk("[presence] stop unconfirmed; reset if persistent\r\n");
+            deferred = RADIO_STATUS;
+            ack_due = UINT64_MAX;
+        } else halt_background(now);
+        return;
+    }
+    if (deferred != RADIO_STATUS) {
+        if (background != QUIET) { halt_background(now); return; }
+        enum radio_command cmd = deferred;
+        deferred = RADIO_STATUS;
+        radio_command(cmd, now);
+        return;
+    }
+    bool share = wanted != PRESENCE_OFF;
+    if (background == SHARING) {
+        if (!share || announced != wanted || (browsing && now >= slice_until)) halt_background(now);
+        return;
+    }
+    if (background == BROWSING) {
+        if (!browsing || (share && now >= slice_until)) halt_background(now);
+        return;
+    }
+    if (!share && !browsing) { fault = false; retry_at = 0; return; }
+    if (now < retry_at) return;
+    bool scan = browsing && (!share || next_scan);
+    announced = wanted;
+    bool ok = scan ? radio_sdk_scan(true) : radio_sdk_share(announced);
+    next_scan = !scan;
+    if (!ok) { fault = true; retry_at = now + 3000; return; }
+    background = scan ? BROWSING : SHARING;
+    transition = ENABLING;
+    ack_due = now + 2000;
+}
+
 static void print_address(const badge_address_t *a)
 {
     osal_printk("%02x:%02x:%02x:%02x:%02x:%02x", a->addr[0], a->addr[1], a->addr[2],
@@ -75,6 +231,8 @@ static void report(void)
         osal_printk(" peer="); print_address(&peer);
         osal_printk(" code=%04u offset=%u", (unsigned)(transfer.invitation % 10000), transfer.offset);
     }
+    osal_printk(" selected=%u background=%u transition=%u nearby=%u fault=%u", (unsigned)wanted,
+                (unsigned)background, (unsigned)transition, nearby.count, (unsigned)fault);
     if (have_card) { osal_printk(" saved="); print_address(&saved_peer); }
     osal_printk("\r\n");
 }
@@ -163,6 +321,15 @@ static bool event(const radio_event_t *e, uint64_t now)
         report();
         return true;
     }
+    if (e->kind == R_PRESENCE) {
+        if (phase == IDLE) observe(e, now);
+        return true;
+    }
+    if (phase == IDLE && background != QUIET &&
+        (e->kind == R_ADVERT || e->kind == R_ADVERT_OFF || e->kind == R_SCAN_ON || e->kind == R_SCAN_OFF)) {
+        background_event(e, now);
+        return true;
+    }
     if (e->kind == R_FOUND && phase == SCANNING && !same_peer(&radio_address, &e->addr)) {
         for (unsigned i = 0; i < count; ++i) if (same_peer(&candidates[i], &e->addr)) return true;
         if (count < MAX_PEERS) candidates[count++] = e->addr;
@@ -174,7 +341,12 @@ static bool event(const radio_event_t *e, uint64_t now)
     if (e->kind == R_ADVERT) return phase != LISTENING || !e->status;
     if (e->kind == R_SCAN_ON) return phase != SCANNING || !e->status;
     if (e->kind == R_SCAN_OFF && phase == SCAN_STOP) {
-        if (e->status || !count) { stop("no peer; open receiver then retry", now); return true; }
+        if (e->status) { stop("scan stop failed", now); return true; }
+        if (!count) {
+            osal_printk("[sle] no peer; open receiver then retry\r\n");
+            idle();
+            return true;
+        }
         phase = CHOOSING; deadline = now + 60000;
         if (count == 1 && !truncated) choose(now);
         else { report(); osal_printk("[sle] right: next, A: invite selected address\r\n"); }
@@ -282,7 +454,9 @@ void radio_tick(uint64_t now)
             stop("protocol or SDK error", now);
         }
     }
-    if (phase == IDLE || phase == BOOT || phase == OFFLINE) return;
+    expire(now);
+    if (phase == IDLE) { background_tick(now); return; }
+    if (phase == BOOT || phase == OFFLINE) return;
     if (now >= deadline) {
         if (phase == SCANNING) {
             phase = SCAN_STOP; deadline = now + 2000;
@@ -300,7 +474,8 @@ void radio_tick(uint64_t now)
 
 bool radio_engaged(void)
 {
-    return phase != BOOT && phase != STARTING && phase != OFFLINE && phase != IDLE;
+    return deferred != RADIO_STATUS ||
+           (phase != BOOT && phase != STARTING && phase != OFFLINE && phase != IDLE);
 }
 
 void radio_command(enum radio_command cmd, uint64_t now)
@@ -308,6 +483,7 @@ void radio_command(enum radio_command cmd, uint64_t now)
     if (cmd == RADIO_STATUS) { report(); return; }
     if (cmd == RADIO_PEER) { if (have_card) epd_request(PAGE_PEER); report(); return; }
     if (cmd == RADIO_B) {
+        deferred = RADIO_STATUS;
         if (phase == SERVER && transfer_decide(&transfer, false)) {
             flash = 4; flash_until = now + 1500; deadline = now + 2000;
             osal_printk("[sle] declined\r\n");
@@ -324,13 +500,18 @@ void radio_command(enum radio_command cmd, uint64_t now)
         return;
     }
     if (phase != IDLE) { report(); return; }
+    if (background != QUIET && (cmd == RADIO_LISTEN || cmd == RADIO_RIGHT ||
+        cmd == RADIO_INVITE || cmd == RADIO_A)) {
+        if (deferred == RADIO_STATUS && stop_failures <= 3) deferred = cmd;
+        return;
+    }
     if (cmd == RADIO_LISTEN || cmd == RADIO_RIGHT) {
         phase = LISTENING; deadline = now + 60000;
         if (!radio_sdk_advertise()) stop("announce failed", now);
     } else if (cmd == RADIO_INVITE || cmd == RADIO_A) {
         count = 0; selected = 0; truncated = false;
         phase = SCANNING; deadline = now + 2200;
-        if (!radio_sdk_scan()) stop("seek failed", now);
+        if (!radio_sdk_scan(false)) stop("seek failed", now);
     }
     report();
 }

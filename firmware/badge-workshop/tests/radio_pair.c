@@ -7,6 +7,8 @@
 #include <string.h>
 
 #define NODE(prefix) void prefix##_tick(uint64_t); void prefix##_command(enum radio_command, uint64_t); \
+    void prefix##_share(unsigned, uint64_t); void prefix##_browse(bool); \
+    unsigned prefix##_selected(void); const people_t *prefix##_people(void); \
     void prefix##_enqueue(const radio_event_t *);
 NODE(a)
 NODE(b)
@@ -16,6 +18,7 @@ badge_address_t a_address = {.addr = {1,2,3,4,5,1}}, b_address = {.addr = {1,2,3
 static uint64_t now;
 static int node, saves[2], data_writes, invites;
 static bool advertising[2], connected, bonded, corrupt, no_final_ack, busy_room;
+static bool searching[2];
 static uint16_t request;
 static enum radio_event_kind awaiting;
 
@@ -30,6 +33,12 @@ static void ticks(unsigned ms)
     uint64_t end = now + ms;
     while (now < end) {
         now += 10;
+        /* 真实扫描是一个时间窗口，两台设备可能以不同顺序让出分享句柄。 */
+        if (now % 100 == 0) {
+            for (int i=0; i<2; ++i)
+                if (searching[i] && advertising[1-i])
+                    post(i,(radio_event_t){.kind=R_FOUND,.addr=*addr(1-i)});
+        }
         node=0; a_tick(now);
         node=1; b_tick(now);
     }
@@ -47,16 +56,35 @@ void epd_save_peer(const uint8_t p[CARD_BYTES])
 }
 bool radio_sdk_enable(void) { post(node,(radio_event_t){.kind=R_ENABLED}); return true; }
 bool radio_sdk_service(void) { post(node,(radio_event_t){.kind=R_SERVICE}); return true; }
-bool radio_sdk_advertise(void) { advertising[node]=true; post(node,(radio_event_t){.kind=R_ADVERT}); return true; }
-void radio_sdk_stop_advertising(void) { advertising[node]=false; post(node,(radio_event_t){.kind=R_ADVERT_OFF}); }
-bool radio_sdk_scan(void)
+static bool sharing[2], scanning[2], fail_start, delay_stop;
+static uint8_t air[2][PRESENCE_SIZE];
+bool radio_sdk_share(uint8_t state)
 {
-    post(node,(radio_event_t){.kind=R_SCAN_ON});
-    if (busy_room) post(node,(radio_event_t){.kind=R_FOUND,.addr={.addr={9,9,9,9,9,9}}});
-    if (advertising[1-node]) post(node,(radio_event_t){.kind=R_FOUND,.addr=*addr(1-node)});
+    assert(!advertising[node] && !sharing[node] && !scanning[node] && !connected);
+    if (fail_start) return false;
+    assert(presence_encode(air[node], state));
+    sharing[node] = true;
+    post(node, (radio_event_t){.kind=R_ADVERT});
     return true;
 }
-bool radio_sdk_stop_scan(void) { post(node,(radio_event_t){.kind=R_SCAN_OFF}); return true; }
+bool radio_sdk_advertise(void) { assert(!sharing[node] && !scanning[node]); advertising[node]=true; post(node,(radio_event_t){.kind=R_ADVERT}); return true; }
+bool radio_sdk_stop_advertising(void)
+{
+    if (delay_stop) return true;
+    advertising[node]=sharing[node]=false;
+    post(node,(radio_event_t){.kind=R_ADVERT_OFF}); return true;
+}
+bool radio_sdk_scan(bool nearby)
+{
+    assert(!sharing[node] && !advertising[node] && !scanning[node]);
+    scanning[node]=true;
+    post(node,(radio_event_t){.kind=R_SCAN_ON});
+    if (nearby) return true;
+    searching[node]=true;
+    if (busy_room) post(node,(radio_event_t){.kind=R_FOUND,.addr={.addr={9,9,9,9,9,9}}});
+    return true;
+}
+bool radio_sdk_stop_scan(void) { scanning[node]=searching[node]=false; post(node,(radio_event_t){.kind=R_SCAN_OFF}); return true; }
 bool radio_sdk_connect(const badge_address_t *a)
 {
     assert(!connected && advertising[1-node] && !memcmp(a,addr(1-node),sizeof(*a)));
@@ -169,10 +197,108 @@ static void check_invalid_frames(void)
     assert(!transfer_server_write(&server, b_pixels, &next) && !transfer_decide(&server, true));
 }
 
+static void check_wire(void)
+{
+    const uint8_t expected[] = {1,1,1,2,1,2,4,18,0x83,0x5b,0x8d,4,0xaf,0x52,0x4b,0x1a,
+                                0xa9,0xdc,0x68,0x69,0x62,0x61,0x64,2,1,2};
+    uint8_t data[27], result = 99;
+    assert(!presence_encode(data, PRESENCE_OFF) && !presence_encode(NULL, 0));
+    assert(!presence_decode(NULL, 26, &result) && !presence_decode(data, 26, NULL));
+    assert(presence_encode(data, 2) && !memcmp(data, expected, sizeof(expected)));
+    for (unsigned n = 0; n <= 27; ++n)
+        if (n != 26) assert(!presence_decode(data, n, &result) && result == 99);
+    for (unsigned i = 0; i < 26; ++i) {
+        data[i] ^= 0x80;
+        assert(!presence_decode(data, 26, &result) && result == 99);
+        data[i] ^= 0x80;
+    }
+    for (unsigned i = 0; i < 256; ++i) {
+        data[25] = i;
+        assert(presence_decode(data, 26, &result) == (i < 4));
+        if (i < 4) assert(result == i);
+    }
+    assert(!card_ad_matches(expected,sizeof(expected)));
+    card_ad_encode(data);
+    assert(card_ad_matches(data,CARD_AD_SIZE) && !presence_decode(data,CARD_AD_SIZE,&result));
+    assert(!card_ad_matches(data,CARD_AD_SIZE-1) && !card_ad_matches(NULL,CARD_AD_SIZE));
+    data[8] ^= 1;
+    assert(!card_ad_matches(data,CARD_AD_SIZE));
+    assert(card_ad_matches((const uint8_t *)"\x02\x01\x01\x02\x02\x00\x0f\x0b" "HiSpark-Card/1",22));
+    puts("PASS  SLE TLV、名片隔离与旧版兼容、四态、坏长度、错误 UUID、版本和越界状态");
+}
+
+static void receive(void)
+{
+    uint8_t state;
+    assert(sharing[0] && scanning[1] && presence_decode(air[0], PRESENCE_SIZE, &state));
+    post(1,(radio_event_t){.kind=R_PRESENCE,.argument=state,.addr=a_address});
+    ticks(20);
+}
+
+static void check_nearby(void)
+{
+    assert(a_selected()==PRESENCE_OFF && !sharing[0] && !sharing[1]);
+    fail_start=true; a_share(1, now); ticks(50);
+    assert(a_people()->unavailable && !sharing[0]);
+    fail_start=false; b_browse(true); ticks(3100);
+    assert(!a_people()->unavailable && !b_people()->count);
+    receive();
+    unsigned rev = b_people()->revision;
+    receive();
+    assert(b_people()->count==1 && b_people()->revision==rev && b_people()->people[0].state==1);
+    a_share(2, now); ticks(100); receive();
+    assert(b_people()->count==1 && b_people()->people[0].state==2);
+    post(1,(radio_event_t){.kind=R_PRESENCE,.addr=b_address});
+    post(1,(radio_event_t){.kind=R_PRESENCE,.addr=a_address,.argument=5});
+    ticks(20); assert(b_people()->count==1 && b_people()->people[0].state==2);
+    for (unsigned i=0; i<PEOPLE_MAX; ++i) {
+        post(1,(radio_event_t){.kind=R_PRESENCE,.addr={.addr={3,4,5,6,7,i}}});
+        ticks(10);
+    }
+    assert(b_people()->count==PEOPLE_MAX && b_people()->full);
+    a_share(PRESENCE_OFF, now); ticks(12010);
+    assert(!sharing[0] && b_people()->count==0 && !b_people()->full);
+    b_share(0,now); ticks(100);
+    bool sent=false, sought=false;
+    for (unsigned i=0; i<50; ++i) { ticks(100); sent |= sharing[1]; sought |= scanning[1]; }
+    assert(sent && sought);
+    b_browse(false); a_share(3, now); ticks(200);
+    assert(sharing[0] && sharing[1] && !scanning[1]);
+    /* 两端同时打开附近页，只有广播与对端扫描窗口相遇才投递。 */
+    a_browse(true); b_browse(true);
+    for (unsigned i=0; i<60; ++i) {
+        ticks(200);
+        for (int n=0; n<2; ++n) {
+            if (!sharing[n] || !scanning[1-n]) continue;
+            uint8_t state;
+            assert(presence_decode(air[n],sizeof(air[n]),&state));
+            post(1-n,(radio_event_t){.kind=R_PRESENCE,.addr=*addr(n),.argument=state});
+        }
+    }
+    ticks(20);
+    assert(a_people()->count==1 && a_people()->people[0].state==0);
+    assert(b_people()->count==1 && b_people()->people[0].state==3);
+    assert(a_people()->self == b_people()->people[0].id && b_people()->self == a_people()->people[0].id);
+    for (unsigned i=0; i<100; ++i)
+        post(1,(radio_event_t){.kind=R_PRESENCE,.addr=a_address,.argument=3});
+    a_browse(false); b_browse(false); ticks(200);
+    assert(!a_people()->count && !b_people()->count && sharing[0] && sharing[1]);
+    puts("PASS  双实例同时浏览、编号一致性、扫描事件突发与退出恢复");
+    command(0,RADIO_A); ticks(2400);
+    assert(sharing[0] && !connected && !invites);
+    delay_stop=true;
+    command(0,RADIO_A); ticks(100); assert(!scanning[0]);
+    command(0,RADIO_B); delay_stop=false; ticks(2200);
+    assert(sharing[0] && !scanning[0]);
+    puts("PASS  分享回调、扫描轮换、去重、更新、自身、容量、过期、停止、延迟停发与取消");
+}
+
 int main(void)
 {
+    check_wire();
     check_invalid_frames();
     ticks(5200);
+    check_nearby();
     invite(0); ticks(2000);
     assert(data_writes==0 && saves[0]==0 && saves[1]==0);
     command(1,RADIO_B); done(0,0);
@@ -186,6 +312,19 @@ int main(void)
     corrupt=true; invite(1); command(0,RADIO_A); done(1,1); corrupt=false;
     no_final_ack=true; invite(1); command(0,RADIO_A); done(2,1); no_final_ack=false;
     invite(1); command(0,RADIO_A); done(3,2);
+    assert(sharing[0] && sharing[1]);
+    ticks(45*60000+100);
+    assert(!sharing[0] && !sharing[1] && a_selected()==PRESENCE_OFF);
+    /* 停止应答缺失时不允许接着连接。迟到应答只能解锁，不能重放旧邀请。 */
+    a_share(0,now); ticks(100);
+    delay_stop=true;
+    command(0,RADIO_A); ticks(9000);
+    assert(a_people()->unavailable && sharing[0] && !scanning[0]);
+    a_share(PRESENCE_OFF,now);
+    delay_stop=sharing[0]=false;
+    post(0,(radio_event_t){.kind=R_ADVERT_OFF}); ticks(100);
+    assert(!a_people()->unavailable && !scanning[0]);
+    puts("PASS  分享到期、停止应答丢失、超时锁定和迟到回调恢复");
     puts("PASS  two badge firmware actors: consent, selection, decline, cancel, timeout, CRC, disconnect, lost final ACK, retry");
     return 0;
 }

@@ -8,6 +8,24 @@
 #define BADGE_RADIO_H
 #include <stdint.h>
 #include <stdbool.h>
+#include "presence.h"
+/** @brief 确认后发布四种状态之一。PRESENCE_OFF 立即请求停发。
+ * @param state 交流状态索引。
+ * @param now 当前毫秒。
+ */
+void radio_share(unsigned state, uint64_t now);
+/** @brief 进入或退出附近页。退出时清空扫描缓存。
+ * @param on 是否开启。
+ */
+void radio_browse(bool on);
+/** @brief 查询用户选择，分享超时返回 PRESENCE_OFF。
+ * @return 所选状态或停发值。
+ */
+unsigned radio_selected(void);
+/** @brief 面板任务内使用的短编号列表，revision 仅随可见内容改变。
+ * @return 指向内部列表的只读指针。
+ */
+const people_t *radio_people(void);
 /**
  * @brief 判断按键是否由星闪会话占用。
  * @return 发现、等待、交换或断开期间为 true。

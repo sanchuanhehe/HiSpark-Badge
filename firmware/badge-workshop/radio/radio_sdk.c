@@ -4,6 +4,7 @@
  * @ingroup wireless
  */
 #include "radio_sdk.h"
+#include "presence.h"
 #include "sle_device_manager.h"
 #include "sle_device_discovery.h"
 #include "sle_connection_manager.h"
@@ -13,7 +14,7 @@
 #include "soc_osal.h"
 #include <string.h>
 
-enum { ADV_HANDLE = 1, CLASSROOM_MTU = 256, AD_NAME = 0x0B };
+enum { ADV_HANDLE = 1, CLASSROOM_MTU = 256 };
 static bool sdk_ok(errcode_t result, const char *operation)
 {
     if (result) osal_printk("[sle] %s failed: %x\r\n", operation, (unsigned)result);
@@ -28,8 +29,8 @@ static bool sdk_ok(errcode_t result, const char *operation)
 /* 同一个私有 128 位命名空间内分配应用、服务、属性 UUID。 */
 static sle_uuid_t uuid(uint8_t endpoint)
 {
-    sle_uuid_t u = { .len = 16, .uuid = {0x83,0x5b,0x8d,0x04,0xaf,0x52,0x4b,0x1a,
-                                         0xa9,0xdc,0x68,0x69,0x62,0x61,0x64,0x00} };
+    sle_uuid_t u = {.len = sizeof(badge_service_id)};
+    memcpy(u.uuid, badge_service_id, sizeof(badge_service_id));
     u.uuid[15] = endpoint;
     return u;
 }
@@ -53,7 +54,6 @@ static sle_addr_t sdk_address(const badge_address_t *a)
     return copy;
 }
 
-static const char advertised_name[] = "HiSpark-Card/1";
 static void signal_event(enum radio_event_kind kind, errcode_t status, uint16_t conn, uint16_t arg)
 {
     radio_event_t e = {.kind = kind, .status = status, .conn = conn, .argument = arg};
@@ -67,29 +67,32 @@ static void started(uint8_t id, uint16_t handle, errcode_t status)
 }
 static void advertised(uint32_t id, errcode_t status)
 {
+    osal_printk("[sle] advertise on id=%u status=%x\r\n", (unsigned)id, (unsigned)status);
     if (id == ADV_HANDLE) signal_event(R_ADVERT, status, 0, 0);
 }
 static void advert_off(uint32_t id, errcode_t status)
 {
+    osal_printk("[sle] advertise off id=%u status=%x\r\n", (unsigned)id, (unsigned)status);
     if (id == ADV_HANDLE) signal_event(R_ADVERT_OFF, status, 0, 0);
+}
+static void terminated(uint32_t id)
+{
+    osal_printk("[sle] advertise terminated id=%u\r\n", (unsigned)id);
+    if (id == ADV_HANDLE) signal_event(R_ADVERT_OFF, 0, 0, 0);
 }
 static void scan_on(errcode_t status) { signal_event(R_SCAN_ON, status, 0, 0); }
 static void scan_off(errcode_t status) { signal_event(R_SCAN_OFF, status, 0, 0); }
 
 static void found(sle_seek_result_info_t *r)
 {
-    if (!r || !r->data) return;
-    for (unsigned i = 0; i < r->data_length;) {
-        unsigned len = r->data[i++];
-        if (!len || len > r->data_length - i) return;
-        if (len == sizeof(advertised_name) && r->data[i] == AD_NAME &&
-            !memcmp(r->data + i + 1, advertised_name, len - 1)) {
-            radio_event_t e = {.kind = R_FOUND, .addr = address(&r->addr)};
-            radio_enqueue(&e);
-            return;
-        }
-        i += len;
-    }
+    if (!r || !r->data || r->data_status) return;
+    radio_event_t e = {.kind = R_FOUND, .addr = address(&r->addr)};
+    uint8_t state;
+    if (presence_decode(r->data, r->data_length, &state)) {
+        e.kind = R_PRESENCE;
+        e.argument = state;
+    } else if (!card_ad_matches(r->data, r->data_length)) return;
+    radio_enqueue(&e);
 }
 
 static void connected(uint16_t conn, const sle_addr_t *peer, sle_acb_state_t state,
@@ -196,7 +199,7 @@ bool radio_sdk_enable(void)
 bool radio_sdk_service(void)
 {
     static sle_announce_seek_callbacks_t discovery = {.announce_enable_cb = advertised, .announce_disable_cb = advert_off,
-        .seek_enable_cb = scan_on, .seek_disable_cb = scan_off, .seek_result_cb = found};
+        .announce_terminal_cb = terminated, .seek_enable_cb = scan_on, .seek_disable_cb = scan_off, .seek_result_cb = found};
     static sle_connection_callbacks_t link = {.connect_state_changed_cb = connected, .pair_complete_cb = paired};
     static ssapc_callbacks_t c = {.exchange_info_cb = mtu, .find_structure_cb = service_range,
         .ssapc_find_property_cbk = property,
@@ -216,6 +219,7 @@ bool radio_sdk_service(void)
         return false;
     }
     radio_address = address(&local_addr);
+    osal_printk("[sle] local address type=%u\r\n", (unsigned)local_addr.type);
     return SDK_OK(sle_announce_seek_register_callbacks(&discovery)) && SDK_OK(sle_connection_register_callbacks(&link)) &&
            SDK_OK(ssapc_register_callbacks(&c)) && SDK_OK(ssaps_register_callbacks(&s)) &&
            SDK_OK(ssapc_register_client(&app, &client)) && SDK_OK(ssaps_register_server(&app, &server)) &&
@@ -224,24 +228,44 @@ bool radio_sdk_service(void)
            SDK_OK(ssaps_start_service(server, service_handle));
 }
 
-bool radio_sdk_advertise(void)
+/* 使用 SDK 默认射频功率。句柄 1 对应锁定版 sle_uart_server 示例。 */
+static bool announce(uint8_t mode, uint32_t interval, uint8_t *payload, uint16_t size)
 {
-    sle_announce_param_t p = {.announce_handle = ADV_HANDLE, .announce_mode = SLE_ANNOUNCE_MODE_CONNECTABLE_SCANABLE,
+    sle_announce_param_t p = {.announce_handle = ADV_HANDLE, .announce_mode = mode,
         .announce_gt_role = SLE_ANNOUNCE_ROLE_T_CAN_NEGO, .announce_level = SLE_ANNOUNCE_LEVEL_NORMAL,
-        .announce_channel_map = 7, .announce_interval_min = 200, .announce_interval_max = 200,
-        .conn_interval_min = 100, .conn_interval_max = 100, .conn_supervision_timeout = 500, .own_addr = local_addr};
-    static uint8_t payload[8 + sizeof(advertised_name) - 1] = {2,1,1, 2,2,0, sizeof(advertised_name),AD_NAME};
-    memcpy(payload + 8, advertised_name, sizeof(advertised_name) - 1);
-    sle_announce_data_t data = {.announce_data = payload, .announce_data_len = sizeof(payload)};
-    return !sle_set_announce_param(ADV_HANDLE, &p) && !sle_set_announce_data(ADV_HANDLE, &data) &&
-           !sle_start_announce(ADV_HANDLE);
+        .announce_channel_map = 7, .announce_tx_power = 0x7f,
+        .announce_interval_min = interval, .announce_interval_max = interval,
+        .conn_interval_min = 100, .conn_interval_max = 100, .conn_supervision_timeout = 500,
+        .own_addr = local_addr};
+    /* 本版 WS53 即使使用不可查询广播也需提供响应缓冲。两处共用同一公开数据，
+     * 不开放额外字段。省略后实板记录 event:0 status:f，且无使能应答。 */
+    sle_announce_data_t data = {.announce_data = payload, .announce_data_len = size,
+        .seek_rsp_data = payload, .seek_rsp_data_len = size};
+    return SDK_OK(sle_set_announce_param(ADV_HANDLE, &p)) && SDK_OK(sle_set_announce_data(ADV_HANDLE, &data)) &&
+           SDK_OK(sle_start_announce(ADV_HANDLE));
 }
 
-bool radio_sdk_scan(void)
+bool radio_sdk_advertise(void)
 {
-    sle_seek_param_t p = {.own_addr_type = local_addr.type, .filter_duplicates = 1, .seek_phys = 1,
-                          .seek_interval = {100}, .seek_window = {100}, .seek_type = {1}};
-    return !sle_set_seek_param(&p) && !sle_start_seek();
+    static uint8_t payload[CARD_AD_SIZE];
+    card_ad_encode(payload);
+    return announce(SLE_ANNOUNCE_MODE_CONNECTABLE_SCANABLE, 200, payload, sizeof(payload));
+}
+
+bool radio_sdk_share(uint8_t state)
+{
+    static uint8_t payload[PRESENCE_SIZE];
+    return presence_encode(payload, state) &&
+           announce(SLE_ANNOUNCE_MODE_NONCONN_NONSCAN, 1600, payload, sizeof(payload));
+}
+
+bool radio_sdk_scan(bool nearby)
+{
+    uint16_t interval = nearby ? 400 : 100;
+    sle_seek_param_t p = {.own_addr_type = local_addr.type, .filter_duplicates = !nearby,
+        .seek_filter_policy = SLE_SEEK_FILTER_ALLOW_ALL, .seek_phys = SLE_SEEK_PHY_1M,
+        .seek_interval = {interval}, .seek_window = {interval}, .seek_type = {SLE_SEEK_PASSIVE}};
+    return SDK_OK(sle_set_seek_param(&p)) && SDK_OK(sle_start_seek());
 }
 
 bool radio_sdk_discover(uint16_t conn)
@@ -292,5 +316,5 @@ void radio_sdk_disconnect(const badge_address_t *a)
     sle_addr_t dest = sdk_address(a);
     (void)sle_disconnect_remote_device(&dest);
 }
-void radio_sdk_stop_advertising(void) { (void)sle_stop_announce(ADV_HANDLE); }
+bool radio_sdk_stop_advertising(void) { return SDK_OK(sle_stop_announce(ADV_HANDLE)); }
 bool radio_sdk_stop_scan(void) { return !sle_stop_seek(); }

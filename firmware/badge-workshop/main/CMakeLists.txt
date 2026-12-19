@@ -38,6 +38,7 @@ set(SOURCES
     ${BADGE_ROOT}/drivers/epd.c
     ${BADGE_ROOT}/main/panel_task.c
     ${BADGE_ROOT}/radio/radio.c
+    ${BADGE_ROOT}/radio/presence.c
     ${BADGE_ROOT}/radio/radio_sdk.c
     ${BADGE_ROOT}/radio/card_transfer.c
     ${CARD_SOURCE}

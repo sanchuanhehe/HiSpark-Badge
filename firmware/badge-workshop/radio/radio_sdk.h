@@ -17,7 +17,7 @@ enum badge_pair_state { BADGE_UNPAIRED, BADGE_PAIRING, BADGE_PAIRED };
 /** @brief 由 SDK 回调投递给面板任务的事件类别。 */
 enum radio_event_kind { R_ENABLED, R_SERVICE, R_ADVERT, R_ADVERT_OFF, R_SCAN_ON, R_SCAN_OFF, R_FOUND,
     R_CONNECTED, R_LOST, R_PAIRED, R_MTU, R_SERVICE_RANGE, R_SERVICES_DONE, R_PROPERTY, R_DISCOVERED, R_READ, R_WRITTEN,
-    R_SERVER_READ, R_SERVER_WRITE };
+    R_SERVER_READ, R_SERVER_WRITE, R_PRESENCE };
 /** @brief 可按值复制的事件，不保留 SDK 回调中的临时指针。 */
 typedef struct {
     enum radio_event_kind kind; /**< 事件种类。 */
@@ -51,10 +51,16 @@ bool radio_sdk_service(void);
  */
 bool radio_sdk_advertise(void);
 /**
- * @brief 启动扫描并请求过滤重复报告。
+ * @brief 附近扫描保留重复报告，邀请扫描开启去重。
+ * @param nearby 为 true 时扫描附近状态。
  * @return 扫描请求是否受理。
  */
-bool radio_sdk_scan(void);
+bool radio_sdk_scan(bool nearby);
+/** @brief 不可连接、不可查询的状态广播，复用名片广播句柄。
+ * @param state 交流状态。
+ * @return 请求是否受理。
+ */
+bool radio_sdk_share(uint8_t state);
 /**
  * @brief 按名片服务 UUID 查找主服务。
  * @param[in] conn 当前连接编号。
@@ -115,8 +121,10 @@ bool radio_sdk_pair(const badge_address_t *addr);
  * @param[in] addr 对端地址。
  */
 void radio_sdk_disconnect(const badge_address_t *addr);
-/** @brief 请求停止工作坊广播。 */
-void radio_sdk_stop_advertising(void);
+/** @brief 请求停止工作坊广播。
+ * @return 请求是否受理。
+ */
+bool radio_sdk_stop_advertising(void);
 /**
  * @brief 停止收集候选设备。
  * @return 停止请求是否受理。
