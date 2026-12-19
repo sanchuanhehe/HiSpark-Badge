@@ -36,8 +36,35 @@ bool board_battery_alert(void) { return false; }
 
 static enum epd_result step(void) { tick_count++; now += 10; return epd_tick(now); }
 
+static void expect_timeout(enum epd_result expected, const char *detail)
+{
+    enum epd_result result = EPD_RUNNING;
+    for (unsigned i = 0; i < 1100 && result == EPD_RUNNING; ++i) result = step();
+    assert(result == expected && !lines[EPD_POWER]);
+    assert(epd_timeout_detail(result) && strcmp(epd_timeout_detail(result), detail) == 0);
+    assert(step() == EPD_IDLE);
+}
+
+/* 在硬复位释放、软件复位命令或加载波形命令后，将 BUSY 保持为高。 */
+static void init_timeout(unsigned after_cmd, enum epd_result expected, const char *detail)
+{
+    busy = false;
+    cmd = 0;
+    epd_request(PAGE_WHITE);
+    assert(step() == EPD_IDLE); /* 超时后仍要遵守整刷间隔 */
+    now += 180000;
+    assert(step() == EPD_RUNNING && lines[EPD_POWER]);
+    for (unsigned i = 0; i < 20 && cmd != after_cmd; ++i) assert(step() == EPD_RUNNING);
+    assert(cmd == after_cmd);
+    busy = true;
+    expect_timeout(expected, detail);
+    assert(cmd == after_cmd);
+}
+
 int main(void)
 {
+    assert(!epd_timeout_detail(EPD_IDLE) && !epd_timeout_detail(EPD_RUNNING) &&
+           !epd_timeout_detail(EPD_SHOWN));
     assert(!keys_pressed(1) && !keys_pressed(0));
     assert(!keys_pressed(3) && !keys_pressed(3) && keys_pressed(3) == 3);
     assert(!keys_pressed(3)); for (unsigned i=0;i<3;i++) assert(!keys_pressed(0));
@@ -58,11 +85,17 @@ int main(void)
     for (unsigned i=0;i<300 && frames[1]<5000;i++) step();
     assert(frames[0]==5000 && frames[1]==5000);  /* 忙时先排白再排黑，实际传黑 */
     busy=true; for (unsigned i=0;i<10;i++) step();
-    now+=11000; assert(step()==EPD_TIMEOUT && !lines[EPD_POWER]);
+    expect_timeout(EPD_TIMEOUT_REFRESH_RELEASE, "stage=REFRESH busy=1 wait=low");
     starts++; now+=180000; epd_request(PAGE_WHITE); busy=false;
-    enum epd_result result=EPD_IDLE;
-    for(unsigned i=0;i<1500 && result!=EPD_TIMEOUT;i++) result=step();
-    assert(result==EPD_TIMEOUT && !lines[EPD_POWER]); /* BUSY stuck low */
+    frames[0]=frames[1]=0;
+    for (unsigned i=0; i<300 && frames[1]<5000; ++i) step();
+    assert(frames[1]==5000);
+    expect_timeout(EPD_TIMEOUT_REFRESH_ASSERT, "stage=REFRESH busy=0 wait=high");
+    init_timeout(0, EPD_TIMEOUT_RESET_HIGH, "stage=RESET_HIGH busy=1 wait=low");
+    init_timeout(0x12, EPD_TIMEOUT_SOFT_RESET, "stage=SOFT_RESET busy=1 wait=low");
+    init_timeout(0x20, EPD_TIMEOUT_LOAD_OTP, "stage=LOAD_OTP busy=1 wait=low");
+    busy=false;
+    puts("PASS  SSD1681 三个初始化阶段、刷新未见高电平和未释放共五种超时诊断");
     /* 上一张对端图在刷新途中收到新图：两次整刷各自使用一张完整快照。 */
     uint8_t peer[5000];
     memset(peer, 0x35, sizeof(peer)); epd_save_peer(peer);

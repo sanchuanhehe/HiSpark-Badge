@@ -95,7 +95,8 @@ static int panel_loop(void *arg)
         if (board_accessory_fault()) board_accessory(false);
         enum epd_result display = epd_tick(now);
         if (display == EPD_SHOWN) osal_printk("[epd] refresh complete\r\n");
-        if (display == EPD_TIMEOUT) osal_printk("[epd] BUSY timeout; rail off\r\n");
+        const char *detail = epd_timeout_detail(display);
+        if (detail) osal_printk("[epd] BUSY timeout %s; rail off\r\n", detail);
         if (now >= battery_due) {
             gauge_sample_t sample;
             if (!gauge_ready) gauge_ready = gauge_wake();

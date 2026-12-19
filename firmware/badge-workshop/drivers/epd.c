@@ -53,6 +53,26 @@ static void power_off(void)
     phase = OFF;
 }
 
+static enum epd_result timeout(uint64_t now, enum epd_result reason)
+{
+    power_off();
+    has_last = false;
+    next_full = now + FULL_INTERVAL_MS;
+    return reason;
+}
+
+const char *epd_timeout_detail(enum epd_result result)
+{
+    switch (result) {
+        case EPD_TIMEOUT_RESET_HIGH:      return "stage=RESET_HIGH busy=1 wait=low";
+        case EPD_TIMEOUT_SOFT_RESET:      return "stage=SOFT_RESET busy=1 wait=low";
+        case EPD_TIMEOUT_LOAD_OTP:        return "stage=LOAD_OTP busy=1 wait=low";
+        case EPD_TIMEOUT_REFRESH_ASSERT:  return "stage=REFRESH busy=0 wait=high";
+        case EPD_TIMEOUT_REFRESH_RELEASE: return "stage=REFRESH busy=1 wait=low";
+        default: return NULL;
+    }
+}
+
 void epd_save_peer(const uint8_t pixels[5000])
 {
     memcpy(peer_pixels, pixels, sizeof(peer_pixels));
@@ -100,13 +120,16 @@ enum epd_result epd_tick(uint64_t now)
             if (now < deadline) break;
             if (board_epd_busy()) {
                 if (now < deadline + BUSY_LIMIT_MS) break;
-                goto timeout;
+                return timeout(now, EPD_TIMEOUT_RESET_HIGH);
             }
             command(0x12, NULL, 0);
             phase = SOFT_RESET; deadline = now + BUSY_LIMIT_MS;
             break;
         case SOFT_RESET:
-            if (board_epd_busy()) { if (now >= deadline) goto timeout; break; }
+            if (board_epd_busy()) {
+                if (now >= deadline) return timeout(now, EPD_TIMEOUT_SOFT_RESET);
+                break;
+            }
             command(0x01, (const uint8_t[]){199,0,0}, 3);
             command(0x11, (const uint8_t[]){1}, 1);
             command(0x44, (const uint8_t[]){0,24}, 2);
@@ -117,7 +140,10 @@ enum epd_result epd_tick(uint64_t now)
             phase = LOAD_OTP; deadline = now + BUSY_LIMIT_MS;
             break;
         case LOAD_OTP:
-            if (board_epd_busy()) { if (now >= deadline) goto timeout; break; }
+            if (board_epd_busy()) {
+                if (now >= deadline) return timeout(now, EPD_TIMEOUT_LOAD_OTP);
+                break;
+            }
             plane = 0; select_plane(); phase = WRITE_PLANE;
             break;
         case WRITE_PLANE: {
@@ -142,7 +168,9 @@ enum epd_result epd_tick(uint64_t now)
             if (!busy && saw_busy) {
                 command(0x10, (const uint8_t[]){1}, 1);
                 phase = SLEEP_WAIT; deadline = now + 20;
-            } else if (now >= deadline) goto timeout;
+            } else if (now >= deadline) {
+                return timeout(now, saw_busy ? EPD_TIMEOUT_REFRESH_RELEASE : EPD_TIMEOUT_REFRESH_ASSERT);
+            }
             break;
         case SLEEP_WAIT:
             if (now < deadline) break;
@@ -150,7 +178,4 @@ enum epd_result epd_tick(uint64_t now)
             return EPD_SHOWN;
     }
     return EPD_RUNNING;
-timeout:
-    power_off(); has_last = false; next_full = now + FULL_INTERVAL_MS;
-    return EPD_TIMEOUT;
 }

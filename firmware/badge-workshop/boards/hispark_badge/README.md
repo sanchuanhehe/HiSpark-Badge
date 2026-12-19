@@ -16,3 +16,17 @@
 显示驱动采用边沿超时和厂商 OTP 整刷；本版没有启用局刷。桌面测试使用伪 GPIO/I²C 与 BUSY，已覆盖命令传输、每平面 5000 字节、卡高／卡低、去抖、超时和计量换算。编译链接与固件包校验不能证明模组 SDK 兼容性或硬件工作正常。首件记录应填写样板编号、面板批次、固件摘要、七键、电量、两板无线结果和示波器截图。
 
 [微雪面板数据手册 §4.2](https://files.waveshare.com/upload/e/e5/1.54inch_e-paper_V2_Datasheet.pdf) · [微雪整刷建议](https://www.waveshare.com/wiki/1.54inch_e-Paper_Module_Manual) · [赛微 CW2015 寄存器手册](https://datasheet.lcsc.com/datasheet/pdf/79d345fcfd2ee12112c42f3bd7f90599.pdf?productCode=C881838)
+
+## 电子纸 BUSY 超时排查
+
+例如 `[epd] BUSY timeout stage=REFRESH busy=0 wait=high; rail off` 表示发出整刷命令后，驱动在 10 秒内未采到 BUSY 高电平，随后主动关闭屏幕电源。`busy` 是断电前最后一次采样，`wait` 是驱动等待的电平。短脉冲可能落在两次采样之间。
+
+| 日志中的阶段和电平 | 超时位置 | 优先检查 |
+| --- | --- | --- |
+| `RESET_HIGH busy=1 wait=low` | 硬复位释放后，尚未发 0x12 | C404 屏电源、TP408 复位脉冲与屏座 J401.10 |
+| `SOFT_RESET busy=1 wait=low` | 发出 0x12 软件复位后 | SPI 命令是否经过 U402 到达屏座，TP409 有无回落 |
+| `LOAD_OTP busy=1 wait=low` | 发出 0x22 / 0xB1 和 0x20，等待加载波形 | 核对命令、屏幕型号和供电稳定性 |
+| `REFRESH busy=0 wait=high` | 发出 0x22 / 0xC7 和 0x20，未采到高电平 | 排线接触、屏端 SPI、J401.9 到 TP409 和 U301.5 的通路 |
+| `REFRESH busy=1 wait=low` | 已采到高电平，未等到释放 | 同步看 TP409、屏电源及 C405、C411 的正负偏压 |
+
+在上电前接好探头，地夹接 TP402。用 TP403 上升沿触发，抓取 TP409 和屏电源。TP404 至 TP408 在 U402 输入侧，需要时对照屏座侧信号。日志出现时驱动已执行关电，事后测到 0 V 无法判断刷新期间的供电。超时后再次请求刷新仍受 180 秒间隔限制。
