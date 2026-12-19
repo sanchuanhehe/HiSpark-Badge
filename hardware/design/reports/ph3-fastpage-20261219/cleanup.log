@@ -1,0 +1,12 @@
+2026-12-19T16:27:08.617 TX AT+BDEPD (10 bytes)
+2026-12-19T16:27:08.642 RX '[epd] full=6 partial=4 area=40000 merged=2 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T16:27:08.642 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T16:27:08.647 RX '[epd] pending=1 wait_ms=151199 blocked=0 retry=0 stopped=0 reason=clean-area\r\n'
+2026-12-19T16:29:41.802 RX '[epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0\r\n'
+2026-12-19T16:29:41.807 RX '[epd] ms setup=100 base=16 start=0 busy=1814 total=1950\r\n'
+2026-12-19T16:29:41.811 RX '[epd] queue_ms=176821 spi_us=13435 bytes=10039 windows=0 pixels=0 elapsed_ms=178771\r\n'
+2026-12-19T16:29:41.813 RX '[epd] diff_bytes=0 snapshot_bytes=5000 warm=0 done_ms=248505\r\n'
+2026-12-19T16:29:42.331 TX AT+BDEPD (10 bytes)
+2026-12-19T16:29:42.350 RX '[epd] full=7 partial=4 area=0 merged=2 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T16:29:42.350 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T16:29:42.353 RX '[epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0 reason=idle\r\n'

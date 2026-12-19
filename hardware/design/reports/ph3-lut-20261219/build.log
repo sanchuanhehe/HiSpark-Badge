@@ -1,0 +1,10 @@
+Memory region         Used Size  Region Size  %age Used
+ACORE_ROM:       25344 B        25 KB     99.00%
+FLASH_STARTUP:         564 B         1 KB     55.08%
+FLASH_PROGRAM:     1185356 B    2173184 B     54.54%
+APP_ITCM:       63760 B        64 KB     97.29%
+APP_DTCM:       82600 B       320 KB     25.21%
+PRESERVE_SHARE_MEM:         252 B        256 B     98.44%
+CPUTRACE_RAM:        2028 B       2036 B     99.61%
+packet success!
+output/ws53/fwpkg/pack_all_core/ws53_liteos_app/ws53_liteos_app_all_in_one.fwpkg

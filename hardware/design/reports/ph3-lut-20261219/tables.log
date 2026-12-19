@@ -1,0 +1,4 @@
+EPD_1in54_V2.c sha256 5000555ab880b349af59b24c88a69857faa382860ba62a187e4d2b72007129de
+PASS  full_reference_lut 159/159
+PASS  partial_lut 159/159
+PASS  application ELF contains partial_lut, excludes full_reference_lut

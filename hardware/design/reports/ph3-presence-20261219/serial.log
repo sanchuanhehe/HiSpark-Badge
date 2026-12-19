@@ -1,0 +1,169 @@
+2.96 [epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0
+5.85 [sle] local address type=0
+5.86 [sle] idle local=[redacted] selected=4 background=0 transition=0 nearby=0 fault=0
+6.35 AT+BDSTATE
+6.38 [sle] idle local=[redacted] selected=4 background=0 transition=0 nearby=0 fault=0
+6.97 AT+BDUIMENU
+7.0 [ui] page=menu selected=空闲 frames=2 heap_peak=6988
+7.33 AT+BDUIOK
+7.41 [ui] page=card selected=空闲 frames=3 heap_peak=6988
+7.43 [ACore] sle set announce param, handle:1, mode:0, min_interval:640, max_interval:640, tx_power: 127
+7.45 [ACore] sle adv cbk in, event:0 status:0
+7.45 [ACore] sle adv cbk in, event:1 status:0
+7.45 [ACore] sle adv cbk in, event:3 status:0
+7.45 [sle] advertise on id=1 status=0
+7.45 [presence] share state=0 result=0
+7.94 [epd] refresh complete mode=partial x=0 y=44 w=192 h=144 partial_count=1
+7.96 [epd] full=1 partial=1 area=17968 merged=0 skipped=0 errors=0 last_error=0
+7.96 [epd] burst=0 rail=0
+7.97 [epd] pending=1 wait_ms=1982 blocked=0 retry=0 stopped=0
+8.3 AT+BDSTATE
+8.33 [sle] idle local=[redacted] selected=0 background=1 transition=0 nearby=0 fault=0
+8.92 AT+BDUIMENU
+8.95 [ui] page=menu selected=空闲 frames=4 heap_peak=6988
+9.2 AT+BDUIDOWN
+9.24 [ui] page=menu selected=正在交流 frames=5 heap_peak=6988
+9.41 AT+BDUIOK
+9.5 [ui] page=card selected=正在交流 frames=6 heap_peak=6988
+9.52 [ACore] sle adv cbk in, event:4 status:0
+9.52 [sle] advertise off id=1 status=0
+9.53 [presence] share off
+9.54 [ACore] sle set announce param, handle:1, mode:0, min_interval:640, max_interval:640, tx_power: 127
+9.56 [ACore] sle adv cbk in, event:0 status:0
+9.56 [ACore] sle adv cbk in, event:1 status:0
+9.56 [ACore] sle adv cbk in, event:3 status:0
+9.57 [sle] advertise on id=1 status=0
+9.57 [presence] share state=1 result=0
+10.33 AT+BDSTATE
+10.36 [sle] idle local=[redacted] selected=1 background=1 transition=0 nearby=0 fault=0
+10.86 [epd] refresh complete mode=partial x=0 y=8 w=192 h=180 partial_c
+10.96 AT+BDUIMENU
+11.01 [ui] page=menu selected=正在交流 frames=7 heap_peak=6988
+11.26 AT+BDUIDOWN
+11.3 [ui] page=menu selected=求技术答疑 frames=8 heap_peak=6988
+11.55 AT+BDUIOK
+11.64 [ui] page=card selected=求技术答疑 frames=9 heap_peak=6988
+11.66 [ACore] sle adv cbk in, event:4 status:0
+11.66 [sle] advertise off id=1 status=0
+11.67 [presence] share off
+11.68 [ACore] sle set announce param, handle:1, mode:0, min_interval:640, max_interval:640, tx_power: 127
+11.7 [ACore] sle adv cbk in, event:0 status:0
+11.7 [ACore] sle adv cbk in, event:1 status:0
+11.7 [ACore] sle adv cbk in, event:3 status:0
+11.71 [sle] advertise on id=1 status=0
+11.71 [presence] share state=2 result=0
+12.47 AT+BDSTATE
+12.49 [sle] idle local=[redacted] selected=2 background=1 transition=0 nearby=0 fault=0
+13.07 AT+BDUIMENU
+13.12 [ui] page=menu selected=求技术答疑 frames=10 heap_peak=6988
+13.29 AT+BDUIDOWN
+13.33 [ui] page=menu selected=求合作 frames=11 heap_peak=6988
+13.5 AT+BDUIOK
+13.59 [ui] page=card selected=求合作 frames=12 heap_peak=6988
+13.61 [ACore] sle adv cbk in, event:4 status:0
+13.61 [sle] advertise off id=1 status=0
+13.62 [presence] share off
+13.63 [ACore] sle set announce param, handle:1, mode:0, min_interval:640, max_interval:640, tx_power: 127
+13.65 [ACore] sle adv cbk in, event:0 status:0
+13.65 [ACore] sle adv cbk in, event:1 status:0
+13.65 [ACore] sle adv cbk in, event:3 status:0
+13.66 [sle] advertise on id=1 status=0
+13.66 [presence] share state=3 result=0
+13.8 [epd] refresh complete mode=partial x=80 y=8 w=88 h=14 partial_count=3
+13.82 [epd] full=1 partial=3 area=38176 merged=7 skipped=0 errors=0 last_error=0
+13.82 [epd] burst=0 rail=0
+13.83 [epd] pending=1 wait_ms=1981 blocked=0 retry=0 stopped=0
+14.41 AT+BDSTATE
+14.43 [sle] idle local=[redacted] selected=3 background=1 transition=0 nearby=0 fault=0
+15.01 AT+BDNEAR
+15.05 [ui] page=nearby selected=求合作 frames=13 heap_peak=6988
+15.07 [ACore] sle adv cbk in, event:4 status:0
+15.07 [sle] advertise off id=1 status=0
+15.08 [presence] share off
+15.1 [presence] scan state=3 result=0
+16.33 [presence] scan off
+16.34 [ACore] sle set announce param, handle:1, mode:0, min_interval:640, max_interval:640, tx_power: 127
+16.36 [ACore] sle adv cbk in, event:0 status:0
+16.36 [ACore] sle adv cbk in, event:1 status:0
+16.36 [ACore] sle adv cbk in, event:3 status:0
+16.37 [sle] advertise on id=1 status=0
+16.37 [presence] share state=3 result=0
+16.73 [epd] refresh complete mode=partial x=8 y=6 w=184 h=185 partial_count=4
+16.75 [epd] full=1 partial=4 area=53696 merged=8 skipped=0 errors=0 last_error=0
+16.75 [epd] burst=0 rail=0
+16.76 [epd] pending=1 wait_ms=166211 blocked=0 retry=0 stopped=0
+17.08 [ACore] sle adv cbk in, event:4 status:0
+17.08 [sle] advertise off id=1 status=0
+17.09 [presence] share off
+17.11 [presence] scan state=3 result=0
+18.29 [presence] scan off
+18.3 [ACore] sle set announce param, handle:1, mode:0, min_interval:640, max_interval:640, tx_power: 127
+18.32 [ACore] sle adv cbk in, event:0 status:0
+18.32 [ACore] sle adv cbk in, event:1 status:0
+18.32 [ACore] sle adv cbk in, event:3 status:0
+18.33 [sle] advertise on id=1 status=0
+18.33 [presence] share state=3 result=0
+19.33 [ACore] sle adv cbk in, event:4 status:0
+19.33 [sle] advertise off id=1 status=0
+19.34 [presence] share off
+19.36 [presence] scan state=3 result=0
+20.03 AT+BDSTATE
+20.05 [sle] idle local=[redacted] selected=3 background=2 transition=0 nearby=0 fault=0
+20.58 [presence] scan off
+20.59 [ACore] sle set announce param, handle:1, mode:0, min_interval:640, max_interval:640, tx_power: 127
+20.61 [ACore] sle adv cbk in, event:0 status:0
+20.61 [ACore] sle adv cbk in, event:1 status:0
+20.61 [ACore] sle adv cbk in, event:3 status:0
+20.62 [sle] advertise on id=1 status=0
+20.62 [presence] share state=3 result=0
+20.7 AT+BDUIBACK
+21.55 AT+BDLISTEN
+21.59 [ACore] sle adv cbk in, event:4 status:0
+21.59 [sle] advertise off id=1 status=0
+21.6 [presence] share off
+21.61 [ACore] sle set announce param, handle:1, mode:3, min_interval:c8, max_interval:c8, tx_power: 127
+21.64 [ACore] sle adv cbk in, event:3 status:0
+21.65 [sle] advertise on id=1 status=0
+22.47 AT+BDSTATE
+22.5 [sle] listening local=[redacted] selected=3 background=0 transition=0 nearby=0 fault=0
+23.08 AT+BDCANCEL
+23.09 [sle] cancelled
+23.1 [ACore] sle adv cbk in, event:4 status:0
+23.1 [sle] advertise off id=1 status=0
+23.12 [ACore] sle set announce param, handle:1, mode:0, min_interval:640, max_interval:640, tx_power: 127
+23.14 [ACore] sle adv cbk in, event:0 status:0
+23.14 [ACore] sle adv cbk in, event:1 status:0
+23.14 [ACore] sle adv cbk in, event:3 status:0
+23.15 [sle] advertise on id=1 status=0
+23.15 [presence] share state=3 result=0
+24.57 AT+BDSTATE
+24.59 [sle] idle local=[redacted] selected=3 background=1 transition=0 nearby=0 fault=0
+25.25 AT+BDINVITE
+25.29 [ACore] sle adv cbk in, event:4 status:0
+25.29 [sle] advertise off id=1 status=0
+25.3 [presence] share off
+25.31 [sle] scanning local=[redacted] selected=3 background=0 transition=0 nearby=0 fault=0
+27.52 [sle] no peer; open receiver then retry
+27.54 [ACore] sle set announce param, handle:1, mode:0, min_interval:640, max_interval:640, tx_power: 127
+27.55 [ACore] sle adv cbk in, event:0 status:0
+27.55 [ACore] sle adv cbk in, event:1 status:0
+27.56 [ACore] sle adv cbk in, event:3 status:0
+27.56 [sle] advertise on id=1 status=0
+27.56 [presence] share state=3 result=0
+27.98 AT+BDSTATE
+28.0 [sle] idle local=[redacted] selected=3 background=1 transition=0 nearby=0 fault=0
+28.58 AT+BDUIMENU
+28.62 [ui] page=menu selected=求合作 frames=15 heap_peak=7044
+28.88 AT+BDUIDOWN
+28.91 [ui] page=menu selected=停止分享 frames=16 heap_peak=7044
+29.16 AT+BDUIOK
+29.25 [ui] page=card selected=未选择 frames=17 heap_peak=7044
+29.27 [ACore] sle adv cbk in, event:4 status:0
+29.27 [sle] advertise off id=1 status=0
+29.28 [presence] share off
+30.12 AT+BDSTATE
+30.15 [sle] idle local=[redacted] selected=4 background=0 transition=0 nearby=0 fault=0
+30.73 AT+BDEPD
+30.75 [epd] full=1 partial=4 area=53696 merged=12 skipped=0 errors=0 last_error=0
+30.75 [epd] burst=0 rail=0
+30.75 [epd] pending=1 wait_ms=152209 blocked=0 retry=0 stopped=0

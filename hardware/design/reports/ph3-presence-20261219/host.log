@@ -1,0 +1,15 @@
+PASS  SSD1681 三个初始化阶段、刷新未见高电平和未释放共五种超时诊断
+PASS  SSD1681 本机和对端名片 横向保序、纵向倒序逐像素校验、黑白页、忙时合并与断电，七键去抖，CW2015 读数及告警
+PASS  I1 直写、对端及诊断切页、在途合并、脏位撤销、指针交换及故障恢复
+PASS  连刷双 RAM、空闲断电、停止、温度、清屏上限及写失败恢复
+PASS  OTP2、限次短脉冲、原电压及补偿字节、放电超时与标准波形恢复
+PASS  多窗口、全幅差分、温度限制、面积清屏、最新页合并和有限重试
+PASS  SSD1681 连续传输、分段计时、SPI 故障断电及整刷恢复
+PASS  SSD1681 局刷窗口、掉电恢复、合并、字节边界、强制及周期整刷、超时恢复
+PASS  SLE TLV、名片隔离与旧版兼容、四态、坏长度、错误 UUID、版本和越界状态
+PASS  双实例同时浏览、编号一致性、扫描事件突发与退出恢复
+PASS  分享回调、扫描轮换、去重、更新、自身、容量、过期、停止、延迟停发与取消
+PASS  分享到期、停止应答丢失、超时锁定和迟到回调恢复
+PASS  two badge firmware actors: consent, selection, decline, cancel, timeout, CRC, disconnect, lost final ACK, retry
+PASS LVGL I1, frames=216 heap_peak=10104 free=4344
+PASS  名片点阵、双人确认、婉拒、取消、超时、迟到回复和重复接受

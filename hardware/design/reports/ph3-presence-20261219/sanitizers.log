@@ -1,0 +1,5 @@
+PASS  SLE TLV、名片隔离与旧版兼容、四态、坏长度、错误 UUID、版本和越界状态
+PASS  双实例同时浏览、编号一致性、扫描事件突发与退出恢复
+PASS  分享回调、扫描轮换、去重、更新、自身、容量、过期、停止、延迟停发与取消
+PASS  分享到期、停止应答丢失、超时锁定和迟到回调恢复
+PASS  two badge firmware actors: consent, selection, decline, cancel, timeout, CRC, disconnect, lost final ACK, retry

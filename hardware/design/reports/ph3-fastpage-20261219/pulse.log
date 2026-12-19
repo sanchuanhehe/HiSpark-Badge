@@ -1,0 +1,24 @@
+2026-12-19T16:26:37.457 TX AT+BDSTATE (12 bytes)
+2026-12-19T16:26:37.719 TX AT+BDEPD (10 bytes)
+2026-12-19T16:26:37.751 RX '[epd] full=5 partial=3 area=0 merged=2 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T16:26:37.751 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T16:26:37.754 RX '[epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0 reason=idle\r\n'
+2026-12-19T16:26:37.869 TX AT+BDBLACK (12 bytes)
+2026-12-19T16:26:39.841 RX '[epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0\r\n'
+2026-12-19T16:26:39.841 RX '[epd] ms setup=100 base=16 start=0 busy=1814 total=1950\r\n'
+2026-12-19T16:26:39.852 RX '[epd] queue_ms=0 spi_us=13405 bytes=10039 windows=0 pixels=0 elapsed_ms=1950\r\n'
+2026-12-19T16:26:39.853 RX '[epd] diff_bytes=5000 snapshot_bytes=5000 warm=0 done_ms=66546\r\n'
+2026-12-19T16:26:42.238 TX AT+BDEPD (10 bytes)
+2026-12-19T16:26:42.251 RX '[epd] full=6 partial=3 area=0 merged=2 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T16:26:42.251 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T16:26:42.255 RX '[epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0 reason=idle\r\n'
+2026-12-19T16:26:42.376 TX AT+BDPULSE9 (13 bytes)
+2026-12-19T16:26:42.382 RX '[epd] wave=2 accepted=1\r\n'
+2026-12-19T16:26:42.516 TX AT+BDFAST (11 bytes)
+2026-12-19T16:26:42.527 RX '[ui] page=card selected=未选择 frames=5 heap_peak=6988\r\n'
+2026-12-19T16:26:43.021 RX '[epd] wave=2 n=1 done_ms=69726 busy=240 total=489 queue=0 spi_us=13821 pixels=40000\r\n'
+2026-12-19T16:26:43.024 RX '[epd] fast wave=2 ready_ms=489 bytes=10217 setup=119 base=16 start=114\r\n'
+2026-12-19T16:26:43.996 TX AT+BDEPD (10 bytes)
+2026-12-19T16:26:44.021 RX '[epd] full=6 partial=4 area=40000 merged=2 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T16:26:44.022 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T16:26:44.026 RX '[epd] pending=1 wait_ms=175820 blocked=0 retry=0 stopped=0 reason=clean-area\r\n'

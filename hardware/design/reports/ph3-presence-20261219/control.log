@@ -1,0 +1,6 @@
+7.37 [ACore] sle set announce param, handle:1, mode:0, min_interval:640, max_interval:640, tx_power: 127
+7.38 [ACore] sle adv cbk in, event:0 status:f
+9.44 [sle] sle_stop_announce(ADV_HANDLE) failed: 8000600a
+9.94 [sle] sle_stop_announce(ADV_HANDLE) failed: 8000600a
+10.45 [sle] sle_stop_announce(ADV_HANDLE) failed: 8000600a
+10.95 [presence] stop unconfirmed; reset if persistent

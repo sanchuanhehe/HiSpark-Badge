@@ -1,0 +1,42 @@
+0.34 AT+BDSTATE
+0.35 [sle] idle local=[redacted] selected=4 background=0 transition=0 nearby=0 fault=0
+0.69 AT+BDEPD
+0.72 [epd] full=6 partial=18 area=21440 merged=2 skipped=1 errors=0 last_error=0
+0.72 [epd] burst=0 rail=0
+0.72 [epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0 reason=idle
+0.96 AT+BDUIMENU
+1.01 [ui] page=menu selected=空闲 frames=23 heap_peak=7044
+1.1 AT+BDUIDOWN
+1.12 [ui] page=menu selected=正在交流 frames=24 heap_peak=7044
+1.28 AT+BDUIDOWN
+1.32 [ui] page=menu selected=求技术答疑 frames=25 heap_peak=7044
+1.97 [epd] refresh complete mode=partial x=0 y=44 w=192 h=144 partial_count=2
+1.97 [epd] ms setup=127 base=15 start=120 busy=585 total=947
+1.98 [epd] queue_ms=1 spi_us=17442 bytes=12577 windows=8 pixels=17968 elapsed_ms=948
+1.98 [epd] diff_bytes=3025 snapshot_bytes=224 warm=0 done_ms=62795
+1.99 [epd] full=6 partial=19 area=39408 merged=3 skipped=1 errors=0 last_error=0
+1.99 [epd] burst=0 rail=0
+1.99 [epd] pending=1 wait_ms=282 blocked=0 retry=0 stopped=0 reason=rest
+3.19 [epd] refresh complete mode=partial x=0 y=44 w=104 h=76 partial_count=3
+3.19 [epd] ms setup=100 base=15 start=116 busy=579 total=910
+3.2 [epd] queue_ms=950 spi_us=14913 bytes=11131 windows=2 pixels=7072 elapsed_ms=1860
+3.2 [epd] diff_bytes=1292 snapshot_bytes=1188 warm=0 done_ms=64015
+3.21 [epd] full=6 partial=20 area=46480 merged=3 skipped=1 errors=0 last_error=0
+3.21 [epd] burst=0 rail=0
+3.21 [epd] pending=1 wait_ms=2982 blocked=0 retry=0 stopped=0 reason=clean-hard
+3.71 AT+BDEPD
+3.74 [epd] full=6 partial=20 area=46480 merged=3 skipped=1 errors=0 last_error=0
+3.74 [epd] burst=0 rail=0
+3.74 [epd] pending=1 wait_ms=2450 blocked=0 retry=0 stopped=0 reason=clean-hard
+3.98 AT+BDUIBACK
+4.08 [ui] page=card selected=未选择 frames=26 heap_peak=7044
+6.06 [epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0
+6.06 [epd] ms setup=118 base=15 start=0 busy=1815 total=1968
+6.07 [epd] queue_ms=1 spi_us=13178 bytes=10039 windows=0 pixels=0 elapsed_ms=1969
+6.07 [epd] diff_bytes=0 snapshot_bytes=5000 warm=0 done_ms=66885
+6.82 AT+BDEPD
+6.85 [epd] full=7 partial=20 area=0 merged=4 skipped=1 errors=0 last_error=0
+6.85 [epd] burst=0 rail=0
+6.85 [epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0 reason=idle
+7.44 AT+BDSTATE
+7.46 [sle] idle local=[redacted] selected=4 background=0 transition=0 nearby=0 fault=0

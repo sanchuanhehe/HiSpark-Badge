@@ -1,0 +1,229 @@
+2.99 [epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0
+2.99 [epd] ms setup=114 base=16 start=0 busy=1824 total=1975
+3.0 [epd] queue_ms=3 spi_us=13424 bytes=10039 windows=0 pixels=0 elapsed_ms=1978
+3.0 [epd] diff_bytes=0 snapshot_bytes=5000 warm=0 done_ms=2132
+5.87 [sle] idle local=[redacted] selected=4 background=0 transition=0 nearby=0 fault=0
+6.36 TX AT+BDEPD
+6.37 AT+BDEPD
+6.39 [epd] full=1 partial=0 area=0 merged=0 skipped=0 errors=0 last_error=0
+6.39 [epd] burst=0 rail=0
+6.39 [epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0 reason=idle
+6.64 TX AT+BDUIMENU
+6.65 AT+BDUIMENU
+6.69 [ui] page=menu selected=空闲 frames=2 heap_peak=6988
+7.62 [epd] refresh complete mode=partial x=0 y=44 w=192 h=144 partial_count=1
+7.63 [epd] ms setup=118 base=15 start=120 busy=575 total=928
+7.63 [epd] queue_ms=0 spi_us=17315 bytes=12577 windows=8 pixels=17968 elapsed_ms=928
+7.63 [epd] diff_bytes=3025 snapshot_bytes=4886 warm=0 done_ms=6762
+7.8 MEASURE 01 UIMENU partial 977 ms queue_ms=0
+7.8 TX AT+BDUIDOWN
+7.8 AT+BDUIDOWN
+7.84 [ui] page=menu selected=正在交流 frames=3 heap_peak=6988
+8.83 [epd] refresh complete mode=partial x=0 y=44 w=200 h=34 partial_count=2
+8.84 [epd] ms setup=100 base=15 start=116 busy=579 total=910
+8.84 [epd] queue_ms=80 spi_us=14816 bytes=11083 windows=1 pixels=6800 elapsed_ms=990
+8.84 [epd] diff_bytes=850 snapshot_bytes=1214 warm=0 done_ms=7972
+9.01 MEASURE 02 UIDOWN partial 1031 ms queue_ms=80
+9.01 TX AT+BDUIDOWN
+9.01 AT+BDUIDOWN
+9.05 [ui] page=menu selected=求技术答疑 frames=4 heap_peak=6988
+10.04 [epd] refresh complete mode=partial x=0 y=44 w=200 h=76 partial_count=3
+10.05 [epd] ms setup=100 base=15 start=117 busy=578 total=910
+10.05 [epd] queue_ms=79 spi_us=14938 bytes=11131 windows=2 pixels=7072 elapsed_ms=989
+10.05 [epd] diff_bytes=884 snapshot_bytes=224 warm=0 done_ms=9182
+10.22 MEASURE 03 UIDOWN partial 1031 ms queue_ms=79
+10.22 TX AT+BDUIDOWN
+10.23 AT+BDUIDOWN
+10.25 [ui] page=menu selected=求合作 frames=5 heap_peak=6988
+11.25 [epd] refresh complete mode=partial x=0 y=86 w=200 h=34 partial_c
+11.26 [epd] ms setup=100 base=15 start=116 busy=579 total=910
+11.26 [epd] queue_ms=79 spi_us=14792 bytes=11083 windows=1 pixels=6800 elapsed_ms=989
+11.27 [epd] diff_bytes=850 snapshot_bytes=224 warm=0 done_ms=10392
+11.27 [epd] full=1 partial=4 area=38640 merged=0 skipped=0 errors=0 last_error=0
+11.27 [epd] burst=0 rail=0
+11.28 [epd] pending=1 wait_ms=2982 blocked=0 retry=0 stopped=0 reason=clean-idle
+11.44 MEASURE 04 UIDOWN partial 1027 ms queue_ms=79
+11.44 TX AT+BDUIDOWN
+11.45 AT+BDUIDOWN
+11.47 [ui] page=menu selected=停止分享 frames=6 heap_peak=6988
+12.46 [epd] refresh complete mode=partial x=48 y=86 w=152 h=102 partial
+12.47 [epd] ms setup=100 base=15 start=117 busy=578 total=910
+12.47 [epd] queue_ms=80 spi_us=15118 bytes=11215 windows=3 pixels=7632 elapsed_ms=990
+12.48 [epd] diff_bytes=1150 snapshot_bytes=274 warm=0 done_ms=11602
+12.48 [epd] full=1 partial=5 area=46272 merged=0 skipped=0 errors=0 last_error=0
+12.48 [epd] burst=0 rail=0
+12.49 [epd] pending=1 wait_ms=2982 blocked=0 retry=0 stopped=0 reason=clean-hard
+12.66 MEASURE 05 UIDOWN partial 1015 ms queue_ms=80
+12.66 TX AT+BDUIBACK
+12.66 AT+BDUIBACK
+12.76 [ui] page=card selected=未选择 frames=7 heap_peak=6988
+14.73 [epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0
+14.73 [epd] ms setup=118 base=15 start=0 busy=1815 total=1968
+14.74 [epd] queue_ms=0 spi_us=13180 bytes=10039 windows=0 pixels=0 elapsed_ms=1968
+14.74 [epd] diff_bytes=0 snapshot_bytes=5000 warm=0 done_ms=13872
+14.91 MEASURE 06 UIBACK full 2072 ms queue_ms=0
+14.91 TX AT+BDUIMENU
+14.92 AT+BDUIMENU
+14.96 [ui] page=menu selected=空闲 frames=8 heap_peak=6988
+15.95 [epd] refresh complete mode=partial x=0 y=44 w=192 h=144 partial_count=1
+15.96 [epd] ms setup=100 base=15 start=121 busy=574 total=910
+15.96 [epd] queue_ms=77 spi_us=17284 bytes=12577 windows=8 pixels=17968 elapsed_ms=987
+15.96 [epd] diff_bytes=3025 snapshot_bytes=274 warm=0 done_ms=15092
+16.13 MEASURE 07 UIMENU partial 1039 ms queue_ms=77
+16.13 TX AT+BDUIDOWN
+16.13 AT+BDUIDOWN
+16.17 [ui] page=menu selected=正在交流 frames=9 heap_peak=6988
+17.16 [epd] refresh complete mode=partial x=0 y=44 w=200 h=34 partial_count=2
+17.17 [epd] ms setup=100 base=15 start=117 busy=578 total=910
+17.17 [epd] queue_ms=79 spi_us=14792 bytes=11083 windows=1 pixels=6800 elapsed_ms=989
+17.17 [epd] diff_bytes=850 snapshot_bytes=1214 warm=0 done_ms=16302
+17.34 MEASURE 08 UIDOWN partial 1031 ms queue_ms=79
+17.34 TX AT+BDUIDOWN
+17.35 AT+BDUIDOWN
+17.38 [ui] page=menu selected=求技术答疑 frames=10 heap_peak=6988
+18.37 [epd] refresh complete mode=partial x=0 y=44 w=200 h=76 partial_count=3
+18.38 [epd] ms setup=100 base=15 start=117 busy=578 total=910
+18.38 [epd] queue_ms=79 spi_us=14912 bytes=11131 windows=2 pixels=7072 elapsed_ms=989
+18.39 [epd] diff_bytes=884 snapshot_bytes=224 warm=0 done_ms=17512
+18.55 MEASURE 09 UIDOWN partial 1028 ms queue_ms=79
+18.55 TX AT+BDUIDOWN
+18.56 AT+BDUIDOWN
+18.59 [ui] page=menu selected=求合作 frames=11 heap_peak=6988
+19.58 [epd] refresh complete mode=partial x=0 y=86 w=200 h=34 partial_c
+19.59 [epd] ms setup=100 base=15 start=117 busy=578 total=910
+19.59 [epd] queue_ms=79 spi_us=14786 bytes=11083 windows=1 pixels=6800 elapsed_ms=989
+19.6 [epd] diff_bytes=850 snapshot_bytes=224 warm=0 done_ms=18722
+19.6 [epd] full=2 partial=9 area=38640 merged=1 skipped=0 errors=0 last_error=0
+19.6 [epd] burst=0 rail=0
+19.61 [epd] pending=1 wait_ms=2981 blocked=0 retry=0 stopped=0 reason=clean-idle
+19.77 MEASURE 10 UIDOWN partial 1028 ms queue_ms=79
+19.77 TX AT+BDUIDOWN
+19.78 AT+BDUIDOWN
+19.8 [ui] page=menu selected=停止分享 frames=12 heap_peak=6988
+20.79 [epd] refresh complete mode=partial x=48 y=86 w=152 h=102 partial_count=5
+20.8 [epd] ms setup=100 base=15 start=118 busy=577 total=910
+20.8 [epd] queue_ms=79 spi_us=15155 bytes=11215 windows=3 pixels=7632 elapsed_ms=989
+20.81 [epd] diff_bytes=1150 snapshot_bytes=274 warm=0 done_ms=19932
+20.81 [epd] full=2 partial=10 area=46272 merged=1 skipped=0 errors=0 last_error=0
+20.81 [epd] burst=0 rail=0
+20.82 [epd] pending=1 wait_ms=2981 blocked=0 retry=0 stopped=0 reason=clean-hard
+20.99 MEASURE 11 UIDOWN partial 1018 ms queue_ms=79
+20.99 TX AT+BDUIBACK
+20.99 AT+BDUIBACK
+21.07 [ui] page=card selected=未选择 frames=13 heap_peak=6988
+23.04 [epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0
+23.04 [epd] ms setup=100 base=15 start=0 busy=1815 total=1950
+23.05 [epd] queue_ms=18 spi_us=13196 bytes=10039 windows=0 pixels=0 elapsed_ms=1968
+23.05 [epd] diff_bytes=0 snapshot_bytes=5000 warm=0 done_ms=22183
+23.22 MEASURE 12 UIBACK full 2055 ms queue_ms=18
+23.22 TX AT+BDNEAR
+23.22 AT+BDNEAR
+23.27 [ui] page=nearby selected=未选择 frames=14 heap_peak=6988
+23.3 [presence] scan state=4 result=0
+24.26 [epd] refresh complete mode=partial x=8 y=6 w=184 h=185 partial_count=1
+24.27 [epd] ms setup=100 base=15 start=119 busy=576 total=910
+24.27 [epd] queue_ms=74 spi_us=16932 bytes=12238 windows=8 pixels=15256 elapsed_ms=984
+24.27 [epd] diff_bytes=3200 snapshot_bytes=1149 warm=0 done_ms=23403
+24.44 MEASURE 13 NEAR partial 1042 ms queue_ms=74
+24.44 TX AT+BDUIBACK
+24.45 AT+BDUIBACK
+24.54 [ui] page=card selected=未选择 frames=15 heap_peak=7044
+24.57 [presence] scan off
+25.47 [epd] refresh complete mode=partial x=8 y=6 w=184 h=185 partial_count=2
+25.48 [epd] ms setup=100 base=15 start=119 busy=576 total=910
+25.48 [epd] queue_ms=17 spi_us=16899 bytes=12238 windows=8 pixels=15256 elapsed_ms=927
+25.48 [epd] diff_bytes=3200 snapshot_bytes=0 warm=0 done_ms=24613
+25.65 MEASURE 14 UIBACK partial 1028 ms queue_ms=17
+28.69 TX AT+BDBLACK
+28.7 AT+BDBLACK
+30.67 [epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0
+30.67 [epd] ms setup=100 base=15 start=0 busy=1815 total=1950
+30.68 [epd] queue_ms=0 spi_us=13148 bytes=10039 windows=0 pixels=0 elapsed_ms=1950
+30.68 [epd] diff_bytes=5000 snapshot_bytes=5000 warm=0 done_ms=29813
+30.85 MEASURE 15 BLACK full 1976 ms queue_ms=0
+30.85 TX AT+BDSHOW
+30.86 AT+BDSHOW
+30.95 [ui] page=card selected=未选择 frames=16 heap_peak=7044
+31.88 [epd] refresh complete mode=fast x=0 y=0 w=200 h=200 partial_count=1
+31.88 [epd] ms setup=100 base=15 start=124 busy=571 total=910
+31.89 [epd] queue_ms=18 spi_us=20042 bytes=15233 windows=1 pixels=40000 elapsed_ms=928
+31.9 [epd] diff_bytes=5000 snapshot_bytes=0 warm=0 done_ms=31023
+31.9 [epd] full=4 partial=13 area=40000 merged=2 skipped=0 errors=0 last_error=0
+31.9 [epd] burst=0 rail=0
+31.91 [epd] pending=1 wait_ms=3772 blocked=0 retry=0 stopped=0 reason=clean-area
+32.08 MEASURE 16 SHOW fast 1028 ms queue_ms=18
+37.62 [epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0
+37.62 [epd] ms setup=100 base=15 start=0 busy=1815 total=1950
+37.63 [epd] queue_ms=3790 spi_us=13138 bytes=10039 windows=0 pixels=0 elapsed_ms=5740
+37.63 [epd] diff_bytes=0 snapshot_bytes=5000 warm=0 done_ms=36763
+38.3 TX AT+BDEPD
+38.3 AT+BDEPD
+38.31 [epd] full=5 partial=13 area=0 merged=2 skipped=0 errors=0 last_error=0
+38.31 [epd] burst=0 rail=0
+38.31 [epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0 reason=idle
+38.65 TX AT+BDUIMENU
+38.65 AT+BDUIMENU
+38.69 [ui] page=menu selected=空闲 frames=17 heap_peak=7044
+39.63 [epd] ms setup=116 base=15 start=121 busy=574 total=926
+39.63 [epd] queue_ms=1 spi_us=17314 bytes=12577 windows=8 pixels=17968 elapsed_ms=927
+39.63 [epd] diff_bytes=3025 snapshot_bytes=1213 warm=0 done_ms=38763
+39.8 MEASURE 17 UIMENU partial 976 ms queue_ms=1
+39.8 TX AT+BDUIDOWN
+39.8 AT+BDUIDOWN
+39.84 [ui] page=menu selected=正在交流 frames=18 heap_peak=7044
+40.83 [epd] refresh complete mode=partial x=0 y=44 w=200 h=34 partial_count=2
+40.84 [epd] ms setup=100 base=15 start=117 busy=578 total=910
+40.84 [epd] queue_ms=79 spi_us=14795 bytes=11083 windows=1 pixels=6800 elapsed_ms=989
+40.84 [epd] diff_bytes=850 snapshot_bytes=1214 warm=0 done_ms=39973
+41.01 MEASURE 18 UIDOWN partial 1031 ms queue_ms=79
+41.01 TX AT+BDUIDOWN
+41.01 AT+BDUIDOWN
+41.05 [ui] page=menu selected=求技术答疑 frames=19 heap_peak=7044
+42.04 [epd] refresh complete mode=partial x=0 y=44 w=200 h=76 partial_count=3
+42.05 [epd] ms setup=100 base=15 start=117 busy=578 total=910
+42.05 [epd] queue_ms=79 spi_us=14937 bytes=11131 windows=2 pixels=7072 elapsed_ms=989
+42.05 [epd] diff_bytes=884 snapshot_bytes=224 warm=0 done_ms=41183
+42.22 MEASURE 19 UIDOWN partial 1030 ms queue_ms=79
+42.22 TX AT+BDUIDOWN
+42.23 AT+BDUIDOWN
+42.26 [ui] page=menu selected=求合作 frames=20 heap_peak=7044
+43.25 [epd] refresh complete mode=partial x=0 y=86 w=200 h=34 partial_count=4
+43.26 [epd] ms setup=100 base=15 start=117 busy=578 total=911
+43.26 [epd] queue_ms=79 spi_us=14815 bytes=11083 windows=1 pixels=6800 elapsed_ms=990
+43.27 [epd] diff_bytes=850 snapshot_bytes=224 warm=0 done_ms=42394
+43.27 [epd] full=5 partial=17 area=38640 merged=2 skipped=0 errors=0 last_error=0
+43.27 [epd] burst=0 rail=0
+43.28 [epd] pending=1 wait_ms=2982 blocked=0 retry=0 stopped=0 reason=clean-idle
+43.45 MEASURE 20 UIDOWN partial 1027 ms queue_ms=79
+48.21 [epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0
+48.21 [epd] ms setup=100 base=15 start=0 busy=1815 total=1950
+48.22 [epd] queue_ms=3010 spi_us=13144 bytes=10039 windows=0 pixels=0 elapsed_ms=4960
+48.22 [epd] diff_bytes=0 snapshot_bytes=5000 warm=0 done_ms=47354
+49.73 TX AT+BDEPD
+49.73 AT+BDEPD
+49.76 [epd] full=6 partial=17 area=0 merged=2 skipped=0 errors=0 last_error=0
+49.76 [epd] burst=0 rail=0
+49.76 [epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0 reason=idle
+50.1 TX AT+BDUIBACK
+50.1 AT+BDUIBACK
+50.19 [ui] page=card selected=未选择 frames=21 heap_peak=7044
+51.13 [epd] ms setup=118 base=15 start=121 busy=574 total=928
+51.13 [epd] queue_ms=0 spi_us=17877 bytes=13011 windows=8 pixels=21440 elapsed_ms=928
+51.13 [epd] diff_bytes=3175 snapshot_bytes=1209 warm=0 done_ms=50264
+51.3 MEASURE 21 UIBACK partial 1024 ms queue_ms=0
+51.98 TX AT+BDSHOW
+51.98 AT+BDSHOW
+52.08 [ui] page=card selected=未选择 frames=22 heap_peak=7044
+52.68 TX AT+BDEPD
+52.69 AT+BDEPD
+52.7 [epd] full=6 partial=18 area=21440 merged=2 skipped=1 errors=0 last_error=0
+52.7 [epd] burst=0 rail=0
+52.71 [epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0 reason=idle
+53.13 TX AT+BDEPD
+53.13 AT+BDEPD
+53.16 [epd] full=6 partial=18 area=21440 merged=2 skipped=1 errors=0 last_error=0
+53.16 [epd] burst=0 rail=0
+53.17 [epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0 reason=idle
+53.85 TX AT+BDSTATE
+53.85 AT+BDSTATE
+53.86 [sle] idle local=[redacted] selected=4 background=0 transition=0 nearby=0 fault=0

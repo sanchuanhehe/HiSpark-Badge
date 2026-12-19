@@ -1,0 +1,34 @@
+2026-12-19T16:21:01.660 TX AT+BDSTATE (12 bytes)
+2026-12-19T16:21:01.808 TX AT+BDEPD (10 bytes)
+2026-12-19T16:21:01.828 RX '[epd] full=7 partial=20 area=0 merged=4 skipped=1 errors=0 last_error=0\r\n'
+2026-12-19T16:21:01.828 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T16:21:01.831 RX '[epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0 reason=idle\r\n'
+2026-12-19T16:21:01.973 TX AT+BDPULSE9 (13 bytes)
+2026-12-19T16:21:01.979 RX '[epd] wave=2 accepted=1\r\n'
+2026-12-19T16:21:02.092 TX AT+BDUIMENU (13 bytes)
+2026-12-19T16:21:02.125 RX '[ui] page=menu selected=空闲 frames=27 heap_peak=7044\r\n'
+2026-12-19T16:21:02.241 TX AT+BDUIDOWN (13 bytes)
+2026-12-19T16:21:02.263 RX '[ui] page=menu selected=正在交流 frames=28 heap_peak=7044\r\n'
+2026-12-19T16:21:02.624 RX '[epd] wave=2 n=1 done_ms=251324 busy=235 total=497 queue=0 spi_us=18549 pixels=17968\r\n'
+2026-12-19T16:21:02.672 TX AT+BDUIDOWN (13 bytes)
+2026-12-19T16:21:02.703 RX '[ui] page=menu selected=求技术答疑 frames=29 heap_peak=7044\r\n'
+2026-12-19T16:21:02.864 RX '[epd] wave=2 n=2 done_ms=251564 busy=220 total=238 queue=362 spi_us=12965 pixels=6800\r\n'
+2026-12-19T16:21:02.907 TX AT+BDUIUP (11 bytes)
+2026-12-19T16:21:02.943 RX '[ui] page=menu selected=正在交流 frames=30 heap_peak=7044\r\n'
+2026-12-19T16:21:03.104 RX '[epd] wave=2 n=3 done_ms=251804 busy=221 total=238 queue=161 spi_us=13010 pixels=7072\r\n'
+2026-12-19T16:21:03.150 TX AT+BDUIBACK (13 bytes)
+2026-12-19T16:21:03.244 RX '[ui] page=card selected=未选择 frames=31 heap_peak=7044\r\n'
+2026-12-19T16:21:03.344 RX '[epd] wave=2 n=4 done_ms=252044 busy=221 total=238 queue=161 spi_us=13009 pixels=7072\r\n'
+2026-12-19T16:21:03.604 RX '[epd] wave=2 n=5 done_ms=252304 busy=240 total=258 queue=100 spi_us=13015 pixels=18792\r\n'
+2026-12-19T16:21:04.571 TX AT+BDEPD (10 bytes)
+2026-12-19T16:21:04.588 RX '[epd] full=7 partial=25 area=57704 merged=4 skipped=1 errors=0 last_error=0\r\n'
+2026-12-19T16:21:04.588 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T16:21:04.592 RX '[epd] pending=1 wait_ms=1280 blocked=0 retry=0 stopped=0 reason=rest\r\n'
+2026-12-19T16:21:07.818 RX '[epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0\r\n'
+2026-12-19T16:21:07.819 RX '[epd] ms setup=100 base=15 start=0 busy=1815 total=1950\r\n'
+2026-12-19T16:21:07.829 RX '[epd] queue_ms=2258 spi_us=13165 bytes=10039 windows=0 pixels=0 elapsed_ms=4208\r\n'
+2026-12-19T16:21:07.830 RX '[epd] diff_bytes=0 snapshot_bytes=5000 warm=0 done_ms=256514\r\n'
+2026-12-19T16:21:08.240 TX AT+BDEPD (10 bytes)
+2026-12-19T16:21:08.268 RX '[epd] full=8 partial=25 area=0 merged=4 skipped=1 errors=0 last_error=0\r\n'
+2026-12-19T16:21:08.268 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T16:21:08.271 RX '[epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0 reason=idle\r\n'
