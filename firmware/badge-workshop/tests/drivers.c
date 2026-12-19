@@ -14,12 +14,12 @@ static uint64_t now;
 static uint8_t peer_pattern[5000];
 
 /* 按像素坐标独立核对 SPI 数据，覆盖四角、字节内位序和跨块换行。 */
-static void check_rotation(const uint8_t *src, unsigned len, const uint8_t *image)
+static void check_scan_order(const uint8_t *src, unsigned len, const uint8_t *image)
 {
     assert(frames[0] + len <= 5000);
     for (unsigned i = 0; i < len * 8; ++i) {
         unsigned pixel = frames[0] * 8 + i;
-        unsigned x = 199 - pixel % 200, y = 199 - pixel / 200;
+        unsigned x = pixel % 200, y = 199 - pixel / 200;
         unsigned expected = (image[y * 25 + x / 8] >> (7 - x % 8)) & 1U;
         assert(((src[i / 8] >> (7 - i % 8)) & 1U) == expected);
     }
@@ -32,10 +32,10 @@ void board_epd_bytes(const uint8_t *src, unsigned len)
     assert(lines[EPD_POWER] && !lines[EPD_SELECT]);
     if (!lines[EPD_DC]) { assert(len == 1); cmd = src[0]; return; }
     if (cmd == 0x24) {
-        if (starts == 0) check_rotation(src, len, badge_pixels);
-        else if (starts == 3) check_rotation(src, len, peer_pattern);
+        if (starts == 0) check_scan_order(src, len, badge_pixels);
+        else if (starts == 3) check_scan_order(src, len, peer_pattern);
         else {
-            uint8_t fill = starts == 1 ? 0 : starts == 2 ? 0xFF : 0x53; /* 0xCA 反序 */
+            uint8_t fill = starts == 1 ? 0 : starts == 2 ? 0xFF : 0xCA;
             for (unsigned i = 0; i < len; ++i) assert(src[i] == fill);
         }
         frames[0] += len;
@@ -133,6 +133,6 @@ int main(void)
         assert(frames[0]==5000 && frames[1]==5000);
         busy=true; step(); busy=false; step(); step(); assert(step()==EPD_SHOWN);
     }
-    puts("PASS  SSD1681 本机和对端名片 180° 逐像素校验、黑白页、忙时合并与断电，七键去抖，CW2015 读数及告警");
+    puts("PASS  SSD1681 本机和对端名片 横向保序、纵向倒序逐像素校验、黑白页、忙时合并与断电，七键去抖，CW2015 读数及告警");
     return 0;
 }

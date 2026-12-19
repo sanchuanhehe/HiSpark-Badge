@@ -21,14 +21,11 @@ static epd_refresh_t info;
 
 epd_refresh_t epd_refresh_info(void) { return info; }
 
-/* PH3 旋转 180°，反转整帧字节顺序与字节内位序。 */
+/** @brief PH3 从第 199 行向上扫描。只颠倒行序，列顺序和 MSB 位序与预览一致。 */
 static void snapshot(void)
 {
-    for (unsigned i = 0; i < FRAME_BYTES; ++i) {
-        unsigned v = wanted[FRAME_BYTES - 1 - i];
-        v = ((v & 0x55U) << 1) | ((v & 0xAAU) >> 1);
-        v = ((v & 0x33U) << 2) | ((v & 0xCCU) >> 2);
-        frame[i] = (uint8_t)((v << 4) | (v >> 4));
+    for (unsigned row = 0; row < SIDE; ++row) {
+        memcpy(frame + row * STRIDE, wanted + (SIDE - 1 - row) * STRIDE, STRIDE);
     }
 }
 
@@ -38,7 +35,7 @@ static bool difference(void)
     unsigned left = STRIDE, right = 0, top = SIDE, bottom = 0;
     for (unsigned i = 0; i < FRAME_BYTES; ++i) {
         if (frame[i] == shown[i]) continue;
-        unsigned x = STRIDE - 1 - i % STRIDE, y = SIDE - 1 - i / STRIDE;
+        unsigned x = i % STRIDE, y = SIDE - 1 - i / STRIDE;
         if (x < left) left = x;
         if (x > right) right = x;
         if (y < top) top = y;
@@ -92,11 +89,11 @@ static void select_plane(void)
     offset = 0;
 }
 
-/* X 递增、Y 递减。逻辑左上角的字节在 RAM 的右下扫描端。 */
+/** @brief X 按字节递增，Y 从窗口底行递减。地址区间包含两个端点。 */
 static void select_window(void)
 {
-    uint8_t first = (SIDE - info.x - info.width) / 8;
-    uint8_t last = (SIDE - info.x) / 8 - 1;
+    uint8_t first = info.x / 8;
+    uint8_t last = (info.x + info.width) / 8 - 1;
     uint8_t row = info.y + info.height - 1;
     command(0x44, (const uint8_t[]){first, last}, 2);
     command(0x45, (const uint8_t[]){row, 0, info.y, 0}, 4);
@@ -293,7 +290,7 @@ enum epd_result epd_tick(uint64_t now)
         case WRITE_WINDOW: {
             uint8_t block[BURST];
             unsigned width = info.width / 8, size = width * info.height;
-            unsigned origin = (SIDE - info.y - info.height) * STRIDE + (SIDE - info.x - info.width) / 8;
+            unsigned origin = (SIDE - info.y - info.height) * STRIDE + info.x / 8;
             unsigned n = 0;
             while (n < BURST && offset < size) {
                 block[n++] = frame[origin + (offset / width) * STRIDE + offset % width];

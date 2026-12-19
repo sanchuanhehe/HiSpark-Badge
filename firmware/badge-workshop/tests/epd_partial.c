@@ -25,7 +25,7 @@ static void check_plane(unsigned plane, const uint8_t *image)
     for (unsigned row = 0; row < 200; ++row) {
         for (unsigned col = 0; col < 200; ++col) {
             unsigned bit = (image[row * 25 + col / 8] >> (7 - col % 8)) & 1;
-            assert(((ram[plane][row][24 - col / 8] >> (col % 8)) & 1) == bit);
+            assert(((ram[plane][row][col / 8] >> (7 - col % 8)) & 1) == bit);
         }
     }
 }
@@ -88,7 +88,7 @@ static void finish(unsigned count, unsigned left, unsigned top, unsigned width, 
     assert(control == (count ? 0xCFU : 0xC7U) && powered == (count != 0));
     if (count) {
         assert(patch_bytes == width / 8 * height);
-        assert(x0 == 25 - (left + width) / 8 && x1 == 24 - left / 8);
+        assert(x0 == left / 8 && x1 == (left + width) / 8 - 1);
         assert(y0 == top + height - 1 && y1 == top);
         check_plane(1, previous);
     }
@@ -140,6 +140,7 @@ int main(void)
     begin(0);
     epd_request(PAGE_CARD); /* 发送中撤销方块，不改变正在刷新的快照。 */
     finish(1, 168, 8, 16, 16);
+    assert(x0 == 21 && x1 == 22 && y0 == 23 && y1 == 8); /* 右上角，避免镜像到列 2、3 */
     memcpy(target, badge_pixels, 5000);
     begin(2000); finish(2, 168, 8, 16, 16);
     epd_request(PAGE_CARD); now += 2000; assert(step() == EPD_IDLE && !lines[EPD_POWER]);
