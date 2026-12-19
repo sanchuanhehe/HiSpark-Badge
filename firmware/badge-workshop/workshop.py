@@ -126,20 +126,21 @@ def check_ui(demo):
     # 使用响应文件，避免 Windows 长路径和命令行长度限制。
     sources = demo.folder / "lvgl.rsp"
     sources.write_text("".join(f'"{p.relative_to(ROOT).as_posix()}"\n' for p in prepare()), encoding="utf-8")
-    subprocess.run([demo.compiler, "-std=c11", "-Iui", "-Imain", "-Idrivers", "-I" + str(TARGET),
+    subprocess.run([demo.compiler, "-std=c11", "-Iui", "-Iradio", "-Imain", "-Idrivers", "-I" + str(TARGET),
                     "tests/ui.c", "ui/badge_ui.c", str(ui), str(demo.folder / "card_data.c"),
                     "@" + str(sources), "-o", str(exe)], cwd=ROOT, check=True)
     frames = demo.folder / "ui.bin"
-    result = subprocess.run([str(exe), str(frames)], cwd=ROOT, check=True, timeout=20,
+    result = subprocess.run([str(exe), str(frames)], cwd=ROOT, check=False, timeout=20,
                             stderr=subprocess.STDOUT, stdout=subprocess.PIPE)
     print(result.stdout.decode("utf8", "replace").strip())
+    result.check_returncode()
     data = frames.read_bytes()
-    if len(data) != 4 * 5000:
+    if len(data) != 7 * 5000:
         raise RuntimeError("LVGL 预览帧长度异常")
-    preview = Image.new("1", (824, 200))
-    for i in range(4):
+    preview = Image.new("1", (824, 408), 1)
+    for i in range(7):
         page = Image.frombytes("1", (200, 200), data[i * 5000:(i + 1) * 5000])
-        preview.paste(page, (208 * i, 0))
+        preview.paste(page, (208 * (i % 4), 208 * (i // 4)))
     preview.save(ROOT / "build/ui-preview.png")
 
 

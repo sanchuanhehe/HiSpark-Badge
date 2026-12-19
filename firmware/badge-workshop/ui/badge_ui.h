@@ -7,9 +7,10 @@
 #define BADGE_UI_H
 #include <stdbool.h>
 #include <stdint.h>
+#include "presence.h"
 
 /** @brief 菜单命令，按键和串口共用。 */
-enum ui_action { UI_CARD, UI_MENU, UI_NEXT, UI_PREV, UI_OK, UI_BACK, UI_CLEAR };
+enum ui_action { UI_CARD, UI_MENU, UI_NEXT, UI_PREV, UI_OK, UI_BACK, UI_CLEAR, UI_NEARBY };
 
 /**
  * @brief 初始化 LVGL 并绘制第一张名片。
@@ -30,6 +31,20 @@ void badge_ui_action(enum ui_action action, uint64_t now);
  * @return 正在选择状态时为 true。
  */
 bool badge_ui_active(void);
+/** @brief 判断当前是否是附近列表。
+ * @return 列表可见时为 true。
+ */
+bool badge_ui_nearby(void);
+/** @brief 已确认的状态索引，PRESENCE_OFF 表示停发。
+ * @return 已确认的状态值。
+ */
+unsigned badge_ui_status(void);
+/** @brief 合并列表变更、无线失败和分享过期提示。
+ * @param people 长期有效的只读视图。
+ * @param state 已确认状态。
+ * @param now 当前毫秒。
+ */
+void badge_ui_sync(const people_t *people, unsigned state, uint64_t now);
 
 /**
  * @brief 读取当前焦点或已选状态。

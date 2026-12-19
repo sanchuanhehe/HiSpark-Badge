@@ -66,6 +66,7 @@ static void report_screen(void)
 }
 
 static bool ui_ready;
+static uint64_t browse_until;
 
 static void ui_action(enum ui_action action, uint64_t now)
 {
@@ -73,13 +74,18 @@ static void ui_action(enum ui_action action, uint64_t now)
         if (action == UI_CARD) epd_request(PAGE_CARD);
         return;
     }
-    if (action == UI_MENU && radio_engaged()) {
+    if ((action == UI_MENU || action == UI_NEARBY) && radio_engaged()) {
         osal_printk("[ui] radio busy\r\n");
         return;
     }
+    bool was_near = badge_ui_nearby();
+    bool confirm = action == UI_OK && badge_ui_active() && !was_near;
     badge_ui_action(action, now);
+    if (confirm || action == UI_CLEAR) radio_share(badge_ui_status(), now);
+    if (was_near != badge_ui_nearby()) radio_browse(badge_ui_nearby());
+    if (badge_ui_nearby()) browse_until = now + 60000;
     osal_printk("[ui] page=%s selected=%s frames=%u heap_peak=%u\r\n",
-                badge_ui_active() ? "menu" : "card", badge_ui_selection(),
+                badge_ui_nearby() ? "nearby" : (badge_ui_active() ? "menu" : "card"), badge_ui_selection(),
                 badge_ui_frames(), badge_ui_heap_peak());
 }
 
@@ -98,7 +104,8 @@ static void handle_keys(uint8_t keys, uint64_t now)
     else if (keys & (1U << KEY_RIGHT)) radio_command(RADIO_RIGHT, now);
     else if (keys & (1U << KEY_LEFT)) radio_command(RADIO_PEER, now);
     else if (keys & (1U << KEY_DOWN)) ui_action(UI_MENU, now);
-    else if (keys & ((1U << KEY_CENTER) | (1U << KEY_UP))) ui_action(UI_CARD, now);
+    else if (keys & (1U << KEY_UP)) ui_action(UI_NEARBY, now);
+    else if (keys & (1U << KEY_CENTER)) ui_action(UI_CARD, now);
 }
 
 static int panel_loop(void *arg)
@@ -121,6 +128,10 @@ static int panel_loop(void *arg)
     for (;;) {
         uint64_t now = uapi_tcxo_get_ms();
         radio_tick(now);
+        if (ui_ready) {
+            if (badge_ui_nearby() && now >= browse_until) ui_action(UI_BACK, now);
+            badge_ui_sync(radio_people(), radio_selected(), now);
+        }
         enum panel_command cmd = DIAG_CARD;
         int value = 0;
         if (take_command(&cmd, &value)) {
@@ -129,6 +140,7 @@ static int panel_loop(void *arg)
                 cmd == DIAG_PARTIAL || cmd == DIAG_MULTI)) ui_action(UI_BACK, now);
             switch (cmd) {
                 case DIAG_CLEAR: ui_action(UI_CLEAR, now); break;
+                case DIAG_NEARBY: ui_action(UI_NEARBY, now); break;
                 case DIAG_MENU: ui_action(UI_MENU, now); break;
                 case DIAG_UP: ui_action(UI_PREV, now); break;
                 case DIAG_DOWN: ui_action(UI_NEXT, now); break;

@@ -12,6 +12,7 @@
 | 调试电子纸 | [整刷与局刷接口](badge-workshop/drivers/epd.h) · [窗口测试](badge-workshop/tests/epd_partial.c) |
 | 测量短时连刷 | [试验限制](badge-workshop/boards/hispark_badge/README.md#快速波形对照试验) · [PH3 五帧实测](../hardware/design/reports/ph3-waveform-20261219/README.md) |
 | 生成 Doxygen 接口手册 | [生成步骤](badge-workshop/README.md#生成接口文档) · [工程配置](badge-workshop/Doxyfile) |
+| 分享交流状态和查看附近的人 | [操作与协议](badge-workshop/docs/presence.md) · [编解码](badge-workshop/radio/presence.c) |
 | 调试双板星闪交换 | [radio.c](badge-workshop/radio/radio.c) · [radio_sdk.c](badge-workshop/radio/radio_sdk.c) · [card_transfer.c](badge-workshop/radio/card_transfer.c) |
 | 修改浏览器练习 | [host/index.html](badge-workshop/host/index.html) · [host/exchange.c](badge-workshop/host/exchange.c) |
 

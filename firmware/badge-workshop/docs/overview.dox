@@ -59,6 +59,7 @@
  */
 /** @defgroup wireless 星闪会话与 SDK 适配
  * 回调投递事件副本，只有面板任务推进邀请和连接状态。
+ * radio_share() 发布状态，radio_browse() 切换附近扫描，radio_people() 提供去重后的列表。
  */
 /** @defgroup protocol 名片传输协议
  * 版本、操作码、四字节邀请号和两字节偏移组成 8 字节帧头。多字节字段采用小端序。

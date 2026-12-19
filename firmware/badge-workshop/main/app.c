@@ -43,6 +43,7 @@ PANEL_COMMAND(test_partial, DIAG_PARTIAL)
 PANEL_COMMAND(test_full, DIAG_FULL)
 PANEL_COMMAND(ui_clear, DIAG_CLEAR)
 PANEL_COMMAND(ui_menu, DIAG_MENU)
+PANEL_COMMAND(ui_nearby, DIAG_NEARBY)
 PANEL_COMMAND(ui_up, DIAG_UP)
 PANEL_COMMAND(ui_down, DIAG_DOWN)
 PANEL_COMMAND(ui_ok, DIAG_OK)
@@ -107,6 +108,7 @@ static const at_cmd_entry_t workshop_commands[] = {
     { .name = "BDPULSE9", .cmd_id = 0x7b29, .cmd = pulse_trial },
     { .name = "BDSTOP", .cmd_id = 0x7b27, .cmd = stop_burst },
     { .name = "BDUICLEAR", .cmd_id = 0x7b25, .cmd = ui_clear },
+    { .name = "BDNEAR", .cmd_id = 0x7b2a, .cmd = ui_nearby },
     { .name = "BDUIMENU", .cmd_id = 0x7b20, .cmd = ui_menu },
     { .name = "BDUIUP", .cmd_id = 0x7b21, .cmd = ui_up },
     { .name = "BDUIDOWN", .cmd_id = 0x7b22, .cmd = ui_down },

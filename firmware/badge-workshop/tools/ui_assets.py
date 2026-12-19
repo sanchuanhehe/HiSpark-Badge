@@ -7,14 +7,15 @@ from PIL import Image, ImageDraw, ImageFont
 from card_image import FONT_PATHS, card_image
 
 STATUS = ("空闲", "正在交流", "求技术答疑", "求合作")
-HELP = "上下选择 A确认 B返回"
+HELP = "A 确认分享  B 返回"
+EXTRA = "确认停止分享附近的人上下翻页暂无我星闪异常不可用0123456789ABCDEF/+"
 
 
 def generate(out):
     _, card = card_image()
     font = ImageFont.truetype(next(p for p in [os.getenv("BADGE_FONT_PATH"), *FONT_PATHS]
                                    if p and Path(p).is_file()), 15)
-    chars = sorted(set("".join(STATUS) + HELP))
+    chars = sorted(set("".join(STATUS) + HELP + EXTRA))
     glyphs = bytearray()
     desc = ["{0}"]
     for char in chars:
