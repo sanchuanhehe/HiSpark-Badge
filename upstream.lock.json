@@ -1,12 +1,21 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-12-18",
+  "recorded_at": "2026-12-19",
   "dependencies": {
     "ws53-sdk": {
       "url": "https://github.com/sanchuanhehe/fbb_ws53.git",
       "ref": "3602c850a69e67a7670db00e91223da47622e2df",
       "status": "external_git_checkout",
       "build_script": "firmware/badge-workshop/tools/firmware.py"
+    },
+    "waveshare-1in54-v2": {
+      "url": "https://github.com/waveshareteam/e-Paper.git",
+      "ref": "d28b3c4cfc78eef1c6cd6e6e3013654e449d2864",
+      "source": "RaspberryPi_JetsonNano/c/lib/e-Paper/EPD_1in54_V2.c",
+      "source_sha256": "5000555ab880b349af59b24c88a69857faa382860ba62a187e4d2b72007129de",
+      "status": "partial_waveform_data_only",
+      "waveform_sha256": "76d105c1cdb460c2aa9419816e014d8b6d28016cf0b1e6fa45eb6d8cfbf45de2",
+      "data_and_license": "firmware/badge-workshop/drivers/epd_waveform.h"
     }
   },
   "pending_dependencies": [],

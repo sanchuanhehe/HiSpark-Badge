@@ -29,6 +29,8 @@ PANEL_COMMAND(test_blue, DIAG_BLUE)
 PANEL_COMMAND(test_card, DIAG_CARD)
 PANEL_COMMAND(test_white, DIAG_WHITE)
 PANEL_COMMAND(test_black, DIAG_BLACK)
+PANEL_COMMAND(test_partial, DIAG_PARTIAL)
+PANEL_COMMAND(test_full, DIAG_FULL)
 PANEL_COMMAND(test_battery, DIAG_GAUGE)
 PANEL_COMMAND(test_acc_on, DIAG_ACC_ON)
 PANEL_COMMAND(test_acc_off, DIAG_ACC_OFF)
@@ -53,6 +55,8 @@ static const at_cmd_entry_t workshop_commands[] = {
     { .name = "BDACCON", .cmd_id = 0x7b17, .cmd = test_acc_on },
     { .name = "BDACCOFF", .cmd_id = 0x7b18, .cmd = test_acc_off },
     { .name = "BDSAO", .cmd_id = 0x7b19, .cmd = test_sao },
+    { .name = "BDPART", .cmd_id = 0x7b1A, .cmd = test_partial },
+    { .name = "BDFULL", .cmd_id = 0x7b1B, .cmd = test_full },
     { .name = "BDCARD", .cmd_id = 0x7B00, .cmd = show_card },
     { .name = "BDSTATE", .cmd_id = 0x7B01, .cmd = show_state },
     { .name = "BDINVITE", .cmd_id = 0x7B02, .cmd = invite_peer },

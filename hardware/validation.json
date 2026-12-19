@@ -246,14 +246,33 @@
     "dependencies": "upstream.lock.json",
     "host_check": "passed",
     "host_check_command": "uv run workshop.py check",
-    "signed_application_sha256": "46aa5cdd73dd8350223eaae38be8aa34bfcaad51bf1e71a0ab748c8f8132653e",
+    "signed_application_sha256": "e23a48ca2370f98fb5524dd17f3c561ab63c9263e21f4d8653b0219159eabc41",
     "physical_tests": "pending",
-    "package_sha256": "f0ee49b1252b9fe162a7f0556f32bbe41ea61b8ae58b50f54172d93bd3c540e9",
+    "package_sha256": "d21f7717dd06338c98edacfad561184451990cdea638f8017dbb4829d16e02e6",
     "epd_orientation": "PH3 仅写屏时旋转 180°。主机逐像素检查本机及对端名片、黑白页和刷新中更新，待实板验收。",
     "epd_input_sha256": {
-      "firmware/badge-workshop/drivers/epd.c": "dcb50d08bb20edd78afb2c3ff48eb08a0b91e9d7dcd04927e64468c348a393d4",
+      "firmware/badge-workshop/drivers/epd.c": "45169aaffe3691f497af437265b3636447ef6fe018b7f01ed718feba78fc80f1",
+      "firmware/badge-workshop/drivers/epd.h": "9c18e5985fbe730ce878e43f3aa083771945811d792a583ee43079e4defc55ad",
+      "firmware/badge-workshop/drivers/epd_waveform.h": "cac40851ca54c18126333040eca76356db5de9b12ad8d95fc3b5198682af098c",
+      "firmware/badge-workshop/drivers/panel_task.c": "d20f3e312617975a99b789f2f0186ea1a95b15465ec96d79327fb1ac52780b1a",
+      "firmware/badge-workshop/drivers/panel_task.h": "c2068717b801ac9d7f2f8b761e594a686073d08bfa8b87da375be2276f6b2023",
+      "firmware/badge-workshop/main/app.c": "b82c610aeb52f12df72bdce59efbf579378da9a24ce9f4595881b179e542344f",
+      "firmware/badge-workshop/main/card.json": "5fb421704c810f83e374d1db2c9ebe1f38ed5147b229ca8ebe9f1db8819c6548",
       "firmware/badge-workshop/tests/drivers.c": "333262eb867e01b6a16998b511eddc0530ea8aebbca82e5560dc545fb4de2ca9",
-      "firmware/badge-workshop/main/card.json": "5fb421704c810f83e374d1db2c9ebe1f38ed5147b229ca8ebe9f1db8819c6548"
+      "firmware/badge-workshop/tests/epd_partial.c": "90dfa076c24bade6d37fbe9206cc9a080ef93b2b6748be657ceb5c541fc5efdf",
+      "firmware/badge-workshop/workshop.py": "4ad474ccba709b6bb089a7687f99b34259abbcb8833cbd1ea06e0e29165453d6"
+    },
+    "epd_partial": {
+      "status": "host_simulation_passed_pending_ph3_panel",
+      "checks": "上电整刷、掉电恢复双 RAM、逐像素核对局刷内外、非对齐窗口、重复帧跳过、刷新中排队、周期及强制整刷、局刷超时断电后整刷恢复。主机 ASan 和 UBSan 通过。",
+      "trial_policy": {
+        "min_partial_ms": 2000,
+        "max_consecutive_partial": 5,
+        "max_window_percent": 75,
+        "min_full_ms": 180000
+      },
+      "waveform_in_signed_application_sha256": "76d105c1cdb460c2aa9419816e014d8b6d28016cf0b1e6fa45eb6d8cfbf45de2",
+      "physical_tests": "待实测面板窗口外闪烁、残影、BUSY 时序、耗时、温度和功耗。"
     }
   },
   "hardware_tests": {

@@ -53,6 +53,13 @@ static int panel_loop(void *arg)
                 case DIAG_CARD: epd_request(PAGE_CARD); break;
                 case DIAG_WHITE: epd_request(PAGE_WHITE); break;
                 case DIAG_BLACK: epd_request(PAGE_BLACK); break;
+                case DIAG_PARTIAL: {
+                    static const uint8_t square[32] = {0};
+                    if (!epd_patch(168, 8, 16, 16, square, sizeof(square)))
+                        osal_printk("[epd] patch rejected\r\n");
+                    break;
+                }
+                case DIAG_FULL: epd_force_full(); break;
                 case DIAG_GAUGE: battery_due = 0; break;
                 case DIAG_ACC_ON: case DIAG_ACC_OFF:
                     osal_printk("[accessory] enable=%u\r\n", (unsigned)board_accessory(cmd == DIAG_ACC_ON)); break;
@@ -94,9 +101,14 @@ static int panel_loop(void *arg)
         }
         if (board_accessory_fault()) board_accessory(false);
         enum epd_result display = epd_tick(now);
-        if (display == EPD_SHOWN) osal_printk("[epd] refresh complete\r\n");
+        if (display == EPD_SHOWN) {
+            epd_refresh_t r = epd_refresh_info();
+            osal_printk("[epd] refresh complete mode=%s x=%u y=%u w=%u h=%u partial_count=%u\r\n",
+                        r.partial ? "partial" : "full", r.x, r.y, r.width, r.height, r.count);
+        }
         const char *detail = epd_timeout_detail(display);
-        if (detail) osal_printk("[epd] BUSY timeout %s; rail off\r\n", detail);
+        if (detail) osal_printk("[epd] BUSY timeout %s; rail off mode=%s\r\n", detail,
+                                epd_refresh_info().partial ? "partial" : "full");
         if (now >= battery_due) {
             gauge_sample_t sample;
             if (!gauge_ready) gauge_ready = gauge_wake();

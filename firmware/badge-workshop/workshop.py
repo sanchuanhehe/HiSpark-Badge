@@ -115,11 +115,12 @@ def check_radio_pair(demo):
 
 
 def checks(demo, lesson):
-    test = demo.folder / ("drivers.exe" if os.name == "nt" else "drivers")
-    subprocess.run([demo.compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", "-Idrivers", "-Imain",
-                    "tests/drivers.c", "drivers/keys.c", "drivers/gauge.c", "drivers/epd.c",
-                    str(demo.folder / "card_data.c"), "-o", str(test)], cwd=ROOT, check=True)
-    subprocess.run([str(test)], check=True)
+    for name, sources in (("drivers", ["drivers/keys.c", "drivers/gauge.c"]), ("epd_partial", [])):
+        test = demo.folder / (name + (".exe" if os.name == "nt" else ""))
+        subprocess.run([demo.compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", "-Idrivers", "-Imain",
+                        f"tests/{name}.c", *sources, "drivers/epd.c",
+                        str(demo.folder / "card_data.c"), "-o", str(test)], cwd=ROOT, check=True)
+        subprocess.run([str(test)], check=True)
     check_radio_pair(demo)
     def expect(state, count):
         actual = demo.snapshot()
