@@ -26,11 +26,12 @@ static void check_scan_order(const uint8_t *src, unsigned len, const uint8_t *im
 }
 
 void board_epd_line(enum epd_line line, bool value) { lines[line] = value; }
+uint64_t board_epd_us(void) { return now * 1000; }
 bool board_epd_busy(void) { return busy; }
-void board_epd_bytes(const uint8_t *src, unsigned len)
+bool board_epd_bytes(const uint8_t *src, unsigned len)
 {
     assert(lines[EPD_POWER] && !lines[EPD_SELECT]);
-    if (!lines[EPD_DC]) { assert(len == 1); cmd = src[0]; return; }
+    if (!lines[EPD_DC]) { assert(len == 1); cmd = src[0]; return true; }
     if (cmd == 0x24) {
         if (starts == 0) check_scan_order(src, len, badge_pixels);
         else if (starts == 3) check_scan_order(src, len, peer_pattern);
@@ -45,6 +46,7 @@ void board_epd_bytes(const uint8_t *src, unsigned len)
         frames[1] += len;
     }
     if (cmd == 0x10) saw_sleep = true;
+    return true;
 }
 bool board_i2c_read(uint8_t reg, uint8_t *dst, unsigned n)
 {

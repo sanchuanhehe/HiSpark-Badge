@@ -1,6 +1,6 @@
 /**
  * @file
- * @brief 板级 GPIO、软件 SPI 与 I²C 接口。
+ * @brief 板级 GPIO、硬件 SPI 与 I²C 接口。
  * @ingroup board
  * @note 板型在 hispark_badge/io.c 实现，主机测试按需替换。
  */
@@ -80,12 +80,18 @@ void board_epd_line(enum epd_line line, bool high);
  */
 bool board_epd_busy(void);
 /**
+ * @brief 读取板级单调时钟，与 epd_tick 的时间戳同源。
+ * @return 当前微秒数，用于排队和 SPI 计时。
+ */
+uint64_t board_epd_us(void);
+/**
  * @brief 同步发送 SPI 模式 0 数据，最高位先发。
  * @param[in] data 只读字节序列。
  * @param[in] count 字节数。
  * @pre 调用方已设置 DC 并拉低片选。
+ * @return 全部发送成功为 true，失败后必须结束本轮刷新。
  */
-void board_epd_bytes(const uint8_t *data, unsigned count);
+bool board_epd_bytes(const uint8_t *data, unsigned count);
 /**
  * @brief 从固定地址 0x62 的电量计读取连续寄存器。
  * @param[in] reg 起始寄存器。

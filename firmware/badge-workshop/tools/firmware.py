@@ -14,11 +14,14 @@ SDK_REVISION = "3602c850a69e67a7670db00e91223da47622e2df"
 TARGET = "ws53_liteos_app"
 
 
-def configure_badge_uart(sdk):
+def configure_badge(sdk):
     target = sdk / "build/config/target_config/ws53/menuconfig/acore" / (TARGET + ".config")
     text = target.read_text(encoding="utf-8")
-    for line in (ROOT / "boards/hispark_badge/uart.config").read_text(encoding="utf-8").splitlines():
-        setting = re.fullmatch(r"(?:# )?(CONFIG_[A-Z0-9_]+)(?:=y| is not set)", line)
+    board = ROOT / "boards/hispark_badge"
+    settings = [line for name in ("uart.config", "spi.config")
+                for line in (board / name).read_text(encoding="utf-8").splitlines()]
+    for line in settings:
+        setting = re.fullmatch(r"(?:# )?(CONFIG_[A-Z0-9_]+)(?:=y|=0x[0-9a-fA-F]+|=[0-9]+| is not set)", line)
         if setting:
             name = setting.group(1)
             pattern = rf"^(?:# )?{name}(?:=.*| is not set)$"
@@ -52,7 +55,7 @@ def main():
             if not (stage / "build/cmake/project.cmake").is_file():
                 raise SystemExit("SDK 不含离树入口")
             stage.rename(sdk)
-    configure_badge_uart(sdk)
+    configure_badge(sdk)
     if sys.platform == "darwin":
         hcc = Path(os.environ.get("WS53_HCC_ROOT", "")) / "bin/riscv32-linux-musl-gcc"
         if not hcc.is_file():

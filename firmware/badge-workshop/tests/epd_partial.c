@@ -18,6 +18,7 @@ void board_epd_line(enum epd_line line, bool value)
     if (line == EPD_POWER && !value) memset(ram, 0x96, sizeof(ram));
 }
 
+uint64_t board_epd_us(void) { return now * 1000; }
 bool board_epd_busy(void) { return busy; }
 
 static void check_plane(unsigned plane, const uint8_t *image)
@@ -30,7 +31,7 @@ static void check_plane(unsigned plane, const uint8_t *image)
     }
 }
 
-void board_epd_bytes(const uint8_t *s, unsigned len)
+bool board_epd_bytes(const uint8_t *s, unsigned len)
 {
     assert(lines[EPD_POWER] && !lines[EPD_SELECT] && len);
     if (!lines[EPD_DC]) {
@@ -41,7 +42,7 @@ void board_epd_bytes(const uint8_t *s, unsigned len)
             else if (control == 0xCF || control == 0xC7) triggered = true;
             else assert(control == 0xB1);
         }
-        return;
+        return true;
     }
     switch (cmd) {
         case 0x11: assert(s[0] == 1); break;
@@ -69,6 +70,7 @@ void board_epd_bytes(const uint8_t *s, unsigned len)
             break;
         }
     }
+    return true;
 }
 
 static enum epd_result step(void) { now += 10; return epd_tick(now); }

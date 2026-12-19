@@ -7,6 +7,7 @@
 #include "pinctrl.h"
 #include "gpio.h"
 #include "i2c.h"
+#include "spi.h"
 #include "tcxo.h"
 
 /* U301 引脚按模组名选 SDK 枚举。MGPIO11 通过 AGPIO7 的别名访问。 */
@@ -116,21 +117,53 @@ bool board_ext_transfer(uint8_t address, uint8_t *send, unsigned nsend,
     return uapi_i2c_master_writeread(I2C_BUS_1, address, &op) == 0;
 }
 
-void board_epd_line(enum epd_line line, bool high) { level(epd_lines[line], high); }
+/* MGPIO3/4 复用 SPI0 时钟和 TX。保留片选 GPIO，避免占用按键所在的 CS/RX。 */
+static bool spi_ready;
+
+static bool epd_spi_start(void)
+{
+    spi_attr_t attr = {
+        .slave_num = 1, .bus_clk = SPI_CLK_FREQ, .freq_mhz = 8,
+        .frame_format = SPI_CFG_FRAME_FORMAT_MOTOROLA_SPI,
+        .spi_frame_format = HAL_SPI_FRAME_FORMAT_STANDARD,
+        .frame_size = HAL_SPI_FRAME_SIZE_8, .tmod = HAL_SPI_TRANS_MODE_TX
+    };
+    spi_extra_attr_t extra = {0};
+    return uapi_spi_init(SPI_BUS_0, &attr, &extra) == 0 &&
+           uapi_pin_set_mode(S_MGPIO3, PIN_MODE_2) == 0 &&
+           uapi_pin_set_mode(S_MGPIO4, PIN_MODE_2) == 0;
+}
+
+void board_epd_line(enum epd_line line, bool high)
+{
+    if (line == EPD_POWER && high) spi_ready = epd_spi_start();
+    level(epd_lines[line], high);
+    if (line == EPD_POWER && !high) {
+        /* 切回初始化时的低电平，休眠期间关 SPI0 时钟。 */
+        (void)output(S_MGPIO3, false);
+        (void)output(S_MGPIO4, false);
+        (void)uapi_spi_deinit(SPI_BUS_0);
+        spi_ready = false;
+    }
+}
+
 bool board_epd_busy(void) { return uapi_gpio_get_val(S_MGPIO11) == GPIO_LEVEL_HIGH; }
 
-/* 4 线 SPI mode 0，MSB first。CS/DC 由屏幕状态机控制。 */
-void board_epd_bytes(const uint8_t *data, unsigned count)
+uint64_t board_epd_us(void) { return uapi_tcxo_get_us(); }
+
+bool board_epd_bytes(const uint8_t *data, unsigned count)
 {
-    for (unsigned i = 0; i < count; ++i) {
-        for (unsigned mask = 0x80; mask; mask >>= 1) {
-            level(S_MGPIO4, (data[i] & mask) != 0);
-            (void)uapi_tcxo_delay_us(1);
-            level(S_MGPIO3, true);
-            (void)uapi_tcxo_delay_us(1);
-            level(S_MGPIO3, false);
-        }
+    if (!spi_ready) return false;
+    /* SDK 轮询写会锁中断。每段最多 32 字节，段间保持 CS 有效。 */
+    enum { SEGMENT = 32, POLL_LIMIT = 10000 };
+    while (count) {
+        unsigned n = count < SEGMENT ? count : SEGMENT;
+        spi_xfer_data_t tx = {.tx_buff = (uint8_t *)data, .tx_bytes = n};
+        if (uapi_spi_master_write(SPI_BUS_0, &tx, POLL_LIMIT) != 0) return false;
+        data += n;
+        count -= n;
     }
+    return true;
 }
 
 bool board_i2c_read(uint8_t reg, uint8_t *dst, unsigned count)
