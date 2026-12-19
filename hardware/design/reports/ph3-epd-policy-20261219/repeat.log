@@ -1,0 +1,22 @@
+2026-12-19T15:09:12.065 OPEN /dev/cu.wchusbserial[redacted] 115200 8N1, no flow control, DTR=RTS=0
+2026-12-19T15:09:13.076 TX AT+BDEPD (10 bytes)
+2026-12-19T15:09:13.161 RX 'AT+BDEPD\r\n\nOK\r\n[epd] full=2 partial=4 area=0 merged=4 skipped=1 errors=0 last_error=0\r\n[epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:09:13.663 RX 'APP|pm_ls_count : 0, pm_ds_count : 0, pm_all_wkup_count : 0 \nAPP|[SYS INFO] mem: used:69332, free:194736.\r\n'
+2026-12-19T15:09:14.077 TX AT+BDPART (11 bytes)
+2026-12-19T15:09:14.160 RX 'AT+BDPART\r\n\nOK\r\n'
+2026-12-19T15:09:15.076 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=1\r\n[epd] ms setup=100 base=15 start=115 busy=580 total=910\r\n[epd] queue_ms=0 spi_us=13649 bytes=10265 windows=1 pixels=256 elapsed_ms=910\r\n'
+2026-12-19T15:09:15.245 TX AT+BDSHOW (11 bytes)
+2026-12-19T15:09:15.330 RX 'AT+BDSHOW\r\n\nOK\r\n'
+2026-12-19T15:09:15.576 TX AT+BDEPD (10 bytes)
+2026-12-19T15:09:15.657 RX 'AT+BDEPD\r\n\nOK\r\n[epd] full=2 partial=5 area=256 merged=4 skipped=1 errors=0 last_error=0\r\n[epd] pending=1 wait_ms=1410 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:09:17.994 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=2\r\n[epd] ms setup=100 base=15 start=116 busy=579 total=910\r\n[epd] queue_ms=1759 spi_us=13665 bytes=10265 windows=1 pixels=256 elapsed_ms=2669\r\n'
+2026-12-19T15:09:20.658 TX AT+BDPART (11 bytes)
+2026-12-19T15:09:20.743 RX 'AT+BDPART\r\n\nOK\r\n'
+2026-12-19T15:09:21.663 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=3\r\n[epd] ms setup=100 base=15 start=115 busy=580 total=910\r\n[epd] queue_ms=0 spi_us=13638 bytes=10265 windows=1 pixels=256 elapsed_ms=910\r\n'
+2026-12-19T15:09:22.654 RX '[cw2015] 4141 mV SOC=93% profile=0 alert=0\r\n'
+2026-12-19T15:09:24.079 TX AT+BDSHOW (11 bytes)
+2026-12-19T15:09:24.163 RX 'AT+BDSHOW\r\n\nOK\r\n'
+2026-12-19T15:09:25.076 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=4\r\n[epd] ms setup=100 base=15 start=115 busy=580 total=910\r\n[epd] queue_ms=0 spi_us=13644 bytes=10265 windows=1 pixels=256 elapsed_ms=910\r\n'
+2026-12-19T15:09:27.500 TX AT+BDEPD (10 bytes)
+2026-12-19T15:09:27.585 RX 'AT+BDEPD\r\n\nOK\r\n[epd] full=2 partial=8 area=1024 merged=4 skipped=1 errors=0 last_error=0\r\n[epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:09:28.509 CLOSE /dev/cu.wchusbserial[redacted]

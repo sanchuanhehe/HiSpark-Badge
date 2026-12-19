@@ -1,0 +1,41 @@
+2026-12-19T14:43:53.565 OPEN /dev/cu.wchusbserial[redacted] 115200 8N1, no flow control, DTR=RTS=0
+2026-12-19T14:43:55.647 TX AT+BDSTATE (12 bytes)
+2026-12-19T14:43:55.731 RX 'AT+BDSTATE\r\n\nOK\r\n[sle] idle local=[redacted]\r\n'
+2026-12-19T14:43:56.900 TX AT+BDCARD (11 bytes)
+2026-12-19T14:43:56.981 RX 'AT+BDCARD\r\n\n阿禾 / AHE / 想聊开源键盘\r\n0001000\r\n0001000\r\n0011100\r\n1111111\r\n0011100\r\n0001000\r\n0001000\r\nOK\r\n'
+2026-12-19T14:43:58.144 TX AT+BDBAT (10 bytes)
+2026-12-19T14:43:58.228 RX 'AT+BDBAT\r\n\nOK\r\n[cw2015] 4102 mV SOC=87% profile=0 alert=0\r\n'
+2026-12-19T14:43:59.393 READY listening
+2026-12-19T14:44:00.823 RX 'APP|pm_ls_count : 0, pm_ds_count : 0, pm_all_wkup_count : 0 \nAPP|[SYS INFO] mem: used:69332, free:195144.\r\n'
+2026-12-19T14:44:08.155 TX AT+BDPART (11 bytes)
+2026-12-19T14:44:08.240 RX 'AT+BDPART\r\n\nOK\r\n'
+2026-12-19T14:44:12.193 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=1\r\n'
+2026-12-19T14:44:25.971 TX AT+BDPART (11 bytes)
+2026-12-19T14:44:26.056 RX 'AT+BDPART\r\n\nOK\r\n'
+2026-12-19T14:44:28.231 RX '[cw2015] 4105 mV SOC=87% profile=0 alert=0\r\n'
+2026-12-19T14:44:37.182 TX AT+BDSHOW (11 bytes)
+2026-12-19T14:44:37.264 RX 'AT+BDSHOW\r\n\nOK\r\n'
+2026-12-19T14:44:41.168 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=2\r\n'
+2026-12-19T14:44:50.785 RX 'APP|pm_ls_count : 0, pm_ds_count : 0, pm_all_wkup_count : 0 \nAPP|[SYS INFO] mem: used:69332, free:195144.\r\n'
+2026-12-19T14:44:58.190 RX '[cw2015] 4106 mV SOC=87% profile=0 alert=0\r\n'
+2026-12-19T14:45:00.942 TX AT+BDSTATE (12 bytes)
+2026-12-19T14:45:01.024 RX 'AT+BDSTATE\r\n\nOK\r\n[sle] idle local=[redacted]\r\n'
+2026-12-19T14:45:20.174 TX AT+BDPART (11 bytes)
+2026-12-19T14:45:20.259 RX 'AT+BDPART\r\n\nOK\r\n'
+2026-12-19T14:45:24.174 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=3\r\n'
+2026-12-19T14:45:28.241 RX '[cw2015] 4108 mV SOC=88% profile=0 alert=0\r\n'
+2026-12-19T14:45:31.528 TX AT+BDSHOW (11 bytes)
+2026-12-19T14:45:31.613 RX 'AT+BDSHOW\r\n\nOK\r\n'
+2026-12-19T14:45:35.581 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=4\r\n'
+2026-12-19T14:45:40.829 RX 'APP|pm_ls_count : 0, pm_ds_count : 0, pm_all_wkup_count : 0 \nAPP|[SYS INFO] mem: used:69332, free:195144.\r\n'
+2026-12-19T14:45:42.901 TX AT+BDPART (11 bytes)
+2026-12-19T14:45:42.987 RX 'AT+BDPART\r\n\nOK\r\n'
+2026-12-19T14:45:46.905 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=5\r\n'
+2026-12-19T14:45:49.243 TX AT+BDSHOW (11 bytes)
+2026-12-19T14:45:49.329 RX 'AT+BDSHOW\r\n\nOK\r\n'
+2026-12-19T14:45:53.819 RX '[epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0\r\n'
+2026-12-19T14:45:58.233 RX '[cw2015] 4109 mV SOC=88% profile=0 alert=0\r\n'
+2026-12-19T14:45:59.805 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=1\r\n'
+2026-12-19T14:46:05.304 TX AT+BDSTATE (12 bytes)
+2026-12-19T14:46:05.389 RX 'AT+BDSTATE\r\n\nOK\r\n[sle] idle local=[redacted]\r\n'
+2026-12-19T14:46:18.190 CLOSE /dev/cu.wchusbserial[redacted]

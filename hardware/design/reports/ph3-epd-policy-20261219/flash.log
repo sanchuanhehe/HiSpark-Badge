@@ -1,0 +1,7 @@
+Hardware reset: DTR/RTS, 50 ms.
+Start download: loaderboot_sign.bin.
+downloaded: loaderboot_sign.bin successfully.
+Start download: ws53_liteos_app_sign.bin.
+downloaded: ws53_liteos_app_sign.bin successfully.
+Burn firmware/badge-workshop/output/ws53/fwpkg/pack_all_core/ws53_liteos_app/ws53_liteos_app_all_in_one.fwpkg successfully.
+Write successfully.

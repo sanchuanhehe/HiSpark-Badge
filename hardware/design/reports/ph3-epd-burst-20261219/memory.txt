@@ -1,0 +1,44 @@
+pre  ecc4c72e02dd57f2bde6b28a8c4d853f5a0e01309cb1bce92819aca3b8909455
+  FLASH_PROGRAM       0x0045D700    0x212900  0x10D0EC = 1102060
+  APP_DTCM            0x20010000     0x50000    0xF688 = 63112
+    .bss              0x20017AF8                 31632
+mid  6bdc880e03d73ac61e831639b0b9d529edf3ec1f6a73cba12813cae2c4c9f96a
+  FLASH_PROGRAM       0x0045D700    0x212900  0x11EA20 = 1174048
+  APP_DTCM            0x20010000     0x50000   0x14F38 = 85816
+    .bss              0x20017AF8                 54336
+frame               |0056bfe8|   t  |              FUNC|0000003a|     |.text
+pixels              |005768b0|   t  |            OBJECT|00001390|     |.text
+draw                |2001c7a0|   b  |            OBJECT|00000388|     |.bss
+pixels              |2001cb38|   b  |            OBJECT|00001388|     |.bss
+frame               |2001dedc|   b  |            OBJECT|00001388|     |.bss
+peer_pixels         |2001f2c8|   b  |            OBJECT|00001388|     |.bss
+shown               |200206f4|   b  |            OBJECT|00001388|     |.bss
+wanted              |20021ab4|   b  |            OBJECT|00001388|     |.bss
+direct  97456ac1b88994d654d4ce5baf79d3ff4d95276e7df1999b656020ef9dc9c232
+  FLASH_PROGRAM       0x0045D700    0x212900  0x11ED30 = 1174832
+  APP_DTCM            0x20010000     0x50000   0x13F78 = 81784
+    .bss              0x20017B00                 50296
+frame               |0056c2bc|   t  |              FUNC|0000003a|     |.text
+pixels              |00576b94|   t  |            OBJECT|00001390|     |.text
+frame               |20011580|   d  |            OBJECT|00000004|     |.data
+shown               |20011584|   d  |            OBJECT|00000004|     |.data
+draw                |2001c7a8|   b  |            OBJECT|00000388|     |.bss
+buffers             |2001cb50|   b  |            OBJECT|00002710|     |.bss
+changed             |2001f260|   b  |            OBJECT|00000320|     |.bss
+peer_pixels         |2001f600|   b  |            OBJECT|00001388|     |.bss
+stale               |20020a38|   b  |            OBJECT|00000080|     |.bss
+wanted              |20020af4|   b  |            OBJECT|00001388|     |.bss
+burst  9d6054f29683f12c852cae3e5c4a3164de597817ad419e4251a9c0317b4808b2
+  FLASH_PROGRAM       0x0045D700    0x212900  0x11F0A0 = 1175712
+  APP_DTCM            0x20010000     0x50000   0x13F80 = 81792
+    .bss              0x20017B00                 50304
+frame               |0056c5a8|   t  |              FUNC|0000003a|     |.text
+pixels              |00576e7c|   t  |            OBJECT|00001390|     |.text
+frame               |20011580|   d  |            OBJECT|00000004|     |.data
+shown               |20011584|   d  |            OBJECT|00000004|     |.data
+draw                |2001c7a8|   b  |            OBJECT|00000388|     |.bss
+buffers             |2001cb5c|   b  |            OBJECT|00002710|     |.bss
+changed             |2001f26c|   b  |            OBJECT|00000320|     |.bss
+peer_pixels         |2001f608|   b  |            OBJECT|00001388|     |.bss
+stale               |20020a40|   b  |            OBJECT|00000080|     |.bss
+wanted              |20020afc|   b  |            OBJECT|00001388|     |.bss

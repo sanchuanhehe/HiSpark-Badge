@@ -1,0 +1,13 @@
+2026-12-19T14:47:35.888 OPEN /dev/cu.wchusbserial[redacted] 115200 8N1, no flow control, DTR=RTS=0
+2026-12-19T14:47:37.960 TX AT+BDSTATE (12 bytes)
+2026-12-19T14:47:38.044 RX 'AT+BDSTATE\r\n\nOK\r\n[sle] idle local=[redacted]\r\n'
+2026-12-19T14:47:39.212 READY listening
+2026-12-19T14:47:47.909 TX AT+BDPART (11 bytes)
+2026-12-19T14:47:47.994 RX 'AT+BDPART\r\n\nOK\r\n'
+2026-12-19T14:47:51.894 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=2\r\n'
+2026-12-19T14:47:58.303 RX '[cw2015] 4118 mV SOC=88% profile=0 alert=0\r\n'
+2026-12-19T14:48:07.946 TX AT+BDSHOW (11 bytes)
+2026-12-19T14:48:08.031 RX 'AT+BDSHOW\r\n\nOK\r\n'
+2026-12-19T14:48:10.784 RX 'APP|pm_ls_count : 0, pm_ds_count : 0, pm_all_wkup_count : 0 \nAPP|[SYS INFO] mem: used:69332, free:195144.\r\n'
+2026-12-19T14:48:11.967 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=3\r\n'
+2026-12-19T14:48:27.993 CLOSE /dev/cu.wchusbserial[redacted]

@@ -1,0 +1,97 @@
+2026-12-19T15:05:51.960 OPEN /dev/cu.wchusbserial[redacted] 115200 8N1, no flow control, DTR=RTS=0
+2026-12-19T15:05:52.608 RX '[badge] hispark_badge AHE commands=0\r\n'
+2026-12-19T15:05:52.616 RX '[cw2015] 4137 mV SOC=93% profile=0 alert=0\r\n'
+2026-12-19T15:05:53.972 TX AT+BDSTATE (12 bytes)
+2026-12-19T15:05:53.976 RX 'AT+BDSTATE\r\n'
+2026-12-19T15:05:53.976 RX 'OK\r\n'
+2026-12-19T15:05:53.988 RX '[sle] boot local=[redacted]\r\n'
+2026-12-19T15:05:54.576 RX '[epd] ms setup=95 base=16 start=0 busy=1824 total=1955\r\n'
+2026-12-19T15:05:54.583 RX '[epd] queue_ms=0 spi_us=13527 bytes=10039 windows=0 pixels=0 elapsed_ms=1955\r\n'
+2026-12-19T15:05:57.587 RX '[sle] idle local=[redacted]\r\n'
+2026-12-19T15:05:59.262 TX AT+BDEPD (10 bytes)
+2026-12-19T15:05:59.265 RX 'AT+BDEPD\r\n'
+2026-12-19T15:05:59.265 RX 'OK\r\n'
+2026-12-19T15:05:59.286 RX '[epd] full=1 partial=0 area=0 merged=0 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T15:05:59.287 RX '[epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:05:59.537 TX AT+BDTEMP=51 (14 bytes)
+2026-12-19T15:05:59.541 RX 'AT+BDTEMP=51\r\n'
+2026-12-19T15:05:59.541 RX 'OK\r\n'
+2026-12-19T15:05:59.561 RX '[epd] input_c=51\r\n'
+2026-12-19T15:05:59.566 RX '[epd] full=1 partial=0 area=0 merged=0 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T15:05:59.568 RX '[epd] pending=0 wait_ms=0 blocked=1 retry=0 stopped=0\r\n'
+2026-12-19T15:05:59.901 TX AT+BDPART (11 bytes)
+2026-12-19T15:05:59.904 RX 'AT+BDPART\r\n'
+2026-12-19T15:05:59.904 RX 'OK\r\n'
+2026-12-19T15:06:00.323 TX AT+BDEPD (10 bytes)
+2026-12-19T15:06:00.326 RX 'AT+BDEPD\r\n'
+2026-12-19T15:06:00.327 RX 'OK\r\n'
+2026-12-19T15:06:00.346 RX '[epd] full=1 partial=0 area=0 merged=0 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T15:06:00.347 RX '[epd] pending=1 wait_ms=174229 blocked=1 retry=0 stopped=0\r\n'
+2026-12-19T15:06:00.598 TX AT+BDTEMP=10 (14 bytes)
+2026-12-19T15:06:00.602 RX 'AT+BDTEMP=10\r\n'
+2026-12-19T15:06:00.602 RX 'OK\r\n'
+2026-12-19T15:06:00.621 RX '[epd] input_c=10\r\n'
+2026-12-19T15:06:00.626 RX '[epd] full=1 partial=0 area=0 merged=0 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T15:06:00.628 RX '[epd] pending=1 wait_ms=173949 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:06:01.043 TX AT+BDSHOW (11 bytes)
+2026-12-19T15:06:01.047 RX 'AT+BDSHOW\r\n'
+2026-12-19T15:06:01.047 RX 'OK\r\n'
+2026-12-19T15:06:01.466 TX AT+BDTEMP (11 bytes)
+2026-12-19T15:06:01.470 RX 'AT+BDTEMP\r\n'
+2026-12-19T15:06:01.470 RX 'OK\r\n'
+2026-12-19T15:06:01.481 RX '[epd] temperature input cleared\r\n'
+2026-12-19T15:06:01.486 RX '[epd] full=1 partial=0 area=0 merged=1 skipped=1 errors=0 last_error=0\r\n'
+2026-12-19T15:06:01.489 RX '[epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:06:01.822 TX AT+BDEPD (10 bytes)
+2026-12-19T15:06:01.825 RX 'AT+BDEPD\r\n'
+2026-12-19T15:06:01.826 RX 'OK\r\n'
+2026-12-19T15:06:01.847 RX '[epd] full=1 partial=0 area=0 merged=1 skipped=1 errors=0 last_error=0\r\n'
+2026-12-19T15:06:01.847 RX '[epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:06:02.183 TX AT+BDPART (11 bytes)
+2026-12-19T15:06:02.186 RX 'AT+BDPART\r\n'
+2026-12-19T15:06:02.187 RX 'OK\r\n'
+2026-12-19T15:06:03.117 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=1\r\n'
+2026-12-19T15:06:03.122 RX '[epd] ms setup=100 base=15 start=115 busy=580 total=910\r\n'
+2026-12-19T15:06:03.123 RX '[epd] queue_ms=0 spi_us=13681 bytes=10265 windows=1 pixels=256 elapsed_ms=910\r\n'
+2026-12-19T15:06:05.620 TX AT+BDSHOW (11 bytes)
+2026-12-19T15:06:05.623 RX 'AT+BDSHOW\r\n'
+2026-12-19T15:06:05.624 RX 'OK\r\n'
+2026-12-19T15:06:06.557 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=2\r\n'
+2026-12-19T15:06:06.562 RX '[epd] ms setup=100 base=15 start=115 busy=580 total=910\r\n'
+2026-12-19T15:06:06.564 RX '[epd] queue_ms=0 spi_us=13640 bytes=10265 windows=1 pixels=256 elapsed_ms=910\r\n'
+2026-12-19T15:06:09.073 TX AT+BDMULTI (12 bytes)
+2026-12-19T15:06:09.077 RX 'AT+BDMULTI\r\n'
+2026-12-19T15:06:09.077 RX 'OK\r\n'
+2026-12-19T15:06:10.017 RX '[epd] refresh complete mode=partial x=8 y=8 w=176 h=184 partial_count=3\r\n'
+2026-12-19T15:06:10.022 RX '[epd] ms setup=119 base=15 start=116 busy=579 total=929\r\n'
+2026-12-19T15:06:10.024 RX '[epd] queue_ms=0 spi_us=13823 bytes=10311 windows=2 pixels=512 elapsed_ms=929\r\n'
+2026-12-19T15:06:12.527 READY listening
+2026-12-19T15:06:22.622 RX '[cw2015] 4138 mV SOC=93% profile=0 alert=0\r\n'
+2026-12-19T15:06:28.902 TX AT+BDFAST (11 bytes)
+2026-12-19T15:06:28.905 RX 'AT+BDFAST\r\n'
+2026-12-19T15:06:28.905 RX 'OK\r\n'
+2026-12-19T15:06:29.838 RX '[epd] refresh complete mode=fast x=0 y=0 w=200 h=200 partial_count=4\r\n'
+2026-12-19T15:06:29.838 RX '[epd] ms setup=100 base=15 start=124 busy=571 total=910\r\n'
+2026-12-19T15:06:29.849 RX '[epd] queue_ms=0 spi_us=19972 bytes=15233 windows=1 pixels=40000 elapsed_ms=910\r\n'
+2026-12-19T15:06:29.855 RX '[epd] full=1 partial=4 area=41024 merged=2 skipped=1 errors=0 last_error=0\r\n'
+2026-12-19T15:06:29.857 RX '[epd] pending=1 wait_ms=144725 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:06:44.228 TX AT+BDPART (11 bytes)
+2026-12-19T15:06:44.231 RX 'AT+BDPART\r\n'
+2026-12-19T15:06:44.231 RX 'OK\r\n'
+2026-12-19T15:06:49.197 TX AT+BDSHOW (11 bytes)
+2026-12-19T15:06:49.201 RX 'AT+BDSHOW\r\n'
+2026-12-19T15:06:49.201 RX 'OK\r\n'
+2026-12-19T15:06:52.296 TX AT+BDEPD (10 bytes)
+2026-12-19T15:06:52.299 RX 'AT+BDEPD\r\n'
+2026-12-19T15:06:52.299 RX 'OK\r\n'
+2026-12-19T15:06:52.319 RX '[epd] full=1 partial=4 area=41024 merged=4 skipped=1 errors=0 last_error=0\r\n'
+2026-12-19T15:06:52.319 RX '[epd] pending=1 wait_ms=122257 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:06:52.633 RX '[cw2015] 4138 mV SOC=93% profile=0 alert=0\r\n'
+2026-12-19T15:07:22.635 RX '[cw2015] 4139 mV SOC=93% profile=0 alert=0\r\n'
+2026-12-19T15:07:52.636 RX '[cw2015] 4140 mV SOC=93% profile=0 alert=0\r\n'
+2026-12-19T15:08:22.638 RX '[cw2015] 4140 mV SOC=93% profile=0 alert=0\r\n'
+2026-12-19T15:08:52.639 RX '[cw2015] 4141 mV SOC=93% profile=0 alert=0\r\n'
+2026-12-19T15:08:56.535 RX '[epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0\r\n'
+2026-12-19T15:08:56.535 RX '[epd] ms setup=100 base=15 start=0 busy=1815 total=1950\r\n'
+2026-12-19T15:08:56.542 RX '[epd] queue_ms=125366 spi_us=13128 bytes=10039 windows=0 pixels=0 elapsed_ms=127316\r\n'
+2026-12-19T15:09:06.492 CLOSE /dev/cu.wchusbserial[redacted]

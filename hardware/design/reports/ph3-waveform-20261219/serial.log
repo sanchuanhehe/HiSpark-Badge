@@ -1,0 +1,103 @@
+2026-12-19T15:36:46.006 OPEN /dev/cu.wchusbserial[redacted] 115200 8N1, no flow control, DTR=RTS=0
+2026-12-19T15:36:46.566 RX '[UPG] upgrade init OK!\r\n'
+2026-12-19T15:36:46.576 RX '[badge] hispark_badge AHE commands=0\r\n'
+2026-12-19T15:36:46.886 RX 'rf cali OK. time:98, ret:0\n'
+2026-12-19T15:36:48.664 RX '[epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0\r\n'
+2026-12-19T15:36:48.665 RX '[epd] ms setup=104 base=16 start=0 busy=1824 total=1964\r\n'
+2026-12-19T15:36:48.675 RX '[epd] queue_ms=4 spi_us=13529 bytes=10039 windows=0 pixels=0 elapsed_ms=1968\r\n'
+2026-12-19T15:36:48.676 RX '[epd] diff_bytes=0 snapshot_bytes=5000 warm=0 done_ms=2111\r\n'
+2026-12-19T15:36:52.423 TX AT+BDEPD (10 bytes)
+2026-12-19T15:36:52.426 RX 'AT+BDEPD\r\n'
+2026-12-19T15:36:52.426 RX 'OK\r\n'
+2026-12-19T15:36:52.454 RX '[epd] full=1 partial=0 area=0 merged=0 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T15:36:52.455 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T15:36:52.456 RX '[epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:36:52.456 TX AT+BDOTP2 (11 bytes)
+2026-12-19T15:36:52.459 RX 'AT+BDOTP2\r\n'
+2026-12-19T15:36:52.460 RX 'OK\r\n'
+2026-12-19T15:36:52.465 RX '[epd] wave=1 accepted=1\r\n'
+2026-12-19T15:36:52.581 TX AT+BDUIMENU (13 bytes)
+2026-12-19T15:36:52.585 RX 'AT+BDUIMENU\r\n'
+2026-12-19T15:36:52.585 RX 'OK\r\n'
+2026-12-19T15:36:52.627 RX '[ui] page=menu selected=空闲 frames=2 heap_peak=5044\r\n'
+2026-12-19T15:36:52.748 TX AT+BDUIDOWN (13 bytes)
+2026-12-19T15:36:52.752 RX 'AT+BDUIDOWN\r\n'
+2026-12-19T15:36:52.752 RX 'OK\r\n'
+2026-12-19T15:36:52.767 RX '[ui] page=menu selected=正在交流 frames=3 heap_peak=5044\r\n'
+2026-12-19T15:36:53.201 RX '[epd] wave=1 n=1 done_ms=6651 busy=450 total=571 queue=0 spi_us=16189 pixels=13304\r\n'
+2026-12-19T15:36:53.245 TX AT+BDUIDOWN (13 bytes)
+2026-12-19T15:36:53.249 RX 'AT+BDUIDOWN\r\n'
+2026-12-19T15:36:53.249 RX 'OK\r\n'
+2026-12-19T15:36:53.277 RX '[ui] page=menu selected=求技术答疑 frames=4 heap_peak=5044\r\n'
+2026-12-19T15:36:53.571 RX '[epd] wave=1 n=2 done_ms=7021 busy=351 total=368 queue=434 spi_us=13021 pixels=6800\r\n'
+2026-12-19T15:36:53.621 TX AT+BDUIUP (11 bytes)
+2026-12-19T15:36:53.624 RX 'AT+BDUIUP\r\n'
+2026-12-19T15:36:53.624 RX 'OK\r\n'
+2026-12-19T15:36:53.647 RX '[ui] page=menu selected=正在交流 frames=5 heap_peak=5044\r\n'
+2026-12-19T15:36:53.941 RX '[epd] wave=1 n=3 done_ms=7391 busy=351 total=368 queue=294 spi_us=13022 pixels=7072\r\n'
+2026-12-19T15:36:53.984 TX AT+BDUIBACK (13 bytes)
+2026-12-19T15:36:53.987 RX 'AT+BDUIBACK\r\n'
+2026-12-19T15:36:53.988 RX 'OK\r\n'
+2026-12-19T15:36:54.081 RX '[ui] page=card selected=未选择 frames=6 heap_peak=5044\r\n'
+2026-12-19T15:36:54.301 RX '[epd] wave=1 n=4 done_ms=7751 busy=341 total=358 queue=294 spi_us=13021 pixels=7072\r\n'
+2026-12-19T15:36:54.671 RX '[epd] wave=1 n=5 done_ms=8121 busy=350 total=368 queue=220 spi_us=12990 pixels=13808\r\n'
+2026-12-19T15:36:55.639 TX AT+BDEPD (10 bytes)
+2026-12-19T15:36:55.642 RX 'AT+BDEPD\r\n'
+2026-12-19T15:36:55.643 RX 'OK\r\n'
+2026-12-19T15:36:55.655 RX '[epd] full=1 partial=5 area=48056 merged=0 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T15:36:55.655 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T15:36:55.657 RX '[epd] pending=1 wait_ms=173010 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:36:55.957 CLOSE /dev/cu.wchusbserial[redacted]
+2026-12-19T15:37:12.572 OPEN /dev/cu.wchusbserial[redacted] 115200 8N1, no flow control, DTR=RTS=0
+2026-12-19T15:37:12.572 TX AT+BDEPD (10 bytes)
+2026-12-19T15:37:12.575 RX 'AT+BDEPD\r\n'
+2026-12-19T15:37:12.576 RX 'OK\r\n'
+2026-12-19T15:37:12.595 RX '[epd] full=1 partial=5 area=48056 merged=0 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T15:37:12.595 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T15:37:12.598 RX '[epd] pending=1 wait_ms=156069 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:39:50.632 RX '[epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0\r\n'
+2026-12-19T15:39:50.635 RX '[epd] ms setup=100 base=15 start=0 busy=1815 total=1950\r\n'
+2026-12-19T15:39:50.643 RX '[epd] queue_ms=174009 spi_us=13157 bytes=10039 windows=0 pixels=0 elapsed_ms=175959\r\n'
+2026-12-19T15:39:50.645 RX '[epd] diff_bytes=0 snapshot_bytes=5000 warm=0 done_ms=184080\r\n'
+2026-12-19T15:39:53.102 TX AT+BDEPD (10 bytes)
+2026-12-19T15:39:53.105 RX 'AT+BDEPD\r\n'
+2026-12-19T15:39:53.105 RX 'OK\r\n'
+2026-12-19T15:39:53.122 RX '[epd] full=2 partial=5 area=0 merged=0 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T15:39:53.122 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T15:39:53.124 RX '[epd] pending=0 wait_ms=0 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:39:53.265 TX AT+BDPULSE9 (13 bytes)
+2026-12-19T15:39:53.269 RX 'AT+BDPULSE9\r\n'
+2026-12-19T15:39:53.269 RX 'OK\r\n'
+2026-12-19T15:39:53.273 RX '[epd] wave=2 accepted=1\r\n'
+2026-12-19T15:39:53.390 TX AT+BDUIMENU (13 bytes)
+2026-12-19T15:39:53.394 RX 'AT+BDUIMENU\r\n'
+2026-12-19T15:39:53.394 RX 'OK\r\n'
+2026-12-19T15:39:53.436 RX '[ui] page=menu selected=空闲 frames=7 heap_peak=5044\r\n'
+2026-12-19T15:39:53.548 TX AT+BDUIDOWN (13 bytes)
+2026-12-19T15:39:53.552 RX 'AT+BDUIDOWN\r\n'
+2026-12-19T15:39:53.552 RX 'OK\r\n'
+2026-12-19T15:39:53.575 RX '[ui] page=menu selected=正在交流 frames=8 heap_peak=5044\r\n'
+2026-12-19T15:39:53.909 RX '[epd] wave=2 n=1 done_ms=187360 busy=235 total=470 queue=0 spi_us=16628 pixels=13304\r\n'
+2026-12-19T15:39:53.954 TX AT+BDUIDOWN (13 bytes)
+2026-12-19T15:39:53.958 RX 'AT+BDUIDOWN\r\n'
+2026-12-19T15:39:53.958 RX 'OK\r\n'
+2026-12-19T15:39:53.985 RX '[ui] page=menu selected=求技术答疑 frames=9 heap_peak=5044\r\n'
+2026-12-19T15:39:54.159 RX '[epd] wave=2 n=2 done_ms=187610 busy=231 total=248 queue=334 spi_us=12975 pixels=6800\r\n'
+2026-12-19T15:39:54.207 TX AT+BDUIUP (11 bytes)
+2026-12-19T15:39:54.210 RX 'AT+BDUIUP\r\n'
+2026-12-19T15:39:54.210 RX 'OK\r\n'
+2026-12-19T15:39:54.235 RX '[ui] page=menu selected=正在交流 frames=10 heap_peak=5044\r\n'
+2026-12-19T15:39:54.409 RX '[epd] wave=2 n=3 done_ms=187860 busy=231 total=248 queue=174 spi_us=13033 pixels=7072\r\n'
+2026-12-19T15:39:54.455 TX AT+BDUIBACK (13 bytes)
+2026-12-19T15:39:54.459 RX 'AT+BDUIBACK\r\n'
+2026-12-19T15:39:54.459 RX 'OK\r\n'
+2026-12-19T15:39:54.548 RX '[ui] page=card selected=未选择 frames=11 heap_peak=5044\r\n'
+2026-12-19T15:39:54.649 RX '[epd] wave=2 n=4 done_ms=188100 busy=221 total=238 queue=174 spi_us=13025 pixels=7072\r\n'
+2026-12-19T15:39:54.899 RX '[epd] wave=2 n=5 done_ms=188350 busy=230 total=248 queue=100 spi_us=12996 pixels=13808\r\n'
+2026-12-19T15:39:55.864 TX AT+BDEPD (10 bytes)
+2026-12-19T15:39:55.867 RX 'AT+BDEPD\r\n'
+2026-12-19T15:39:55.867 RX 'OK\r\n'
+2026-12-19T15:39:55.882 RX '[epd] full=2 partial=10 area=48056 merged=0 skipped=0 errors=0 last_error=0\r\n'
+2026-12-19T15:39:55.882 RX '[epd] burst=0 rail=0\r\n'
+2026-12-19T15:39:55.885 RX '[epd] pending=1 wait_ms=174750 blocked=0 retry=0 stopped=0\r\n'
+2026-12-19T15:39:56.196 CLOSE /dev/cu.wchusbserial[redacted]

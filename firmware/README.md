@@ -8,7 +8,9 @@
 | 改昵称、话题和图标 | [main/card.json](badge-workshop/main/card.json) |
 | 查引脚、RGB 和串口 | [板型说明](badge-workshop/boards/hispark_badge/README.md) · [io.c](badge-workshop/boards/hispark_badge/io.c) · [uart.config](badge-workshop/boards/hispark_badge/uart.config) |
 | 查任务调度、按键和电量 | [面板任务](badge-workshop/main/panel_task.c) · [按键去抖](badge-workshop/drivers/keys.h) · [电量计](badge-workshop/drivers/gauge.h) |
+| 调整中文菜单 | [LVGL 名片和交流状态](badge-workshop/README.md#lvgl-93-名片和交流状态) · [界面代码](badge-workshop/ui/badge_ui.c) |
 | 调试电子纸 | [整刷与局刷接口](badge-workshop/drivers/epd.h) · [窗口测试](badge-workshop/tests/epd_partial.c) |
+| 测量短时连刷 | [试验限制](badge-workshop/boards/hispark_badge/README.md#快速波形对照试验) · [PH3 五帧实测](../hardware/design/reports/ph3-waveform-20261219/README.md) |
 | 生成 Doxygen 接口手册 | [生成步骤](badge-workshop/README.md#生成接口文档) · [工程配置](badge-workshop/Doxyfile) |
 | 调试双板星闪交换 | [radio.c](badge-workshop/radio/radio.c) · [radio_sdk.c](badge-workshop/radio/radio_sdk.c) · [card_transfer.c](badge-workshop/radio/card_transfer.c) |
 | 修改浏览器练习 | [host/index.html](badge-workshop/host/index.html) · [host/exchange.c](badge-workshop/host/exchange.c) |

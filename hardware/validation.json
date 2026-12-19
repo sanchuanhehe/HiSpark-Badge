@@ -238,7 +238,7 @@
     "drc": "hardware/design/reports/jlc-20-ph3/drc.json"
   },
   "firmware": {
-    "status": "compiled_pending_board_validation",
+    "status": "ph3_single_board_epd_tested",
     "project": "firmware/badge-workshop",
     "date": "2026-12-19",
     "build": "passed",
@@ -246,37 +246,274 @@
     "dependencies": "upstream.lock.json",
     "host_check": "passed",
     "host_check_command": "uv run workshop.py check",
-    "signed_application_sha256": "05ff8e6fac94dca6782b37590d81ff136f7437d3ba558165a3bc2a92e16e3bde",
-    "physical_tests": "pending",
-    "package_sha256": "92c88988d6a45b37abfbd5e3d1262e402d53a1a54e2cf38728991c320b028d02",
-    "epd_orientation": "PH3 实板反馈左右镜像。仅倒序发送行，保持横向字节和位序。主机验证整刷、对端名片与局刷，右上方块对应字节列 21、22。待实板复测。",
+    "signed_application_sha256": "0952441e33b931f8e281e0472bb72aff54bd832d35c7bb946ec82ac1c37181eb",
+    "physical_tests": "PH3 单板应用烧录、串口、墨水屏、LVGL 中文菜单及摇杆。未测双实板星闪。",
+    "package_sha256": "fbfa3968f2ffc5956836ec088a8c19a26dc3ca5b7caf6278cf3bbe1c6e08796f",
+    "epd_orientation": "保留横向字节和位序，纵向倒序。旧版单板目视确认正读，新版沿用相同寻址。",
     "epd_input_sha256": {
-      "firmware/badge-workshop/drivers/epd.c": "6d725e79f8e3cc076285eb8e853128db28d60b87f613e4c2c0849932adf62050",
-      "firmware/badge-workshop/drivers/epd.h": "d795a3d72f8a31d0744f8858a8633f16b822a5e60d55feb6fcdc1c2e74b2dbbb",
+      "firmware/badge-workshop/boards/board_io.h": "01df8bb8cf54e96cfdbae030a245be767058b82af9fb6f4fe6f14b9f64f9a84f",
+      "firmware/badge-workshop/boards/hispark_badge/io.c": "d6a23f2099b30cb01d5827f14c298bc417e5b80237a476783bc7090703154289",
+      "firmware/badge-workshop/boards/hispark_badge/spi.config": "6b1937cb8df4ed65de852ca1d13ddf475be04cc0e01754d026ce20de87740117",
+      "firmware/badge-workshop/boards/hispark_badge/uart.config": "a826447687c82d56108d2af9ca6402c014a007f0a143df53e52fcf288657887a",
+      "firmware/badge-workshop/drivers/epd.c": "c663677be618e8766e730bb2f3b5ae2408b3fb2cff9c455b31277f43b874c7a2",
+      "firmware/badge-workshop/drivers/epd.h": "53658e63174f67546fd829ca2baebce4ab03c2db466ca736ef212485ff9ddb44",
       "firmware/badge-workshop/drivers/epd_waveform.h": "cac40851ca54c18126333040eca76356db5de9b12ad8d95fc3b5198682af098c",
-      "firmware/badge-workshop/main/panel_task.c": "13428a078f85ad3e719120023e3200f42fb795803669f3b701f2c0b303dc176c",
-      "firmware/badge-workshop/main/panel_task.h": "ff5bbb0741345169a1124092f6b2123081a878069a5ffbb6f6e072248dc86da3",
-      "firmware/badge-workshop/main/app.c": "586fd2ca223f091e7d6347f17f9cd2f2c83e502ab56ccf696b8f1a4cf10e7a97",
+      "firmware/badge-workshop/drivers/keys.h": "fcb8754dd0dd25822aa938f704a53220697d9f82d1e623021e01b0a12f2b37b8",
+      "firmware/badge-workshop/main/CMakeLists.txt": "46eec9268bcd11d1757ae826a7607bfa964a8457ee366a4006698fff9c3e5384",
+      "firmware/badge-workshop/main/app.c": "00a3d6527c2ecf3139bf5def7cc85c3e63b9c1cdb2259c8929878f4f4f4227b2",
       "firmware/badge-workshop/main/card.json": "5fb421704c810f83e374d1db2c9ebe1f38ed5147b229ca8ebe9f1db8819c6548",
-      "firmware/badge-workshop/tests/drivers.c": "f93545ce311ed6eb11a6d6e9365d199e316267311ee8fb9c129ac9517e2c0463",
-      "firmware/badge-workshop/tests/epd_partial.c": "b15eda90eaa7702dec233902b2f5879f15e249c8b08230a0854e7d6c9eb3ed1b",
-      "firmware/badge-workshop/workshop.py": "f3ffc490d262858d9c7b1b5c2e6e64f4f16f653d63c7517b447c1d1b37e7ed32",
-      "firmware/badge-workshop/main/CMakeLists.txt": "dbf0726d8dbb55f2517bec243d0b95463315566d84fe49d73024ea9a208abd62",
-      "firmware/badge-workshop/boards/board_io.h": "c137fe73501d249a7828ad273b70a86bcd6ad8b17d7e02b22dcd4925269a7442",
-      "firmware/badge-workshop/boards/hispark_badge/io.c": "64e76a1f035c5d556437774d25573b318f665435ddd9222916ffd20380294a00",
-      "firmware/badge-workshop/drivers/keys.h": "fcb8754dd0dd25822aa938f704a53220697d9f82d1e623021e01b0a12f2b37b8"
+      "firmware/badge-workshop/main/panel_task.c": "b2231748d0e6fdec3778245a2a1d182fdc5357a3439cfea1e82140cd700371fa",
+      "firmware/badge-workshop/main/panel_task.h": "4150170a3af0b17491779b9430231aafd025e1361013c0b92d481798253d78ff",
+      "firmware/badge-workshop/radio/radio.c": "788937aa16c9b5808a55b61ec87306d81fcfb4acd9e06448fbc050f77246cfaa",
+      "firmware/badge-workshop/radio/radio.h": "79337baeaaed157b9cbe548a2b75704a4cfa479ccf8a8ba9bb42be0fed5cbd39",
+      "firmware/badge-workshop/tests/drivers.c": "22ca7b9342d35030491f01ea5ce22f09a46df6eb8ef9787aa0d5974e4cb1a241",
+      "firmware/badge-workshop/tests/epd_partial.c": "caa591dd551db81c444b61ec8509b60081a5dca397177aa70bcec12e26eceeb3",
+      "firmware/badge-workshop/tests/ui.c": "62d16b07676891b1430b85e3959f52ec2acc70854e936fdbebee0da9156bb8e9",
+      "firmware/badge-workshop/third_party/lvgl/SHA256": "f32cd8edc17215161bd7e45e22bf46836be6381302afb37614f49dbe80145366",
+      "firmware/badge-workshop/third_party/lvgl/lvgl-9.3.0-src.tar.gz": "3525bc12b1db50a74c0c355158a102e975858ddaf61b06848c04e076da8d6814",
+      "firmware/badge-workshop/tools/card_image.py": "d6982f37b1487622c85e0ed6762d10b7bd58ec6a40f942d61c61a73b3a117d4a",
+      "firmware/badge-workshop/tools/firmware.py": "6a3593034beea4d86e901545ab2410dfcd2c1579148b0ab45a925d090da82a37",
+      "firmware/badge-workshop/tools/lvgl_source.py": "bf21c7b5298bbe4fe92298a5afba788a6ee05a7df26cd86f85cb8df742227e37",
+      "firmware/badge-workshop/tools/ui_assets.py": "9c583e00720cd593d8a32db99db4009f5902c774ce85e28e4972f220b8f20f45",
+      "firmware/badge-workshop/ui/badge_ui.c": "9476128fb453857f272ee3294650eaa84140e84fdc323438de610b11a7ba41b5",
+      "firmware/badge-workshop/ui/badge_ui.h": "29d2c153964a48fd19bb2780dca67d6478c770b0d2882356ca202519c4ae44ec",
+      "firmware/badge-workshop/ui/lv_conf.h": "0742c1e82f04bee72d61ddcc69ee136265d3ced23effad55bdffad7ea7279b9d",
+      "firmware/badge-workshop/workshop.py": "a002e7e52bbf150a3512c08989664218dff510ff45139bd2fbad8853e05789ed",
+      "upstream.lock.json": "69ece4bc4b12dec3e47102bcc1547421d1ccbc3ddc19e319163c8589db3985b8"
     },
     "epd_partial": {
-      "status": "host_simulation_passed_pending_ph3_panel",
+      "status": "ph3_single_board_timing_measured",
       "checks": "上电整刷、掉电恢复双 RAM、逐像素核对局刷内外、非对齐窗口、重复帧跳过、刷新中排队、周期及强制整刷、局刷超时断电后整刷恢复。主机 ASan 和 UBSan 通过。",
       "trial_policy": {
         "min_partial_ms": 2000,
         "max_consecutive_partial": 5,
         "max_window_percent": 75,
-        "min_full_ms": 180000
+        "min_full_ms": 180000,
+        "burst_opt_in": true,
+        "burst_idle_ms": 400,
+        "burst_arm_ms": 5000,
+        "clean_area_pixels": 40000
       },
       "waveform_in_signed_application_sha256": "76d105c1cdb460c2aa9419816e014d8b6d28016cf0b1e6fa45eb6d8cfbf45de2",
-      "physical_tests": "待实测面板窗口外闪烁、残影、BUSY 时序、耗时、温度和功耗。"
+      "physical_tests": "前期单板结果见 speed_test、policy_8mhz、burst_8mhz。最新同板测试见 waveform_trial。",
+      "speed_test": {
+        "date": "2026-12-19",
+        "scope": "单板右上角 16×16 窗口。主机从发送到完成日志，含串口读取延迟。",
+        "previous_mean_ms": 4016.2,
+        "host_elapsed_ms": [
+          1000,
+          1007,
+          1007,
+          994
+        ],
+        "host_mean_ms": 1002,
+        "firmware_total_ms": [
+          940,
+          940,
+          940,
+          940
+        ],
+        "base_ms": [
+          45,
+          44,
+          45,
+          44
+        ],
+        "busy_poll_ms": [
+          579,
+          580,
+          579,
+          580
+        ],
+        "report": "hardware/design/reports/ph3-epd-speed-20261219/README.md",
+        "report_sha256": "cd2d37616048dfe692f146d0d7fa7aa6490d427f99d78b1ebd01f92fa93cdd84",
+        "input_sha256": {
+          "hardware/design/reports/ph3-epd-speed-20261219/serial.log": "20237e7094bc422295ce41188601b827127f59d3e943d6f67660683306f8a42b",
+          "hardware/design/reports/ph3-epd-speed-20261219/flash.log": "0623855aec23d68d811080293363e8c9fca9754904dc4f1ffcf8d9d61a5b99f3",
+          "hardware/design/reports/ph3-bench-20261219-1443/README.md": "094f1737ee9ed9124d78a83bb9c08910f9cff78c0a64d4454fc6b27780ba8bc8"
+        }
+      },
+      "policy_8mhz": {
+        "report": "hardware/design/reports/ph3-epd-policy-20261219/README.md",
+        "sha256": {
+          "hardware/design/reports/ph3-epd-policy-20261219/README.md": "4c25bff4cb56b8f59992c3ca238c0201c2283a14bb24e7040a4e6609bfe71152",
+          "hardware/design/reports/ph3-epd-policy-20261219/flash.log": "0623855aec23d68d811080293363e8c9fca9754904dc4f1ffcf8d9d61a5b99f3",
+          "hardware/design/reports/ph3-epd-policy-20261219/inputs.json": "6a0ff9621583cceef546489fadf5ec7f02f8aaf1043ec3a3cd489059f561eb07",
+          "hardware/design/reports/ph3-epd-policy-20261219/repeat.log": "0fe483512c70db8071f4238cc82db9db5d348e50a488cfa090cb68e42eacebcc",
+          "hardware/design/reports/ph3-epd-policy-20261219/serial.log": "93fcd5f195c1354ff0da0dd5eaf7a679343fbf8bd499084584549239bdc9d70a"
+        },
+        "signed_application_sha256": "ecc4c72e02dd57f2bde6b28a8c4d853f5a0e01309cb1bce92819aca3b8909455"
+      },
+      "burst_8mhz": {
+        "report": "hardware/design/reports/ph3-epd-burst-20261219/README.md",
+        "sha256": {
+          "hardware/design/reports/ph3-epd-burst-20261219/README.md": "85181c9d7540c991d4c24b78e5ca91c13b7d0fd0b08f1ed59eb37a90aac82d7a",
+          "hardware/design/reports/ph3-epd-burst-20261219/check.log": "02297bde36f2f50603a52672cd1e82510e268c29d59729082c387d7da575d7b7",
+          "hardware/design/reports/ph3-epd-burst-20261219/fps-flash.log": "0623855aec23d68d811080293363e8c9fca9754904dc4f1ffcf8d9d61a5b99f3",
+          "hardware/design/reports/ph3-epd-burst-20261219/fps.log": "a46d471b66efb97c443cd74a8e374dd7ad2d4b99fa76a1a5e2e6e195ab30ae96",
+          "hardware/design/reports/ph3-epd-burst-20261219/memory.txt": "f9e4b2dcea91b3a07f0459f0350a509cb812162c74df2758a06b576a6352b647",
+          "hardware/design/reports/ph3-epd-burst-20261219/ui-flash.log": "0623855aec23d68d811080293363e8c9fca9754904dc4f1ffcf8d9d61a5b99f3",
+          "hardware/design/reports/ph3-epd-burst-20261219/ui-preview.png": "6bd3fe296dd1cf71aee0d2c36cf7e49923d11287465d500a4ae461e4c9032299",
+          "hardware/design/reports/ph3-epd-burst-20261219/ui.log": "80245a559920fee8bc1bb1aa1a2cbf396458684355541a4b3431ad1bc391131e"
+        },
+        "date": "2026-12-19",
+        "frames_each": 5,
+        "intervals_each": 4,
+        "serial": {
+          "intervals_ms": [
+            640,
+            630,
+            630,
+            710
+          ],
+          "mean_ms": 652.5,
+          "slowest_ms": 710,
+          "fps": 1.5326,
+          "host_ms": [
+            853,
+            640,
+            630,
+            630,
+            710
+          ],
+          "busy_ms": [
+            575,
+            575,
+            575,
+            575,
+            590
+          ]
+        },
+        "prequeued": {
+          "intervals_ms": [
+            640,
+            640,
+            650,
+            640
+          ],
+          "mean_ms": 642.5,
+          "slowest_ms": 650,
+          "fps": 1.5564,
+          "host_ms": [
+            853,
+            "—",
+            1084,
+            1094,
+            1094
+          ],
+          "busy_ms": [
+            578,
+            573,
+            573,
+            583,
+            572
+          ]
+        },
+        "full_to_full_ms": 181959,
+        "distinct_updates_in_cycle": 6,
+        "cycle_fps": 0.03297,
+        "lvgl": "9.3.0",
+        "app_dtcm": 81792,
+        "flash_program": 1175712,
+        "saved_vs_intermediate_bytes": 4024,
+        "observation": "第一轮现场未看清连刷过程。第二轮现场确认焦点移动、最终名片干净。未逐帧确认或测量光学稳定时间和残影强度。",
+        "limits": "BUSY 采样完成时间。未量光学响应、长期残影、温区、功耗或使用寿命。未达到 3 FPS。",
+        "signed_application_sha256": "9d6054f29683f12c852cae3e5c4a3164de597817ad419e4251a9c0317b4808b2",
+        "package_sha256": "f098acac7ea84cac645f4d99f280381830ec815b8c39890de67b12ea8b308cfc"
+      },
+      "waveform_trial": {
+        "date": "2026-12-19",
+        "report": "hardware/design/reports/ph3-waveform-20261219/README.md",
+        "sha256": {
+          "hardware/design/reports/ph3-waveform-20261219/README.md": "672958f0f9f723d5d5d5a4ad346c31995da9ea53a69f9e9aca9e30a134ca7351",
+          "hardware/design/reports/ph3-waveform-20261219/flash.log": "0623855aec23d68d811080293363e8c9fca9754904dc4f1ffcf8d9d61a5b99f3",
+          "hardware/design/reports/ph3-waveform-20261219/frames.csv": "b582b992bd9687e123169e9c56183b1230e20bd79998c53afb9cc9df17587e1f",
+          "hardware/design/reports/ph3-waveform-20261219/manifest.json": "d3161203bc1fbeee28a4a5b7fca5cc6f696bdbdebd6dd1396fa3f2a1e194289b",
+          "hardware/design/reports/ph3-waveform-20261219/serial.log": "04ccc1944d67aa6a7595f9b0541703607c91733e56805f26103baa4ba3113820",
+          "hardware/design/reports/ph3-waveform-20261219/wave-asan.log": "fc8065ff1c5ff78804961a82636a5ec856ac11055128c9c521aa79a02b2b50f8",
+          "hardware/design/reports/ph3-waveform-20261219/wave-check.log": "258f14ffcb2595bebf5b8e891b69710f4375b5b9b1fac678e0679cd4845e4384"
+        },
+        "otp2": {
+          "frames": 5,
+          "intervals_ms": [
+            370,
+            370,
+            360,
+            370
+          ],
+          "mean_ms": 367.5,
+          "max_ms": 370,
+          "fps": 2.7211,
+          "busy_ms": [
+            450,
+            351,
+            351,
+            341,
+            350
+          ],
+          "host_ms": [
+            620,
+            823,
+            696,
+            680,
+            687
+          ]
+        },
+        "pulse9": {
+          "frames": 5,
+          "intervals_ms": [
+            250,
+            250,
+            240,
+            250
+          ],
+          "mean_ms": 247.5,
+          "max_ms": 250,
+          "fps": 4.0404,
+          "busy_ms": [
+            235,
+            231,
+            231,
+            221,
+            230
+          ],
+          "host_ms": [
+            519,
+            611,
+            455,
+            442,
+            444
+          ]
+        },
+        "full_to_full_ms": 181969,
+        "distinct_updates_in_cycle": 5,
+        "cycle_fps": 0.02748,
+        "observation": "短脉冲试验后，现场确认焦点移动正常，名片干净，文字没有明显变淡。",
+        "limits": "单板，两个模式各一轮。均默认关闭，80 ms 空闲退出，5 帧上限，180 秒清理间隔。未做温箱、光学及寿命验收。"
+      }
+    }
+  },
+  "ph3_single_board_20261219_1443": {
+    "date": "2026-12-19",
+    "scope": "PH3 单板，现有固件，未读回版本，未重新烧录。",
+    "host_checkout": "a6e2c79",
+    "result": "12 条 AT 均返回 OK，6 次局刷、1 次自动整刷，未见 BUSY 超时。现场目视确认文字正读、右上方块位置正确，最终恢复名片且右上角干净。",
+    "first_five_partial_mean_ms": 4016.2,
+    "cw2015": "4102–4109 mV，87%–88%，profile=0，alert=0，未校准。",
+    "not_tested": "双板空口、精确 BUSY 时序、温度、功耗、长期残影及固件一致性。",
+    "input_sha256": {
+      "hardware/design/reports/ph3-bench-20261219-1443/serial.log": "7fdcb1418c0543b9eace31438a341d07f937e3f948cb22a4de799096295da72d",
+      "hardware/design/reports/ph3-bench-20261219-1443/visual.log": "217dee1041b2026a535062cc7175e39df8e964d7e2a42c73d9c43dba26d44973"
+    },
+    "report": "hardware/design/reports/ph3-bench-20261219-1443/README.md",
+    "report_sha256": "094f1737ee9ed9124d78a83bb9c08910f9cff78c0a64d4454fc6b27780ba8bc8",
+    "visual_retest": {
+      "time": "14:47:35–14:48:27 UTC+8",
+      "result": "独立观察到右上角方块出现、消失，其他区域无可见变化。两次均为局刷，无整刷。",
+      "host_elapsed_ms": [
+        3985,
+        4021
+      ]
     }
   },
   "hardware_tests": {
@@ -285,7 +522,7 @@
     "battery_life": "not_run",
     "mechanical": "not_run",
     "first_article_procedure": "hardware/design/first-article.md",
-    "serial_reset_and_uart_download": "not_run"
+    "serial_reset_and_uart_download": "ph3_single_board_application_passed"
   },
   "manufacturing_ready": false,
   "file_checks": {

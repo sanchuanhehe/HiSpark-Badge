@@ -1,0 +1,30 @@
+2026-12-19T14:56:21.850 OPEN /dev/cu.wchusbserial[redacted] 115200 8N1, no flow control, DTR=RTS=0
+2026-12-19T14:56:22.528 RX 'APP|dbg init succ\r\nAPP|rst_reason: hard rst or wdt\r\nAPP|Copy Flash Code to C Ram\nAPP|ipc addr:0x1001e300\r\n[UPG] upgrade init OK!\r\nCCore Debug uart init succ.\r\niAPPaIdi: xs0T1sk00\r\ncpu 0[Hnt]rhnc icie ulcr\r\nAPP|hcc init succ\r\n[badge] hispark_badge AHE commands=0\r\n[cw2015] 4132 mV SOC=91% profile=0 alert=0\r\n'
+2026-12-19T14:56:22.693 RX '[LNA SAT] loop:16, bit_pos_1:11, ABS(vdet:210 - voffset:92):118\r\n[LNA SAT] loop:17, bit_pos_1:11, ABS(vdet:145 - voffset:92):53\r\n[LNA SAT] loop:18, bit_pos_1:11, ABS(vdet:81 - voffset:92):11\r\n[TX PWR] target_power=14,p_est=1282\r\n[TX PWR gain index 0, channel 6, gain 29\r\n[TX PWR gain index 1, channel 15, gain 28\r\n[TX PWR gain index 2, channel 26, gain 26\r\n[TX PWR gain index 3, channel 39, gain 24\r\n[TX PWR gain index 4, channel 60, gain 21\r\n[TX PWR gain index 5, channel 68, gain 20\r\n[TX PWR gain index 6, channel 72, gain 19\r\n[TX PWR gain index 7'
+2026-12-19T14:56:22.779 RX ', channel 76, gain 18\r\n[RF TABLE] SRRC enable\r\nxo cfg 0x 0 0x4 0x0\r\ndevice_module_init::succ!\r\ncali_set_cali_mask:old[0x0]->new[0x1fbf]\r\ncali_set_cali_data_mask:old[0x0] -> new[0x74]\r\nrf_init\r\n'
+2026-12-19T14:56:22.861 RX 'cali_set_cali_done_flag:old[0x0] -> new[0x1]\r\nrf cali OK. time:99, ret:0\nsave cali data len:908 ret:0.\r\nwifi_host_init_finish![wifi_cali2 cost 310 ms].\n'
+2026-12-19T14:56:23.869 TX AT+BDSTATE (12 bytes)
+2026-12-19T14:56:23.954 RX 'AT+BDSTATE\r\n\nOK\r\n[sle] boot local=[redacted]\r\n'
+2026-12-19T14:56:24.540 RX '[epd] refresh complete mode=full x=0 y=0 w=200 h=200 partial_count=0\r\n[epd] ms setup=95 base=44 start=0 busy=1816 total=1975\r\n'
+2026-12-19T14:56:25.122 READY listening
+2026-12-19T14:56:27.546 RX 'bth controller hcc opened\nsle hcc register\nbth hcc register\n[ACore] bt load nv config 0x0\r\n[sle] idle local=[redacted]\r\n'
+2026-12-19T14:56:36.060 TX AT+BDPART (11 bytes)
+2026-12-19T14:56:36.145 RX 'AT+BDPART\r\n\nOK\r\n'
+2026-12-19T14:56:37.060 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=1\r\n[epd] ms setup=100 base=45 start=116 busy=579 total=940\r\n'
+2026-12-19T14:56:49.830 TX AT+BDSHOW (11 bytes)
+2026-12-19T14:56:49.910 RX 'AT+BDSHOW\r\n\nOK\r\n'
+2026-12-19T14:56:50.837 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=2\r\n[epd] ms setup=100 base=44 start=116 busy=580 total=940\r\n'
+2026-12-19T14:56:52.593 RX '[cw2015] 4131 mV SOC=91% profile=0 alert=0\r\n'
+2026-12-19T14:56:56.988 TX AT+BDPART (11 bytes)
+2026-12-19T14:56:57.073 RX 'AT+BDPART\r\n\nOK\r\n'
+2026-12-19T14:56:57.995 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=3\r\n[epd] ms setup=100 base=45 start=116 busy=579 total=940\r\n'
+2026-12-19T14:57:02.425 TX AT+BDSHOW (11 bytes)
+2026-12-19T14:57:02.510 RX 'AT+BDSHOW\r\n\nOK\r\n'
+2026-12-19T14:57:03.419 RX '[epd] refresh complete mode=partial x=168 y=8 w=16 h=16 partial_count=4\r\n[epd] ms setup=100 base=44 start=116 busy=580 total=940\r\n'
+2026-12-19T14:57:13.543 RX 'APP|pm_ls_count : 0, pm_ds_count : 0, pm_all_wkup_count : 0 \nAPP|[SYS INFO] mem: used:69332, free:194952.\r\n'
+2026-12-19T14:57:13.628 TX AT+BDSHOW (11 bytes)
+2026-12-19T14:57:13.714 RX 'AT+BDSHOW\r\n\nOK\r\n'
+2026-12-19T14:57:18.963 TX AT+BDSTATE (12 bytes)
+2026-12-19T14:57:19.044 RX 'AT+BDSTATE\r\n\nOK\r\n[sle] idle local=[redacted]\r\n'
+2026-12-19T14:57:22.544 RX '[cw2015] 4131 mV SOC=91% profile=0 alert=0\r\n'
+2026-12-19T14:57:32.657 CLOSE /dev/cu.wchusbserial[redacted]

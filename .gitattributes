@@ -10,3 +10,7 @@ hardware/core/module-pinmap.csv whitespace=blank-at-eol,blank-at-eof,space-befor
 
 # Keep the files delivered to the board house byte-identical on checkout.
 hardware/design/reports/jlc-20-rf/* -text
+
+# Preserve the byte hashes in hardware/validation.json, including spreadsheet CRLF.
+hardware/design/reports/ph3-*/* -text
+hardware/design/reports/ph3-waveform-20261219/frames.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
