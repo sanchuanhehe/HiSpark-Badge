@@ -8,9 +8,9 @@
 
 [固件工程](../firmware/README.md)的构建入口是 [main/CMakeLists.txt](../firmware/badge-workshop/main/CMakeLists.txt)。以下路径相对 `firmware/badge-workshop/`。
 
-- `main/app.c` 启动面板任务并注册 AT 命令。`drivers/panel_task.c` 处理按键、命令、显示、指示灯和电量采样。
-- `boards/hispark_badge/` 维护引脚定义、外设操作和串口配置。`drivers/` 负责按键去抖、SSD1681 刷新和 CW2015 读数。
-- `main/radio.c` 管理邀请、同意、取消和超时。`main/radio_sdk.c` 接入 SLE 和 SSAP。`main/card_transfer.c` 分块传输并校验位图。收到的最近一张对方名片保存在 RAM，重启清空。
+- `main/app.c` 启动面板任务并注册 AT 命令。`main/panel_task.c` 处理按键、命令、显示、指示灯和电量采样。
+- `boards/board_io.h` 声明板级操作，`boards/hispark_badge/` 维护引脚定义、外设操作和串口配置。`drivers/` 负责按键去抖、SSD1681 刷新和 CW2015 读数。
+- `radio/radio.c` 管理邀请、同意、取消和超时。`radio/radio_sdk.c` 接入 SLE 和 SSAP。`radio/card_transfer.c` 分块传输并校验位图。收到的最近一张对方名片保存在 RAM，重启清空。
 - `tools/card_image.py` 将 `main/card.json` 转为 200×200 黑白位图。浏览器预览和固件共用位图生成逻辑，修改后需要重新构建和烧录才能更新实板。
 
 ## 两种本地演示

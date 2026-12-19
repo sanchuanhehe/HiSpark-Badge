@@ -6,7 +6,6 @@ enum badge_key { KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_CENTER, KEY_A, KEY_B
 enum epd_line { EPD_POWER, EPD_RESET, EPD_SELECT, EPD_DC };
 bool board_init(void);
 uint8_t board_raw_keys(void);
-uint8_t keys_pressed(uint8_t raw);
 void board_rgb(unsigned rgb);
 bool board_accessory(bool on);
 bool board_accessory_fault(void);

@@ -1,5 +1,6 @@
 #include "panel_task.h"
 #include "board_io.h"
+#include "keys.h"
 #include "epd.h"
 #include "radio.h"
 #include "gauge.h"

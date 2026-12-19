@@ -7,8 +7,9 @@
 | 看应用入口和 AT 命令 | [main/app.c](badge-workshop/main/app.c) |
 | 改昵称、话题和图标 | [main/card.json](badge-workshop/main/card.json) |
 | 查引脚、RGB 和串口 | [板型说明](badge-workshop/boards/hispark_badge/README.md) · [io.c](badge-workshop/boards/hispark_badge/io.c) · [uart.config](badge-workshop/boards/hispark_badge/uart.config) |
-| 查按键、墨水屏和电量 | [drivers/panel_task.c](badge-workshop/drivers/panel_task.c) |
-| 调试双板星闪交换 | [radio.c](badge-workshop/main/radio.c) · [radio_sdk.c](badge-workshop/main/radio_sdk.c) · [card_transfer.c](badge-workshop/main/card_transfer.c) |
+| 查任务调度、按键和电量 | [面板任务](badge-workshop/main/panel_task.c) · [按键去抖](badge-workshop/drivers/keys.h) · [电量计](badge-workshop/drivers/gauge.h) |
+| 调试电子纸 | [整刷与局刷接口](badge-workshop/drivers/epd.h) · [窗口测试](badge-workshop/tests/epd_partial.c) |
+| 调试双板星闪交换 | [radio.c](badge-workshop/radio/radio.c) · [radio_sdk.c](badge-workshop/radio/radio_sdk.c) · [card_transfer.c](badge-workshop/radio/card_transfer.c) |
 | 修改浏览器练习 | [host/index.html](badge-workshop/host/index.html) · [host/exchange.c](badge-workshop/host/exchange.c) |
 
 在仓库根目录执行主机测试。测试使用模拟硬件和无线接口，无需接板。

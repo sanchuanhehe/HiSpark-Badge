@@ -70,12 +70,14 @@ SLE 广播只带工作坊标记。连接和配对完成后，发起方协商 SSA
 | `fbb-project.toml`、`main/CMakeLists.txt` | FBB 目标、编译单元和位图生成 |
 | `main/card.json`、`tools/card_image.py` | 名片内容和单色布局。白像素为 1，逐行 MSB 在前，共 5000 字节 |
 | `host/exchange.c` | 浏览器练习的邀请状态机，仅在电脑上编译 |
-| `main/radio.c`、`main/radio_sdk.c` | 固件交互、超时与 WS53 SLE / SSAP 回调 |
-| `main/card_transfer.c` | 两端共用的邀请帧、分块收发和整图校验 |
+| `radio/radio.c`、`radio/radio_sdk.c` | 固件交互、超时与 WS53 SLE / SSAP 回调 |
+| `radio/card_transfer.c` | 两端共用的邀请帧、分块收发和整图校验 |
 | `main/app.c` | LiteOS 入口、板级和星闪 AT 命令 |
-| `boards/hispark_badge/io.c` | 模组 GPIO、软件 SPI、I²C1、RGB 与附件接口 |
-| `drivers/` | SSD1681 刷屏、按键去抖、电量计和板上轮询任务 |
+| `main/panel_task.c` | 轮询按键与状态机，消费 AT 信箱，调度显示和电量采样 |
+| `boards/board_io.h`、`boards/hispark_badge/io.c` | 模组 GPIO、软件 SPI、I²C1、RGB 与附件接口 |
+| `drivers/` | SSD1681 刷屏、按键去抖和 CW2015 电量计 |
 | `host/`、`workshop.py` | 浏览器双人演练，程序只监听本机回环地址 |
+| `tests/` | 模拟 SPI、I²C 和双板星闪，在电脑上验证协议与驱动 |
 
 ## 素材
 

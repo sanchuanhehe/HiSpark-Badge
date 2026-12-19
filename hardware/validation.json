@@ -254,13 +254,17 @@
       "firmware/badge-workshop/drivers/epd.c": "45169aaffe3691f497af437265b3636447ef6fe018b7f01ed718feba78fc80f1",
       "firmware/badge-workshop/drivers/epd.h": "9c18e5985fbe730ce878e43f3aa083771945811d792a583ee43079e4defc55ad",
       "firmware/badge-workshop/drivers/epd_waveform.h": "cac40851ca54c18126333040eca76356db5de9b12ad8d95fc3b5198682af098c",
-      "firmware/badge-workshop/drivers/panel_task.c": "d20f3e312617975a99b789f2f0186ea1a95b15465ec96d79327fb1ac52780b1a",
-      "firmware/badge-workshop/drivers/panel_task.h": "c2068717b801ac9d7f2f8b761e594a686073d08bfa8b87da375be2276f6b2023",
+      "firmware/badge-workshop/main/panel_task.c": "24a1770578968758f66837ade606439e44f5fbd96b16ac43589bc5e6164fa773",
+      "firmware/badge-workshop/main/panel_task.h": "c2068717b801ac9d7f2f8b761e594a686073d08bfa8b87da375be2276f6b2023",
       "firmware/badge-workshop/main/app.c": "b82c610aeb52f12df72bdce59efbf579378da9a24ce9f4595881b179e542344f",
       "firmware/badge-workshop/main/card.json": "5fb421704c810f83e374d1db2c9ebe1f38ed5147b229ca8ebe9f1db8819c6548",
-      "firmware/badge-workshop/tests/drivers.c": "333262eb867e01b6a16998b511eddc0530ea8aebbca82e5560dc545fb4de2ca9",
+      "firmware/badge-workshop/tests/drivers.c": "30256fa302cd988964f3032bc488e0768c5474e9a0f4fecb9368a8a55e78a43e",
       "firmware/badge-workshop/tests/epd_partial.c": "90dfa076c24bade6d37fbe9206cc9a080ef93b2b6748be657ceb5c541fc5efdf",
-      "firmware/badge-workshop/workshop.py": "4ad474ccba709b6bb089a7687f99b34259abbcb8833cbd1ea06e0e29165453d6"
+      "firmware/badge-workshop/workshop.py": "f3ffc490d262858d9c7b1b5c2e6e64f4f16f653d63c7517b447c1d1b37e7ed32",
+      "firmware/badge-workshop/main/CMakeLists.txt": "dbf0726d8dbb55f2517bec243d0b95463315566d84fe49d73024ea9a208abd62",
+      "firmware/badge-workshop/boards/board_io.h": "251d80e9f8aade77564cb75b763a65c6dc4be140400c9d34e4e576d478e3226d",
+      "firmware/badge-workshop/boards/hispark_badge/io.c": "228a4404472f3220bf8e02ff4360e4bf0d8aa9e25b72993fa2e2813e86a4e0fd",
+      "firmware/badge-workshop/drivers/keys.h": "fcb8754dd0dd25822aa938f704a53220697d9f82d1e623021e01b0a12f2b37b8"
     },
     "epd_partial": {
       "status": "host_simulation_passed_pending_ph3_panel",

@@ -98,7 +98,7 @@ class Buttons(HTMLParser):
 
 
 def check_radio_pair(demo):
-    flags = [demo.compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", "-Imain", "-Idrivers", "-Itests/port"]
+    flags = [demo.compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", "-Imain", "-Idrivers", "-Iradio", "-Itests/port"]
     objects = []
     for prefix in ("a", "b"):
         obj = demo.folder / (prefix + "_radio.o")
@@ -106,10 +106,10 @@ def check_radio_pair(demo):
             ("radio_command", "command"), ("radio_tick", "tick"), ("radio_enqueue", "enqueue"),
             ("radio_led", "led"), ("radio_address", "address"), ("badge_pixels", "pixels"))}
         subprocess.run([*flags, *(f"-D{k}={v}" for k, v in exports.items()),
-                        "-c", "main/radio.c", "-o", str(obj)], cwd=ROOT, check=True)
+                        "-c", "radio/radio.c", "-o", str(obj)], cwd=ROOT, check=True)
         objects.append(str(obj))
     exe = demo.folder / ("radio_pair.exe" if os.name == "nt" else "radio_pair")
-    subprocess.run([*flags, *objects, "main/card_transfer.c", "tests/radio_pair.c", "-o", str(exe)],
+    subprocess.run([*flags, *objects, "radio/card_transfer.c", "tests/radio_pair.c", "-o", str(exe)],
                    cwd=ROOT, check=True)
     subprocess.run([str(exe)], check=True)
 
@@ -117,7 +117,7 @@ def check_radio_pair(demo):
 def checks(demo, lesson):
     for name, sources in (("drivers", ["drivers/keys.c", "drivers/gauge.c"]), ("epd_partial", [])):
         test = demo.folder / (name + (".exe" if os.name == "nt" else ""))
-        subprocess.run([demo.compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", "-Idrivers", "-Imain",
+        subprocess.run([demo.compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", "-Idrivers", "-Imain", "-Iboards",
                         f"tests/{name}.c", *sources, "drivers/epd.c",
                         str(demo.folder / "card_data.c"), "-o", str(test)], cwd=ROOT, check=True)
         subprocess.run([str(test)], check=True)

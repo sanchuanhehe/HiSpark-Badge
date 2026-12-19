@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "board_io.h"
+#include "keys.h"
 #include "epd.h"
 #include "gauge.h"
 #include "card.h"

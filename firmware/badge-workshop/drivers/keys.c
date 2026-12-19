@@ -1,4 +1,4 @@
-#include "board_io.h"
+#include "keys.h"
 
 /* 每 10ms 采样；连续三个一致的样本触发一次，长按不连发。 */
 uint8_t keys_pressed(uint8_t raw)
