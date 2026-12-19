@@ -8,6 +8,7 @@
 #include "soc_osal.h"
 #include "board.h"
 #include "panel_task.h"
+#include <stddef.h>
 #include "card.h"
 
 static at_ret_t show_card(void)
@@ -40,6 +41,29 @@ PANEL_COMMAND(test_white, DIAG_WHITE)
 PANEL_COMMAND(test_black, DIAG_BLACK)
 PANEL_COMMAND(test_partial, DIAG_PARTIAL)
 PANEL_COMMAND(test_full, DIAG_FULL)
+PANEL_COMMAND(test_multi, DIAG_MULTI)
+PANEL_COMMAND(test_fast, DIAG_FAST)
+PANEL_COMMAND(start_burst, DIAG_BURST)
+PANEL_COMMAND(stop_burst, DIAG_STOP)
+PANEL_COMMAND(epd_status, DIAG_EPD)
+PANEL_COMMAND(temp_auto, DIAG_AUTO_TEMP)
+
+/** @brief 通过串口输入的环境温度。 */
+typedef struct {
+    uint32_t present; /**< AT 解析器填写的参数掩码。 */
+    int32_t celsius; /**< 摄氏度。 */
+} temp_args_t;
+static const at_para_parse_syntax_t temp_syntax[] = {{
+    .type = AT_SYNTAX_TYPE_INT, .last = 1, .offset = offsetof(temp_args_t, celsius),
+    .attribute = AT_SYNTAX_ATTR_AT_MIN_VALUE | AT_SYNTAX_ATTR_AT_MAX_VALUE,
+    .entry.int_range = {.min_val = -50, .max_val = 100}
+}};
+
+static at_ret_t set_temp(const void *arg)
+{
+    const temp_args_t *args = arg;
+    return panel_post_temperature(args->celsius) ? AT_RET_OK : AT_RET_CMD_IN_PROGRESS_BLOCK;
+}
 PANEL_COMMAND(test_battery, DIAG_GAUGE)
 PANEL_COMMAND(test_acc_on, DIAG_ACC_ON)
 PANEL_COMMAND(test_acc_off, DIAG_ACC_OFF)
@@ -66,6 +90,12 @@ static const at_cmd_entry_t workshop_commands[] = {
     { .name = "BDSAO", .cmd_id = 0x7b19, .cmd = test_sao },
     { .name = "BDPART", .cmd_id = 0x7b1A, .cmd = test_partial },
     { .name = "BDFULL", .cmd_id = 0x7b1B, .cmd = test_full },
+    { .name = "BDMULTI", .cmd_id = 0x7b1C, .cmd = test_multi },
+    { .name = "BDFAST", .cmd_id = 0x7b1D, .cmd = test_fast },
+    { .name = "BDEPD", .cmd_id = 0x7b1E, .cmd = epd_status },
+    { .name = "BDTEMP", .cmd_id = 0x7b1F, .cmd = temp_auto, .set = set_temp, .syntax = temp_syntax },
+    { .name = "BDBURST", .cmd_id = 0x7b26, .cmd = start_burst },
+    { .name = "BDSTOP", .cmd_id = 0x7b27, .cmd = stop_burst },
     { .name = "BDCARD", .cmd_id = 0x7B00, .cmd = show_card },
     { .name = "BDSTATE", .cmd_id = 0x7B01, .cmd = show_state },
     { .name = "BDINVITE", .cmd_id = 0x7B02, .cmd = invite_peer },

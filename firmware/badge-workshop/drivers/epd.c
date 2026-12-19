@@ -12,66 +12,277 @@
 
 /** @brief 单次刷新从冷启动到休眠断电的内部阶段。 */
 enum phase { OFF, POWER_WAIT, RESET_LOW, RESET_HIGH, SOFT_RESET, LOAD_OTP,
-             WRITE_PLANE, PARTIAL_LUT, PARTIAL_POWER, WRITE_WINDOW, REFRESH, SLEEP_WAIT };
+             WRITE_PLANE, PARTIAL_LUT, PARTIAL_POWER, WRITE_WINDOW, REFRESH, WARM, DRAIN, SLEEP_WAIT };
 enum { SIDE = 200, STRIDE = SIDE / 8, FRAME_BYTES = SIDE * STRIDE, BURST = 100,
        BUSY_LIMIT_MS = 10000, FULL_INTERVAL_MS = 180000, PARTIAL_INTERVAL_MS = 2000,
-       PARTIAL_LIMIT = 5 };
+       PARTIAL_LIMIT = 5, ARM_MS = 5000, IDLE_MS = 400 };
 static enum phase phase;
 static bool pending, has_last, saw_busy, peer_saved, have_page, force_full, diagnostic;
 static uint64_t deadline, next_full, next_refresh, retry_at;
-/* 待显示页和星闪名片保持逻辑方向。正在发送的快照与上次成功画面按 SPI 顺序保存。 */
+/* 接收名片保持逻辑方向。待显示、在途、已显示三页均以屏幕扫描顺序存储。 */
 static uint8_t peer_pixels[FRAME_BYTES], wanted[FRAME_BYTES];
-static uint8_t shown[FRAME_BYTES], frame[FRAME_BYTES];
+static uint8_t buffers[2][FRAME_BYTES];
+static uint8_t *shown = buffers[0], *frame = buffers[1];
+/* 每行 25 位标记自上次快照以来被写过的字节。忙时只能累加，不能丢掉先前变化。 */
+static uint32_t changed[SIDE];
+static bool composing, ui_page;
+static unsigned ui_rows;
 static unsigned offset, plane, partial_count;
 static epd_refresh_t info;
+static bool spi_error, armed;
+static uint64_t arm_until;
+static uint64_t started, stage_started;
+
+bool epd_transfer_pending(void)
+{
+    return phase == WRITE_PLANE || phase == WRITE_WINDOW;
+}
 
 epd_refresh_t epd_refresh_info(void) { return info; }
 
-/** @brief PH3 从第 199 行向上扫描。只颠倒行序，列顺序和 MSB 位序与预览一致。 */
-static void snapshot(void)
+static unsigned index_of(unsigned x, unsigned y)
 {
-    for (unsigned row = 0; row < SIDE; ++row) {
-        memcpy(frame + row * STRIDE, wanted + (SIDE - 1 - row) * STRIDE, STRIDE);
+    return (SIDE - 1 - y) * STRIDE + x;
+}
+
+static uint32_t columns_mask(unsigned x, unsigned length)
+{
+    return ((1U << length) - 1U) << x;
+}
+
+static void write_rows(unsigned x, unsigned y, unsigned bytes, unsigned rows,
+                       const uint8_t *data, unsigned stride)
+{
+    for (unsigned row = 0; row < rows; ++row) {
+        uint8_t *dst = wanted + index_of(x, y + row);
+        const uint8_t *src = data + row * stride;
+        if (memcmp(dst, src, bytes) == 0) continue;
+        memcpy(dst, src, bytes);
+        changed[y + row] |= columns_mask(x, bytes);
     }
 }
 
-/* 返回逻辑坐标下按字节对齐的最小变化矩形。 */
+/* 矩形的左右边界以字节为单位，上下边界以逻辑行为单位，均含端点。 */
+enum { MAX_WINDOWS = 8, WINDOW_COST = 14 };
+/** @brief 不重叠窗口，包含边界。 */
+typedef struct {
+    unsigned left; /**< 首字节列。 */
+    unsigned right; /**< 末字节列。 */
+    unsigned top; /**< 逻辑首行。 */
+    unsigned bottom; /**< 逻辑末行。 */
+} rect_t;
+static rect_t regions[MAX_WINDOWS];
+static unsigned region;
+static epd_stats_t stats;
+static bool fast_requested, full_only;
+static uint64_t queued_at;
+
+static unsigned rect_bytes(rect_t r)
+{
+    return (r.right - r.left + 1) * (r.bottom - r.top + 1);
+}
+
+/* 交换后，备用页只在上次刷过的窗口中可能落后。保留窗口直至下一次真正发起传输。 */
+static rect_t stale[MAX_WINDOWS];
+static unsigned stale_count;
+
+static unsigned compare_candidates(void)
+{
+    unsigned compared = 0;
+    for (unsigned y = 0; y < SIDE; ++y) {
+        uint32_t bits = changed[y];
+        while (bits) {
+            unsigned x = (unsigned)__builtin_ctz(bits);
+            unsigned i = index_of(x, y);
+            if (wanted[i] == shown[i]) changed[y] &= ~(1U << x);
+            ++compared;
+            bits &= bits - 1;
+        }
+    }
+    return compared;
+}
+
+static void snapshot(void)
+{
+    /* 以最新待显示页为准，同时补齐上次交换后落后的部分。失败、初始和整刷走全量。 */
+    if (!info.partial) {
+        memcpy(frame, wanted, FRAME_BYTES);
+        info.copy_bytes = FRAME_BYTES;
+    } else {
+        for (unsigned k = 0; k < stale_count; ++k) {
+            rect_t r = stale[k];
+            for (unsigned y = r.top; y <= r.bottom; ++y)
+                changed[y] |= columns_mask(r.left, r.right - r.left + 1);
+        }
+        for (unsigned y = 0; y < SIDE; ++y) {
+            uint32_t bits = changed[y];
+            while (bits) {
+                unsigned i = index_of((unsigned)__builtin_ctz(bits), y);
+                if (frame[i] != wanted[i]) {
+                    frame[i] = wanted[i];
+                    ++info.copy_bytes;
+                }
+                bits &= bits - 1;
+            }
+        }
+    }
+    memset(changed, 0, sizeof(changed));
+}
+
+static void commit_frame(void)
+{
+    uint8_t *old = shown;
+    shown = frame;
+    frame = old;
+    if (info.partial) {
+        stale_count = info.windows;
+        memcpy(stale, regions, stale_count * sizeof(*stale));
+    } else {
+        stale[0] = (rect_t){0, STRIDE - 1, 0, SIDE - 1};
+        stale_count = 1;
+    }
+    has_last = true;
+}
+
+static bool dirty(unsigned x, unsigned y)
+{
+    return (changed[y] & (1U << x)) != 0;
+}
+
+/* 分别沿行、列寻找空带。只在节省的数据超过重设窗口的 14 字节时分开。 */
+static unsigned bands(bool columns, rect_t out[MAX_WINDOWS])
+{
+    unsigned count = 0;
+    for (unsigned a = 0; a < (columns ? STRIDE : SIDE); ++a) {
+        unsigned lo = SIDE, hi = 0;
+        for (unsigned b = 0; b < (columns ? SIDE : STRIDE); ++b) {
+            if (!(columns ? dirty(a, b) : dirty(b, a))) continue;
+            if (lo == SIDE) lo = b;
+            hi = b;
+        }
+        if (lo == SIDE) continue;
+        rect_t line = columns ? (rect_t){a, a, lo, hi} : (rect_t){lo, hi, a, a};
+        if (count == 0) { out[count++] = line; continue; }
+        rect_t *last = &out[count - 1];
+        rect_t both = *last;
+        if (line.left < both.left) both.left = line.left;
+        if (line.right > both.right) both.right = line.right;
+        if (line.top < both.top) both.top = line.top;
+        if (line.bottom > both.bottom) both.bottom = line.bottom;
+        if (count < MAX_WINDOWS && rect_bytes(both) > rect_bytes(*last) + rect_bytes(line) + WINDOW_COST)
+            out[count++] = line;
+        else *last = both;
+    }
+    return count;
+}
+
+static unsigned cost(const rect_t *list, unsigned n)
+{
+    unsigned bytes = n * WINDOW_COST;
+    for (unsigned i = 0; i < n; ++i) bytes += rect_bytes(list[i]);
+    return bytes;
+}
+
 static bool difference(void)
 {
-    unsigned left = STRIDE, right = 0, top = SIDE, bottom = 0;
-    for (unsigned i = 0; i < FRAME_BYTES; ++i) {
-        if (frame[i] == shown[i]) continue;
-        unsigned x = i % STRIDE, y = SIDE - 1 - i / STRIDE;
-        if (x < left) left = x;
-        if (x > right) right = x;
-        if (y < top) top = y;
-        if (y > bottom) bottom = y;
+    rect_t alternate[MAX_WINDOWS];
+    unsigned n = bands(false, regions);
+    if (!n) return false;
+    unsigned m = bands(true, alternate);
+    if (cost(alternate, m) < cost(regions, n)) {
+        n = m;
+        memcpy(regions, alternate, n * sizeof(rect_t));
     }
-    if (left == STRIDE) return false;
-    info = (epd_refresh_t){true, left * 8, top, (right - left + 1) * 8,
-                           bottom - top + 1, partial_count};
+    rect_t box = regions[0];
+    for (unsigned i = 1; i < n; ++i) {
+        if (regions[i].left < box.left) box.left = regions[i].left;
+        if (regions[i].right > box.right) box.right = regions[i].right;
+        if (regions[i].top < box.top) box.top = regions[i].top;
+        if (regions[i].bottom > box.bottom) box.bottom = regions[i].bottom;
+    }
+    if (fast_requested) box = (rect_t){0, STRIDE - 1, 0, SIDE - 1};
+    if (fast_requested || rect_bytes(box) + WINDOW_COST <= cost(regions, n)) {
+        regions[0] = box;
+        n = 1;
+    }
+    region = 0;
+    info = (epd_refresh_t){
+        .partial = true, .fast = fast_requested, .windows = n, .count = partial_count,
+        .x = box.left * 8, .y = box.top, .width = (box.right - box.left + 1) * 8,
+        .height = box.bottom - box.top + 1, .pixels = (cost(regions, n) - n * WINDOW_COST) * 8
+    };
     return true;
+}
+
+static bool clean_due(void)
+{
+    return force_full || !has_last || partial_count >= PARTIAL_LIMIT || stats.area >= SIDE * SIDE;
+}
+
+bool epd_burst(bool enable, uint64_t now)
+{
+    if (!enable) { armed = false; return true; }
+    if (phase != OFF || composing || pending || clean_due() || full_only ||
+        stats.stopped || stats.blocked || now < next_refresh) return false;
+    armed = true;
+    arm_until = now + ARM_MS;
+    return true;
+}
+
+epd_stats_t epd_stats(uint64_t now)
+{
+    epd_stats_t result = stats;
+    result.pending = pending;
+    result.burst = armed;
+    result.rail = phase != OFF;
+    uint64_t earliest = retry_at > next_refresh ? retry_at : next_refresh;
+    if ((clean_due() || diagnostic || full_only) && next_full > earliest) earliest = next_full;
+    result.wait_ms = pending && earliest > now ? (unsigned)(earliest - now) : 0;
+    return result;
+}
+
+void epd_temperature(bool known, int celsius)
+{
+    stats.blocked = known && (celsius < 0 || celsius > 50);
+    full_only = known && (celsius < 15 || celsius > 35);
+    if (full_only) armed = false;
+    retry_at = 0;
 }
 
 static bool prepare(uint64_t now)
 {
-    if (!pending || now < next_refresh || now < retry_at) return false;
-    snapshot();
-    bool clean = force_full || !has_last || partial_count >= PARTIAL_LIMIT;
-    if (!clean && !difference()) { pending = false; return false; }
-    if (clean || diagnostic || info.width * info.height > SIDE * SIDE * 3 / 4) {
-        if (now < next_full) { retry_at = next_full; return false; }
-        info = (epd_refresh_t){false, 0, 0, SIDE, SIDE, partial_count};
+    if (composing || !pending || stats.blocked || stats.stopped || now < next_refresh || now < retry_at) return false;
+    bool clean = clean_due();
+    if (clean && now < next_full) { retry_at = next_full; return false; }
+    unsigned compared = clean ? 0 : compare_candidates();
+    if (!clean && !difference()) {
+        pending = fast_requested = false;
+        ++stats.skipped;
+        return false;
     }
-    force_full = pending = false;
+    if (clean || diagnostic || full_only || (!info.fast && info.pixels > SIDE * SIDE * 3 / 4)) {
+        armed = false;
+        if (phase == WARM) return false;
+        if (now < next_full) { retry_at = next_full; return false; }
+        info = (epd_refresh_t){.width = SIDE, .height = SIDE, .count = partial_count};
+    }
+    info.warm = phase == WARM;
+    info.compare_bytes = compared;
+    snapshot();
+    info.queue_ms = now > queued_at ? (unsigned)(now - queued_at) : 0;
+    fast_requested = force_full = pending = false;
     return true;
 }
 
 static void transfer(bool data, const uint8_t *bytes, unsigned len)
 {
+    if (spi_error) return;
     board_epd_line(EPD_DC, data);
     board_epd_line(EPD_SELECT, false);
-    board_epd_bytes(bytes, len);
+    uint64_t t = board_epd_us();
+    spi_error = !board_epd_bytes(bytes, len);
+    info.spi_us += (unsigned)(board_epd_us() - t);
+    if (!spi_error) info.bytes += len;
     board_epd_line(EPD_SELECT, true);
 }
 
@@ -98,11 +309,10 @@ static void select_plane(void)
 /** @brief X 按字节递增，Y 从窗口底行递减。地址区间包含两个端点。 */
 static void select_window(void)
 {
-    uint8_t first = info.x / 8;
-    uint8_t last = (info.x + info.width) / 8 - 1;
-    uint8_t row = info.y + info.height - 1;
+    rect_t r = regions[region];
+    uint8_t first = r.left, last = r.right, row = r.bottom;
     command(0x44, (const uint8_t[]){first, last}, 2);
-    command(0x45, (const uint8_t[]){row, 0, info.y, 0}, 4);
+    command(0x45, (const uint8_t[]){row, 0, r.top, 0}, 4);
     command(0x4E, &first, 1);
     command(0x4F, (const uint8_t[]){row, 0}, 2);
     command(0x24, NULL, 0);
@@ -112,6 +322,8 @@ static void select_window(void)
 static void start_refresh(uint64_t now)
 {
     update(info.partial ? 0xCF : 0xC7);
+    info.start_ms = (unsigned)(now - stage_started);
+    stage_started = now;
     saw_busy = board_epd_busy();
     phase = REFRESH;
     deadline = now + BUSY_LIMIT_MS;
@@ -123,15 +335,24 @@ static void power_off(void)
     board_epd_line(EPD_RESET, false);
     board_epd_line(EPD_SELECT, false);
     board_epd_line(EPD_DC, false);
+    armed = false;
     phase = OFF;
 }
 
-static enum epd_result timeout(uint64_t now, enum epd_result reason)
+static enum epd_result abort_refresh(uint64_t now, enum epd_result reason)
 {
     power_off();
     has_last = false;
     next_refresh = next_full = now + FULL_INTERVAL_MS;
     partial_count = 0;
+    info.total_ms = (unsigned)(now - started);
+    stats.last_error = reason;
+    ++stats.errors;
+    /* 恢复只允许一次冷启动，连续失败锁住供电，等用户再次请求。 */
+    stats.stopped = stats.retry;
+    stats.retry = !stats.stopped;
+    if (!pending) queued_at = now;
+    pending = true;
     return reason;
 }
 
@@ -158,23 +379,53 @@ void epd_save_peer(const uint8_t pixels[5000])
 
 static void queue_page(void)
 {
+    if (pending) ++stats.merged;
+    if (stats.stopped) stats.stopped = stats.retry = false;
+    fast_requested = false;
+    queued_at = board_epd_us() / 1000;
     have_page = pending = true;
     retry_at = 0; /* 后来的小范围修改可以替换正在等整刷间隔的页面。 */
+}
+
+bool epd_ui_current(void) { return ui_page && !composing; }
+
+bool epd_ui_block(unsigned x, unsigned y, unsigned width, unsigned height,
+                  const uint8_t *pixels, unsigned stride, bool last)
+{
+    if (!pixels || !width || !height || x >= SIDE || y >= SIDE ||
+        width > SIDE - x || height > SIDE - y || ((x | width) & 7U) || stride < width / 8)
+        return false;
+    /* 切回 UI 时，首帧必须完整覆盖旧页面。LVGL 单任务同步绘制，块之间不切页。 */
+    if (!ui_page) {
+        if (y == 0) ui_rows = 0;
+        if (x || width != SIDE || y != ui_rows || last != (y + height == SIDE)) return false;
+        ui_rows += height;
+    }
+    composing = true;
+    write_rows(x / 8, y, width / 8, height, pixels, stride);
+    if (last) {
+        composing = diagnostic = false;
+        ui_page = true;
+        queue_page();
+    }
+    return true;
 }
 
 void epd_request(enum epd_page page)
 {
     switch (page) {
-        case PAGE_CARD: memcpy(wanted, badge_pixels, FRAME_BYTES); break;
+        case PAGE_CARD: write_rows(0, 0, STRIDE, SIDE, badge_pixels, STRIDE); break;
         case PAGE_PEER:
             if (!peer_saved) return;
-            memcpy(wanted, peer_pixels, FRAME_BYTES);
+            write_rows(0, 0, STRIDE, SIDE, peer_pixels, STRIDE);
             break;
         case PAGE_WHITE: case PAGE_BLACK:
+            for (unsigned y = 0; y < SIDE; ++y) changed[y] = columns_mask(0, STRIDE);
             memset(wanted, page == PAGE_WHITE ? 0xFF : 0, FRAME_BYTES);
             break;
         default: return;
     }
+    ui_page = composing = false;
     diagnostic = page == PAGE_WHITE || page == PAGE_BLACK;
     queue_page();
 }
@@ -182,21 +433,29 @@ void epd_request(enum epd_page page)
 bool epd_patch(unsigned x, unsigned y, unsigned width, unsigned height,
                const uint8_t *pixels, size_t length)
 {
-    if (!have_page || !pixels || x >= SIDE || y >= SIDE || !width || !height ||
+    if (!have_page || composing || !pixels || x >= SIDE || y >= SIDE || !width || !height ||
         width > SIDE - x || height > SIDE - y) return false;
     unsigned pitch = (width + 7) / 8;
     if (length != pitch * height) return false;
     for (unsigned row = 0; row < height; ++row) {
+        changed[y + row] |= columns_mask(x / 8, (x + width + 7) / 8 - x / 8);
         for (unsigned col = 0; col < width; ++col) {
-            uint8_t *dst = wanted + (y + row) * STRIDE + (x + col) / 8;
+            uint8_t *dst = wanted + index_of((x + col) / 8, y + row);
             uint8_t mask = 0x80U >> ((x + col) % 8);
             if (pixels[row * pitch + col / 8] & (0x80U >> (col % 8))) *dst |= mask;
             else *dst &= (uint8_t)~mask;
         }
     }
-    diagnostic = false;
+    ui_page = diagnostic = false;
     queue_page();
     return true;
+}
+
+void epd_fast_frame(void)
+{
+    if (!have_page) return;
+    if (!pending) queue_page();
+    fast_requested = true;
 }
 
 void epd_force_full(void)
@@ -206,12 +465,45 @@ void epd_force_full(void)
     queue_page();
 }
 
-enum epd_result epd_tick(uint64_t now)
+/* 每个通过 BUSY 检查的物理更新只提交一次。连刷结束的断电不再产生帧。 */
+static enum epd_result complete(uint64_t now)
+{
+    commit_frame();
+    stats.retry = stats.stopped = false;
+    if (info.partial) {
+        ++stats.partial;
+        ++partial_count;
+        stats.area += info.pixels;
+        /* 清理使用最新页。已有请求保留原排队时间，清理期限不会被续期。 */
+        if (clean_due() && !pending) {
+            pending = true;
+            queued_at = now;
+        }
+    } else {
+        ++stats.full;
+        stats.area = partial_count = 0;
+        next_full = now + FULL_INTERVAL_MS;
+    }
+    info.count = partial_count;
+    info.total_ms = (unsigned)(now - started);
+    return EPD_SHOWN;
+}
+
+static void sleep_panel(uint64_t now, enum phase wait)
+{
+    command(0x10, (const uint8_t[]){1}, 1);
+    phase = wait;
+    deadline = now + (info.partial ? 100 : 20);
+}
+
+static enum epd_result advance(uint64_t now)
 {
     bool busy;
     switch (phase) {
         case OFF:
+            if (now >= arm_until) armed = false;
             if (!prepare(now)) return EPD_IDLE;
+            started = now;
             board_epd_line(EPD_SELECT, true);
             board_epd_line(EPD_RESET, true);
             board_epd_line(EPD_POWER, true);
@@ -231,14 +523,14 @@ enum epd_result epd_tick(uint64_t now)
             if (now < deadline) break;
             if (board_epd_busy()) {
                 if (now < deadline + BUSY_LIMIT_MS) break;
-                return timeout(now, EPD_TIMEOUT_RESET_HIGH);
+                return abort_refresh(now, EPD_TIMEOUT_RESET_HIGH);
             }
             command(0x12, NULL, 0);
             phase = SOFT_RESET; deadline = now + BUSY_LIMIT_MS;
             break;
         case SOFT_RESET:
             if (board_epd_busy()) {
-                if (now >= deadline) return timeout(now, EPD_TIMEOUT_SOFT_RESET);
+                if (now >= deadline) return abort_refresh(now, EPD_TIMEOUT_SOFT_RESET);
                 break;
             }
             command(0x01, (const uint8_t[]){199,0,0}, 3);
@@ -252,29 +544,37 @@ enum epd_result epd_tick(uint64_t now)
             break;
         case LOAD_OTP:
             if (board_epd_busy()) {
-                if (now >= deadline) return timeout(now, EPD_TIMEOUT_LOAD_OTP);
+                if (now >= deadline) return abort_refresh(now, EPD_TIMEOUT_LOAD_OTP);
                 break;
             }
+            info.setup_ms = (unsigned)(now - started);
+            stage_started = now;
             plane = 0; select_plane(); phase = WRITE_PLANE;
             break;
         case WRITE_PLANE: {
-            uint8_t block[BURST];
-            /* 屏幕每次断电。局刷先把旧图恢复到两个 RAM，窗口外新旧相同。 */
-            if (info.partial) memcpy(block, shown + offset, BURST);
-            else if (plane == 0) memcpy(block, frame + offset, BURST);
-            else memset(block, 0xFF, BURST);
-            transfer(true, block, BURST);
+            /* 断电后不可假定 RAM 保持。直接发送快照，所有窗口共用这一次恢复。 */
+            uint8_t white[BURST];
+            /* 连刷仍显式提供旧图和新图，不依赖控制器自动复制或掉电保持。 */
+            const uint8_t *source = info.partial && (!info.warm || plane == 1)
+                                    ? shown + offset : frame + offset;
+            if (!info.partial && plane == 1) {
+                memset(white, 0xFF, BURST);
+                source = white;
+            }
+            transfer(true, source, BURST);
             offset += BURST;
             if (offset != FRAME_BYTES) break;
             if (plane == 0) { plane = 1; select_plane(); break; }
-            if (!info.partial) { start_refresh(now); break; }
+            info.base_ms = (unsigned)(now - stage_started);
+            stage_started = now;
+            if (!info.partial || info.warm) { start_refresh(now); break; }
             command(0x32, partial_lut, 153);
             phase = PARTIAL_LUT; deadline = now + BUSY_LIMIT_MS;
             break;
         }
         case PARTIAL_LUT:
             if (board_epd_busy()) {
-                if (now >= deadline) return timeout(now, EPD_TIMEOUT_PARTIAL_LUT);
+                if (now >= deadline) return abort_refresh(now, EPD_TIMEOUT_PARTIAL_LUT);
                 break;
             }
             command(0x3F, partial_lut + 153, 1);
@@ -288,48 +588,77 @@ enum epd_result epd_tick(uint64_t now)
             break;
         case PARTIAL_POWER:
             if (board_epd_busy()) {
-                if (now >= deadline) return timeout(now, EPD_TIMEOUT_PARTIAL_POWER);
+                if (now >= deadline) return abort_refresh(now, EPD_TIMEOUT_PARTIAL_POWER);
                 break;
             }
             select_window(); phase = WRITE_WINDOW;
             break;
         case WRITE_WINDOW: {
             uint8_t block[BURST];
-            unsigned width = info.width / 8, size = width * info.height;
-            unsigned origin = (SIDE - info.y - info.height) * STRIDE + info.x / 8;
+            rect_t r = regions[region];
+            unsigned width = r.right - r.left + 1, size = rect_bytes(r);
+            unsigned origin = (SIDE - 1 - r.bottom) * STRIDE + r.left;
             unsigned n = 0;
             while (n < BURST && offset < size) {
                 block[n++] = frame[origin + (offset / width) * STRIDE + offset % width];
                 ++offset;
             }
             transfer(true, block, n);
-            if (offset == size) start_refresh(now);
+            if (offset == size) {
+                if (++region < info.windows) select_window();
+                else start_refresh(now);
+            }
             break;
         }
         case REFRESH:
             busy = board_epd_busy();
             if (busy) saw_busy = true;
             if (!busy && saw_busy) {
-                command(0x10, (const uint8_t[]){1}, 1);
-                phase = SLEEP_WAIT; deadline = now + (info.partial ? 100 : 20);
+                info.busy_ms = (unsigned)(now - stage_started);
+                if (armed && info.partial) {
+                    phase = WARM;
+                    deadline = now + IDLE_MS;
+                    next_refresh = now;
+                    return complete(now);
+                }
+                sleep_panel(now, SLEEP_WAIT);
             } else if (now >= deadline) {
-                return timeout(now, saw_busy ? EPD_TIMEOUT_REFRESH_RELEASE : EPD_TIMEOUT_REFRESH_ASSERT);
+                return abort_refresh(now, saw_busy ? EPD_TIMEOUT_REFRESH_RELEASE : EPD_TIMEOUT_REFRESH_ASSERT);
             }
             break;
+        case WARM:
+            /* 同一次供电、同一局刷 LUT。只允许短时间内连续更新，重复请求不延长窗口。 */
+            if (armed && now < deadline && !clean_due() && !diagnostic && !full_only) {
+                if (prepare(now)) {
+                    started = stage_started = now;
+                    command(0x44, (const uint8_t[]){0,24}, 2);
+                    command(0x45, (const uint8_t[]){199,0,0,0}, 4);
+                    plane = 0; select_plane(); phase = WRITE_PLANE;
+                    break;
+                }
+                if (armed) break;
+            }
+            armed = false;
+            sleep_panel(now, DRAIN);
+            break;
+        case DRAIN:
+            if (now < deadline) break;
+            power_off();
+            next_refresh = now + PARTIAL_INTERVAL_MS;
+            return EPD_IDLE;
         case SLEEP_WAIT:
             if (now < deadline) break;
             power_off();
-            memcpy(shown, frame, FRAME_BYTES);
-            has_last = true;
             next_refresh = now + PARTIAL_INTERVAL_MS;
-            if (info.partial) {
-                if (++partial_count >= PARTIAL_LIMIT) epd_force_full();
-            } else {
-                partial_count = 0;
-                next_full = now + FULL_INTERVAL_MS;
-            }
-            info.count = partial_count;
-            return EPD_SHOWN;
+            return complete(now);
     }
     return EPD_RUNNING;
+}
+
+enum epd_result epd_tick(uint64_t now)
+{
+    spi_error = false;
+    enum epd_result result = advance(now);
+    /* 一个命令可能包含多段数据。首次失败后停止发送，禁止把半帧记作底图。 */
+    return spi_error ? abort_refresh(now, EPD_SPI_ERROR) : result;
 }

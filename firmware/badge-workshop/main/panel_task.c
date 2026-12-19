@@ -16,22 +16,52 @@
 static bool queued, ready;
 static enum panel_command mailbox;
 
-bool panel_post(enum panel_command command)
+static int mailbox_value;
+static unsigned replaced;
+
+static bool page_command(enum panel_command cmd)
+{
+    return cmd == DIAG_CARD || cmd == DIAG_WHITE || cmd == DIAG_BLACK ||
+           cmd == DIAG_FAST || cmd == DIAG_PARTIAL || cmd == DIAG_MULTI;
+}
+
+static bool post(enum panel_command cmd, int value)
 {
     unsigned long flags = osal_irq_lock();
-    bool accepted = ready && !queued;
-    if (accepted) { mailbox = command; queued = true; }
+    bool accepted = ready && (!queued || (page_command(mailbox) && page_command(cmd)));
+    if (accepted) {
+        if (queued) ++replaced;
+        mailbox = cmd;
+        mailbox_value = value;
+        queued = true;
+    }
     osal_irq_restore(flags);
     return accepted;
 }
 
-static bool take_command(enum panel_command *command)
+bool panel_post(enum panel_command command) { return post(command, 0); }
+bool panel_post_temperature(int celsius) { return post(DIAG_TEMP, celsius); }
+
+static bool take_command(enum panel_command *command, int *value)
 {
     unsigned long flags = osal_irq_lock();
     bool present = queued;
-    if (present) { *command = mailbox; queued = false; }
+    if (present) { *command = mailbox; *value = mailbox_value; queued = false; }
     osal_irq_restore(flags);
     return present;
+}
+
+static void report_screen(void)
+{
+    epd_stats_t s = epd_stats(uapi_tcxo_get_ms());
+    unsigned long flags = osal_irq_lock();
+    unsigned dropped = replaced;
+    osal_irq_restore(flags);
+    osal_printk("[epd] full=%u partial=%u area=%u merged=%u skipped=%u errors=%u last_error=%u\r\n",
+                s.full, s.partial, s.area, s.merged + dropped, s.skipped, s.errors, (unsigned)s.last_error);
+    osal_printk("[epd] burst=%u rail=%u\r\n", (unsigned)s.burst, (unsigned)s.rail);
+    osal_printk("[epd] pending=%u wait_ms=%u blocked=%u retry=%u stopped=%u\r\n",
+                (unsigned)s.pending, s.wait_ms, (unsigned)s.blocked, (unsigned)s.retry, (unsigned)s.stopped);
 }
 
 static int panel_loop(void *arg)
@@ -52,16 +82,30 @@ static int panel_loop(void *arg)
         uint64_t now = uapi_tcxo_get_ms();
         radio_tick(now);
         enum panel_command cmd = DIAG_CARD;
-        if (take_command(&cmd)) {
+        int value = 0;
+        if (take_command(&cmd, &value)) {
             switch (cmd) {
                 case DIAG_RED: case DIAG_GREEN: case DIAG_BLUE:
                     board_rgb(4U >> (unsigned)cmd); led_until = now + 1500; break;
                 case DIAG_CARD: epd_request(PAGE_CARD); break;
                 case DIAG_WHITE: epd_request(PAGE_WHITE); break;
                 case DIAG_BLACK: epd_request(PAGE_BLACK); break;
-                case DIAG_PARTIAL: {
+                case DIAG_BURST: case DIAG_STOP:
+                    if (!epd_burst(cmd == DIAG_BURST, now)) osal_printk("[epd] burst rejected\r\n");
+                    report_screen();
+                    break;
+                case DIAG_EPD: report_screen(); break;
+                case DIAG_TEMP: case DIAG_AUTO_TEMP:
+                    epd_temperature(cmd == DIAG_TEMP, value);
+                    if (cmd == DIAG_TEMP) osal_printk("[epd] input_c=%d\r\n", value);
+                    else osal_printk("[epd] temperature input cleared\r\n");
+                    report_screen();
+                    break;
+                case DIAG_FAST: epd_request(PAGE_CARD); epd_fast_frame(); break;
+                case DIAG_MULTI: case DIAG_PARTIAL: {
                     static const uint8_t square[32] = {0};
-                    if (!epd_patch(168, 8, 16, 16, square, sizeof(square)))
+                    if (!epd_patch(168, 8, 16, 16, square, sizeof(square)) ||
+                        (cmd == DIAG_MULTI && !epd_patch(8, 176, 16, 16, square, sizeof(square))))
                         osal_printk("[epd] patch rejected\r\n");
                     break;
                 }
@@ -106,15 +150,33 @@ static int panel_loop(void *arg)
             led_until = 0;
         }
         if (board_accessory_fault()) board_accessory(false);
-        enum epd_result display = epd_tick(now);
+        /* 只在有连续数据时连发。每 10 ms 回到外层处理按键、星闪和邮箱。 */
+        enum epd_result display;
+        do {
+            display = epd_tick(uapi_tcxo_get_ms());
+        } while (epd_transfer_pending() && uapi_tcxo_get_ms() - now < 10);
+        if (display == EPD_SPI_ERROR) osal_printk("[epd] SPI error; rail off\r\n");
         if (display == EPD_SHOWN) {
+            unsigned done = (unsigned)uapi_tcxo_get_ms();
             epd_refresh_t r = epd_refresh_info();
             osal_printk("[epd] refresh complete mode=%s x=%u y=%u w=%u h=%u partial_count=%u\r\n",
-                        r.partial ? "partial" : "full", r.x, r.y, r.width, r.height, r.count);
+                        r.fast ? "fast" : (r.partial ? "partial" : "full"), r.x, r.y, r.width, r.height, r.count);
+            osal_printk("[epd] ms setup=%u base=%u start=%u busy=%u total=%u\r\n",
+                        r.setup_ms, r.base_ms, r.start_ms, r.busy_ms, r.total_ms);
+            osal_printk("[epd] queue_ms=%u spi_us=%u bytes=%u windows=%u pixels=%u elapsed_ms=%u\r\n",
+                        r.queue_ms, r.spi_us, r.bytes, r.windows, r.pixels, r.queue_ms + r.total_ms);
+            osal_printk("[epd] diff_bytes=%u snapshot_bytes=%u warm=%u done_ms=%u\r\n",
+                        r.compare_bytes, r.copy_bytes, (unsigned)r.warm, done);
+            if (epd_stats(now).pending) report_screen();
         }
         const char *detail = epd_timeout_detail(display);
         if (detail) osal_printk("[epd] BUSY timeout %s; rail off mode=%s\r\n", detail,
                                 epd_refresh_info().partial ? "partial" : "full");
+        if (detail || display == EPD_SPI_ERROR) {
+            epd_refresh_t r = epd_refresh_info();
+            osal_printk("[epd] failed queue_ms=%u spi_us=%u total_ms=%u\r\n", r.queue_ms, r.spi_us, r.total_ms);
+            report_screen();
+        }
         if (now >= battery_due) {
             gauge_sample_t sample;
             if (!gauge_ready) gauge_ready = gauge_wake();
@@ -129,7 +191,7 @@ static int panel_loop(void *arg)
             }
             battery_due = now + 30000;
         }
-        osal_msleep(10);
+        if (!epd_transfer_pending()) osal_msleep(10);
     }
     return 0;
 }

@@ -23,7 +23,8 @@ enum epd_page {
 enum epd_result {
     EPD_IDLE,                    /**< 无变化、无请求或尚在限频期。 */
     EPD_RUNNING,                 /**< 继续定期调用 epd_tick()。 */
-    EPD_SHOWN,                   /**< 已观察到 BUSY 高低沿并完成休眠断电。 */
+    EPD_SHOWN,                   /**< 已确认 BUSY 拉高并释放，短时连刷可暂缓断电。 */
+    EPD_SPI_ERROR,               /**< SPI 初始化或写入失败，已断电并丢弃底图。 */
     EPD_TIMEOUT_RESET_HIGH,      /**< 硬复位释放后仍忙。 */
     EPD_TIMEOUT_SOFT_RESET,      /**< 软件复位未结束。 */
     EPD_TIMEOUT_LOAD_OTP,        /**< 默认波形加载未结束。 */
@@ -41,7 +42,70 @@ typedef struct {
     unsigned width;  /**< 宽度，单位为像素。 */
     unsigned height; /**< 高度，单位为像素。 */
     unsigned count;  /**< 连续成功局刷次数，整刷成功后归零。 */
+    unsigned setup_ms; /**< 从开电到首次选择底图 RAM。 */
+    unsigned base_ms;  /**< 双 RAM 恢复到最后一个底图块，含任务调度。 */
+    unsigned start_ms; /**< 底图后至刷新触发，含波形、升压和局刷窗口。 */
+    unsigned busy_ms;  /**< 刷新触发至检测到 BUSY 释放，含轮询误差。 */
+    unsigned total_ms; /**< 开始至提交，不含排队。连刷在 BUSY 释放时提交。 */
+    unsigned queue_ms; /**< 最新画面从进入驱动到上电的时间。 */
+    unsigned spi_us;   /**< 所有同步写调用的累计耗时，含驱动开销。 */
+    unsigned bytes;    /**< 总线发送字节数，含命令和数据。 */
+    unsigned compare_bytes; /**< 按脏位与已显示图比较的候选字节数。 */
+    unsigned copy_bytes; /**< 同步发送快照的实际图像字节数，不含 SPI。 */
+    unsigned windows;  /**< 局刷窗口数量。 */
+    unsigned pixels;   /**< 本次局刷窗口面积之和，单位像素。 */
+    bool warm;         /**< 沿用本轮局刷初始化，双 RAM 全幅写入。 */
+    bool fast;         /**< 显式使用局刷波形更新全幅。 */
 } epd_refresh_t;
+
+/** @brief 屏幕调度状态及本次开机后的统计。 */
+typedef struct {
+    unsigned full; /**< 整刷成功次数。 */
+    unsigned partial; /**< 局刷成功次数，含全幅差分。 */
+    unsigned errors; /**< 失败次数。 */
+    unsigned merged; /**< 替换已有待显示请求的次数。 */
+    unsigned skipped; /**< 相同画面跳过次数。 */
+    unsigned area; /**< 上次清屏以来的累计局刷像素面积。 */
+    unsigned wait_ms; /**< 断电排队期间距最早可执行时间，单位毫秒。 */
+    bool burst; /**< 已允许短时连刷。 */
+    bool rail; /**< 屏幕供电控制输出已打开。 */
+    bool pending; /**< 有请求排队。 */
+    bool blocked; /**< 温度保护中。 */
+    bool retry; /**< 已安排一次重试或正在重试。 */
+    bool stopped; /**< 重试耗尽，等待新请求。 */
+    enum epd_result last_error; /**< 最近一次失败原因，未发生时为 EPD_IDLE。 */
+} epd_stats_t;
+
+/**
+ * @brief 查询调度状态。等待期间不会打开屏幕电源。
+ * @param[in] now 当前单调毫秒时间。
+ * @return 状态及计数副本。
+ */
+epd_stats_t epd_stats(uint64_t now);
+
+/**
+ * @brief 输入外部测得的面板环境温度，只影响后续刷新。
+ * @param[in] known 是否有有效读数。false 恢复默认室内策略。
+ * @param[in] celsius 摄氏整度。超出 0 至 50 时禁止新上电。
+ */
+void epd_temperature(bool known, int celsius);
+
+/**
+ * @brief 显式开启一次短时连刷，超时或清屏到期自动结束。
+ * @param[in] enable 关闭请求不打断已发起的波形。
+ * @param[in] now 单调时钟毫秒值。
+ * @return 请求是否接受，连刷仅在已有底图且限频已结束时允许开启。
+ */
+bool epd_burst(bool enable, uint64_t now);
+
+/** @brief 申请一次全幅差分刷新。无底图、清屏到期或非室温时回退普通整刷。 */
+void epd_fast_frame(void);
+
+/**
+ * @brief 判断下一步是否可立即写入一块屏幕数据。
+ * @return 仅在写底图或窗口时为 true，等待 BUSY 和电源时序时为 false。
+ */
+bool epd_transfer_pending(void);
 
 /**
  * @brief 将矩形合成到待显示页，正在发送的快照保持不变。
@@ -93,4 +157,23 @@ void epd_request(enum epd_page page);
  * @return 本轮状态。超时后应按需重新请求，下一次显示使用整刷。
  */
 enum epd_result epd_tick(uint64_t now);
+/**
+ * @brief 判断下一次 LVGL 刷新能否只更新变化区域。
+ * @return 待显示页完全由 LVGL 持有且未在绘制时为 true。
+ */
+bool epd_ui_current(void);
+
+/**
+ * @brief 把 I1 分块直写待显示页。切页后按行连续覆盖一整页，再允许增量绘制。
+ * @param[in] x 逻辑横坐标，8 的倍数。
+ * @param[in] y 逻辑纵坐标，顶行为零。
+ * @param[in] width 像素宽度，8 的倍数。
+ * @param[in] height 行数。
+ * @param[in] pixels 已跳过调色板的 MSB 优先字节，白为 1。
+ * @param[in] stride 实际源行跨度，含填充。
+ * @param[in] last 同一轮的最后一块。只有该块才提交刷新请求。
+ * @return 分块已复制时返回 true。
+ */
+bool epd_ui_block(unsigned x, unsigned y, unsigned width, unsigned height,
+                  const uint8_t *pixels, unsigned stride, bool last);
 #endif
