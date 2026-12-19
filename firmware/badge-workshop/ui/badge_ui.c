@@ -6,6 +6,7 @@
 #include "badge_ui.h"
 #include "lvgl.h"
 #include "epd.h"
+#include "card.h"
 
 
 extern const lv_image_dsc_t badge_image; /**< 课堂名片，含 I1 调色板。 */
@@ -139,6 +140,14 @@ void badge_ui_action(enum ui_action action, uint64_t now)
     if (editing) lv_label_set_text_static(hint, focus() == NONE ? "A 确认停止  B 返回" : badge_hint);
     lv_obj_set_flag(menu, LV_OBJ_FLAG_HIDDEN, !editing);
     if (!browsing) draw_tag();
+    /* 无标签名片与预生成的 I1 完全相同。保留 LVGL 的首次绘制和所有动态覆盖层。
+     * 仍经 UI 提交入口覆盖完整待显示页，避免诊断页或对端图残留。 */
+    if (frames && !failed && !editing && !browsing && selected == NONE && !unavailable &&
+        (action == UI_CARD || action == UI_BACK || action == UI_CLEAR) &&
+        epd_ui_block(0, 0, SIDE, SIDE, badge_pixels, SIDE / 8, true)) {
+        ++frames;
+        return;
+    }
     /* 诊断页和星闪页可绕开 LVGL。显式回到名片时必须重新提交完整底图。 */
     if (failed || !epd_ui_current() || action == UI_CARD || action == UI_BACK || action == UI_CLEAR)
         lv_obj_invalidate(lv_display_get_screen_active(display));

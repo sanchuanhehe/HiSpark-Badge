@@ -18,7 +18,9 @@ bool epd_ui_block(unsigned x, unsigned y, unsigned width, unsigned height,
                   const uint8_t *data, unsigned stride, bool last)
 {
     assert(!(x % 8) && !(width % 8) && x + width <= 200 && y + height <= 200);
-    assert(stride == (width / 8 + 3) / 4 * 4);
+    bool direct = data == badge_pixels;
+    if (direct) assert(!x && !y && width == 200 && height == 200 && stride == 25 && last);
+    else assert(stride == (width / 8 + 3) / 4 * 4);
     if (!owner) {
         assert(!x && width == 200 && y == first_row && last == (y + height == 200));
         first_row += height;
@@ -27,7 +29,7 @@ bool epd_ui_block(unsigned x, unsigned y, unsigned width, unsigned height,
         memcpy(frame + (y + i) * 25 + x / 8, data + i * stride, width / 8);
     ++chunks;
     if (last) {
-        if (!owner) assert(chunks > 1);
+        if (!owner && !direct) assert(chunks > 1);
         owner = true;
         first_row = chunks = 0;
         ++submissions;
