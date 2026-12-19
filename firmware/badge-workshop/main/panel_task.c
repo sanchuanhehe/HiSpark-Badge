@@ -61,8 +61,9 @@ static void report_screen(void)
     osal_printk("[epd] full=%u partial=%u area=%u merged=%u skipped=%u errors=%u last_error=%u\r\n",
                 s.full, s.partial, s.area, s.merged + dropped, s.skipped, s.errors, (unsigned)s.last_error);
     osal_printk("[epd] burst=%u rail=%u\r\n", (unsigned)s.burst, (unsigned)s.rail);
-    osal_printk("[epd] pending=%u wait_ms=%u blocked=%u retry=%u stopped=%u\r\n",
-                (unsigned)s.pending, s.wait_ms, (unsigned)s.blocked, (unsigned)s.retry, (unsigned)s.stopped);
+    osal_printk("[epd] pending=%u wait_ms=%u blocked=%u retry=%u stopped=%u reason=%s\r\n",
+                (unsigned)s.pending, s.wait_ms, (unsigned)s.blocked, (unsigned)s.retry, (unsigned)s.stopped,
+                s.wait_reason);
 }
 
 static bool ui_ready;
@@ -80,7 +81,9 @@ static void ui_action(enum ui_action action, uint64_t now)
     }
     bool was_near = badge_ui_nearby();
     bool confirm = action == UI_OK && badge_ui_active() && !was_near;
+    unsigned frames = badge_ui_frames();
     badge_ui_action(action, now);
+    if (badge_ui_frames() != frames) epd_input(now);
     if (confirm || action == UI_CLEAR) radio_share(badge_ui_status(), now);
     if (was_near != badge_ui_nearby()) radio_browse(badge_ui_nearby());
     if (badge_ui_nearby()) browse_until = now + 60000;
@@ -151,6 +154,9 @@ static int panel_loop(void *arg)
                 case DIAG_CARD: ui_action(UI_CARD, now); break;
                 case DIAG_WHITE: epd_request(PAGE_WHITE); break;
                 case DIAG_BLACK: epd_request(PAGE_BLACK); break;
+                case DIAG_CLEAN_TEST:
+                    osal_printk("[epd] CLEAN_FAST accepted=%u\r\n", (unsigned)epd_clean_trial(now));
+                    break;
                 case DIAG_OTP2: case DIAG_PULSE9: {
                     enum epd_wave wave = cmd == DIAG_OTP2 ? EPD_OTP2 : EPD_PULSE9;
                     bool accepted = epd_trial(wave, now);
@@ -227,7 +233,8 @@ static int panel_loop(void *arg)
                             r.queue_ms, r.spi_us, r.pixels);
             } else {
                 osal_printk("[epd] refresh complete mode=%s x=%u y=%u w=%u h=%u partial_count=%u\r\n",
-                            r.fast ? "fast" : (r.partial ? "partial" : "full"), r.x, r.y, r.width, r.height, r.count);
+                            r.profile == EPD_CLEAN_FAST ? "candidate" :
+                                (r.fast ? "fast" : (r.partial ? "partial" : "full")), r.x, r.y, r.width, r.height, r.count);
                 osal_printk("[epd] ms setup=%u base=%u start=%u busy=%u total=%u\r\n",
                             r.setup_ms, r.base_ms, r.start_ms, r.busy_ms, r.total_ms);
                 osal_printk("[epd] queue_ms=%u spi_us=%u bytes=%u windows=%u pixels=%u elapsed_ms=%u\r\n",
@@ -235,6 +242,13 @@ static int panel_loop(void *arg)
                 osal_printk("[epd] diff_bytes=%u snapshot_bytes=%u warm=%u done_ms=%u\r\n",
                             r.compare_bytes, r.copy_bytes, (unsigned)r.warm, done);
                 if (epd_stats(now).pending) report_screen();
+            }
+            if (r.wave == EPD_STANDARD)
+                osal_printk("[epd] profile=%s ready_ms=%u warm=%u\r\n",
+                            epd_profile_name(r.profile), r.ready_ms, (unsigned)r.warm);
+            if (r.fast) {
+                osal_printk("[epd] fast wave=%u ready_ms=%u bytes=%u setup=%u base=%u start=%u\r\n",
+                            (unsigned)r.wave, r.ready_ms, r.bytes, r.setup_ms, r.base_ms, r.start_ms);
             }
         }
         const char *detail = epd_timeout_detail(display);
@@ -262,7 +276,7 @@ static int panel_loop(void *arg)
         if (!epd_transfer_pending()) {
             epd_stats_t screen = epd_stats(now);
             /* 已有下一帧时立即再调度一次，等待硬件期间仍让出 CPU。 */
-            if (display == EPD_SHOWN && screen.wave != EPD_STANDARD && screen.pending) continue;
+            if (display == EPD_SHOWN && screen.burst && screen.pending) continue;
             osal_msleep(screen.wave != EPD_STANDARD && screen.rail ? 1 : 10);
         }
     }

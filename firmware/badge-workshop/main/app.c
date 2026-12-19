@@ -52,6 +52,7 @@ PANEL_COMMAND(test_multi, DIAG_MULTI)
 PANEL_COMMAND(test_fast, DIAG_FAST)
 PANEL_COMMAND(start_burst, DIAG_BURST)
 PANEL_COMMAND(stop_burst, DIAG_STOP)
+PANEL_COMMAND(clean_trial, DIAG_CLEAN_TEST)
 PANEL_COMMAND(otp_trial, DIAG_OTP2)
 PANEL_COMMAND(pulse_trial, DIAG_PULSE9)
 PANEL_COMMAND(epd_status, DIAG_EPD)
@@ -104,6 +105,7 @@ static const at_cmd_entry_t workshop_commands[] = {
     { .name = "BDEPD", .cmd_id = 0x7b1E, .cmd = epd_status },
     { .name = "BDTEMP", .cmd_id = 0x7b1F, .cmd = temp_auto, .set = set_temp, .syntax = temp_syntax },
     { .name = "BDBURST", .cmd_id = 0x7b26, .cmd = start_burst },
+    { .name = "BDCLNTEST", .cmd_id = 0x7b2b, .cmd = clean_trial },
     { .name = "BDOTP2", .cmd_id = 0x7b28, .cmd = otp_trial },
     { .name = "BDPULSE9", .cmd_id = 0x7b29, .cmd = pulse_trial },
     { .name = "BDSTOP", .cmd_id = 0x7b27, .cmd = stop_burst },

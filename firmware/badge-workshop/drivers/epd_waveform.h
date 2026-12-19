@@ -42,4 +42,20 @@ static const uint8_t partial_lut[159] = {
     [144] = 0x22, [145] = 0x22, [146] = 0x22, [147] = 0x22, [148] = 0x22, [149] = 0x22, [153] = 0x02, [154] = 0x17, [155] = 0x41,
     [156] = 0xB0, [157] = 0x32, [158] = 0x28,
 };
+
+/* 仅在明确指定的实验构建中提供。来自文件头所列的 WF_Full_1IN54。
+ * 不复用局刷的电压尾段，保留全刷原表 153..158。 */
+#ifndef BADGE_ENABLE_CLEAN_FAST
+#define BADGE_ENABLE_CLEAN_FAST 0
+#endif
+#if BADGE_ENABLE_CLEAN_FAST
+static const uint8_t full_reference_lut[159] = {
+    [0] = 0x80, 0x48, 0x40, [12] = 0x40, 0x48, 0x80,
+    [24] = 0x80, 0x48, 0x40, [36] = 0x40, 0x48, 0x80,
+    [60] = 10, [67] = 8, 1, 0, 8, 1, 0, 2, [74] = 10,
+    [144] = 0x22, 0x22, 0x22, 0x22, 0x22, 0x22,
+    [153] = 0x22, 0x17, 0x41, 0x00, 0x32, 0x20
+};
+enum { CLEAN_RP1 = 60 + 7 + 6 };
+#endif
 #endif

@@ -42,8 +42,37 @@ enum epd_wave {
     EPD_PULSE9    /**< 实验短脉冲，每次启动最多一次会话。 */
 };
 
+/** @brief 按用途选择的调度策略，独立于波形来源和窗口大小。 */
+enum epd_profile {
+    EPD_QUALITY,    /**< 标准整刷，唯一可清零累计计数的模式。 */
+    EPD_CLEAN_FAST, /**< 仅限实验的整页清理候选，完成后仍需标准整刷。 */
+    EPD_FAST,       /**< 单次差分，范围按实际窗口代价决定。 */
+    EPD_TURBO       /**< 短时连续交互，默认仅复用标准局刷初始化。 */
+};
+
+/**
+ * @brief 串口诊断用的策略名称。
+ * @param[in] profile 调度策略枚举。
+ * @return 静态名称，无法识别的值返回 unknown。
+ */
+const char *epd_profile_name(enum epd_profile profile);
+
+/**
+ * @brief 标记实际界面操作时间，后台列表更新不作为按键。
+ * @param[in] now 操作发生时的单调时钟毫秒值，在界面提交后调用。
+ */
+void epd_input(uint64_t now);
+
+/**
+ * @brief 仅在实验构建中申请下一次软清理使用候选表。默认拒绝。
+ * @param[in] now 当前单调时钟毫秒值。
+ * @return 仅申请被接受时为 true，实际执行前可因新输入而取消。
+ */
+bool epd_clean_trial(uint64_t now);
+
 /** @brief 当前刷新窗口，使用预览方向，横向扩展到整字节。 */
 typedef struct {
+    enum epd_profile profile; /**< 本次调度的实际策略。 */
     bool partial;    /**< true 表示局刷。 */
     unsigned x;      /**< 左边界，单位为像素。 */
     unsigned y;      /**< 上边界，单位为像素。 */
@@ -54,6 +83,7 @@ typedef struct {
     unsigned base_ms;  /**< 双 RAM 恢复到最后一个底图块，含任务调度。 */
     unsigned start_ms; /**< 底图后至刷新触发，含波形、升压和局刷窗口。 */
     unsigned busy_ms;  /**< 刷新触发至检测到 BUSY 释放，含轮询误差。 */
+    unsigned ready_ms; /**< 上电到检测到刷新 BUSY 释放，未计后续休眠。 */
     unsigned total_ms; /**< 开始至提交，不含排队。连刷在 BUSY 释放时提交。 */
     unsigned queue_ms; /**< 最新画面从进入驱动到上电的时间。 */
     unsigned spi_us;   /**< 所有同步写调用的累计耗时，含驱动开销。 */
@@ -64,7 +94,7 @@ typedef struct {
     unsigned pixels;   /**< 本次局刷窗口面积之和，单位像素。 */
     bool warm;         /**< 沿用本轮局刷初始化，双 RAM 全幅写入。 */
     enum epd_wave wave; /**< 本次实际使用的波形。 */
-    bool fast;         /**< 显式使用局刷波形更新全幅。 */
+    bool fast;         /**< 自动或显式使用局刷波形更新全幅。 */
 } epd_refresh_t;
 
 /** @brief 屏幕调度状态及本次开机后的统计。 */
@@ -75,11 +105,12 @@ typedef struct {
     unsigned merged; /**< 替换已有待显示请求的次数。 */
     unsigned skipped; /**< 相同画面跳过次数。 */
     unsigned area; /**< 上次清屏以来的累计局刷像素面积。 */
+    const char *wait_reason; /**< 调度阶段或阻塞原因，静态字符串。 */
     unsigned wait_ms; /**< 断电排队期间距最早可执行时间，单位毫秒。 */
     enum epd_wave wave; /**< 当前允许的连刷波形。 */
     bool burst; /**< 已允许短时连刷。 */
     bool rail; /**< 屏幕供电控制输出已打开。 */
-    bool pending; /**< 有请求排队。 */
+    bool pending; /**< 有新页或空闲清理排队。 */
     bool blocked; /**< 温度保护中。 */
     bool retry; /**< 已安排一次重试或正在重试。 */
     bool stopped; /**< 重试耗尽，等待新请求。 */

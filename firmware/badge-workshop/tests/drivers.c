@@ -130,6 +130,7 @@ int main(void)
             if (starts==3 && frames[0]==100) {
                 uint8_t next_peer[5000];
                 memset(next_peer, 0xCA, sizeof(next_peer)); epd_save_peer(next_peer);
+                epd_force_full(); /* 本用例检查整刷快照。自动差分另在 epd_partial.c 验证。 */
             }
         }
         assert(frames[0]==5000 && frames[1]==5000);

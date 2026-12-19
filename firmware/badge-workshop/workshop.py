@@ -152,6 +152,16 @@ def checks(demo, lesson):
                         f"tests/{name}.c", *sources, "drivers/epd.c",
                         str(demo.folder / "card_data.c"), "-o", str(test)], cwd=ROOT, check=True)
         subprocess.run([str(test)], check=True)
+        if name == "epd_partial":
+            for wave in ("otp2", "pulse9", "clean"):
+                subprocess.run([str(test), wave], check=True)
+            # 实验表只在独立的主机模拟进程中启用，不改变固件编译选项。
+            lab = test.with_name("clean_candidate" + test.suffix)
+            subprocess.run([demo.compiler, "-std=c99", "-Wall", "-Wextra", "-Werror",
+                            "-DBADGE_ENABLE_CLEAN_FAST=1", "-Idrivers", "-Imain", "-Iboards",
+                            "tests/epd_partial.c", "drivers/epd.c",
+                            str(demo.folder / "card_data.c"), "-o", str(lab)], cwd=ROOT, check=True)
+            subprocess.run([str(lab), "clean"], check=True)
     check_radio_pair(demo)
     def expect(state, count):
         actual = demo.snapshot()

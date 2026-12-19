@@ -14,12 +14,18 @@
 enum phase { OFF, POWER_WAIT, RESET_LOW, RESET_HIGH, SOFT_RESET, LOAD_OTP,
              WRITE_PLANE, PARTIAL_LUT, PARTIAL_POWER, WRITE_WINDOW, REFRESH, WARM, DISCHARGE, DRAIN, SLEEP_WAIT };
 enum { SIDE = 200, STRIDE = SIDE / 8, FRAME_BYTES = SIDE * STRIDE, BURST = 100,
-       BUSY_LIMIT_MS = 10000, FULL_INTERVAL_MS = 180000, PARTIAL_INTERVAL_MS = 2000,
+       BUSY_LIMIT_MS = 10000, FULL_INTERVAL_MS = 5000, PARTIAL_INTERVAL_MS = 300,
+       FAULT_COOLDOWN_MS = 180000, TRIAL_INTERVAL_MS = 180000, BURST_REST_MS = 2000,
+       CLEAN_IDLE_MS = 3000, SOFT_COUNT = 4, SOFT_AREA = SIDE * SIDE * 4 / 5,
+       FAST_BYTES = FRAME_BYTES * 3 / 4,
+       RAPID_MS = 450, INPUT_VALID_MS = 1000,
        PARTIAL_LIMIT = 5, ARM_MS = 5000, IDLE_MS = 400,
        TRIAL_IDLE_MS = 80, DISCHARGE_MS = 1000, PULSE_TPA = 9 };
 static enum phase phase;
 static bool pending, has_last, saw_busy, peer_saved, have_page, force_full, diagnostic;
 static uint64_t deadline, next_full, next_refresh, retry_at;
+/* 故障和实验限制独立于可被新页面替换的普通整刷排队。 */
+static uint64_t fault_until, trial_floor, cleanup_at, burst_after;
 /* 接收名片保持逻辑方向。待显示、在途、已显示三页均以屏幕扫描顺序存储。 */
 static uint8_t peer_pixels[FRAME_BYTES], wanted[FRAME_BYTES];
 static uint8_t buffers[2][FRAME_BYTES];
@@ -32,7 +38,30 @@ static unsigned offset, plane, partial_count;
 static epd_refresh_t info;
 static bool spi_error, armed, pulse_used;
 static enum epd_wave requested_wave;
-static uint64_t arm_until;
+static uint64_t arm_until, last_input, rapid_until;
+static bool automatic, ui_in_flight, interactive_page;
+#if BADGE_ENABLE_CLEAN_FAST
+static bool clean_armed, clean_used, clean_temp;
+#endif
+
+const char *epd_profile_name(enum epd_profile profile)
+{
+    switch (profile) {
+        case EPD_QUALITY: return "QUALITY";
+        case EPD_CLEAN_FAST: return "CLEAN_FAST";
+        case EPD_FAST: return "FAST";
+        case EPD_TURBO: return "TURBO";
+        default: return "unknown";
+    }
+}
+
+void epd_input(uint64_t now)
+{
+    rapid_until = last_input && now - last_input <= RAPID_MS ? now + INPUT_VALID_MS : 0;
+    last_input = now;
+    interactive_page = true;
+}
+
 static uint64_t started, stage_started;
 
 bool epd_transfer_pending(void)
@@ -202,14 +231,18 @@ static bool difference(void)
         if (regions[i].top < box.top) box.top = regions[i].top;
         if (regions[i].bottom > box.bottom) box.bottom = regions[i].bottom;
     }
-    if (fast_requested) box = (rect_t){0, STRIDE - 1, 0, SIDE - 1};
-    if (fast_requested || rect_bytes(box) + WINDOW_COST <= cost(regions, n)) {
+    /* 先比较优化后的窗口，避免相距很远的两个点被算成整屏。
+     * 仅在普通交互中自动升级。显式连刷保留原来的大面积回退策略。 */
+    unsigned bytes = cost(regions, n) - n * WINDOW_COST;
+    bool fast = fast_requested || (!armed && bytes >= FAST_BYTES);
+    if (fast) box = (rect_t){0, STRIDE - 1, 0, SIDE - 1};
+    if (fast || rect_bytes(box) + WINDOW_COST <= cost(regions, n)) {
         regions[0] = box;
         n = 1;
     }
     region = 0;
     info = (epd_refresh_t){
-        .partial = true, .fast = fast_requested, .windows = n, .count = partial_count,
+        .partial = true, .fast = fast, .windows = n, .count = partial_count,
         .x = box.left * 8, .y = box.top, .width = (box.right - box.left + 1) * 8,
         .height = box.bottom - box.top + 1, .pixels = (cost(regions, n) - n * WINDOW_COST) * 8
     };
@@ -221,11 +254,33 @@ static bool clean_due(void)
     return force_full || !has_last || partial_count >= PARTIAL_LIMIT || stats.area >= SIDE * SIDE;
 }
 
+/* 只允许在软阈值后的静置窗口内显式申请，不能替代硬清理。 */
+bool epd_clean_trial(uint64_t now)
+{
+#if BADGE_ENABLE_CLEAN_FAST
+    if (phase != OFF || pending || armed || composing || clean_armed || clean_used ||
+        !clean_temp || !cleanup_at || now >= cleanup_at || now < trial_floor ||
+        stats.retry || stats.stopped || diagnostic || clean_due()) return false;
+    clean_armed = true;
+    return true;
+#else
+    (void)now;
+    return false;
+#endif
+}
+
 bool epd_burst(bool enable, uint64_t now)
 {
-    if (!enable) { armed = false; return true; }
-    if (armed || phase != OFF || composing || pending || clean_due() || full_only ||
-        stats.stopped || stats.blocked || now < next_refresh) return false;
+    if (!enable) {
+        armed = false;
+        rapid_until = last_input = 0;
+#if BADGE_ENABLE_CLEAN_FAST
+        clean_armed = false;
+#endif
+        return true;
+    }
+    if (armed || phase != OFF || composing || pending || cleanup_at || clean_due() || full_only ||
+        stats.stopped || stats.blocked || now < next_refresh || now < burst_after || now < fault_until) return false;
     requested_wave = EPD_STANDARD;
     armed = true;
     arm_until = now + ARM_MS;
@@ -243,18 +298,38 @@ bool epd_trial(enum epd_wave wave, uint64_t now)
 epd_stats_t epd_stats(uint64_t now)
 {
     epd_stats_t result = stats;
-    result.pending = pending;
+    bool maintenance = cleanup_at && !pending;
+    result.pending = pending || maintenance;
     result.burst = armed;
     result.wave = armed ? requested_wave : EPD_STANDARD;
     result.rail = phase != OFF;
-    uint64_t earliest = retry_at > next_refresh ? retry_at : next_refresh;
-    if ((clean_due() || diagnostic || full_only) && next_full > earliest) earliest = next_full;
-    result.wait_ms = pending && earliest > now ? (unsigned)(earliest - now) : 0;
+    uint64_t earliest = next_refresh;
+    result.wait_reason = "rest";
+    if (maintenance && cleanup_at > earliest) {
+        earliest = cleanup_at;
+        result.wait_reason = clean_due() ? "clean-hard" : "clean-idle";
+    }
+    if ((maintenance || retry_at || clean_due() || diagnostic || full_only) && next_full > earliest) {
+        earliest = next_full;
+        result.wait_reason = partial_count >= PARTIAL_LIMIT ? "clean-count" :
+                             stats.area >= SIDE * SIDE ? "clean-area" : maintenance ? "clean-idle" : "full";
+    }
+    if (fault_until > now) { earliest = fault_until; result.wait_reason = "fault-cooldown"; }
+    if (stats.stopped) result.wait_reason = "retry-exhausted";
+    else if (stats.blocked) result.wait_reason = "temperature";
+    else if (!result.pending) result.wait_reason = result.rail ? "active" : "idle";
+    else if (result.rail) result.wait_reason = "in-flight";
+    else if (earliest <= now) result.wait_reason = "ready";
+    result.wait_ms = result.pending && earliest > now ? (unsigned)(earliest - now) : 0;
     return result;
 }
 
 void epd_temperature(bool known, int celsius)
 {
+#if BADGE_ENABLE_CLEAN_FAST
+    clean_temp = known && celsius >= 20 && celsius <= 30;
+    if (!clean_temp) clean_armed = false;
+#endif
     stats.blocked = known && (celsius < 0 || celsius > 50);
     full_only = known && (celsius < 15 || celsius > 35);
     if (full_only) armed = false;
@@ -263,28 +338,44 @@ void epd_temperature(bool known, int celsius)
 
 static bool prepare(uint64_t now)
 {
-    if (composing || !pending || stats.blocked || stats.stopped || now < next_refresh || now < retry_at) return false;
-    bool clean = clean_due();
+    /* 清理只跟随成功显示的帧。相同请求不会续时，真实输入优先于软清理。 */
+    bool maintenance = !pending && cleanup_at && now >= cleanup_at;
+    if (composing || (!pending && !maintenance) || stats.blocked || stats.stopped ||
+        now < fault_until || now < next_refresh || now < retry_at) return false;
+    bool clean = maintenance || clean_due();
     if (clean && now < next_full) { retry_at = next_full; return false; }
     unsigned compared = clean ? 0 : compare_candidates();
     if (!clean && !difference()) {
         pending = fast_requested = false;
         ++stats.skipped;
-        return false;
+        if (!cleanup_at || now < cleanup_at) return false;
+        clean = maintenance = true;
     }
-    if (clean || diagnostic || full_only || (!info.fast && info.pixels > SIDE * SIDE * 3 / 4)) {
+    if (clean || diagnostic || full_only || (!info.fast && info.pixels > FAST_BYTES * 8)) {
         armed = false;
         if (phase == WARM) return false;
         if (now < next_full) { retry_at = next_full; return false; }
         info = (epd_refresh_t){.width = SIDE, .height = SIDE, .count = partial_count};
     }
+    info.profile = !info.partial ? EPD_QUALITY :
+                   (armed && !info.fast ? EPD_TURBO : EPD_FAST);
+#if BADGE_ENABLE_CLEAN_FAST
+    if (clean_armed && maintenance && !clean_due() && clean_temp && now >= trial_floor) {
+        info.profile = EPD_CLEAN_FAST;
+        clean_used = true;
+    }
+    clean_armed = false;
+#endif
+    ui_in_flight = ui_page && interactive_page;
     info.warm = phase == WARM;
     info.wave = armed ? requested_wave : EPD_STANDARD;
     if (info.wave == EPD_PULSE9) pulse_used = true;
     if (!armed) requested_wave = EPD_STANDARD;
     info.compare_bytes = compared;
     snapshot();
+    if (maintenance) queued_at = cleanup_at - CLEAN_IDLE_MS;
     info.queue_ms = now > queued_at ? (unsigned)(now - queued_at) : 0;
+    cleanup_at = retry_at = 0;
     fast_requested = force_full = pending = false;
     return true;
 }
@@ -305,6 +396,14 @@ static void command(uint8_t code, const uint8_t *data, unsigned length)
 {
     transfer(false, &code, 1);
     if (length) transfer(true, data, length);
+}
+
+static void write_lut_tail(const uint8_t lut[159])
+{
+    command(0x3F, lut + 153, 1);
+    command(0x03, lut + 154, 1);
+    command(0x04, lut + 155, 3);
+    command(0x2C, lut + 158, 1);
 }
 
 static void update(uint8_t control)
@@ -356,6 +455,7 @@ static void power_off(void)
     board_epd_line(EPD_SELECT, false);
     board_epd_line(EPD_DC, false);
     armed = false;
+    automatic = false;
     phase = OFF;
 }
 
@@ -363,7 +463,9 @@ static enum epd_result abort_refresh(uint64_t now, enum epd_result reason)
 {
     power_off();
     has_last = false;
-    next_refresh = next_full = now + FULL_INTERVAL_MS;
+    rapid_until = last_input = 0;
+    fault_until = now + FAULT_COOLDOWN_MS;
+    cleanup_at = retry_at = 0;
     partial_count = 0;
     info.total_ms = (unsigned)(now - started);
     stats.last_error = reason;
@@ -400,7 +502,11 @@ void epd_save_peer(const uint8_t pixels[5000])
 
 static void queue_page(void)
 {
-    if (pending) ++stats.merged;
+    interactive_page = false;
+#if BADGE_ENABLE_CLEAN_FAST
+    clean_armed = false;
+#endif
+    if (pending || (cleanup_at && clean_due())) ++stats.merged;
     if (stats.stopped) stats.stopped = stats.retry = false;
     fast_requested = false;
     queued_at = board_epd_us() / 1000;
@@ -491,19 +597,24 @@ static enum epd_result complete(uint64_t now)
 {
     commit_frame();
     stats.retry = stats.stopped = false;
-    if (info.partial) {
+    if (info.profile == EPD_CLEAN_FAST) {
+        /* 候选清理不记整刷成功，也不抵扣历史残影。强制回到标准波形。 */
+        next_full = now + TRIAL_INTERVAL_MS;
+        if (!pending) queued_at = now;
+        force_full = pending = true;
+    } else if (info.partial) {
         ++stats.partial;
         ++partial_count;
         stats.area += info.pixels;
-        /* 清理使用最新页。已有请求保留原排队时间，清理期限不会被续期。 */
-        if (clean_due() && !pending) {
-            pending = true;
-            queued_at = now;
-        }
+        if (info.wave != EPD_STANDARD) next_full = trial_floor;
+        /* 软阈值后停手清理，硬阈值后下一次更新必须整刷。请求不改计时。 */
+        if (partial_count >= SOFT_COUNT || stats.area >= SOFT_AREA)
+            cleanup_at = now + CLEAN_IDLE_MS;
     } else {
         ++stats.full;
         stats.area = partial_count = 0;
         next_full = now + FULL_INTERVAL_MS;
+        trial_floor = now + TRIAL_INTERVAL_MS;
     }
     info.count = partial_count;
     info.total_ms = (unsigned)(now - started);
@@ -515,6 +626,16 @@ static void sleep_panel(uint64_t now, enum phase wait)
     command(0x10, (const uint8_t[]){1}, 1);
     phase = wait;
     deadline = now + (info.partial ? 100 : 20);
+}
+
+/* 只有同一轮快速操作已有下一张不同页面时才保留初始化。
+ * 比较在途快照，A→B→A、后台列表更新和诊断命令不会触发自动连刷。 */
+static bool next_interaction(uint64_t now)
+{
+    if (!interactive_page || !ui_page || !pending || composing || !rapid_until ||
+        now > rapid_until || full_only || stats.blocked || force_full || diagnostic ||
+        fast_requested || now < burst_after) return false;
+    return memcmp(wanted, frame, FRAME_BYTES) != 0;
 }
 
 static enum epd_result advance(uint64_t now)
@@ -573,11 +694,11 @@ static enum epd_result advance(uint64_t now)
             plane = 0; select_plane(); phase = WRITE_PLANE;
             break;
         case WRITE_PLANE: {
-            /* 断电后不可假定 RAM 保持。直接发送快照，所有窗口共用这一次恢复。 */
             uint8_t white[BURST];
-            /* 连刷仍显式提供旧图和新图，不依赖控制器自动复制或掉电保持。 */
-            const uint8_t *source = info.partial && (!info.warm || plane == 1)
-                                    ? shown + offset : frame + offset;
+            /* 全幅差分和热帧直接给 0x24 写新图、0x26 写旧图。
+             * 冷启动小窗口仍恢复双底图，再覆盖 0x24 的变化窗口。 */
+            bool old = info.partial && (plane == 1 || (!info.warm && !info.fast));
+            const uint8_t *source = (old ? shown : frame) + offset;
             if (!info.partial && plane == 1) {
                 memset(white, 0xFF, BURST);
                 source = white;
@@ -588,10 +709,22 @@ static enum epd_result advance(uint64_t now)
             if (plane == 0) { plane = 1; select_plane(); break; }
             info.base_ms = (unsigned)(now - stage_started);
             stage_started = now;
+#if BADGE_ENABLE_CLEAN_FAST
+            if (info.profile == EPD_CLEAN_FAST) {
+                /* 只将第 1 组整组重复从三遍改成一遍。相反极性和间隔成对保留。 */
+                uint8_t candidate[153];
+                memcpy(candidate, full_reference_lut, sizeof(candidate));
+                candidate[CLEAN_RP1] = 0;
+                command(0x32, candidate, sizeof(candidate));
+                phase = PARTIAL_LUT; deadline = now + BUSY_LIMIT_MS;
+                break;
+            }
+#endif
             if (!info.partial || info.warm) { start_refresh(now); break; }
             if (info.wave == EPD_OTP2) {
                 command(0x3C, (const uint8_t[]){0x80}, 1);
-                select_window(); phase = WRITE_WINDOW;
+                if (info.fast) start_refresh(now);
+                else { select_window(); phase = WRITE_WINDOW; }
                 break;
             }
             if (info.wave == EPD_PULSE9) {
@@ -612,12 +745,23 @@ static enum epd_result advance(uint64_t now)
                 if (now >= deadline) return abort_refresh(now, EPD_TIMEOUT_PARTIAL_LUT);
                 break;
             }
-            command(0x3F, partial_lut + 153, 1);
-            command(0x03, partial_lut + 154, 1);
-            command(0x04, partial_lut + 155, 3);
-            command(0x2C, partial_lut + 158, 1);
+#if BADGE_ENABLE_CLEAN_FAST
+            if (info.profile == EPD_CLEAN_FAST) {
+                write_lut_tail(full_reference_lut);
+                command(0x3C, (const uint8_t[]){0x01}, 1);
+                start_refresh(now);
+                break;
+            }
+#endif
+            write_lut_tail(partial_lut);
             command(0x37, (const uint8_t[10]){[5] = 0x40}, 10);
             command(0x3C, (const uint8_t[]){0x80}, 1);
+            /* SSD1681 0xCF 自带上电、模式 2 和掉电。全幅已备好，无须先单独上电。
+             * 短脉冲继续走 C0 / 0C / 83，等待升压和放电 BUSY。 */
+            if (info.fast && info.wave == EPD_STANDARD) {
+                start_refresh(now);
+                break;
+            }
             update(0xC0);
             phase = PARTIAL_POWER; deadline = now + BUSY_LIMIT_MS;
             break;
@@ -626,7 +770,8 @@ static enum epd_result advance(uint64_t now)
                 if (now >= deadline) return abort_refresh(now, EPD_TIMEOUT_PARTIAL_POWER);
                 break;
             }
-            select_window(); phase = WRITE_WINDOW;
+            if (info.fast) start_refresh(now);
+            else { select_window(); phase = WRITE_WINDOW; }
             break;
         case WRITE_WINDOW: {
             uint8_t block[BURST];
@@ -650,6 +795,15 @@ static enum epd_result advance(uint64_t now)
             if (busy) saw_busy = true;
             if (!busy && saw_busy) {
                 info.busy_ms = (unsigned)(now - stage_started);
+                info.ready_ms = (unsigned)(now - started);
+                if (!armed && ui_in_flight && info.partial && !info.fast &&
+                    info.wave == EPD_STANDARD && partial_count + 1 < PARTIAL_LIMIT &&
+                    stats.area + info.pixels < SIDE * SIDE && next_interaction(now)) {
+                    /* 自动连刷只用原参考表，绝不继承上次试验选择。 */
+                    requested_wave = EPD_STANDARD;
+                    automatic = armed = true;
+                    info.profile = EPD_TURBO;
+                }
                 if ((armed && info.partial) || info.wave != EPD_STANDARD) {
                     phase = WARM;
                     deadline = now + (info.wave == EPD_STANDARD ? IDLE_MS : TRIAL_IDLE_MS);
@@ -663,6 +817,8 @@ static enum epd_result advance(uint64_t now)
             break;
         case WARM:
             /* 同一次供电、同一局刷 LUT。只允许短时间内连续更新，重复请求不延长窗口。 */
+            if (automatic && (!pending || !interactive_page || !ui_page ||
+                              now > rapid_until || fast_requested)) armed = false;
             if (armed && now < deadline && !clean_due() && !diagnostic && !full_only) {
                 if (prepare(now)) {
                     started = stage_started = now;
@@ -696,12 +852,13 @@ static enum epd_result advance(uint64_t now)
         case DRAIN:
             if (now < deadline) break;
             power_off();
-            next_refresh = now + PARTIAL_INTERVAL_MS;
+            next_refresh = burst_after = now + BURST_REST_MS;
             return EPD_IDLE;
         case SLEEP_WAIT:
             if (now < deadline) break;
             power_off();
             next_refresh = now + PARTIAL_INTERVAL_MS;
+            burst_after = now + BURST_REST_MS;
             return complete(now);
     }
     return EPD_RUNNING;
