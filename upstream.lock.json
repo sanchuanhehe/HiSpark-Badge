@@ -2,6 +2,16 @@
   "schema_version": 1,
   "recorded_at": "2026-12-19",
   "dependencies": {
+    "lvgl": {
+      "url": "https://github.com/lvgl/lvgl.git",
+      "ref": "c033a98afddd65aaafeebea625382a94020fe4a7",
+      "tag": "v9.3.0",
+      "status": "offline_source_subset",
+      "source_sha256": "9c6f8230d0b0e11141aad8f047af699322dbd3d37b2c41170b1526c12d5dfbb3",
+      "archive": "firmware/badge-workshop/third_party/lvgl/lvgl-9.3.0-src.tar.gz",
+      "archive_sha256": "3525bc12b1db50a74c0c355158a102e975858ddaf61b06848c04e076da8d6814",
+      "license": "firmware/badge-workshop/third_party/lvgl/LICENCE.txt"
+    },
     "ws53-sdk": {
       "url": "https://github.com/sanchuanhehe/fbb_ws53.git",
       "ref": "3602c850a69e67a7670db00e91223da47622e2df",
