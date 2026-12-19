@@ -8,6 +8,7 @@
 
 - **开发固件**　[工程入口与代码导航](firmware/README.md) · [应用入口](firmware/badge-workshop/main/app.c) · [板级引脚](firmware/badge-workshop/boards/hispark_badge/io.c) · [编译与双板练习](firmware/badge-workshop/README.md)
 - **首次上电**　[PH3 供电与串口排查](docs/ph3-quick-start.md) · [正反面测点和 R112 补焊图](docs/HiSpark-PH3-USB快速上手与测点图.pdf) · [首件验收](hardware/design/first-article.md)
+- **烧录排障**　[Windows 串口自动复位测试](docs/ph3-windows-reset.md) · [COM 口能打开但烧录握手失败](docs/ph3-uart-troubleshooting.md)
 - **查看主板**　[KiCad 工程](hardware/design/HiSpark-Badge.kicad_pro) · [当前原理图](hardware/design/reports/domestic-pilot/原理图.pdf) · [供电与 USB](hardware/design/domestic-pilot.md) · [模组 44 脚](hardware/core/module-pinmap.csv)
 - **制板与贴片**　先核对 [D601 绿标方向及返修方法](hardware/design/reports/jlc-20-ph3-d601/README.md)，再按机台零度选择坐标。[PH3 原下单包](hardware/design/reports/jlc-20-ph3/HiSpark-Badge-PH3-20板下单资料.zip) · [装配说明](hardware/design/reports/jlc-20-ph3/下单说明.txt) · [检查与订单记录](hardware/validation.json)
 - **项目进度**　[需求基线](docs/requirements.md) · [系统架构](docs/architecture.md) · [下一阶段](docs/roadmap.md) · [编辑器工作区](HiSpark-Badge.code-workspace)
