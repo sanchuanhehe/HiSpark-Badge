@@ -9,6 +9,8 @@
  * 目标 | 入口 | 后续调用
  * ---- | ---- | ----
  * 新增按键或串口操作 | @ref application | panel_post() 、 keys_pressed() 、 radio_command()
+ * 切换名片和中文状态 | @ref display | badge_ui_action() 、 epd_ui_block()
+ * 查看局刷等待和保护 | @ref display | epd_stats() 、 epd_timeout_detail()
  * 更新一小块屏幕 | @ref display | epd_request() 、 epd_patch() 、 epd_tick()
  * 排查电量和按键 | @ref peripherals | gauge_read() 、 board_raw_keys()
  * 核对引脚与电平 | @ref board | board_init() 、 board_rgb() 、 board_epd_line()
@@ -21,6 +23,10 @@
  * 工具读取 main/card.json，生成 card.h 声明的只读数据。预览和无线传输
  * 共用原始方向。写屏时只颠倒行序，横向字节和位序保持不变。面板断电后，下次局刷先恢复
  * 底图，再写入变化窗口。连续局刷的次数和窗口可通过 epd_refresh_info() 查看。
+ *
+ * LVGL 输出 I1 分块，最后一块才提交。面板任务使用独立快照，
+ * 成功刷新后交换底图。普通模式等待深睡断电，短时连刷以 BUSY 释放为完成点。
+ * 勿将内存绘制次数用作实测帧率。
  *
  * 在面板任务中选页后绘制右上角的 16×16 黑方块。位图每行 2 字节。
  * @code{.c}

@@ -7,6 +7,12 @@
 #ifndef BADGE_RADIO_H
 #define BADGE_RADIO_H
 #include <stdint.h>
+#include <stdbool.h>
+/**
+ * @brief 判断按键是否由星闪会话占用。
+ * @return 发现、等待、交换或断开期间为 true。
+ */
+bool radio_engaged(void);
 /** @brief 按键或 AT 请求。A、B、右拨的含义随会话阶段改变。 */
 enum radio_command { RADIO_A, RADIO_B, RADIO_RIGHT, RADIO_INVITE, RADIO_LISTEN, RADIO_ACCEPT,
                      RADIO_NEXT, RADIO_STATUS, RADIO_PEER };

@@ -298,6 +298,11 @@ void radio_tick(uint64_t now)
     }
 }
 
+bool radio_engaged(void)
+{
+    return phase != BOOT && phase != STARTING && phase != OFFLINE && phase != IDLE;
+}
+
 void radio_command(enum radio_command cmd, uint64_t now)
 {
     if (cmd == RADIO_STATUS) { report(); return; }

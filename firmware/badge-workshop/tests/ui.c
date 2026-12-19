@@ -1,0 +1,91 @@
+/* 使用真正的 LVGL I1 软件绘制和模拟面板收件箱。 */
+#include "badge_ui.h"
+#include "epd.h"
+#include "card.h"
+#include "lvgl.h"
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+
+static uint8_t frame[5000], first[5000];
+static unsigned submissions;
+
+static unsigned chunks, first_row;
+static bool owner;
+bool epd_ui_current(void) { return owner; }
+
+bool epd_ui_block(unsigned x, unsigned y, unsigned width, unsigned height,
+                  const uint8_t *data, unsigned stride, bool last)
+{
+    assert(!(x % 8) && !(width % 8) && x + width <= 200 && y + height <= 200);
+    assert(stride == (width / 8 + 3) / 4 * 4);
+    if (!owner) {
+        assert(!x && width == 200 && y == first_row && last == (y + height == 200));
+        first_row += height;
+    }
+    for (unsigned i = 0; i < height; ++i)
+        memcpy(frame + (y + i) * 25 + x / 8, data + i * stride, width / 8);
+    ++chunks;
+    if (last) {
+        if (!owner) assert(chunks > 1);
+        owner = true;
+        first_row = chunks = 0;
+        ++submissions;
+    }
+    return true;
+}
+
+static FILE *preview;
+
+static void save(void)
+{
+    if (preview) assert(fwrite(frame, 1, sizeof(frame), preview) == sizeof(frame));
+}
+
+int main(int argc, char **argv)
+{
+    if (argc == 2) { preview = fopen(argv[1], "wb"); assert(preview); }
+    assert(badge_ui_init(100));
+    save();
+    assert(submissions == 1 && !memcmp(frame, badge_pixels, 5000));
+    badge_ui_action(UI_MENU, 200);
+    save();
+    assert(submissions == 2 && badge_ui_active() && !strcmp(badge_ui_selection(), "空闲"));
+    memcpy(first, frame, sizeof(frame));
+    badge_ui_action(UI_NEXT, 300);
+    save();
+    assert(submissions == 3 && memcmp(frame, first, sizeof(frame)));
+    assert(!strcmp(badge_ui_selection(), "正在交流"));
+    badge_ui_action(UI_PREV, 400);
+    assert(!memcmp(first, frame, sizeof(frame)));
+    badge_ui_action(UI_PREV, 500);
+    assert(!strcmp(badge_ui_selection(), "求合作"));
+    badge_ui_action(UI_OK, 600);
+    save();
+    assert(!badge_ui_active() && !strcmp(badge_ui_selection(), "求合作"));
+    assert(memcmp(frame, badge_pixels, 5000) && !memcmp(frame + 750, badge_pixels + 750, 4250));
+    memcpy(first, frame, sizeof(frame));
+    badge_ui_action(UI_MENU, 700);
+    badge_ui_action(UI_NEXT, 800);
+    assert(!strcmp(badge_ui_selection(), "空闲"));
+    badge_ui_action(UI_BACK, 900);
+    assert(!memcmp(first, frame, sizeof(frame)));
+    for (unsigned i = 0; i < 64; ++i) {
+        badge_ui_action(UI_MENU, 1000 + i * 3);
+        badge_ui_action(UI_NEXT, 1001 + i * 3);
+        badge_ui_action(UI_BACK, 1002 + i * 3);
+        assert(!memcmp(first, frame, sizeof(frame)));
+    }
+    owner = false;
+    memset(frame, 0, sizeof(frame));
+    badge_ui_action(UI_MENU, 1350);
+    badge_ui_action(UI_CLEAR, 1400);
+    assert(!memcmp(frame, badge_pixels, 5000));
+    lv_mem_monitor_t mem;
+    lv_mem_monitor(&mem);
+    fprintf(stderr, "PASS LVGL I1, frames=%u heap_peak=%u free=%u\n",
+            submissions, (unsigned)mem.max_used, (unsigned)mem.free_size);
+    if (preview) fclose(preview);
+    lv_deinit();
+    return 0;
+}

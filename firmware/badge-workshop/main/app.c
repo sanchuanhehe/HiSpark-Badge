@@ -41,6 +41,12 @@ PANEL_COMMAND(test_white, DIAG_WHITE)
 PANEL_COMMAND(test_black, DIAG_BLACK)
 PANEL_COMMAND(test_partial, DIAG_PARTIAL)
 PANEL_COMMAND(test_full, DIAG_FULL)
+PANEL_COMMAND(ui_clear, DIAG_CLEAR)
+PANEL_COMMAND(ui_menu, DIAG_MENU)
+PANEL_COMMAND(ui_up, DIAG_UP)
+PANEL_COMMAND(ui_down, DIAG_DOWN)
+PANEL_COMMAND(ui_ok, DIAG_OK)
+PANEL_COMMAND(ui_back, DIAG_BACK)
 PANEL_COMMAND(test_multi, DIAG_MULTI)
 PANEL_COMMAND(test_fast, DIAG_FAST)
 PANEL_COMMAND(start_burst, DIAG_BURST)
@@ -96,6 +102,12 @@ static const at_cmd_entry_t workshop_commands[] = {
     { .name = "BDTEMP", .cmd_id = 0x7b1F, .cmd = temp_auto, .set = set_temp, .syntax = temp_syntax },
     { .name = "BDBURST", .cmd_id = 0x7b26, .cmd = start_burst },
     { .name = "BDSTOP", .cmd_id = 0x7b27, .cmd = stop_burst },
+    { .name = "BDUICLEAR", .cmd_id = 0x7b25, .cmd = ui_clear },
+    { .name = "BDUIMENU", .cmd_id = 0x7b20, .cmd = ui_menu },
+    { .name = "BDUIUP", .cmd_id = 0x7b21, .cmd = ui_up },
+    { .name = "BDUIDOWN", .cmd_id = 0x7b22, .cmd = ui_down },
+    { .name = "BDUIOK", .cmd_id = 0x7b23, .cmd = ui_ok },
+    { .name = "BDUIBACK", .cmd_id = 0x7b24, .cmd = ui_back },
     { .name = "BDCARD", .cmd_id = 0x7B00, .cmd = show_card },
     { .name = "BDSTATE", .cmd_id = 0x7B01, .cmd = show_state },
     { .name = "BDINVITE", .cmd_id = 0x7B02, .cmd = invite_peer },

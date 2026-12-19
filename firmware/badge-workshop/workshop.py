@@ -104,7 +104,7 @@ def check_radio_pair(demo):
         obj = demo.folder / (prefix + "_radio.o")
         exports = {name: prefix + "_" + suffix for name, suffix in (
             ("radio_command", "command"), ("radio_tick", "tick"), ("radio_enqueue", "enqueue"),
-            ("radio_led", "led"), ("radio_address", "address"), ("badge_pixels", "pixels"))}
+            ("radio_engaged", "engaged"), ("radio_led", "led"), ("radio_address", "address"), ("badge_pixels", "pixels"))}
         subprocess.run([*flags, *(f"-D{k}={v}" for k, v in exports.items()),
                         "-c", "radio/radio.c", "-o", str(obj)], cwd=ROOT, check=True)
         objects.append(str(obj))
@@ -114,7 +114,36 @@ def check_radio_pair(demo):
     subprocess.run([str(exe)], check=True)
 
 
+def check_ui(demo):
+    """用实际 LVGL 软件绘制核对调色板、行跨度、分块提交和按键焦点。"""
+    from tools.lvgl_source import TARGET, prepare
+    from PIL import Image
+
+    ui = demo.folder / "ui_data.c"
+    subprocess.run([sys.executable, "tools/ui_assets.py", str(ui)], cwd=ROOT, check=True)
+    exe = demo.folder / ("test-ui.exe" if os.name == "nt" else "test-ui")
+    # 使用响应文件，避免 Windows 长路径和命令行长度限制。
+    sources = demo.folder / "lvgl.rsp"
+    sources.write_text("".join(f'"{p.relative_to(ROOT).as_posix()}"\n' for p in prepare()), encoding="utf-8")
+    subprocess.run([demo.compiler, "-std=c11", "-Iui", "-Imain", "-Idrivers", "-I" + str(TARGET),
+                    "tests/ui.c", "ui/badge_ui.c", str(ui), str(demo.folder / "card_data.c"),
+                    "@" + str(sources), "-o", str(exe)], cwd=ROOT, check=True)
+    frames = demo.folder / "ui.bin"
+    result = subprocess.run([str(exe), str(frames)], cwd=ROOT, check=True, timeout=20,
+                            stderr=subprocess.STDOUT, stdout=subprocess.PIPE)
+    print(result.stdout.decode("utf8", "replace").strip())
+    data = frames.read_bytes()
+    if len(data) != 4 * 5000:
+        raise RuntimeError("LVGL 预览帧长度异常")
+    preview = Image.new("1", (824, 200))
+    for i in range(4):
+        page = Image.frombytes("1", (200, 200), data[i * 5000:(i + 1) * 5000])
+        preview.paste(page, (208 * i, 0))
+    preview.save(ROOT / "build/ui-preview.png")
+
+
 def checks(demo, lesson):
+    check_ui(demo)
     for name, sources in (("drivers", ["drivers/keys.c", "drivers/gauge.c"]), ("epd_partial", [])):
         test = demo.folder / (name + (".exe" if os.name == "nt" else ""))
         subprocess.run([demo.compiler, "-std=c99", "-Wall", "-Wextra", "-Werror", "-Idrivers", "-Imain", "-Iboards",

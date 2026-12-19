@@ -4,6 +4,7 @@
  * @ingroup application
  */
 #include "panel_task.h"
+#include "badge_ui.h"
 #include "board_io.h"
 #include "keys.h"
 #include "epd.h"
@@ -64,6 +65,42 @@ static void report_screen(void)
                 (unsigned)s.pending, s.wait_ms, (unsigned)s.blocked, (unsigned)s.retry, (unsigned)s.stopped);
 }
 
+static bool ui_ready;
+
+static void ui_action(enum ui_action action, uint64_t now)
+{
+    if (!ui_ready) {
+        if (action == UI_CARD) epd_request(PAGE_CARD);
+        return;
+    }
+    if (action == UI_MENU && radio_engaged()) {
+        osal_printk("[ui] radio busy\r\n");
+        return;
+    }
+    badge_ui_action(action, now);
+    osal_printk("[ui] page=%s selected=%s frames=%u heap_peak=%u\r\n",
+                badge_ui_active() ? "menu" : "card", badge_ui_selection(),
+                badge_ui_frames(), badge_ui_heap_peak());
+}
+
+/* 选择器从不发起连接或替用户同意交换。B 的取消优先级最高。 */
+static void handle_keys(uint8_t keys, uint64_t now)
+{
+    if (keys & (1U << KEY_B)) {
+        board_accessory(false);
+        if (badge_ui_active()) ui_action(UI_BACK, now);
+        else radio_command(RADIO_B, now);
+    } else if (badge_ui_active()) {
+        if (keys & ((1U << KEY_CENTER) | (1U << KEY_A))) ui_action(UI_OK, now);
+        else if (keys & ((1U << KEY_DOWN) | (1U << KEY_RIGHT))) ui_action(UI_NEXT, now);
+        else if (keys & ((1U << KEY_UP) | (1U << KEY_LEFT))) ui_action(UI_PREV, now);
+    } else if (keys & (1U << KEY_A)) radio_command(RADIO_A, now);
+    else if (keys & (1U << KEY_RIGHT)) radio_command(RADIO_RIGHT, now);
+    else if (keys & (1U << KEY_LEFT)) radio_command(RADIO_PEER, now);
+    else if (keys & (1U << KEY_DOWN)) ui_action(UI_MENU, now);
+    else if (keys & ((1U << KEY_CENTER) | (1U << KEY_UP))) ui_action(UI_CARD, now);
+}
+
 static int panel_loop(void *arg)
 {
     (void)arg;
@@ -74,7 +111,10 @@ static int panel_loop(void *arg)
     bool gauge_ready = gauge_wake();
     uint64_t battery_due = 0, led_until = 0;
     unsigned previous_led = 0;
-    epd_request(PAGE_CARD);
+    ui_ready = badge_ui_init(uapi_tcxo_get_ms());
+    if (!ui_ready) epd_request(PAGE_CARD);
+    osal_printk("[ui] lvgl ready=%u heap_peak=%u\r\n", (unsigned)ui_ready,
+                ui_ready ? badge_ui_heap_peak() : 0);
     unsigned long flags = osal_irq_lock();
     ready = true;
     osal_irq_restore(flags);
@@ -84,10 +124,19 @@ static int panel_loop(void *arg)
         enum panel_command cmd = DIAG_CARD;
         int value = 0;
         if (take_command(&cmd, &value)) {
+            if (badge_ui_active() && (cmd == DIAG_INVITE || cmd == DIAG_LISTEN ||
+                cmd == DIAG_PEER || cmd == DIAG_WHITE || cmd == DIAG_BLACK ||
+                cmd == DIAG_PARTIAL || cmd == DIAG_MULTI)) ui_action(UI_BACK, now);
             switch (cmd) {
+                case DIAG_CLEAR: ui_action(UI_CLEAR, now); break;
+                case DIAG_MENU: ui_action(UI_MENU, now); break;
+                case DIAG_UP: ui_action(UI_PREV, now); break;
+                case DIAG_DOWN: ui_action(UI_NEXT, now); break;
+                case DIAG_OK: ui_action(UI_OK, now); break;
+                case DIAG_BACK: ui_action(UI_BACK, now); break;
                 case DIAG_RED: case DIAG_GREEN: case DIAG_BLUE:
                     board_rgb(4U >> (unsigned)cmd); led_until = now + 1500; break;
-                case DIAG_CARD: epd_request(PAGE_CARD); break;
+                case DIAG_CARD: ui_action(UI_CARD, now); break;
                 case DIAG_WHITE: epd_request(PAGE_WHITE); break;
                 case DIAG_BLACK: epd_request(PAGE_BLACK); break;
                 case DIAG_BURST: case DIAG_STOP:
@@ -101,7 +150,7 @@ static int panel_loop(void *arg)
                     else osal_printk("[epd] temperature input cleared\r\n");
                     report_screen();
                     break;
-                case DIAG_FAST: epd_request(PAGE_CARD); epd_fast_frame(); break;
+                case DIAG_FAST: ui_action(UI_CARD, now); epd_fast_frame(); break;
                 case DIAG_MULTI: case DIAG_PARTIAL: {
                     static const uint8_t square[32] = {0};
                     if (!epd_patch(168, 8, 16, 16, square, sizeof(square)) ||
@@ -134,14 +183,8 @@ static int panel_loop(void *arg)
             osal_printk("[badge] keys=%02x\r\n", keys);
             board_rgb((keys & (1U << KEY_B)) ? 4 : 2);
             led_until = now + 180;
-            if (keys & ((1U << KEY_CENTER) | (1U << KEY_UP))) epd_request(PAGE_CARD);
-            if (keys & (1U << KEY_LEFT)) radio_command(RADIO_PEER, now);
-            if (keys & (1U << KEY_RIGHT)) radio_command(RADIO_RIGHT, now);
-            if (keys & (1U << KEY_DOWN)) battery_due = 0;
-            if (keys & (1U << KEY_B)) {
-                board_accessory(false);
-                radio_command(RADIO_B, now);
-            } else if (keys & (1U << KEY_A)) radio_command(RADIO_A, now);
+            if (!badge_ui_active() && (keys & (1U << KEY_DOWN))) battery_due = 0;
+            handle_keys(keys, now);
         }
         if (now >= led_until) {
             unsigned led = radio_led(now);
@@ -198,7 +241,7 @@ static int panel_loop(void *arg)
 
 void panel_start(void)
 {
-    osal_task *task = osal_kthread_create(panel_loop, NULL, "BadgePanel", 4096);
+    osal_task *task = osal_kthread_create(panel_loop, NULL, "BadgePanel", 8192);
     if (task) osal_kthread_set_priority(task, 26);
     else osal_printk("[badge] panel task creation failed\r\n");
 }

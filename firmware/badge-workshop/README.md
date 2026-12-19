@@ -12,6 +12,23 @@
 4. 请 AI 在 `host/index.html` 的「接受」旁加入「婉拒」按钮，沿用 `data-event="decline"`。直接刷新网页即可。在第二个终端运行 `uv run workshop.py check-lesson`，再由同桌实际点一遍。
 5. 运行 `uv run workshop.py check` 可单独检查名片、交换状态机、电子纸命令、按键去抖和电量计转换。起始版刻意留给学员一个按钮；底层已实现 DECLINE 事件。
 
+## LVGL 9.3 名片和交流状态
+
+开机显示本机名片。空闲时向下拨动摇杆进入菜单并采样电量，上下或左右移动焦点，A 或中键确认，B 取消。状态可选空闲、正在交流、求技术答疑、求合作。确认后显示在 HiSpark 右侧，断电后清除。状态仅用于本机展示，星闪交换仍发送原始 5000 字节名片。星闪会话中保留 A/B 确认和取消操作。
+
+| 串口命令 | 界面动作 |
+| --- | --- |
+| `AT+BDUIMENU` | 打开菜单 |
+| `AT+BDUIUP`、`AT+BDUIDOWN` | 移动焦点，首尾循环 |
+| `AT+BDUIOK`、`AT+BDUIBACK` | 确认或取消 |
+| `AT+BDUICLEAR` | 清除本机状态，恢复初始名片 |
+| `AT+BDEPD` | 查看物理刷新排队和计数 |
+| `AT+BDBURST`、`AT+BDSTOP` | 开启一次短时连刷或提前结束。需已有底图且冷却结束，详见[操作步骤](boards/hispark_badge/README.md#短时连刷) |
+
+`[ui]` 表示内存绘制已提交，`[epd] refresh complete` 表示屏幕完成刷新。快拨时只显示最新内容。达到清屏条件时等待整刷保护期，详见[刷新规则](boards/hispark_badge/README.md#ph3-局部刷新)。
+
+`uv run workshop.py check` 运行真实 LVGL I1 渲染测试，在 `build/ui-preview.png` 输出名片、菜单、焦点移动和确认结果。主机只验证渲染及模拟接口。LVGL 和 WS53 面板任务共用一个线程，在 UI 操作时调用 `lv_refr_now`，不启动动画或独立的周期刷新任务。
+
 ## 编译目标固件
 
 先运行 `fbb --version`。本工程锁定的 SDK 要求 FBB CLI 至少为 1.1.0。
@@ -51,7 +68,7 @@ uv run tools/firmware.py
 | `AT+BDPEER` / `AT+BDSHOW` | 看最近收到的名片 / 看自己的名片 |
 | `AT+BDPART` / `AT+BDFULL` | 在当前页右上角画 16×16 黑方块 / 请求整刷当前画面 |
 
-[单板局刷验收及绘图接口](boards/hispark_badge/README.md#ph3-局部刷新)。上电首刷完成后发 `AT+BDPART`，看到方块和 `mode=partial` 后发 `AT+BDSHOW` 恢复名片。两次刷新之间局刷至少等 2 秒，连续 5 次局刷后自动排队整刷。
+[单板局刷验收及绘图接口](boards/hispark_badge/README.md#ph3-局部刷新)。上电首刷完成后发 `AT+BDPART`，看到方块和 `mode=partial` 后发 `AT+BDSHOW` 恢复名片。默认两次局刷之间至少等 2 秒，连续 5 次局刷或累计覆盖一屏后排队整刷。用 `AT+BDEPD` 查看队列、等待时间和错误计数。`AT+BDMULTI` 演示双窗口，`AT+BDFAST` 用全幅差分恢复名片。
 
 ### 名片怎样到达同桌的屏幕
 
@@ -77,6 +94,8 @@ SLE 广播只带工作坊标记。连接和配对完成后，发起方协商 SSA
 | `boards/board_io.h`、`boards/hispark_badge/io.c` | 模组 GPIO、硬件 SPI0、I²C1、RGB 与附件接口 |
 | `drivers/` | SSD1681 刷屏、按键去抖和 CW2015 电量计 |
 | `host/`、`workshop.py` | 浏览器双人演练，程序只监听本机回环地址 |
+| `ui/`、`tools/ui_assets.py` | LVGL 中文标签、选择焦点、I1 名片与分块直写 |
+| [LVGL 离线源码](third_party/lvgl/README.md) | 固定上游提交、许可和校验摘要 |
 | `tests/` | 模拟 SPI、I²C 和双板星闪，在电脑上验证协议与驱动 |
 
 ## 生成接口文档
