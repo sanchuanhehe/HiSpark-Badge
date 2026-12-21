@@ -37,6 +37,7 @@ set(SOURCES
     ${BADGE_ROOT}/drivers/gauge.c
     ${BADGE_ROOT}/drivers/epd.c
     ${BADGE_ROOT}/main/panel_task.c
+    ${BADGE_ROOT}/main/runtime.c
     ${BADGE_ROOT}/radio/radio.c
     ${BADGE_ROOT}/radio/presence.c
     ${BADGE_ROOT}/radio/radio_sdk.c

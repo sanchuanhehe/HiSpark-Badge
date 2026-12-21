@@ -75,6 +75,7 @@ static at_ret_t set_temp(const void *arg)
     return panel_post_temperature(args->celsius) ? AT_RET_OK : AT_RET_CMD_IN_PROGRESS_BLOCK;
 }
 PANEL_COMMAND(test_battery, DIAG_GAUGE)
+PANEL_COMMAND(show_runtime, DIAG_RUNTIME)
 PANEL_COMMAND(test_acc_on, DIAG_ACC_ON)
 PANEL_COMMAND(test_acc_off, DIAG_ACC_OFF)
 PANEL_COMMAND(test_sao, DIAG_SAO)
@@ -95,6 +96,7 @@ static const at_cmd_entry_t workshop_commands[] = {
     { .name = "BDWHITE", .cmd_id = 0x7b14, .cmd = test_white },
     { .name = "BDBLACK", .cmd_id = 0x7b15, .cmd = test_black },
     { .name = "BDBAT", .cmd_id = 0x7b16, .cmd = test_battery },
+    { .name = "BDRUNTIME", .cmd_id = 0x7b2c, .cmd = show_runtime },
     { .name = "BDACCON", .cmd_id = 0x7b17, .cmd = test_acc_on },
     { .name = "BDACCOFF", .cmd_id = 0x7b18, .cmd = test_acc_off },
     { .name = "BDSAO", .cmd_id = 0x7b19, .cmd = test_sao },

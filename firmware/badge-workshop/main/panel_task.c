@@ -4,6 +4,7 @@
  * @ingroup application
  */
 #include "panel_task.h"
+#include "runtime.h"
 #include "badge_ui.h"
 #include "board_io.h"
 #include "keys.h"
@@ -114,6 +115,7 @@ static void handle_keys(uint8_t keys, uint64_t now)
 static int panel_loop(void *arg)
 {
     (void)arg;
+    uint64_t runtime_due = uapi_tcxo_get_ms() + runtime_checkpoint();
     if (!board_init()) {
         osal_printk("[badge] board GPIO setup failed\r\n");
         return -1;
@@ -130,6 +132,7 @@ static int panel_loop(void *arg)
     osal_irq_restore(flags);
     for (;;) {
         uint64_t now = uapi_tcxo_get_ms();
+        if (now >= runtime_due) runtime_due = now + runtime_checkpoint();
         radio_tick(now);
         if (ui_ready) {
             if (badge_ui_nearby() && now >= browse_until) ui_action(UI_BACK, now);
@@ -184,6 +187,7 @@ static int panel_loop(void *arg)
                 }
                 case DIAG_FULL: epd_force_full(); break;
                 case DIAG_GAUGE: battery_due = 0; break;
+                case DIAG_RUNTIME: runtime_report(); break;
                 case DIAG_ACC_ON: case DIAG_ACC_OFF:
                     osal_printk("[accessory] enable=%u\r\n", (unsigned)board_accessory(cmd == DIAG_ACC_ON)); break;
                 case DIAG_INVITE: radio_command(RADIO_INVITE, now); break;
