@@ -18,8 +18,8 @@ bool epd_ui_block(unsigned x, unsigned y, unsigned width, unsigned height,
                   const uint8_t *data, unsigned stride, bool last)
 {
     assert(!(x % 8) && !(width % 8) && x + width <= 200 && y + height <= 200);
-    bool direct = data == badge_pixels;
-    if (direct) assert(!x && !y && width == 200 && height == 200 && stride == 25 && last);
+    bool direct = data == badge_pixels + 36 * 25;
+    if (direct) assert(owner && !x && y == 36 && width == 200 && height == 164 && stride == 25 && last);
     else assert(stride == (width / 8 + 3) / 4 * 4);
     if (!owner) {
         assert(!x && width == 200 && y == first_row && last == (y + height == 200));
@@ -38,6 +38,16 @@ bool epd_ui_block(unsigned x, unsigned y, unsigned width, unsigned height,
 }
 
 static FILE *preview;
+static uint8_t card[5000];
+
+static void check_battery_only(const uint8_t *baseline)
+{
+    assert(memcmp(frame, baseline, sizeof(frame)));
+    for (unsigned i = 0; i < sizeof(frame); ++i) {
+        unsigned col = i % 25, row = i / 25;
+        if (row < 6 || row >= 25 || col < 19 || col >= 24) assert(frame[i] == baseline[i]);
+    }
+}
 
 static void save(void)
 {
@@ -48,15 +58,20 @@ int main(int argc, char **argv)
 {
     if (argc == 2) { preview = fopen(argv[1], "wb"); assert(preview); }
     assert(badge_ui_init(100));
+    check_battery_only(badge_pixels);
+    badge_ui_battery(87, 110);
+    check_battery_only(badge_pixels);
+    memcpy(card, frame, sizeof(card));
+    badge_ui_battery(87, 115);
     save();
-    assert(submissions == 1 && !memcmp(frame, badge_pixels, 5000));
+    assert(submissions == 2);
     badge_ui_action(UI_MENU, 200);
     save();
-    assert(submissions == 2 && badge_ui_active() && !strcmp(badge_ui_selection(), "空闲"));
+    assert(submissions == 3 && badge_ui_active() && !strcmp(badge_ui_selection(), "空闲"));
     memcpy(first, frame, sizeof(frame));
     badge_ui_action(UI_NEXT, 300);
     save();
-    assert(submissions == 3 && memcmp(frame, first, sizeof(frame)));
+    assert(submissions == 4 && memcmp(frame, first, sizeof(frame)));
     assert(!strcmp(badge_ui_selection(), "正在交流"));
     badge_ui_action(UI_PREV, 400);
     assert(!memcmp(first, frame, sizeof(frame)));
@@ -67,7 +82,7 @@ int main(int argc, char **argv)
     badge_ui_action(UI_OK, 600);
     save();
     assert(!badge_ui_active() && !strcmp(badge_ui_selection(), "求合作"));
-    assert(memcmp(frame, badge_pixels, 5000) && !memcmp(frame + 750, badge_pixels + 750, 4250));
+    assert(memcmp(frame, card, 5000) && !memcmp(frame + 750, card + 750, 4250));
     memcpy(first, frame, sizeof(frame));
     badge_ui_action(UI_MENU, 700);
     badge_ui_action(UI_NEXT, 750);
@@ -86,7 +101,7 @@ int main(int argc, char **argv)
     memset(frame, 0, sizeof(frame));
     badge_ui_action(UI_MENU, 1350);
     badge_ui_action(UI_CLEAR, 1400);
-    assert(!memcmp(frame, badge_pixels, 5000));
+    assert(!memcmp(frame, card, 5000));
     people_t view = {.self=0x1234ab};
     badge_ui_sync(&view,PRESENCE_OFF,1450);
     badge_ui_action(UI_NEARBY,1500);
@@ -104,7 +119,7 @@ int main(int argc, char **argv)
     view.count=5; ++view.revision;
     badge_ui_sync(&view,PRESENCE_OFF,3700);
     badge_ui_action(UI_BACK,3800);
-    assert(!badge_ui_active() && !memcmp(frame,badge_pixels,5000));
+    assert(!badge_ui_active() && !memcmp(frame,card,5000));
     badge_ui_action(UI_MENU,3900);
     badge_ui_action(UI_PREV,4000);
     badge_ui_action(UI_OK,4100);
@@ -112,21 +127,65 @@ int main(int argc, char **argv)
     badge_ui_action(UI_MENU,4200); badge_ui_action(UI_OK,4300);
     assert(badge_ui_status()==0);
     badge_ui_sync(&view,PRESENCE_OFF,4400);
-    assert(badge_ui_status()==PRESENCE_OFF && !memcmp(frame,badge_pixels,5000));
+    assert(badge_ui_status()==PRESENCE_OFF && !memcmp(frame,card,5000));
     owner = false;
     memset(frame, 0, sizeof(frame));
     badge_ui_action(UI_CARD,4500);
-    assert(owner && !memcmp(frame,badge_pixels,5000));
+    assert(owner && !memcmp(frame,card,5000));
     view.unavailable=true;
     badge_ui_sync(&view,PRESENCE_OFF,4600);
     badge_ui_action(UI_CARD,4700);
-    assert(memcmp(frame,badge_pixels,5000));
+    assert(memcmp(frame,card,5000));
     view.unavailable=false;
     badge_ui_sync(&view,1,4800);
     badge_ui_action(UI_CARD,4900);
-    assert(memcmp(frame,badge_pixels,5000));
+    assert(memcmp(frame,card,5000));
     badge_ui_action(UI_CLEAR,5000);
-    assert(!memcmp(frame,badge_pixels,5000));
+    assert(!memcmp(frame,card,5000));
+    before = submissions;
+    badge_ui_battery(100, 5010);
+    assert(submissions == before + 1);
+    check_battery_only(card);
+    badge_ui_sync(&view, 2, 5020);
+    save();
+    badge_ui_action(UI_CLEAR, 5030);
+    badge_ui_battery(10, 5040);
+    check_battery_only(card);
+    assert(frame[8 * 25 + 19] == 0); /* 10% 时边框内侧也为黑底。 */
+    save();
+    badge_ui_battery(0, 5050);
+    check_battery_only(card);
+    save();
+    badge_ui_battery(-1, 5060);
+    check_battery_only(card);
+    assert(frame[8 * 25 + 19] != 0);
+    save();
+    before = submissions;
+    badge_ui_battery(101, 5070);
+    assert(submissions == before);
+    owner = false;
+    memset(frame, 0, sizeof(frame));
+    badge_ui_battery(87, 5080);
+    assert(submissions == before && frame[0] == 0);
+    badge_ui_action(UI_CARD, 5090);
+    assert(!memcmp(frame,card,5000));
+    badge_ui_action(UI_NEARBY, 5100);
+    before = submissions;
+    badge_ui_battery(5, 5110);
+    assert(submissions == before);
+    badge_ui_action(UI_BACK, 5120);
+    check_battery_only(card);
+    badge_ui_action(UI_MENU, 5130);
+    badge_ui_battery(87, 5140);
+    badge_ui_action(UI_BACK, 5150);
+    assert(!memcmp(frame,card,5000));
+    for (int pct = 0; pct <= 100; ++pct) {
+        memcpy(first, frame, sizeof(first));
+        badge_ui_battery(pct, 5200 + pct);
+        check_battery_only(first);
+        assert((frame[8 * 25 + 19] == 0) == (pct <= 10));
+    }
+    puts("PASS  电量局部更新、低电量、无读数、对端隔离、菜单和附近页恢复");
     lv_mem_monitor_t mem;
     lv_mem_monitor(&mem);
     fprintf(stderr, "PASS LVGL I1, frames=%u heap_peak=%u free=%u\n",

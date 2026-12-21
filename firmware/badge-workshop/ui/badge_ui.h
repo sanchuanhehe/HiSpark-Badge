@@ -19,6 +19,9 @@ enum ui_action { UI_CARD, UI_MENU, UI_NEXT, UI_PREV, UI_OK, UI_BACK, UI_CLEAR, U
  */
 bool badge_ui_init(uint64_t now);
 
+/** @brief 更新本机电量。0～100 为估算百分数，其余值显示双横线。 */
+void badge_ui_battery(int percent, uint64_t now);
+
 /**
  * @brief 处理操作并同步完成内存绘制，电子纸异步刷新。
  * @param[in] action 菜单操作。

@@ -27,6 +27,14 @@ bool gauge_read(gauge_sample_t *sample)
     return true;
 }
 
+int gauge_percent(const gauge_sample_t *sample)
+{
+    /* 排除上电全零和单节电池量程外的读数。电压不能证明电池在位。 */
+    if (!sample || sample->millivolts < 2500 || sample->millivolts > 4500 ||
+        sample->soc_256 / 256U > 100U) return -1;
+    return (int)(sample->soc_256 / 256U);
+}
+
 bool gauge_clear_alert(void)
 {
     uint8_t high;

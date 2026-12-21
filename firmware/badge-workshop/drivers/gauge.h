@@ -29,6 +29,9 @@ bool gauge_wake(void);
  */
 bool gauge_read(gauge_sample_t *sample);
 
+/** @brief 返回单节电池的估算百分数。无读数或电压不可信时返回 -1。 */
+int gauge_percent(const gauge_sample_t *sample);
+
 /**
  * @brief 读改写告警锁存位，保留剩余时间的高位。
  * @return 两次 I²C 操作均成功时返回 true。

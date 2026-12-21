@@ -95,6 +95,13 @@ int main(void)
     regs[2]=0x30; regs[3]=0x00; regs[4]=51; regs[5]=128; regs[6]=0x81; regs[8]=2;
     gauge_sample_t s; assert(gauge_read(&s) && s.millivolts==3748 && s.soc_256==51*256+128);
     assert(s.alert && s.profile_loaded && gauge_clear_alert() && regs[6]==1);
+    assert(gauge_percent(&s)==51 && gauge_percent(NULL)==-1);
+    regs[8]=0; regs[4]=100; regs[5]=0;
+    assert(gauge_read(&s) && !s.profile_loaded && gauge_percent(&s)==100);
+    regs[4]=101; assert(!gauge_read(&s));
+    regs[4]=0; assert(gauge_read(&s) && gauge_percent(&s)==0);
+    regs[2]=0; assert(gauge_read(&s) && gauge_percent(&s)==-1);
+    regs[2]=0x3f; assert(gauge_read(&s) && gauge_percent(&s)==-1);
     bus_ok=false; assert(!gauge_wake() && !gauge_read(&s)); bus_ok=true;
     epd_request(PAGE_CARD);
     while (frames[1] < 5000 && tick_count < 400) step();

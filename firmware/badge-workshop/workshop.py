@@ -135,10 +135,10 @@ def check_ui(demo):
     print(result.stdout.decode("utf8", "replace").strip())
     result.check_returncode()
     data = frames.read_bytes()
-    if len(data) != 7 * 5000:
+    if len(data) != 11 * 5000:
         raise RuntimeError("LVGL 预览帧长度异常")
-    preview = Image.new("1", (824, 408), 1)
-    for i in range(7):
+    preview = Image.new("1", (824, 616), 1)
+    for i in range(11):
         page = Image.frombytes("1", (200, 200), data[i * 5000:(i + 1) * 5000])
         preview.paste(page, (208 * (i % 4), 208 * (i // 4)))
     preview.save(ROOT / "build/ui-preview.png")

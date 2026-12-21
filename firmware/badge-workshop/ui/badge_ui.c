@@ -16,6 +16,8 @@ extern const char badge_hint[]; /**< 按键提示。 */
 enum { SIDE = 200, NONE = PRESENCE_OFF, OPTIONS = NONE + 1, PALETTE = 8 };
 static lv_display_t *display;
 static lv_obj_t *menu, *tag, *hint, *choices[OPTIONS];
+static lv_obj_t *battery, *level;
+static int battery_value = -1;
 static lv_group_t *group;
 static unsigned selected = NONE, frames;
 static bool editing, browsing, unavailable;
@@ -98,6 +100,21 @@ static void draw_tag(void)
     else if (selected != NONE) lv_label_set_text_static(tag, badge_states[selected]);
 }
 
+void badge_ui_battery(int percent, uint64_t now)
+{
+    if (percent < 0 || percent > 100) percent = -1;
+    if (percent == battery_value) return;
+    battery_value = percent;
+    tick = (uint32_t)now;
+    bool low = percent >= 0 && percent <= 10;
+    lv_obj_set_style_bg_color(battery, low ? lv_color_black() : lv_color_white(), 0);
+    lv_obj_set_style_text_color(level, low ? lv_color_white() : lv_color_black(), 0);
+    if (percent < 0) lv_label_set_text_static(level, "--");
+    else lv_label_set_text_fmt(level, "%d%%", percent);
+    /* 保留对端、诊断页和附近列表。退出这些页面时 LVGL 会重绘本机页。 */
+    if (!browsing && epd_ui_current()) lv_refr_now(display);
+}
+
 void badge_ui_sync(const people_t *people, unsigned state, uint64_t now)
 {
     model = people;
@@ -114,6 +131,7 @@ void badge_ui_sync(const people_t *people, unsigned state, uint64_t now)
 void badge_ui_action(enum ui_action action, uint64_t now)
 {
     tick = (uint32_t)now;
+    bool plain_header = !browsing && selected == NONE && !unavailable && epd_ui_current();
     if (action == UI_NEARBY) {
         browsing = true; editing = false; page = 0;
     } else if (browsing && (action == UI_NEXT || action == UI_PREV)) {
@@ -140,11 +158,12 @@ void badge_ui_action(enum ui_action action, uint64_t now)
     if (editing) lv_label_set_text_static(hint, focus() == NONE ? "A 确认停止  B 返回" : badge_hint);
     lv_obj_set_flag(menu, LV_OBJ_FLAG_HIDDEN, !editing);
     if (!browsing) draw_tag();
-    /* 无标签名片与预生成的 I1 完全相同。保留 LVGL 的首次绘制和所有动态覆盖层。
-     * 仍经 UI 提交入口覆盖完整待显示页，避免诊断页或对端图残留。 */
-    if (frames && !failed && !editing && !browsing && selected == NONE && !unavailable &&
+    /* 无状态的本机菜单和名片共用页眉。直接恢复正文，保留实时电量。
+     * 列表、对端、诊断和标签切换仍由 LVGL 重新绘制。 */
+    enum { BODY = 36, STRIDE = SIDE / 8 };
+    if (frames && !failed && plain_header && !editing && !browsing && selected == NONE &&
         (action == UI_CARD || action == UI_BACK || action == UI_CLEAR) &&
-        epd_ui_block(0, 0, SIDE, SIDE, badge_pixels, SIDE / 8, true)) {
+        epd_ui_block(0, BODY, SIDE, SIDE - BODY, badge_pixels + BODY * STRIDE, STRIDE, true)) {
         ++frames;
         return;
     }
@@ -172,7 +191,22 @@ bool badge_ui_init(uint64_t now)
     lv_obj_t *photo = lv_image_create(screen);
     lv_image_set_src(photo, &badge_image);
     tag = label(screen, "");
-    lv_obj_set_pos(tag, 84, 8);
+    lv_obj_set_pos(tag, 70, 8);
+    battery = lv_obj_create(screen);
+    lv_obj_remove_flag(battery, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_pos(battery, 152, 6);
+    lv_obj_set_size(battery, 38, 19);
+    lv_obj_set_style_border_width(battery, 1, 0);
+    lv_obj_set_style_border_color(battery, lv_color_black(), 0);
+    lv_obj_set_style_bg_color(battery, lv_color_white(), 0);
+    lv_obj_set_style_bg_opa(battery, LV_OPA_COVER, 0);
+    level = label(battery, "--");
+    lv_obj_align(level, LV_ALIGN_CENTER, 0, 2);
+    lv_obj_t *tip = lv_obj_create(screen);
+    lv_obj_set_pos(tip, 190, 12);
+    lv_obj_set_size(tip, 2, 7);
+    lv_obj_set_style_bg_color(tip, lv_color_black(), 0);
+    lv_obj_set_style_bg_opa(tip, LV_OPA_COVER, 0);
     menu = lv_obj_create(screen);
     lv_obj_remove_flag(menu, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_set_size(menu, SIDE, 164);

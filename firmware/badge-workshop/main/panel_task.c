@@ -217,6 +217,24 @@ static int panel_loop(void *arg)
             led_until = 0;
         }
         if (board_accessory_fault()) board_accessory(false);
+        if (now >= battery_due) {
+            gauge_sample_t sample;
+            if (!gauge_ready) gauge_ready = gauge_wake();
+            bool valid = gauge_ready && gauge_read(&sample);
+            if (valid) {
+                osal_printk("[cw2015] %u mV SOC=%u%% profile=%u alert=%u\r\n",
+                    (unsigned)sample.millivolts, sample.soc_256 / 256U,
+                    (unsigned)sample.profile_loaded, (unsigned)sample.alert);
+                if (sample.alert) (void)gauge_clear_alert();
+            } else {
+                gauge_ready = false;
+                osal_printk("[cw2015] no reading\r\n");
+            }
+            /* 首次采样与开机名片合并。后台采样不能解除屏幕的故障锁定。 */
+            if (ui_ready && !epd_stats(now).stopped)
+                badge_ui_battery(gauge_percent(valid ? &sample : NULL), now);
+            battery_due = now + 30000;
+        }
         /* 只在有连续数据时连发。每 10 ms 回到外层处理按键、星闪和邮箱。 */
         enum epd_result display;
         do {
@@ -258,20 +276,6 @@ static int panel_loop(void *arg)
             epd_refresh_t r = epd_refresh_info();
             osal_printk("[epd] failed queue_ms=%u spi_us=%u total_ms=%u\r\n", r.queue_ms, r.spi_us, r.total_ms);
             report_screen();
-        }
-        if (now >= battery_due) {
-            gauge_sample_t sample;
-            if (!gauge_ready) gauge_ready = gauge_wake();
-            if (gauge_ready && gauge_read(&sample)) {
-                osal_printk("[cw2015] %u mV SOC=%u%% profile=%u alert=%u\r\n",
-                    sample.millivolts, sample.soc_256 / 256U,
-                    (unsigned)sample.profile_loaded, (unsigned)sample.alert);
-                if (sample.alert) (void)gauge_clear_alert();
-            } else {
-                gauge_ready = false;
-                osal_printk("[cw2015] no reading\r\n");
-            }
-            battery_due = now + 30000;
         }
         if (!epd_transfer_pending()) {
             epd_stats_t screen = epd_stats(now);

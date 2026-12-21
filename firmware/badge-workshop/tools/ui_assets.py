@@ -8,7 +8,7 @@ from card_image import FONT_PATHS, card_image
 
 STATUS = ("空闲", "正在交流", "求技术答疑", "求合作")
 HELP = "A 确认分享  B 返回"
-EXTRA = "确认停止分享附近的人上下翻页暂无我星闪异常不可用0123456789ABCDEF/+"
+EXTRA = "确认停止分享附近的人上下翻页暂无我星闪异常不可用0123456789ABCDEF/+-%"
 
 
 def generate(out):
@@ -20,7 +20,16 @@ def generate(out):
     desc = ["{0}"]
     for char in chars:
         tile = Image.new("1", (16, 16))
-        ImageDraw.Draw(tile).text((0, 0), char, font=font, fill=1, anchor="lt")
+        pen = ImageDraw.Draw(tile)
+        # 电池标签是固定的 8 像素字宽，避免系统字体的百分号被裁切、横线贴顶。
+        if char == "-":
+            pen.rectangle((1, 5, 6, 6), fill=1)
+        elif char == "%":
+            pen.rectangle((0, 0, 2, 3), outline=1)
+            pen.line((7, 0, 0, 10), fill=1)
+            pen.rectangle((5, 7, 7, 10), outline=1)
+        else:
+            pen.text((0, 0), char, font=font, fill=1, anchor="lt")
         advance = 8 if char.isascii() else 16
         desc.append(f"{{.bitmap_index={len(glyphs)},.adv_w={advance*16},.box_w=16,.box_h=16}}")
         glyphs.extend(tile.tobytes())
