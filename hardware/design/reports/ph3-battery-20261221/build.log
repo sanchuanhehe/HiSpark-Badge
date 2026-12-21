@@ -1,0 +1,6 @@
+FLASH_PROGRAM:     1185944 B    2173184 B     54.57%
+APP_ITCM:       63760 B        64 KB     97.29%
+APP_DTCM:       82608 B       320 KB     25.21%
+######### Build target:ws53_liteos_app success
+packet success!
+output/ws53/fwpkg/pack_all_core/ws53_liteos_app/ws53_liteos_app_all_in_one.fwpkg
