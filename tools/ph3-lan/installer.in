@@ -1,3 +1,4 @@
+[CmdletBinding()]param([Alias('Drive')][string]$Ph3InstallDrive)
 & {
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
@@ -5,12 +6,15 @@
   if (!$downloadOnly -and ($env:OS -ne 'Windows_NT' -or [Environment]::Is64BitProcess -eq $false -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64')) {
     throw 'Use 64-bit PowerShell on Windows 10/11 x64.'
   }
-  $root = if ($env:PH3_HOME) { $env:PH3_HOME } else { 'D:\PH3' }
+  $root = if ($Ph3InstallDrive) {
+    if ($Ph3InstallDrive -cnotmatch '\A[a-zA-Z]:?\z') { throw 'Invalid drive. Use -Drive C.' }
+    $Ph3InstallDrive.Substring(0,1).ToUpperInvariant() + ':\PH3'
+  } elseif ($env:PH3_HOME) { $env:PH3_HOME } else { 'D:\PH3' }
   if (!$downloadOnly -and !(Test-Path -LiteralPath ([IO.Path]::GetPathRoot($root)) -PathType Container)) {
-    throw 'Drive unavailable. Set PH3_HOME to a short writable folder on an available drive and retry.'
+    throw 'Drive unavailable. Retry with -Drive C or set PH3_HOME to a short writable folder.'
   }
   $root = [IO.Path]::GetFullPath($root)
-  if (!$downloadOnly -and ($root -notmatch '^[A-Za-z]:\\[a-zA-Z0-9_\\.-]+$' -or $root.Length -gt 45)) {
+  if (!$downloadOnly -and ($root -notmatch '^[A-Za-z]:\\[a-zA-Z0-9_\\.-]+$' -or $root.Length -gt 45 -or $root -eq [IO.Path]::GetPathRoot($root))) {
     throw 'Choose a short empty writable path, e.g. set $env:PH3_HOME="D:\PH3" first.'
   }
   $hashes = [ordered]@{
@@ -24,7 +28,7 @@ __HASHES__
     if (!(Test-Path -LiteralPath $stamp) -and (Get-ChildItem -LiteralPath $root -Force | Select-Object -First 1)) {
       throw "Existing folder kept intact. Set PH3_HOME to an empty path: $root"
     }
-    if ((Test-Path -LiteralPath $stamp) -and (Get-Content -LiteralPath $stamp -Raw).Trim() -notin @($version,'9f9037b7d80a10ee','3319c5ea098bfff6','d558dfb4dc2763a1','0cfeb8aed8d702d8','4766c6774c64ed61','648f97788b688bb6')) {
+    if ((Test-Path -LiteralPath $stamp) -and (Get-Content -LiteralPath $stamp -Raw).Trim() -notin @($version,'2573bd172512ddf3','9f9037b7d80a10ee','3319c5ea098bfff6','d558dfb4dc2763a1','0cfeb8aed8d702d8','4766c6774c64ed61','648f97788b688bb6')) {
       throw 'A different kit is installed here. Choose a new PH3_HOME.'
     }
   }
@@ -89,25 +93,52 @@ __HASHES__
     & $exe @argv
     if ($LASTEXITCODE -ne 0) { throw "$exe failed with exit code $LASTEXITCODE" }
   }
-  function Move-Ph3BuildState([string]$project) {
-    # Reinstall only. Do not touch sources, the private SDK/signing key or normal incremental builds.
-    $backup = Join-Path (Split-Path -Parent $project) ('old-' + [guid]::NewGuid().ToString('N').Substring(0,8))
-    $paths = @('output','interim_binary','.fbb/state','.fbb/generated')
-    foreach ($name in @('.') + @('.fbb') + $paths) {
-      $path = Join-Path $project $name
-      if (!(Test-Path -LiteralPath $path)) { continue }
-      $item = Get-Item -LiteralPath $path -Force
-      if (!$item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-        throw "Unexpected build path, kept intact: $path"
+  function Install-Ph3Project([string]$root, [string]$archive, [string]$git, [string]$tar) {
+    # Build the baseline from the verified archive alone, never from a student's working tree.
+    $project = Join-Path $root 'badge-workshop'
+    $id = [guid]::NewGuid().ToString('N').Substring(0,8)
+    $stage = Join-Path $root "new-$id"
+    $src = Join-Path $stage 'badge-workshop'
+    $backup = Join-Path $root "old-$id"
+    $hadProject = Test-Path -LiteralPath $project
+    if ($hadProject) {
+      $item = Get-Item -LiteralPath $project -Force
+      if (!$item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+          !(Test-Path -LiteralPath (Join-Path $project 'tools/setup_ph3.py') -PathType Leaf)) {
+        throw "Unrecognized project left intact: $project"
       }
     }
-    foreach ($name in $paths) {
-      $path = Join-Path $project $name
-      if (!(Test-Path -LiteralPath $path)) { continue }
-      $dest = Join-Path $backup $name
-      [void][IO.Directory]::CreateDirectory((Split-Path -Parent $dest))
-      Write-Host "Backing up local build state: $path -> $dest"
-      [IO.Directory]::Move($path,$dest)
+    foreach ($key in 'GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_COMMON_DIR','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES') {
+      if ([Environment]::GetEnvironmentVariable($key)) { throw "Unset $key and retry from a normal terminal." }
+    }
+    [void](New-Item -ItemType Directory -Path $stage -ErrorAction Stop)
+    try {
+      Run $tar @('-xf',$archive,'-C',$stage)
+      if (!(Test-Path -LiteralPath (Join-Path $src 'tools/setup_ph3.py') -PathType Leaf) -or
+          (Test-Path -LiteralPath (Join-Path $src '.git'))) { throw 'Unexpected project archive' }
+      Run $git @('-C',$src,'init','-q','--template=')
+      Run $git @('-C',$src,'symbolic-ref','HEAD','refs/heads/main')
+      Run $git @('-C',$src,'config','--local','core.autocrlf','false')
+      Run $git @('-C',$src,'add','-f','--','.')
+      Run $git @('-C',$src,'update-index','--chmod=+x','setup.command')
+      $tree = & $git -C $src write-tree
+      if ($LASTEXITCODE -ne 0 -or $tree -ne '__TREE__') { throw 'Workshop Git tree mismatch' }
+      Run $git @('-C',$src,'-c','user.name=PH3 Workshop','-c','user.email=workshop@ph3.invalid',
+                 '-c','core.hooksPath=.git/hooks','commit','--no-gpg-sign','-q','-m','Initial PH3 workshop (__SOURCE__)')
+      $dirty = & $git -C $src status --porcelain
+      if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'Expected a clean workshop checkout' }
+      if ($hadProject) {
+        [IO.Directory]::Move($project,$backup)
+        Write-Host "Previous workshop (including .git) moved to $backup"
+      }
+      try { [IO.Directory]::Move($src,$project) }
+      catch {
+        if ($hadProject -and !(Test-Path -LiteralPath $project)) { [IO.Directory]::Move($backup,$project) }
+        throw
+      }
+      Write-Host "Git ready: $project (main, source __SOURCE__, no remote)"
+    } finally {
+      if ([IO.Directory]::Exists($stage)) { Remove-Item -LiteralPath $stage -Recurse -Force }
     }
   }
   function Add-Ph3Path([string]$pathValue, [string]$bin) {
@@ -197,24 +228,6 @@ public static extern System.IntPtr SendMessageTimeout(System.IntPtr window, uint
   $ninjaHash = 'e52a7ad9538d9618c67a0bd777964e2eec8a30f68b810a2f6adce1f2daf847b8'
   if (!(IsValid $ninja $ninjaHash)) { throw "Unexpected Ninja executable: $ninja" }
   Unpack 'hs-flash-PH3-PR42-Windows-x64.zip' 'hs-flash-PH3' 'Windows-x64\hsflash.exe'
-  Unpack 'badge-workshop.zip' 'badge-workshop' 'tools\setup_ph3.py'
-  # Update only a byte-for-byte original copy. Keep workshop edits intact.
-  function Update-Ph3BuildFile([string]$name, [string]$before, [string]$after, [string]$marker) {
-    $file = Join-Path $root $name
-    if (IsValid $file $after) { return }
-    if (!(IsValid $file $before)) {
-      if ((Test-Path -LiteralPath $file -PathType Leaf) -and (Select-String -LiteralPath $file -SimpleMatch $marker -Quiet)) { return }
-      throw "Local changes preserved. Merge $name from $cache\badge-workshop.zip before retrying."
-    }
-    $extract = Join-Path $root ('upgrade-' + [guid]::NewGuid().ToString('N').Substring(0,8))
-    [void][IO.Directory]::CreateDirectory($extract)
-    Run $tar @('-xf',(Join-Path $cache 'badge-workshop.zip'),'-C',$extract,$name)
-    $updated = Join-Path $extract $name
-    if (!(IsValid $updated $after)) { throw "Unexpected checksum for $name" }
-    [IO.File]::Replace($updated,$file,(Join-Path $extract ([IO.Path]::GetFileName($file) + '.original')))
-  }
-  Update-Ph3BuildFile 'badge-workshop/tools/firmware.py' '193313fbaa18726c287a1fb0af827dba0eb7fc2aa9ab7f62ad7300700497d360' '__HELPER_HASH__' '--prepare-only'
-  Update-Ph3BuildFile 'badge-workshop/main/CMakeLists.txt' '70f06d08e2666fa4c102617a50c827df48d7b340343783ed33093e15e92957e3' '__CMAKE_HASH__' 'IN LISTS LV_SOURCES'
   Unpack 'ws53-sdk.tar.gz' 'fbb_ws53' '.git\HEAD'
   $sdk = "$root\fbb_ws53"
   $uv = "$root\uv\uv.exe"
@@ -304,6 +317,7 @@ __NINJA_CHECK__
       Copy-Item -LiteralPath $ninja -Destination $managedNinja
     }
     Copy-Item -LiteralPath "$cache\ninja-LICENSE.txt" -Destination "$root\fbb\bin\ninja-LICENSE.txt" -Force
+    Install-Ph3Project $root (Join-Path $cache 'badge-workshop.zip') $git $tar
     Run "$root\ph3.cmd" @('--check')
     try {
       [IO.File]::WriteAllText("$probe.c",'int ph3_check(void) { return 53; }',[Text.Encoding]::ASCII)
@@ -331,7 +345,6 @@ __NINJA_CHECK__
       $resolved = Resolve-Ph3Cli $entry
       Run $resolved @('--version')
     } finally { Pop-Location }
-    Move-Ph3BuildState "$root\badge-workshop"
     Register-Ph3Cli $bin
   } catch {
     $env:Path = $previousPath
@@ -341,6 +354,7 @@ __NINJA_CHECK__
   Write-Host "Preview: $root\ph3-preview.png"
   Write-Host "User PATH: $bin (restart existing terminals and VS Code)"
   Write-Host "Set-Location '$root\badge-workshop'"
+  Write-Host "git status"
   Write-Host "fbb build"
   Write-Host "Flash: fbb run python tools/setup_ph3.py --flash COM5  (replace COM5)"
   Write-Host "Fallback: $root\fbb-shell.cmd"

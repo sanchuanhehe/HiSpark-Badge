@@ -8,13 +8,24 @@ $rootAst = $ast.Find({
     param($node)
     $node -is [System.Management.Automation.Language.AssignmentStatementAst] -and $node.Left.Extent.Text -eq '$root'
 }, $true)
-$chooseRoot = [ScriptBlock]::Create($rootAst.Right.Extent.Text)
+$chooseRoot = [ScriptBlock]::Create($ast.ParamBlock.Extent.Text + [Environment]::NewLine + $rootAst.Right.Extent.Text)
 $oldHome = $env:PH3_HOME
 try {
     $env:PH3_HOME = $null
     if ((& $chooseRoot) -cne 'D:\PH3') { throw 'Expected default D drive' }
+    if (($chooseRoot.ToString() | Invoke-Expression) -cne 'D:\PH3') { throw 'Default pipeline failed' }
     $env:PH3_HOME = 'E:\Class'
     if ((& $chooseRoot) -cne 'E:\Class') { throw 'Custom PH3_HOME ignored' }
+    foreach ($letter in 'C','c','c:') {
+        if ((& $chooseRoot -Drive $letter) -cne 'C:\PH3') { throw 'Explicit drive ignored' }
+    }
+    if ((& $chooseRoot -Drive D) -cne 'D:\PH3' -or $env:PH3_HOME -cne 'E:\Class') { throw 'Drive selection leaked' }
+    foreach ($bad in 'C:\Windows','CD','..','1','C::') {
+        try {
+            & $chooseRoot -Drive $bad
+            throw "Accepted invalid drive: $bad"
+        } catch { if ($_.Exception.Message -notlike 'Invalid drive*') { throw } }
+    }
 } finally { $env:PH3_HOME = $oldHome }
 $functionAst = $ast.Find({
     param($node)
@@ -52,73 +63,54 @@ $resolveAst = $ast.Find({
         }
     }
 }
-$moveAst = $ast.Find({
-    param($node)
-    $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Move-Ph3BuildState'
-}, $true)
-. ([ScriptBlock]::Create($moveAst.Extent.Text))
+foreach ($name in 'Run','Install-Ph3Project') {
+    $fn = $ast.Find({
+        param($node)
+        $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name
+    }, $true)
+    . ([ScriptBlock]::Create($fn.Extent.Text))
+}
 $temp = Join-Path ([IO.Path]::GetTempPath()) ('ph3-test-' + [guid]::NewGuid().ToString('N'))
 $project = Join-Path $temp 'badge-workshop'
+$git = (Get-Command git -CommandType Application | Select-Object -First 1).Path
+$tar = (Get-Command tar -CommandType Application | Select-Object -First 1).Path
+$archive = Join-Path $PSScriptRoot 'public/badge-workshop.zip'
 try {
-    [void][IO.Directory]::CreateDirectory($project)
-    & {
-        foreach ($name in 'IsValid','Run','Update-Ph3BuildFile') {
-            $fn = $ast.Find({
-                param($node)
-                $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name
-            }, $true)
-            . ([ScriptBlock]::Create($fn.Extent.Text))
-        }
-        $root = $temp
-        $tar = (Get-Command tar -CommandType Application | Select-Object -First 1).Path
-        $cache = Join-Path $temp 'fixtures'
-        $file = Join-Path $cache 'badge-workshop/main/CMakeLists.txt'
-        [void][IO.Directory]::CreateDirectory((Split-Path -Parent $file))
-        [IO.File]::WriteAllText($file,'new')
-        $after = (Get-FileHash $file).Hash
-        # Use a tar fixture, as GNU tar on Linux cannot unpack a real ZIP.
-        Run $tar @('-cf',"$cache/badge-workshop.zip",'-C',$cache,'badge-workshop')
-        $target = Join-Path $project 'main/CMakeLists.txt'
-        [void][IO.Directory]::CreateDirectory((Split-Path -Parent $target))
-        [IO.File]::WriteAllText($target,'old')
-        $before = (Get-FileHash $target).Hash
-        foreach ($attempt in 1,2) {
-            Update-Ph3BuildFile 'badge-workshop/main/CMakeLists.txt' $before $after 'marker'
-            if (!(IsValid $target $after)) { throw 'Expected updated build file' }
-        }
-        [IO.File]::WriteAllText($target,'user edits')
-        try {
-            Update-Ph3BuildFile 'badge-workshop/main/CMakeLists.txt' $before $after 'marker'
-            throw 'Expected manual merge'
-        } catch { if ($_.Exception.Message -notlike 'Local changes preserved*') { throw } }
-        if ([IO.File]::ReadAllText($target) -cne 'user edits') { throw 'User edits overwritten' }
-        [IO.Directory]::Delete((Split-Path -Parent $target),$true)
+    [void][IO.Directory]::CreateDirectory($temp)
+    # Linux GNU tar needs a tar fixture. Windows and macOS support ZIP directly.
+    if ($IsLinux) {
+        Expand-Archive -LiteralPath $archive -DestinationPath "$temp/fixture"
+        $archive = "$temp/source.tar"
+        Run $tar @('-cf',$archive,'-C',"$temp/fixture",'badge-workshop')
     }
-    Move-Ph3BuildState $project
-    if (Get-ChildItem -LiteralPath $project -Force) { throw 'Clean install created artifacts' }
-    $saved = @('main/card.json','drivers/epd.c','build/sdk/private.pem','.fbb/user.json')
-    $generated = @('output/ws53/acore/ws53_liteos_app/CMakeCache.txt','output/build.ninja','.fbb/state/old','.fbb/generated/old','interim_binary/fw')
-    foreach ($item in $saved + $generated) {
-        $path = Join-Path $project $item
-        [void][IO.Directory]::CreateDirectory((Split-Path -Parent $path))
-        [IO.File]::WriteAllText($path,"Z:/3602c850a69e Y:/badge-workshop $item")
-    }
-    Move-Ph3BuildState $project
-    Move-Ph3BuildState $project
+    Install-Ph3Project $temp $archive $git $tar
+    if ((& $git -C $project symbolic-ref HEAD) -ne 'refs/heads/main' -or
+        (& $git -C $project rev-list --count HEAD) -ne '1' -or
+        (& $git -C $project remote) -or (& $git -C $project status --porcelain)) { throw 'Not a clean local main' }
+    $tree = & $git -C $project rev-parse 'HEAD^{tree}'
+    $card = Join-Path $project 'main/card.json'
+    $original = [IO.File]::ReadAllText($card)
+    [IO.File]::WriteAllText($card,'class edit')
+    if ((& $git -C $project diff --name-only) -ne 'main/card.json') { throw 'Card edits invisible' }
+    Run $git @('-C',$project,'-c','user.name=Test','-c','user.email=test@example.invalid','commit','--no-gpg-sign','-qam','Student work')
+    [void][IO.Directory]::CreateDirectory("$project/output")
+    [IO.File]::WriteAllText("$project/output/CMakeCache.txt",'Y:/old')
+    if (& $git -C $project status --porcelain) { throw 'Cache tracked by Git' }
+    $bad = Join-Path $temp 'bad.tar'
+    Run $tar @('-cf',$bad,'-C',$temp,'badge-workshop/main/card.json')
+    try { Install-Ph3Project $temp $bad $git $tar; throw 'Invalid source accepted' }
+    catch { if ($_.Exception.Message -notlike 'Unexpected project archive*') { throw } }
+    if ([IO.File]::ReadAllText($card) -ne 'class edit') { throw 'Failed install touched project' }
+    Install-Ph3Project $temp $archive $git $tar
     $backups = @(Get-ChildItem -LiteralPath $temp -Directory -Filter 'old-*')
-    if ($backups.Count -ne 1) { throw 'Expected exactly one backup after two upgrades' }
-    foreach ($item in $saved + $generated) {
-        $base = $project
-        if ($item -in $generated) {
-            if (Test-Path -LiteralPath (Join-Path $project $item)) { throw "Stale build: $item" }
-            $base = $backups[0].FullName
-        }
-        if ([IO.File]::ReadAllText((Join-Path $base $item)) -cne "Z:/3602c850a69e Y:/badge-workshop $item") {
-            throw "Lost file: $item"
-        }
-    }
+    if ($backups.Count -ne 1 -or (& $git -C $backups[0].FullName rev-list --count HEAD) -ne '2' -or
+        [IO.File]::ReadAllText((Join-Path $backups[0].FullName 'main/card.json')) -ne 'class edit') { throw 'Backup lost work' }
+    if ((Test-Path "$project/output") -or [IO.File]::ReadAllText($card) -ne $original -or
+        (& $git -C $project rev-parse 'HEAD^{tree}') -ne $tree -or
+        (& $git -C $project rev-list --count HEAD) -ne '1') { throw 'Reinstall did not restore baseline' }
+    Write-Host "PASS fresh Git main, replacement, backup, bad archive, source tree $tree"
 } finally {
-    if (Test-Path -LiteralPath $temp) { [IO.Directory]::Delete($temp,$true) }
+    if ([IO.Directory]::Exists($temp)) { Remove-Item -LiteralPath $temp -Recurse -Force }
 }
 $bin = 'D:\PH3\ph3-cli'
 foreach ($case in @(

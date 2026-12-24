@@ -11,22 +11,31 @@ code,textarea{font:14px/1.5 Consolas,monospace}textarea{display:block;background
 a{color:#ac1a28;text-decoration:none}button,.btn{border:0;display:inline-block;background:#bb2031;color:white;font:inherit;padding:8px 16px;cursor:pointer;border-radius:7px}
 small{display:block;color:#616771;overflow-wrap:anywhere}section small{margin-top:5px}.line{border-top:1px solid #eceef0;padding:14px 0;color:#20232a}.line:hover b{color:#bb2031}
 span{white-space:nowrap;color:#a51f2c;font-size:14px}summary{cursor:pointer}summary b{color:#a51f2c} .bar{flex-wrap:wrap}footer{color:#5d626b;font-size:14px}li{margin:6px 0}
-@media(max-width:540px){section{padding:16px}header{font-size:12px}.line{align-items:start}textarea{font-size:12px}}
+.drives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:12px}
+.drives .bar{margin-bottom:8px}.drives label{font-weight:650}.drives button{font-size:14px;padding:7px 12px}
+@media(max-width:740px){.drives{grid-template-columns:1fr}}
+@media(max-width:540px){section{padding:16px}header{font-size:12px}.line{align-items:start}textarea{font-size:12px}.drives textarea{min-height:100px}}
 </style>
 <main><header><b>HiSpark</b> PH3 胸牌工作坊　/　Windows x64</header>
 <h1>搭好环境，做第一张电子名片</h1><p>同一局域网内使用 Windows 10 或 11 的 64 位 PowerShell，预留 5 GB 空间。两种安装方式任选一种。</p>
-<section><div class="bar"><h2>局域网一键安装</h2><button id="copy">复制命令</button></div>
-<p>打开 PowerShell，粘贴执行。最多下载约 __TOTAL__ MiB，自动检测并安装官方 Git for Windows 和 Git LFS，单独配置 OpenSSL 3.5.10，完成后自动检查环境并生成名片预览。</p>
-<textarea id="cmd" readonly rows="2" spellcheck="false">irm __URL__/setup.ps1 | iex</textarea>
-<p style="margin:14px 0"><a class="btn" href="/PH3-Install.cmd" download>下载一键安装脚本 ↓</a>　也可直接双击下载的 CMD 文件。</p>
+<section><h2>局域网一键安装</h2>
+<p>选择安装盘，复制一条命令到 PowerShell 执行。最多下载约 __TOTAL__ MiB。</p>
+<div class="drives">
+<div><div class="bar"><label for="cmd">D:\PH3（默认）</label><button id="copy">复制默认命令</button></div>
+<textarea id="cmd" readonly rows="3" spellcheck="false">irm __URL__/setup.ps1 | iex</textarea></div>
+<div><div class="bar"><label for="cmdC">C:\PH3</label><button id="copyC">复制 C 盘命令</button></div>
+<textarea id="cmdC" readonly rows="3" spellcheck="false">&amp; ([scriptblock]::Create((irm __URL__/setup.ps1))) -Drive C</textarea></div>
+</div>
+<small>默认命令沿用已设置的 PH3_HOME。换盘安装会保留原工程，修改过的源码不会自动转移。</small>
+<p style="margin:14px 0"><a class="btn" href="/PH3-Install.cmd" download>下载一键安装脚本 ↓</a>　双击按默认设置安装，指定 C 盘请运行 <code>.\PH3-Install.cmd -Drive C</code>。</p>
+<small>工程版本 <code>__SOURCE__</code> 已修复星闪地址和名片邀请，向左查看对方名片后可按 B 返回。请给两块板都重新编译、烧录。安装时自动创建本地 Git 仓库并提交初始源码。重装将替换当前工程，旧工程移至同级 <code>old-xxxxxxxx</code>。</small>
 <small>仅在可信课堂网络运行。换网后请重新打开本站下载脚本。<a href="/setup.ps1">查看启动脚本</a></small>
-<details><summary>展开带校验值的完整命令</summary><textarea id="full" readonly rows="6" spellcheck="false">__INSTALL__</textarea></details>
-<small id="status">默认目录为 D:\PH3。原 C 盘的工程保留，修改过的源码不会自动转移。没有可写的 D 盘时，先运行 <code>$env:PH3_HOME='E:\PH3'</code>，可换成其他可写的空目录。</small>
+<details><summary>展开带校验值的默认命令</summary><textarea id="full" readonly rows="6" spellcheck="false">__INSTALL__</textarea></details>
 </section>
-<section><div class="bar"><h2>完整离线包</h2><a class="btn" href="__ZIP__" download>下载 __SIZE__ MiB ↓</a></div><p>可复制到 U 盘。完整解压后双击 <code>Install.cmd</code>，已包含官方 Git 安装程序、OpenSSL 3 和串口驱动。</p>
+<section><div class="bar"><h2>完整离线包</h2><a class="btn" href="__ZIP__" download>下载 __SIZE__ MiB ↓</a></div><p>完整解压后双击 <code>Install.cmd</code>，或运行 <code>.\Install.cmd -Drive C</code> 安装到 C 盘。已包含官方 Git 安装程序、OpenSSL 3 和串口驱动。</p>
 <details open><summary><b>安装后直接使用 FBB CLI</b></summary><ol>
-<li>新版会将 <code>fbb</code> 加入当前用户 PATH。旧版用户先停止编译，再重跑上方命令。旧构建输出会备份到安装目录的 <code>old-xxxxxxxx</code>，保留名片和源码。已打开的 VS Code 请完全退出再启动。</li>
-<li>打开 PowerShell，执行 <code>Set-Location "D:\PH3\badge-workshop"</code>，自定义目录请换成实际路径。用 <code>fbb --version</code> 检查版本。若有命令冲突，可双击安装目录中的 <code>fbb-shell.cmd</code>。</li>
+<li>新版会将 <code>fbb</code> 加入当前用户 PATH。重装前先停止编译，退出工程目录。需要原名片时从备份中复制 <code>main\card.json</code>。已打开的 VS Code 请完全退出再启动。</li>
+<li>打开 PowerShell，按安装位置执行 <code>Set-Location "C:\PH3\badge-workshop"</code> 或 <code>Set-Location "D:\PH3\badge-workshop"</code>。用 <code>git status</code> 检查 main 分支，用 <code>fbb --version</code> 检查版本。若有命令冲突，可双击安装目录中的 <code>fbb-shell.cmd</code>。</li>
 <li>修改 <code>main\card.json</code>，运行 <code>fbb build</code> 构建。</li>
 <li>运行 <code>fbb run python tools/firmware.py --verify-only</code> 校验固件。</li>
 <li>连接胸牌，确认设备管理器里的端口，关闭串口工具。将 COM5 换为实际端口，运行 <code>fbb run python tools/setup_ph3.py --flash COM5</code> 才会烧录。</li></ol></details>
@@ -35,5 +44,5 @@ span{white-space:nowrap;color:#a51f2c;font-size:14px}summary{cursor:pointer}summ
 <p><a href="badge-workshop.zip" download>下载干净的工程源码</a>，不含构建缓存。需要独立的新环境，请在安装前将 PH3_HOME 设为新的空目录。首次构建会生成本机缓存，Windows 下的 Y: 和 Z: 可能是 FBB 临时映射。已识别 COM 口的电脑可跳过驱动。</p>__LINKS__</section>
 <footer>__URL__　·　<a href="install.ps1" download>查看安装脚本</a><small>SHA-256　__HASH__</small></footer></main>
 <script>
-document.getElementById('copy').onclick=async function(){const t=document.getElementById('cmd');t.focus();t.select();let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(e){}}this.textContent=ok?'已复制':'请按 Ctrl+C 复制'}
+for(const suffix of ['', 'C']) document.getElementById('copy'+suffix).onclick=async function(){const t=document.getElementById('cmd'+suffix);t.focus();t.select();let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(e){}}this.textContent=ok?'已复制':'请按 Ctrl+C 复制'}
 </script></html>

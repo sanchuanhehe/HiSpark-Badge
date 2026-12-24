@@ -14,13 +14,45 @@ PORT = 8765
 FILES = frozenset((BASE / "allowed.txt").read_text().splitlines())
 
 
+def cmd_launcher(command):
+    """Both CMD entry points pass the drive as data, never as PowerShell code."""
+    return "\r\n".join([
+        "@echo off",
+        "setlocal EnableExtensions DisableDelayedExpansion",
+        'set "PH3_LAUNCH_DRIVE="',
+        'if not "%~3"=="" goto usage',
+        'if /i "%~1"=="-Drive" goto drive',
+        'if not "%~1%~2"=="" goto usage',
+        'goto start',
+        ':drive',
+        'if "%~2"=="" goto usage',
+        'set "PH3_LAUNCH_DRIVE=%~2"',
+        ':start',
+        'pushd "%~dp0" || exit /b 1',
+        "echo HiSpark PH3 - Windows x64",
+        'set "PWS=%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"',
+        'if defined PROCESSOR_ARCHITEW6432 set "PWS=%SystemRoot%\\Sysnative\\WindowsPowerShell\\v1.0\\powershell.exe"',
+        '"%PWS%" -NoLogo -NoProfile -Command "$selected=@{}; if ($env:PH3_LAUNCH_DRIVE) { $selected.Drive=$env:PH3_LAUNCH_DRIVE }; ' + command + '"',
+        'set "rc=%errorlevel%"',
+        'popd',
+        'if not "%rc%"=="0" echo PH3 setup failed. See the error above.',
+        "pause",
+        "exit /b %rc%",
+        ":usage",
+        "echo Usage: %~nx0 [-Drive C]",
+        "exit /b 2",
+        "",
+    ])
+
+
 def make_launchers(address):
     """Use the actual bound address, never the browser's Host header."""
     digest = hashlib.sha256((PUBLIC / "install.ps1").read_bytes()).hexdigest()
     manifest = (PUBLIC / "SHA256SUMS.txt").read_text().splitlines()
     if f"{digest}  install.ps1" not in manifest:
         raise ValueError("Installer checksum mismatch")
-    script = """& {
+    script = """[CmdletBinding()]param([Alias('Drive')][string]$Ph3InstallDrive)
+& {
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
   $ph3 = '__URL__'
@@ -37,7 +69,9 @@ def make_launchers(address):
     $sha.Dispose()
     $client.Dispose()
   }
-  & ([ScriptBlock]::Create($source))
+  $options = @{}
+  if ($Ph3InstallDrive) { $options.Drive = $Ph3InstallDrive }
+  & ([ScriptBlock]::Create($source)) @options
 }""".replace("__URL__", address).replace("__DIGEST__", digest)
     command = ""
     for line in script.splitlines():
@@ -45,22 +79,10 @@ def make_launchers(address):
         sep = " " if command.endswith("{") or line.startswith("}") else "; "
         command += (sep if command else "") + line
     # Keep the command in one quoted argument and leave system policy untouched.
-    cmd = [
-        "@echo off",
-        "setlocal",
-        "echo HiSpark PH3 - Windows x64",
-        'set "PWS=%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"',
-        'if defined PROCESSOR_ARCHITEW6432 set "PWS=%SystemRoot%\\Sysnative\\WindowsPowerShell\\v1.0\\powershell.exe"',
-        '"%PWS%" -NoLogo -NoProfile -Command "' + command + '"',
-        'set "rc=%errorlevel%"',
-        'if not "%rc%"=="0" echo PH3 setup failed. See the error above.',
-        "pause",
-        "exit /b %rc%",
-        "",
-    ]
+    cmd = cmd_launcher("& { " + command + " } @selected")
     return {
         "setup.ps1": (script + "\n").encode("ascii"),
-        "PH3-Install.cmd": "\r\n".join(cmd).encode("ascii"),
+        "PH3-Install.cmd": cmd.encode("ascii"),
     }
 
 

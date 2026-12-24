@@ -7,6 +7,8 @@ import subprocess
 import zipfile
 from pathlib import Path
 
+from server import cmd_launcher
+
 os.chdir(Path(__file__).resolve().parent)
 p = Path("public")
 p.mkdir(exist_ok=True)
@@ -113,18 +115,21 @@ def validate_sources(workshop):
 
 with zipfile.ZipFile(p / "badge-workshop.zip") as workshop:
     validate_sources(workshop)
-    helper_hash = hashlib.sha256(
-        workshop.read("badge-workshop/tools/firmware.py")
-    ).hexdigest()
-    cmake_hash = hashlib.sha256(workshop.read("badge-workshop/main/CMakeLists.txt")).hexdigest()
+    workshop.getinfo("badge-workshop/.gitignore")
+tree = subprocess.check_output(
+    ["git", "-C", "../..", "rev-parse", "HEAD:firmware/badge-workshop"], text=True
+).strip()
+source = subprocess.check_output(
+    ["git", "-C", "../..", "log", "-1", "--format=%h", "HEAD", "--", "firmware/badge-workshop"], text=True
+).strip()
 hashes = {key: sha(p / key) for key in packages}
 main = [k for k in packages if k != "CH343SER-CH9102.zip"]
 block = "\n".join(f"    '{name}' = '{hashes[name]}'" for name in main)
 script = (
     Path("installer.in")
     .read_text()
-    .replace("__HELPER_HASH__", helper_hash)
-    .replace("__CMAKE_HASH__", cmake_hash)
+    .replace("__TREE__", tree)
+    .replace("__SOURCE__", source)
     .replace("__NINJA_CHECK__", Path("check_ninja.py").read_text().rstrip())
     .replace("__ENV_CMD__", Path("ph3-env.cmd").read_text().rstrip())
     .replace("__FBB_CMD__", Path("fbb.cmd").read_text().rstrip())
@@ -134,25 +139,22 @@ script = (
 )
 (p / "install.ps1").write_bytes(script.encode("ascii"))
 digest = sha(p / "install.ps1")
-cmd = f"""@echo off
-setlocal
-pushd "%~dp0" || exit /b 1
-powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $ph3Local=(Get-Location).Path; if ((Get-FileHash -Algorithm SHA256 .\\install.ps1).Hash -ne '{digest}') {{throw 'Wrong script digest'}}; Invoke-Expression (Get-Content .\\install.ps1 -Raw)"
-set "result=%errorlevel%"
-popd
-pause
-exit /b %result%
-"""
+cmd = cmd_launcher(
+    "$ErrorActionPreference='Stop'; $ph3Local=(Get-Location).Path; "
+    f"if ((Get-FileHash -Algorithm SHA256 .\\install.ps1).Hash -ne '{digest}') {{throw 'Wrong script digest'}}; "
+    "& ([ScriptBlock]::Create((Get-Content .\\install.ps1 -Raw))) @selected"
+)
 zipname = "PH3-Windows-x64.zip"
 guide = """HiSpark PH3  |  Windows 10/11 x64
 先将完整压缩包解压到短路径，双击 Install.cmd。无需联网，不需要预装 Git。
-默认安装在 D:\\PH3。如果没有可写的 D 盘，打开 PowerShell，在解压目录执行
-$env:PH3_HOME='E:\\PH3'
-.\\Install.cmd
-请改成实际有权限的空文件夹。保留至少 5 GB 可用空间。
-重装前请停止构建。重装会将工程的旧 output 等构建结果移到安装根目录 old-xxxxxxxx，保留源码和私有 SDK。首次构建前不会创建 build 或 output。需要全新原版源码时请另选空目录。
+默认安装在 D:\\PH3。如需安装到 C:\\PH3，打开 PowerShell，在解压目录执行
+.\\Install.cmd -Drive C
+显式盘符优先于 PH3_HOME。请选择可写的 NTFS 分区，预留至少 5 GB 空间。
+重装前请停止编译并退出工程目录。重装会用全新源码替换 badge-workshop，原工程连同名片、Git 历史和构建目录移至同级 old-xxxxxxxx。\n安装时自动创建本地 Git 仓库并在 main 分支提交原始源码，不设置远端，也不修改全局 Git 身份。
 安装成功后，在新开的 PowerShell 中执行以下命令。已打开的 VS Code 请完全退出后重开。自定义安装目录时替换第一行路径。
 Set-Location "D:\\PH3\\badge-workshop"
+git status
+git log -1 --oneline
 fbb --version
 fbb build
 fbb run python tools/firmware.py --verify-only
@@ -172,7 +174,7 @@ fbb run python tools/firmware.py --verify-only
 with zipfile.ZipFile(p / zipname, "w", compression=zipfile.ZIP_STORED) as z:
     for key in [*packages, "install.ps1"]:
         z.write(p / key, key)
-    z.writestr("Install.cmd", cmd.replace("\n", "\r\n"))
+    z.writestr("Install.cmd", cmd)
     z.writestr("README.txt", guide.replace("\n", "\r\n").encode("utf-8-sig"))
     z.writestr(
         "SHA256SUMS.txt",
@@ -208,6 +210,7 @@ online = (
 page = (
     Path("page.in")
     .read_text()
+    .replace("__SOURCE__", source)
     .replace("__HASH__", digest)
     .replace("__ZIP__", zipname)
     .replace("__SIZE__", str(round(size(zipname))))

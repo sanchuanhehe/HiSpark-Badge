@@ -24,9 +24,17 @@
 
 两个入口都由服务按当前网络地址生成，校验主脚本 install.ps1 和所需资源。自动复用带 LFS 的正式版 Git，未检测到时调用 Git for Windows 官方安装程序，可能出现系统授权提示。不自动烧录。地址变化后重新获取入口。仅在可信网络使用。
 
-打开 Mac 显示的地址，复制首页命令到 64 位 PowerShell。也可以完整解压离线包，双击 Install.cmd。默认安装目录是 D:\PH3。没有可写的 D 盘时请先设置 $env:PH3_HOME='E:\PH3'，选用可写的短路径空目录。预留 5 GB 空间。
+默认安装到 `D:\PH3`。要安装到 **`C:\PH3`**，在安装页点击「复制 C 盘命令」，或在 PowerShell 中任选一条执行。在线命令请替换 Mac 的实际地址。
 
-首次从旧版升级会在 D 盘新建工程，复用经过 SHA-256 校验的下载文件。此前在 C 盘编辑的代码和名片仍在原处，不会自动合并。已有 Git for Windows 继续复用。缺少 Git 时，官方安装程序默认目标为 D:\Git。课堂环境的临时目录为 D:\PH3\tmp，只在构建及安装工具进程中生效。
+```powershell
+& ([scriptblock]::Create((irm http://<当前Mac地址>:8765/setup.ps1))) -Drive C
+.\PH3-Install.cmd -Drive C
+.\Install.cmd -Drive C
+```
+
+第二条在下载目录执行，第三条在离线包解压目录执行。`-Drive` 接受单个盘符，优先于 `$env:PH3_HOME`，仅对本次生效。未传参数时优先使用已有的 PH3_HOME。请选择可写的本地 NTFS 分区，预留 5 GB 空间。下文的 D 盘路径按实际安装目录替换。
+
+换盘安装会在目标盘新建工程，复用经过 SHA-256 校验的下载文件。旧目录中的代码和名片仍在原处，不会自动合并。已有 Git for Windows 继续复用。缺少 Git 时，官方安装程序的目标为所选盘的 Git 目录，例如 `C:\Git`。课堂环境的临时目录为安装目录下的 tmp，只在构建及安装工具进程中生效。
 
 ### 直接使用官方 FBB CLI
 
@@ -50,13 +58,17 @@ fbb build
 | fbb run python tools/setup_ph3.py --flash COM5 | 使用 PH3 板型自动复位和烧录，替换实际端口 |
 | fbb monitor --port COM5 --baud 115200 | 在烧录完成后查看串口，下一次烧录前先关闭 |
 
-在同一安装目录重装时，脚本会更新启动入口，登记用户 PATH，并按需更新未修改的原版 tools/firmware.py 和 main/CMakeLists.txt。自定义的构建脚本需要手工合并。安装脚本保留 main/card.json 和应用源码。
+### 独立的 Git 工程
+
+安装器将已校验的源码解压到临时目录，自动初始化独立的本地 Git 仓库，在 `main` 分支创建一次初始提交。安装前校验 Git 目录树与打包时的 `firmware/badge-workshop` 一致。首次提交使用临时作者 PH3 Workshop，不改变学员的 Git 用户配置，不关联远端。SDK、工具链、构建缓存均不在初始提交中。
+
+进入工程目录执行 `git status` 和 `git log -1 --oneline`。修改名片后执行 `git diff -- main/card.json`。后续自行提交时使用自己的 Git 身份。
 
 ### 干净工程和构建缓存
 
 - 新装时只解压 Git 中的源码。打包时拒绝构建目录、CMake 缓存、开发私钥和固件产物。安装预览在 `D:\PH3\ph3-preview.png`。安装和查看版本不提前生成工程的 `build` 或 `output`。
 - 需要一份未经修改的原始工程，可在首页单独下载 `badge-workshop.zip` 检查。需要开箱即用的全新环境，请在一键安装前指定新的短路径空目录，例如 `$env:PH3_HOME='D:\PH3-fresh'`，并用实际可写的路径。
-- 重装前先停止编译。在原安装目录重跑时，旧 `output`、`interim_binary`、`.fbb/state`、`.fbb/generated` 移到同级的 `old-xxxxxxxx` 下。已有 `build/sdk` 和开发密钥留在原位。重装后重新编译再烧录，日常再次编译仍可增量构建。
+- **重装替换整个工程。** 先停止编译、退出工程目录，再重新运行安装命令。原工程连同名片、Git 历史、私有 SDK 和构建结果移到同级的 `old-xxxxxxxx`，不自动合并。需要原名片时只复制备份里的 `main\card.json`。日常编译直接使用 `fbb build`，不必重装。
 - Windows FBB 1.3.0 构建时用 `subst` 将 SDK 和工程的父目录映射到空闲盘符，优先从 Z 向前选择。构建结束后映射会解除，CMake 缓存仍可记录这些盘符。只有出现实际的路径不匹配错误才需要处理缓存。不要手动占用或删除映射盘。
 - 请选择支持目录联接的本地 NTFS 分区。首次构建会在工程的 build\sdk 下建立短路径 s，指向同一目录下的课程 SDK 副本，避免 Wi-Fi 编译命令过长。每次构建前会核对联接目标。LVGL 的单文件编译选项使用源列表中的实际路径。
 - 使用 [Ninja 1.13.2 上游发行版](https://github.com/ninja-build/ninja/releases/tag/v1.13.2) 的 `ninja-win.zip` 和 [COPYING](https://github.com/ninja-build/ninja/blob/v1.13.2/COPYING)（保存为 ninja-LICENSE.txt）。安装时先在工程外运行一条非交互构建规则并检查输出，限时 15 秒。通过后优先使用 `fbb\bin\ninja.exe`，保留 wheel 自带文件。验证时在工程目录运行 `fbb run where.exe ninja`，第一项应为课堂安装目录下的 `fbb\bin\ninja.exe`。
@@ -86,7 +98,7 @@ CH343SER 驱动和 DeepSeek Harness 0.3.0-rc.5 是单独下载项，不自动安
 
 旧版套件的便携 Git 内含 OpenSSL 4。胸牌要求 3.x。新版从 conda-forge 的 openssl-3.5.10-hcddeb53_0.conda 提取 Windows x64 运行文件和许可证，使用工作坊目录中的 openssl-3.5.10，ph3.cmd 会独立设置 WS53_OPENSSL。系统上的 OpenSSL 不会被替换。
 
-已装旧版时，在相同 PH3_HOME 重新复制执行首页的一键命令，或重新下载 PH3-Install.cmd。脚本识别旧版本标记，保留原工程和已有便携 Git 目录，切换到正式版 Git。打开安装目录执行 .\ph3.cmd --check 检查环境。若为自定义路径，请先设置与首次安装时相同的 PH3_HOME。
+已装旧版时，在相同 PH3_HOME 重新复制执行首页的一键命令，或重新下载 PH3-Install.cmd。脚本识别旧版本标记，备份原工程并保留已有便携 Git 目录，切换到正式版 Git。打开安装目录执行 .\ph3.cmd --check 检查环境。若为自定义路径，请先设置与首次安装时相同的 PH3_HOME。
 
 DSH 官方下载地址为 https://download.deepseek.com/desktop/dsh-latest-windows-x64.exe ，当前站点的安装文件 SHA-512 已与官方 Win x64 更新清单核对。脚本、Git 和 OpenSSL 的文件摘要见 public/SHA256SUMS.txt。
 
