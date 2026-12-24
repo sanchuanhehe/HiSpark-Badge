@@ -323,7 +323,7 @@ static void test_ui_pipeline(void)
 {
     /* 对端页尚待显示时切回 LVGL，半页不可触发。重建后首尾像素逐位核对。 */
     epd_request(PAGE_PEER);
-    assert(!epd_ui_current());
+    assert(epd_peer_current() && !epd_ui_current());
     uint8_t data[] = {0xA5, 0x5A, 0xCC, 0xCC, 0x31, 0xAC, 0xDD, 0xDD};
     assert(!epd_ui_block(8, 3, 16, 2, data, 4, true));
     assert(!epd_ui_block(1, 0, 8, 1, data, 4, true));
@@ -331,6 +331,7 @@ static void test_ui_pipeline(void)
     now += 180000;
     memset(target, 0xFF, sizeof(target));
     ui_page(target);
+    assert(!epd_peer_current());
     epd_force_full();
     begin(0); finish(0, 0, 0, 200, 200);
     assert(epd_ui_block(8, 3, 16, 2, data, 4, true));
@@ -748,11 +749,14 @@ int main(int argc, char **argv)
     begin(0); finish(3, 0, 0, 16, 2);
     target[4999] &= 0xFE;
     epd_save_peer(target);
+    assert(epd_peer_current());
     begin(300); finish(4, 192, 199, 8, 1);
     epd_save_peer(target); now += 300; assert(step() == EPD_IDLE);
     /* 取代等待整刷的大面积请求，窗口跨越 100 字节分块边界。 */
     epd_request(PAGE_BLACK); assert(step() == EPD_IDLE);
+    assert(!epd_peer_current());
     epd_request(PAGE_PEER);
+    assert(epd_peer_current());
     uint8_t strip[103] = {0};
     assert(epd_patch(0, 2, 8, 103, strip, sizeof(strip)));
     for (unsigned j = 2; j < 105; ++j) target[j * 25] = 0;

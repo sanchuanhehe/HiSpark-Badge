@@ -99,6 +99,7 @@ static void handle_keys(uint8_t keys, uint64_t now)
     if (keys & (1U << KEY_B)) {
         board_accessory(false);
         if (badge_ui_active()) ui_action(UI_BACK, now);
+        else if (epd_peer_current() && !radio_engaged()) ui_action(UI_CARD, now);
         else radio_command(RADIO_B, now);
     } else if (badge_ui_active()) {
         if (keys & ((1U << KEY_CENTER) | (1U << KEY_A))) ui_action(UI_OK, now);

@@ -32,7 +32,7 @@ static uint8_t buffers[2][FRAME_BYTES];
 static uint8_t *shown = buffers[0], *frame = buffers[1];
 /* 每行 25 位标记自上次快照以来被写过的字节。忙时只能累加，不能丢掉先前变化。 */
 static uint32_t changed[SIDE];
-static bool composing, ui_page;
+static bool composing, ui_page, peer_page;
 static unsigned ui_rows;
 static unsigned offset, plane, partial_count;
 static epd_refresh_t info;
@@ -515,6 +515,7 @@ static void queue_page(void)
 }
 
 bool epd_ui_current(void) { return ui_page && !composing; }
+bool epd_peer_current(void) { return peer_page; }
 
 bool epd_ui_block(unsigned x, unsigned y, unsigned width, unsigned height,
                   const uint8_t *pixels, unsigned stride, bool last)
@@ -531,7 +532,7 @@ bool epd_ui_block(unsigned x, unsigned y, unsigned width, unsigned height,
     composing = true;
     write_rows(x / 8, y, width / 8, height, pixels, stride);
     if (last) {
-        composing = diagnostic = false;
+        composing = diagnostic = peer_page = false;
         ui_page = true;
         queue_page();
     }
@@ -553,6 +554,7 @@ void epd_request(enum epd_page page)
         default: return;
     }
     ui_page = composing = false;
+    peer_page = page == PAGE_PEER;
     diagnostic = page == PAGE_WHITE || page == PAGE_BLACK;
     queue_page();
 }
@@ -573,7 +575,7 @@ bool epd_patch(unsigned x, unsigned y, unsigned width, unsigned height,
             else *dst &= (uint8_t)~mask;
         }
     }
-    ui_page = diagnostic = false;
+    ui_page = diagnostic = peer_page = false;
     queue_page();
     return true;
 }

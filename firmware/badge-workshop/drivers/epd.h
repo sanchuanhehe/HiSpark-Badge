@@ -212,6 +212,9 @@ enum epd_result epd_tick(uint64_t now);
  */
 bool epd_ui_current(void);
 
+/** @brief 当前请求是否为对方名片，包含排队中或与本机像素相同的页面。 */
+bool epd_peer_current(void);
+
 /**
  * @brief 把 I1 分块直写待显示页。切页后按行连续覆盖一整页，再允许增量绘制。
  * @param[in] x 逻辑横坐标，8 的倍数。
