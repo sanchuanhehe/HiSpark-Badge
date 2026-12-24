@@ -1,0 +1,203 @@
+& {
+  $ErrorActionPreference = 'Stop'
+  $ProgressPreference = 'SilentlyContinue'
+  $downloadOnly = ($env:PH3_DOWNLOAD_ONLY -eq '1')
+  if (!$downloadOnly -and ($env:OS -ne 'Windows_NT' -or [Environment]::Is64BitProcess -eq $false -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64')) {
+    throw 'Use 64-bit PowerShell on Windows 10/11 x64.'
+  }
+  $root = if ($env:PH3_HOME) { $env:PH3_HOME } else { Join-Path $HOME 'PH3' }
+  $root = [IO.Path]::GetFullPath($root)
+  if (!$downloadOnly -and ($root -notmatch '^[A-Za-z]:\\[a-zA-Z0-9_\\.-]+$' -or $root.Length -gt 45)) {
+    throw 'Choose a short empty writable path, e.g. set $env:PH3_HOME="D:\PH3" first.'
+  }
+  $hashes = [ordered]@{
+__HASHES__
+  }
+  $cache = Join-Path $root 'packages'
+  $stamp = Join-Path $root '.ph3-lan'
+  $version = '__VERSION__'
+  if (Test-Path -LiteralPath $root) {
+    if (!(Test-Path -LiteralPath $stamp) -and (Get-ChildItem -LiteralPath $root -Force | Select-Object -First 1)) {
+      throw "Existing folder kept intact. Set PH3_HOME to an empty path: $root"
+    }
+    if ((Test-Path -LiteralPath $stamp) -and (Get-Content -LiteralPath $stamp -Raw).Trim() -notin @($version,'9f9037b7d80a10ee','3319c5ea098bfff6','d558dfb4dc2763a1','0cfeb8aed8d702d8')) {
+      throw 'A different kit is installed here. Choose a new PH3_HOME.'
+    }
+  }
+  [void][IO.Directory]::CreateDirectory($cache)
+  Set-Content -LiteralPath $stamp -Value $version -Encoding ASCII
+  $localSource = if ($ph3Local) { $ph3Local } elseif ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot 'badge-workshop.zip'))) { $PSScriptRoot } else { $null }
+  function IsValid($file,$digest) {
+    return ((Test-Path -LiteralPath $file -PathType Leaf) -and ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $digest))
+  }
+  function Find-InstalledGit {
+    $dirs = @()
+    foreach ($key in @('HKCU:\Software\GitForWindows','HKLM:\Software\GitForWindows')) {
+      $dir = (Get-ItemProperty -LiteralPath $key -Name InstallPath -ErrorAction SilentlyContinue).InstallPath
+      if ($dir) { $dirs += $dir }
+    }
+    $dirs += @("$env:ProgramFiles\Git","$env:LOCALAPPDATA\Programs\Git")
+    foreach ($dir in ($dirs | Select-Object -Unique)) {
+      $candidate = Join-Path $dir 'cmd\git.exe'
+      if (!(Test-Path -LiteralPath $candidate -PathType Leaf)) { continue }
+      if ([IO.Path]::GetFullPath($dir).TrimEnd('\') -eq "$root\Git") { continue }
+      $output = & $candidate --version 2>$null
+      if ($LASTEXITCODE -ne 0 -or $output -notmatch '^git version (\d+\.\d+\.\d+)') { continue }
+      if ([version]$Matches[1] -lt [version]'2.23.0') { continue }
+      $hasLfs = (Test-Path "$dir\cmd\git-lfs.exe") -or (Test-Path "$dir\ucrt64\bin\git-lfs.exe") -or (Test-Path "$dir\mingw64\bin\git-lfs.exe")
+      if ($hasLfs) { return $candidate }
+    }
+  }
+  $git = if (!$downloadOnly) { Find-InstalledGit }
+  $gitInstaller = 'Git-2.56.1.2-64-bit.exe'
+  foreach ($item in $hashes.GetEnumerator()) {
+    if ($item.Key -eq $gitInstaller -and $git) {
+      Write-Host "Reusing Git for Windows: $git"
+      continue
+    }
+    $name = $item.Key
+    $out = Join-Path $cache $name
+    if (!(IsValid $out $item.Value)) {
+      $tmp = "$out.part"
+      Write-Host "Getting $name"
+      if ($localSource) {
+        Copy-Item -LiteralPath (Join-Path $localSource $name) -Destination $tmp -Force
+      } else {
+        if (!$ph3) { throw 'Run the complete command shown on the PH3 LAN page.' }
+        for ($i=1; $i -le 3; $i++) {
+          try {
+            Invoke-WebRequest -UseBasicParsing -Uri "$ph3/$name" -OutFile $tmp -TimeoutSec 600
+            if (!(IsValid $tmp $item.Value)) { throw "Transfer failed: $name" }
+            break
+          } catch { if ($i -eq 3) { throw }; Start-Sleep -Seconds 2 }
+        }
+      }
+      if (!(IsValid $tmp $item.Value)) { throw "SHA256 mismatch: $name" }
+      Move-Item -LiteralPath $tmp -Destination $out -Force
+    }
+    Write-Host "SHA256 OK $name"
+  }
+  if ($downloadOnly) { Write-Host "Download complete: $cache"; return }
+  function Run([string]$exe, [string[]]$argv) {
+    & $exe @argv
+    if ($LASTEXITCODE -ne 0) { throw "$exe failed with exit code $LASTEXITCODE" }
+  }
+  $tar = "$env:SystemRoot\System32\tar.exe"
+  if (!(Test-Path -LiteralPath $tar)) { throw 'Windows tar.exe required (Windows 10 1803 or later).' }
+  function Unpack([string]$name, [string]$dest, [string]$expected) {
+    if (Test-Path -LiteralPath "$root\$dest\$expected") { return }
+    if (Test-Path -LiteralPath "$root\$dest") { throw "Existing folder kept intact: $root\$dest" }
+    $stage = Join-Path $root ('tmp-' + [guid]::NewGuid().ToString('N').Substring(0,8))
+    [void][IO.Directory]::CreateDirectory($stage)
+    Write-Host "Extracting $name"
+    $folder = $stage
+    Run $tar @('-xf',"$cache\$name",'-C',$stage)
+    if (Test-Path -LiteralPath "$stage\$dest" -PathType Container) { $folder = "$stage\$dest" }
+    if (!(Test-Path -LiteralPath "$folder\$expected")) { throw "Missing $expected in $name" }
+    Move-Item -LiteralPath $folder -Destination "$root\$dest"
+    if ($folder -ne $stage -and !(Get-ChildItem -LiteralPath $stage -Force | Select-Object -First 1)) { [IO.Directory]::Delete($stage) }
+  }
+  if (!$git) {
+    Write-Host 'Installing official Git for Windows with Git LFS. Approve the Windows prompt if requested.'
+    $options = @('/VERYSILENT','/NORESTART','/SP-','/NOCLOSEAPPLICATIONS','/COMPONENTS=ext,ext\shellhere,ext\guihere,gitlfs,assoc,assoc_sh,scalar')
+    $result = Start-Process -FilePath "$cache\$gitInstaller" -ArgumentList $options -Wait -PassThru
+    if ($result.ExitCode -ne 0) { throw "Git setup failed: $($result.ExitCode). Run $cache\$gitInstaller manually with Git LFS enabled, then retry." }
+    $git = Find-InstalledGit
+    if (!$git) { throw 'Cannot find installed Git for Windows with Git LFS. Check the Git installation and retry.' }
+  }
+  $gitCmd = Split-Path -Parent $git
+  Unpack 'ws53-gcc-runtime-x86.zip' 'ws53-host-x86-v1' 'bin\libssp-0.dll'
+  foreach ($lib in @('libssp-0.dll','libgcc_s_dw2-1.dll','libwinpthread-1.dll')) {
+    if (!(Test-Path -LiteralPath "$root\ws53-host-x86-v1\bin\$lib" -PathType Leaf)) { throw "Missing WS53 runtime: $lib" }
+  }
+  Unpack 'openssl-3.5.10-win-x64.zip' 'openssl-3.5.10' 'bin\openssl.exe'
+  Unpack 'python-3.12.16-win64.tar.gz' 'python' 'python.exe'
+  Unpack 'uv-0.11.17-windows-x86_64.zip' 'uv' 'uv.exe'
+  Unpack 'fbb-1.3.0-win64.zip' 'wheels' 'requirements.txt'
+  Unpack 'hs-flash-PH3-PR42-Windows-x64.zip' 'hs-flash-PH3' 'Windows-x64\hsflash.exe'
+  Unpack 'badge-workshop.zip' 'badge-workshop' 'tools\setup_ph3.py'
+  # Update only a byte-for-byte original copy. Keep workshop edits intact.
+  $helper = Join-Path $root 'badge-workshop/tools/firmware.py'
+  if (IsValid $helper '193313fbaa18726c287a1fb0af827dba0eb7fc2aa9ab7f62ad7300700497d360') {
+    $extract = Join-Path $root ('upgrade-' + [guid]::NewGuid().ToString('N').Substring(0,8))
+    [void][IO.Directory]::CreateDirectory($extract)
+    Run $tar @('-xf',(Join-Path $cache 'badge-workshop.zip'),'-C',$extract,'badge-workshop/tools/firmware.py')
+    $updated = Join-Path $extract 'badge-workshop/tools/firmware.py'
+    if (!(IsValid $updated '__HELPER_HASH__')) { throw 'Unexpected firmware helper checksum.' }
+    [IO.File]::Replace($updated,$helper,(Join-Path $extract 'firmware.py.original'))
+  } elseif (!(IsValid $helper '__HELPER_HASH__') -and !(Select-String -LiteralPath $helper -SimpleMatch '--prepare-only' -Quiet)) {
+    throw "Local changes preserved. Merge the new tools/firmware.py from $cache\badge-workshop.zip before retrying."
+  }
+  Unpack 'ws53-sdk.tar.gz' 'fbb_ws53' '.git\HEAD'
+  $sdk = "$root\fbb_ws53"
+  $uv = "$root\uv\uv.exe"
+  $old = @{}
+  $vars = @{
+    PATH="$root\ws53-host-x86-v1\bin;$gitCmd;$root\openssl-3.5.10\bin;$root\python;$env:PATH"
+    WS53_OPENSSL="$root\openssl-3.5.10\bin\openssl.exe"
+    OPENSSL_CONF="$root\openssl-3.5.10\openssl.cnf"
+    OPENSSL_MODULES=$null
+    GIT_LFS_SKIP_SMUDGE=$null
+    UV_CACHE_DIR="$root\uv-cache"
+    UV_PYTHON_DOWNLOADS='never'
+    UV_OFFLINE='1'
+    UV_NO_INDEX='1'
+    PYTHONHOME=$null
+    PYTHONPATH=$null
+    PYTHONUTF8='1'
+  }
+  try {
+    foreach ($key in $vars.Keys) {
+      $old[$key]=[Environment]::GetEnvironmentVariable($key,'Process')
+      [Environment]::SetEnvironmentVariable($key,$vars[$key],'Process')
+    }
+    Run $git @('--version')
+    Run $git @('lfs','version')
+    $sslVersion = & $env:WS53_OPENSSL version
+    if ($LASTEXITCODE -ne 0 -or $sslVersion -notmatch '^OpenSSL 3\.5\.10\b') { throw "OpenSSL check failed: $env:WS53_OPENSSL" }
+    Write-Host $sslVersion
+    Run $git @('-C',$sdk,'lfs','install','--local','--skip-repo')
+    if (!(Test-Path -LiteralPath "$sdk\.git\index")) {
+      Run $git @('-C',$sdk,'restore','--source=HEAD','--staged','--worktree','--','.')
+    }
+    Run $git @('-C',$sdk,'lfs','fsck')
+    $venv = "$root\fbb\venv"
+    if (!(Test-Path -LiteralPath "$venv\Scripts\python.exe")) {
+      Run $uv @('--no-config','venv','--python',"$root\python\python.exe",$venv)
+    }
+    Run $uv @('--no-config','pip','install','--offline','--no-index','--no-deps','--find-links',"$root\wheels",'--python',"$venv\Scripts\python.exe",'-r',"$root\wheels\requirements.txt")
+    $cmd = @'
+__CMD__
+'@
+    $cmdPath = if ($gitCmd -match '^[A-Za-z]:\\[A-Za-z0-9_ .()\\-]+$') { $gitCmd } else { '%ProgramFiles%\Git\cmd;%LOCALAPPDATA%\Programs\Git\cmd' }
+    $cmd = $cmd.Replace('__GIT_CMD__',$cmdPath)
+    [IO.File]::WriteAllText("$root\ph3.cmd", ($cmd -replace '\r?\n', [Environment]::NewLine) + [Environment]::NewLine, [Text.Encoding]::ASCII)
+    $shell = @'
+@echo off
+call "%~dp0ph3.cmd" --shell
+if errorlevel 1 pause
+'@
+    [IO.File]::WriteAllText("$root\fbb-shell.cmd", ($shell -replace '\r?\n', [Environment]::NewLine) + [Environment]::NewLine, [Text.Encoding]::ASCII)
+    Run "$root\ph3.cmd" @('--check')
+    $compiler = "$sdk\src\tools\bin\compiler\riscv\cc_riscv32_musl_b010\cc_riscv32_musl_win\bin\riscv32-linux-musl-gcc.exe"
+    $probe = Join-Path $root ('test-' + [guid]::NewGuid().ToString('N').Substring(0,8))
+    try {
+      [IO.File]::WriteAllText("$probe.c",'int ph3_check(void) { return 53; }',[Text.Encoding]::ASCII)
+      Run $compiler @('-c',"$probe.c",'-o',"$probe.o")
+      $obj = [IO.File]::ReadAllBytes("$probe.o")
+      if ($obj.Length -lt 52 -or [BitConverter]::ToString($obj,0,6) -ne '7F-45-4C-46-01-01' -or [BitConverter]::ToUInt16($obj,18) -ne 243) { throw 'Expected a 32-bit RISC-V object' }
+      Write-Host 'WS53 GCC compile OK (RISC-V ELF32)'
+    } finally {
+      [IO.File]::Delete("$probe.c")
+      [IO.File]::Delete("$probe.o")
+    }
+    Run "$root\ph3.cmd" @('--card')
+    Write-Host "PH3 ready: $root\badge-workshop" -ForegroundColor Green
+    Write-Host "Preview: $root\badge-workshop\build\card.png"
+    Write-Host "Open:    $root\fbb-shell.cmd"
+    Write-Host "Build:   fbb build"
+    Write-Host "Flash:   fbb run python tools/setup_ph3.py --flash COM5  (replace COM5)"
+  } finally {
+    foreach ($key in $old.Keys) { [Environment]::SetEnvironmentVariable($key,$old[$key],'Process') }
+  }
+}

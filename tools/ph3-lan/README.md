@@ -1,0 +1,75 @@
+# HiSpark PH3 局域网安装站
+
+## 准备站点
+
+本目录保存安装站源码和校验清单。需要一套已有的 Windows 课堂资源才能构建。仓库不包含安装程序、SDK 二进制、缓存或签名私钥。
+
+1. 在本目录创建 `public/`。按 [inputs.sha256](inputs.sha256) 从讲师资源目录复制 10 个文件，保持文件名和内容一致。除 DSH 外，也可以从匹配的完整课堂包解出这些资源。DSH 单独提供。
+2. 在本目录用 `uv run --no-project --python 3.12 python build.py` 生成站点和完整离线包。需要支持 `git archive --mtime` 的 Git。构建器会检查输入摘要，并从当前提交的 `firmware/badge-workshop` 生成项目包。
+3. 在 macOS 双击 `Start.command`。如有其他课堂站点已在运行，请先在原站点执行 `Stop.command`。同一用户只运行一个课堂服务。
+
+## 在 Mac 上管理
+
+- 双击 Start.command 启动，已启动时显示当前地址。双击 Stop.command 停止。服务由当前用户的 launchd 托管，关闭终端后仍可下载，注销或重启后需再次启动。
+- 让 Mac 保持唤醒。服务只绑定 en0 的私有 IPv4 地址和 TCP 8765，约每 4 秒跟随 Wi-Fi 地址变化。换网后重新查看地址。Mac 与学员电脑须能互访，访客网络、热点隔离或防火墙可能阻止连接。
+- 只在可信课堂网络运行。只读白名单位于 allowed.txt，public 是本地分发目录。服务使用 /private/tmp 中的独立快照，logs/runtime 记录位置。更新资源后停止再启动。服务没有登录限制，课程结束请停止。
+- 本地完整离线包在 public/PH3-Windows-x64.zip。public/SHA256SUMS.txt 记录分发文件校验值，建议通过独立可信渠道提供给学员。
+
+## Windows 10/11 x64
+
+局域网安装页提供两个入口，选用一个即可。
+
+- 开启 64 位 PowerShell，执行 `irm http://<当前Mac地址>:8765/setup.ps1 | iex`。直接从首页复制即可获得实际地址。
+- 在首页下载 `PH3-Install.cmd` 并双击运行。该文件需要连着课堂局域网，离线包中的 `Install.cmd` 可脱网使用。
+
+两个入口都由服务按当前网络地址生成，校验主脚本 install.ps1 和所需资源。自动复用带 LFS 的正式版 Git，未检测到时调用 Git for Windows 官方安装程序，可能出现系统授权提示。不自动烧录。地址变化后重新获取入口。仅在可信网络使用。
+
+打开 Mac 显示的地址，复制首页命令到 64 位 PowerShell。也可以完整解压离线包，双击 Install.cmd。默认安装目录是 %USERPROFILE%\PH3。路径含空格、中文或过长时请先设置 $env:PH3_HOME='D:\PH3'，选用可写的短路径空目录。预留 5 GB 空间。
+
+### 直接使用官方 FBB CLI
+
+双击安装目录里的 fbb-shell.cmd，或在 PowerShell 运行 `& "$HOME\PH3\fbb-shell.cmd"`。终端自动进入 badge-workshop，首次启动会准备独立 SDK、UART、SPI 和开发签名。命令仅影响这个子终端。关闭后若再次开发，重新打开此终端即可。
+
+| 命令 | 用途 |
+|---|---|
+| fbb build | 按 fbb-project.toml 的 ws53_liteos_app 目标编译 |
+| fbb run python tools/firmware.py --verify-only | 检查固件包与本次应用镜像 |
+| fbb run python tools/setup_ph3.py --flash COM5 | 使用 PH3 板型自动复位和烧录，替换实际端口 |
+| fbb monitor --port COM5 --baud 115200 | 在烧录完成后查看串口，下一次烧录前先关闭 |
+
+原有安装请重新运行局域网安装命令。升级只更新原版 tools/firmware.py。自定义的构建脚本需要手工合并。安装脚本保留 main/card.json 和应用源码。若修改了 UART 或 SPI 配置，请重新打开 FBB 终端。
+
+### 兼容入口
+
+在安装目录的 PowerShell 中也可以运行以下命令。
+
+| 命令 | 用途 |
+|---|---|
+| .\ph3.cmd --check | 检查环境 |
+| .\ph3.cmd --card | 根据 badge-workshop\main\card.json 更新 build\card.png |
+| .\ph3.cmd | 编译固件 |
+| .\ph3.cmd --shell | 打开带 Git for Windows、Python、FBB 的终端 |
+| .\ph3.cmd --flash COM5 | 替换为实际端口并关闭串口工具后烧录 |
+
+CH343SER 驱动和 DeepSeek Harness 0.3.0-rc.5 是单独下载项，不自动安装。若没有 COM 端口，解压驱动包，设备管理器中选择对应的 CH9102 设备，更新驱动并指向 CH343SER\Driver，包含子文件夹。驱动 INF 包含 VID_1A86&PID_55D4。
+
+## 资源与验证
+
+- 课堂源码来自仓库当前提交的 firmware/badge-workshop。SDK 取自 github.com/sanchuanhehe/fbb_ws53 提交 3602c850a69e67a7670db00e91223da47622e2df，保留单提交和 7 个 LFS 对象，无原始远端配置。开发时通过脚本恢复 SDK。
+- Git for Windows 2.56.1.2 来自 git-for-windows/git，Python 3.12.16 来自 astral-sh/python-build-standalone 20261215。uv、FBB CLI 1.3.0、组件管理器来自海思工具源，另有 Windows x64 的 PyPI wheel。hsflash 使用 PH3 26.12.24-ph3.1 构建包。驱动取自 HiSpark/hi_aiot_solution_cv610_ev_board，驱动文件提交 a86c7848e214f477b40a39d694a851cf9541d0c8。
+- 已完成 Mac PowerShell 下载校验、离线读取校验、SDK 还原和归档、Win x64 的 21 项 wheel 离线目标目录安装、Ubuntu 虚拟机整包下载校验。未在 Windows 实机执行安装、固件编译或烧录。
+
+
+## OpenSSL 3 报错与升级
+
+旧版套件的便携 Git 内含 OpenSSL 4。胸牌要求 3.x。新版从 conda-forge 的 openssl-3.5.10-hcddeb53_0.conda 提取 Windows x64 运行文件和许可证，使用工作坊目录中的 openssl-3.5.10，ph3.cmd 会独立设置 WS53_OPENSSL。系统上的 OpenSSL 不会被替换。
+
+已装旧版时，在相同 PH3_HOME 重新复制执行首页的一键命令，或重新下载 PH3-Install.cmd。脚本识别旧版本标记，保留原工程和已有便携 Git 目录，切换到正式版 Git。打开安装目录执行 .\ph3.cmd --check 检查环境。若为自定义路径，请先设置与首次安装时相同的 PH3_HOME。
+
+DSH 官方下载地址为 https://download.deepseek.com/desktop/dsh-latest-windows-x64.exe ，当前站点的安装文件 SHA-512 已与官方 Win x64 更新清单核对。脚本、Git 和 OpenSSL 的文件摘要见 public/SHA256SUMS.txt。
+
+## Windows GCC 启动错误 3221225781
+
+对应 0xC0000135。WS53 交叉工具是 Win32 x86 程序。升级后，安装脚本和 ph3.cmd 在各自进程中优先使用 ws53-host-x86-v1\bin，提供 libssp-0.dll、libgcc_s_dw2-1.dll、libwinpthread-1.dll。不写入 System32、SysWOW64、Git 或 SDK。旧版用户在原 PH3_HOME 重跑首页命令即可，下载过的 CMD 入口需要重新获取。
+
+安装检查包括 gcc -dumpmachine 和编译空依赖 C 文件。看到 WS53 GCC compile OK (RISC-V ELF32) 代表编译器和汇编器已生成符合预期的目标文件。继续执行 .\ph3.cmd 才会构建完整固件。已静态核对 45 个交叉工具和配套文件的导入符号，未包含 GDB 专属运行库。补丁归档内有来源、校验值和许可证。

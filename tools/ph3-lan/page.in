@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HiSpark PH3 · Windows 安装站</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f7;color:#212329;font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:910px;margin:auto;padding:28px 20px 60px}header,.line,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #cdd1d7;padding-bottom:14px;font-weight:650}header b{font:bold italic 25px Arial;color:#bc202e}
+h1{font-size:clamp(28px,5vw,40px);margin:28px 0 4px;line-height:1.3}h2{font-size:21px;margin:0}p{margin:6px 0 16px;color:#50545d}
+section{background:#fff;border:1px solid #e1e3e6;padding:24px;margin:18px 0;border-radius:14px}
+code,textarea{font:14px/1.5 Consolas,monospace}textarea{display:block;background:#222833;color:white;width:100%;padding:14px;border:0;border-radius:8px;resize:vertical;overflow-wrap:anywhere}
+a{color:#ac1a28;text-decoration:none}button,.btn{border:0;display:inline-block;background:#bb2031;color:white;font:inherit;padding:8px 16px;cursor:pointer;border-radius:7px}
+small{display:block;color:#616771;overflow-wrap:anywhere}section small{margin-top:5px}.line{border-top:1px solid #eceef0;padding:14px 0;color:#20232a}.line:hover b{color:#bb2031}
+span{white-space:nowrap;color:#a51f2c;font-size:14px}summary{cursor:pointer}summary b{color:#a51f2c} .bar{flex-wrap:wrap}footer{color:#5d626b;font-size:14px}li{margin:6px 0}
+@media(max-width:540px){section{padding:16px}header{font-size:12px}.line{align-items:start}textarea{font-size:12px}}
+</style>
+<main><header><b>HiSpark</b> PH3 胸牌工作坊　/　Windows x64</header>
+<h1>搭好环境，做第一张电子名片</h1><p>同一局域网内使用 Windows 10 或 11 的 64 位 PowerShell，预留 5 GB 空间。两种安装方式任选一种。</p>
+<section><div class="bar"><h2>局域网一键安装</h2><button id="copy">复制命令</button></div>
+<p>打开 PowerShell，粘贴执行。最多下载约 __TOTAL__ MiB，自动检测并安装官方 Git for Windows 和 Git LFS，单独配置 OpenSSL 3.5.10，完成后自动检查环境并生成名片预览。</p>
+<textarea id="cmd" readonly rows="2" spellcheck="false">irm __URL__/setup.ps1 | iex</textarea>
+<p style="margin:14px 0"><a class="btn" href="/PH3-Install.cmd" download>下载一键安装脚本 ↓</a>　也可直接双击下载的 CMD 文件。</p>
+<small>仅在可信课堂网络运行。换网后请重新打开本站下载脚本。<a href="/setup.ps1">查看启动脚本</a></small>
+<details><summary>展开带校验值的完整命令</summary><textarea id="full" readonly rows="6" spellcheck="false">__INSTALL__</textarea></details>
+<small id="status">默认目录为 %USERPROFILE%\PH3。路径含中文或空格时，先运行 <code>$env:PH3_HOME='D:\PH3'</code>，可换成其他可写的空目录。</small>
+</section>
+<section><div class="bar"><h2>完整离线包</h2><a class="btn" href="__ZIP__" download>下载 __SIZE__ MiB ↓</a></div><p>可复制到 U 盘。完整解压后双击 <code>Install.cmd</code>，已包含官方 Git 安装程序、OpenSSL 3 和串口驱动。</p>
+<details open><summary><b>安装后直接使用 FBB CLI</b></summary><ol>
+<li>双击安装目录中的 <code>fbb-shell.cmd</code>，终端会自动进入 <code>badge-workshop</code>。</li>
+<li>修改 <code>main\card.json</code>，运行 <code>fbb build</code> 构建。</li>
+<li>运行 <code>fbb run python tools/firmware.py --verify-only</code> 校验固件。</li>
+<li>连接胸牌，确认设备管理器里的端口，关闭串口工具。将 COM5 换为实际端口，运行 <code>fbb run python tools/setup_ph3.py --flash COM5</code> 才会烧录。</li></ol></details>
+</section>
+<section><div class="bar"><h2>按需下载</h2><a href="SHA256SUMS.txt">SHA-256 校验表</a></div>
+<p>已识别 COM 口的电脑可跳过驱动。此前提示需要 OpenSSL 3 或 GCC 报错 3221225781 时，重新运行上方命令即可，保留原工程。</p>__LINKS__</section>
+<footer>__URL__　·　<a href="install.ps1" download>查看安装脚本</a><small>SHA-256　__HASH__</small></footer></main>
+<script>
+document.getElementById('copy').onclick=async function(){const t=document.getElementById('cmd');t.focus();t.select();let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(e){}}this.textContent=ok?'已复制':'请按 Ctrl+C 复制'}
+</script></html>
