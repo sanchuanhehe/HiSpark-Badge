@@ -7,16 +7,16 @@
 先按第 1 节准备系统依赖。无需克隆仓库或下载课堂包。Windows 11 x64 请用 PowerShell。
 
 ```powershell
-irm https://raw.gitcode.com/sanchuanhehe/HiSpark-Badge/raw/main/install.ps1 | iex
+irm https://gitcode.com/sanchuanhehe/HiSpark-Badge/releases/download/ph3-setup-1.0.0/install.ps1 | iex
 ```
 
 macOS Apple Silicon 和 Linux x86-64 在终端运行以下命令。
 
 ```sh
-curl -fsSL https://raw.gitcode.com/sanchuanhehe/HiSpark-Badge/raw/main/install.sh | sh
+curl -fsSL https://gitcode.com/sanchuanhehe/HiSpark-Badge/releases/download/ph3-setup-1.0.0/install.sh | sh
 ```
 
-GitCode 不可用时，将上面地址的 `https://raw.gitcode.com/sanchuanhehe/HiSpark-Badge/raw/main` 换成 `https://raw.githubusercontent.com/sanchuanhehe/HiSpark-Badge/main`。安装器从两站取回校验过的工作坊源码，Apple Silicon 还会按需下载原生 HCC。随后运行工程安装脚本。默认工作目录是用户主目录下的 `HiSpark-PH3/badge-workshop`。安装基础目录可通过 `PH3_HOME` 指定。
+GitCode 不可用时，将上面地址的 `https://gitcode.com/sanchuanhehe/HiSpark-Badge/releases/download/ph3-setup-1.0.0` 换成 `https://raw.githubusercontent.com/sanchuanhehe/HiSpark-Badge/main`。安装器从两站取回校验过的工作坊源码，Apple Silicon 还会按需下载原生 HCC。随后运行工程安装脚本。默认工作目录是用户主目录下的 `HiSpark-PH3/badge-workshop`。安装基础目录可通过 `PH3_HOME` 指定。
 
 第一次安装需要联网。打开 `main/card.json` 修改昵称后，可在工作目录重新运行 `setup.cmd` 或 `bash setup.command`。重复执行在线命令会复用同版工程，不覆盖已修改的名片。遇到不同版本或同名未知目录时会停止，请改用空的 `PH3_HOME`。安装过程不会写入开发板。
 

@@ -11,14 +11,16 @@
 **Windows 11 x64 · PowerShell**
 
 ```powershell
-irm https://raw.gitcode.com/sanchuanhehe/HiSpark-Badge/raw/main/install.ps1 | iex
+irm https://gitcode.com/sanchuanhehe/HiSpark-Badge/releases/download/ph3-setup-1.0.0/install.ps1 | iex
 ```
 
 **macOS Apple Silicon / Linux x86-64**
 
 ```sh
-curl -fsSL https://raw.gitcode.com/sanchuanhehe/HiSpark-Badge/raw/main/install.sh | sh
+curl -fsSL https://gitcode.com/sanchuanhehe/HiSpark-Badge/releases/download/ph3-setup-1.0.0/install.sh | sh
 ```
+
+备用入口可将命令中的 `https://gitcode.com/sanchuanhehe/HiSpark-Badge/releases/download/ph3-setup-1.0.0` 替换为 `https://raw.githubusercontent.com/sanchuanhehe/HiSpark-Badge/main`。
 
 工作目录在用户主目录下的 `HiSpark-PH3/badge-workshop`。编辑 `main/card.json` 后，执行 `.\setup.cmd` 或 `bash setup.command` 重新构建。Intel Mac 和 Linux ARM64 只安装烧录工具。可先查看 [Shell 脚本](install.sh) 或 [PowerShell 脚本](install.ps1)。
 
