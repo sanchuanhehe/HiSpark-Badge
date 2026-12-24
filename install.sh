@@ -51,19 +51,59 @@ ph3_install() (
         return 1
     }
 
+    commit=442e6bc93465eefb7b917ae58051a6cc864ae865
+    tree=b91449af74216679ac43af874db2d2ed7b1cb8fe
+    revision="ph3-$commit"
+    command -v git >/dev/null 2>&1 || { echo "请先安装 Git。" >&2; exit 1; }
+    unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
+    old=
     if [ -e "$project" ] || [ -L "$project" ]; then
+        marker=$(cat "$project/.ph3-version" 2>/dev/null || true)
         if [ -L "$project" ] || [ ! -f "$project/setup.command" ] ||
-            [ "$(cat "$project/.ph3-version" 2>/dev/null || true)" != "$version" ]; then
+            { [ "$marker" != "$version" ] && [ "$marker" != "$revision" ] && [ "$marker" != "ph3-2113848dcb7720f5404bc6404d9af03069d61162" ]; }; then
             echo "$project 已存在且不属于本版，未覆盖。请用 PH3_HOME 指定其他目录。" >&2
             exit 1
         fi
-        echo "复用 ${project}，保留已有文件。"
+        old="$base/old-$(basename "$stage" | cut -d. -f3)"
+    fi
+    if [ -n "$old" ] && [ "$marker" = "$revision" ] && [ -d "$project/.git" ]; then
+        echo "复用已初始化的工程 $project"
     else
-        ph3_fetch badge-workshop.tar.gz 84ca5e16636a937263cf88c73add1055ebe46947dc0a708d65132a036120f9b3
-        tar -xzf "$stage/badge-workshop.tar.gz" -C "$stage"
-        test -f "$stage/badge-workshop/setup.command"
-        printf '%s\n' "$version" > "$stage/badge-workshop/.ph3-version"
-        mv "$stage/badge-workshop" "$project"
+        # 临时库只负责下载。仅将锁定的离树源码导出到学员仓库。
+        repo="$stage/upstream"
+        src="$stage/badge-workshop"
+        git init -q --template= "$repo"
+        git -C "$repo" config core.autocrlf false
+        for site in github.com gitcode.com; do
+            git -C "$repo" config remote.origin.url "https://$site/sanchuanhehe/HiSpark-Badge.git"
+            if GIT_TERMINAL_PROMPT=0 git -C "$repo" fetch -q --depth=1 --no-tags --filter=blob:none origin "$commit" &&
+                [ "$(git -C "$repo" rev-parse FETCH_HEAD)" = "$commit" ] &&
+                GIT_TERMINAL_PROMPT=0 git -C "$repo" read-tree -m -u "$commit:firmware/badge-workshop" &&
+                GIT_TERMINAL_PROMPT=0 git -C "$repo" checkout-index --all --force --prefix=../badge-workshop/; then
+                break
+            fi
+        done
+        test -f "$src/setup.command" || { echo "下载工作坊失败" >&2; exit 1; }
+        git init -q --template= "$src"
+        git -C "$src" symbolic-ref HEAD refs/heads/main
+        git -C "$src" config core.autocrlf false
+        git -C "$src" add -f -- .
+        [ "$(git -C "$src" write-tree)" = "$tree" ] || { echo "源码校验失败" >&2; exit 1; }
+        git -C "$src" -c user.name='PH3 Workshop' -c user.email=workshop@ph3.invalid \
+            -c core.hooksPath=.git/hooks commit -q --no-gpg-sign -m "Initial PH3 workshop (442e6bc)"
+        mkdir -p "$src/.git/info"
+        printf '/.ph3-version\n' > "$src/.git/info/exclude"
+        printf '%s\n' "$revision" > "$src/.ph3-version"
+        if [ -n "$old" ]; then
+            test ! -e "$old" && test ! -L "$old" || exit 1
+            mv "$project" "$old"
+            echo "旧工程已备份至 $old"
+        fi
+        if ! mv "$src" "$project"; then
+            if [ -n "$old" ] && [ ! -e "$project" ]; then mv "$old" "$project"; fi
+            exit 1
+        fi
+        echo "已创建独立 Git 仓库，分支 main，源码 442e6bc"
     fi
     echo "工程目录  $project"
     case "$mode" in

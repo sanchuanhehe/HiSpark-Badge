@@ -6,21 +6,23 @@
 
 ## 一条命令安装工作坊
 
-先按[搭建指南](firmware/badge-workshop/docs/environment.md)准备系统工具。无需下载仓库。安装器会获取并校验工程和对应平台的工具，自动安装 FBB、WS53 SDK 和 PH3 版 hsflash，生成名片并编译固件。不会自动烧录。
+先按[搭建指南](firmware/badge-workshop/docs/environment.md)准备 Git 等系统工具。仓库根目录的安装脚本下载锁定的工作坊源码（`442e6bc`，含星闪地址、名片交换和 B 键返回修复），在 `badge-workshop` 创建独立的本地 Git 仓库，自动在 `main` 上提交原始源码。不会配置远端或修改全局 Git 身份。安装后可用 `git status` 和 `git diff` 查看自己的修改。
+
+从仓库根目录执行以下命令。从 `ph3-setup-1.0.0` 或 `2113848` 升级时，旧工程移到同级 `old-xxxxxxxx`，同版在线脚本再次运行时复用工程。[Windows 课堂局域网安装器](tools/ph3-lan/README.md) 每次重装都会备份并替换整个工程。
 
 **Windows 11 x64 · PowerShell**
 
 ```powershell
-irm https://gitcode.com/sanchuanhehe/HiSpark-Badge/releases/download/ph3-setup-1.0.0/install.ps1 | iex
+Get-Content -Raw .\install.ps1 | Invoke-Expression
 ```
 
 **macOS Apple Silicon / Linux x86-64**
 
 ```sh
-curl -fsSL https://gitcode.com/sanchuanhehe/HiSpark-Badge/releases/download/ph3-setup-1.0.0/install.sh | sh
+sh ./install.sh
 ```
 
-备用入口可将命令中的 `https://gitcode.com/sanchuanhehe/HiSpark-Badge/releases/download/ph3-setup-1.0.0` 替换为 `https://raw.githubusercontent.com/sanchuanhehe/HiSpark-Badge/main`。
+GitCode 和 GitHub 上已发布的 `ph3-setup-1.0.0` 安装包仍是旧版，不包含自动创建 Git 仓库的步骤。
 
 工作目录在用户主目录下的 `HiSpark-PH3/badge-workshop`。编辑 `main/card.json` 后，执行 `.\setup.cmd` 或 `bash setup.command` 重新构建。Intel Mac 和 Linux ARM64 只安装烧录工具。可先查看 [Shell 脚本](install.sh) 或 [PowerShell 脚本](install.ps1)。
 
