@@ -30,6 +30,16 @@ typedef struct {
 } radio_event_t;
 
 /**
+ * @brief WS53 3602c850a69e 的单客户端兼容规则。
+ * @note 实板注册返回 1，MTU 和发现回调却返回 0。只用于 SSAP 客户端，
+ *       仍由 radio.c 校验连接、阶段和句柄。若引入第二个客户端须重新区分归属。
+ */
+static inline bool radio_client_matches(uint8_t registered, uint8_t callback)
+{
+    return callback == registered || callback == 0;
+}
+
+/**
  * @brief 把 SDK 事件复制到有界队列。
  * @param[in] e 事件数据，只需在调用期间有效。
  * @note 队列满时标记扫描结果截断。其他事件丢失时由任务中止当前操作。

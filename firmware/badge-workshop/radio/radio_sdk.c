@@ -145,13 +145,13 @@ static void paired(uint16_t conn, const sle_addr_t *peer, errcode_t status)
 
 static void mtu(uint8_t id, uint16_t conn, ssap_exchange_info_t *info, errcode_t status)
 {
-    if (id == client) signal_event(R_MTU, status, conn, info ? info->mtu_size : 0);
+    if (radio_client_matches(client, id)) signal_event(R_MTU, status, conn, info ? info->mtu_size : 0);
 }
 
 static void service_range(uint8_t id, uint16_t conn, ssapc_find_service_result_t *s, errcode_t status)
 {
     sle_uuid_t expected = uuid(2);
-    if (id != client || status || !s || s->uuid.len != expected.len ||
+    if (!radio_client_matches(client, id) || status || !s || s->uuid.len != expected.len ||
         memcmp(s->uuid.uuid, expected.uuid, expected.len)) return;
     radio_event_t e = {.kind = R_SERVICE_RANGE, .conn = conn, .handle = s->start_hdl, .argument = s->end_hdl};
     radio_enqueue(&e);
@@ -161,14 +161,14 @@ static void property(uint8_t id, uint16_t conn, ssapc_find_property_result_t *re
 {
     sle_uuid_t expected = uuid(3);
     unsigned rw = SSAP_OPERATE_INDICATION_BIT_READ | SSAP_OPERATE_INDICATION_BIT_WRITE;
-    if (id == client && !status && result && result->uuid.len == expected.len &&
+    if (radio_client_matches(client, id) && !status && result && result->uuid.len == expected.len &&
         !memcmp(result->uuid.uuid, expected.uuid, expected.len) && (result->operate_indication & rw) == rw)
         signal_event(R_PROPERTY, 0, conn, result->handle);
 }
 
 static void discovered(uint8_t id, uint16_t conn, ssapc_find_structure_result_t *result, errcode_t status)
 {
-    if (id != client) return;
+    if (!radio_client_matches(client, id)) return;
     if (result && result->type == SSAP_FIND_TYPE_PRIMARY_SERVICE)
         signal_event(R_SERVICES_DONE, status, conn, 0);
     else if (status || (result && result->type == SSAP_FIND_TYPE_PROPERTY))
@@ -185,18 +185,20 @@ static void copy_frame(radio_event_t *e, const uint8_t *data, uint16_t n)
 
 static void read_done(uint8_t id, uint16_t conn, ssapc_handle_value_t *result, errcode_t status)
 {
-    if (id != client) return;
+    if (!radio_client_matches(client, id)) return;
     radio_event_t e = {.kind = R_READ, .conn = conn, .status = status};
     if (result) {
         e.handle = result->handle;
-        if (result->type == SSAP_PROPERTY_TYPE_VALUE) copy_frame(&e, result->data, result->data_len);
+        /* 本版 WS53 的单属性读确认可能只填数据与长度。没有句柄时 type 也不可靠。 */
+        if ((id == 0 && !result->handle) || (result->handle && result->type == SSAP_PROPERTY_TYPE_VALUE))
+            copy_frame(&e, result->data, result->data_len);
     }
     radio_enqueue(&e);
 }
 
 static void write_done(uint8_t id, uint16_t conn, ssapc_write_result_t *result, errcode_t status)
 {
-    if (id != client) return;
+    if (!radio_client_matches(client, id)) return;
     radio_event_t e = {.kind = R_WRITTEN, .conn = conn, .status = status,
                        .handle = result ? result->handle : 0};
     radio_enqueue(&e);
@@ -338,7 +340,7 @@ bool radio_sdk_find_property(uint16_t conn, uint16_t start, uint16_t end)
 bool radio_sdk_mtu(uint16_t conn)
 {
     ssap_exchange_info_t info = {.mtu_size = CLASSROOM_MTU, .version = 1};
-    return !ssapc_exchange_info_req(client, conn, &info);
+    return SDK_OK(ssapc_exchange_info_req(client, conn, &info));
 }
 bool radio_sdk_read(uint16_t conn, uint16_t handle)
 {

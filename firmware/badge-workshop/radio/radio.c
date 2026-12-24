@@ -422,8 +422,13 @@ static bool event(const radio_event_t *e, uint64_t now)
             return true;
         case R_READ:
             if (phase != CLIENT || pending != READING) return true;
-            if (e->status || e->handle != remote_handle ||
-                !transfer_client_read(&transfer, badge_pixels, &e->frame, &tx)) return false;
+            /* 同一连接只有一个在途读。缺省句柄由当前请求关联，显式错柄必须拒绝。 */
+            if (e->status || (e->handle && e->handle != remote_handle) ||
+                !transfer_client_read(&transfer, badge_pixels, &e->frame, &tx)) {
+                osal_printk("[sle] invalid read handle=%u expected=%u size=%u\r\n",
+                            e->handle, remote_handle, e->frame.size);
+                return false;
+            }
             if (transfer.phase == TRANSFER_DECLINED) { stop("peer declined", now); return true; }
             if (!tx.size) { read_later(now, 350); return true; }
             deadline = now + 10000;
@@ -463,7 +468,10 @@ void radio_tick(uint64_t now)
             if (!radio_sdk_stop_scan()) stop("scan stop failed", now);
         } else if (phase == STARTING) { phase = OFFLINE; report(); }
         else if (phase == CLOSING) idle();
-        else stop("session expired", now);
+        else {
+            osal_printk("[sle] timeout phase=%s offset=%u\r\n", phase_name[phase], transfer.offset);
+            stop("session expired", now);
+        }
         return;
     }
     if (phase == CLIENT && pending == NO_REQUEST && now >= poll_at) {

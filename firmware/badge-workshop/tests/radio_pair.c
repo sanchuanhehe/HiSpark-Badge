@@ -8,7 +8,7 @@
 
 #define NODE(prefix) void prefix##_tick(uint64_t); void prefix##_command(enum radio_command, uint64_t); \
     void prefix##_share(unsigned, uint64_t); void prefix##_browse(bool); \
-    unsigned prefix##_selected(void); const people_t *prefix##_people(void); \
+    unsigned prefix##_selected(void); unsigned prefix##_led(uint64_t); const people_t *prefix##_people(void); \
     void prefix##_enqueue(const radio_event_t *);
 NODE(a)
 NODE(b)
@@ -16,9 +16,10 @@ const uint8_t a_pixels[CARD_BYTES] = { [0]=1, [128]=2, [4972]=3, [4999]=4 };
 const uint8_t b_pixels[CARD_BYTES] = { [0]=5, [127]=6, [4781]=7, [4999]=8 };
 badge_address_t a_address = {.addr = {1,2,3,4,5,1}}, b_address = {.addr = {1,2,3,4,5,2}};
 static uint64_t now;
-static int node, saves[2], data_writes, invites;
+static int node, saves[2], data_writes, invites, discoveries;
 static bool advertising[2], connected, bonded, corrupt, no_final_ack, busy_room;
 static bool searching[2];
+static bool wrong_read_handle, stale_invite;
 static uint16_t request;
 static enum radio_event_kind awaiting;
 
@@ -108,11 +109,17 @@ void radio_sdk_disconnect(const badge_address_t *a)
 }
 bool radio_sdk_mtu(uint16_t conn)
 {
-    (void)conn; post(node,(radio_event_t){.kind=R_MTU,.argument=256}); return true;
+    /* 别的连接及迟到的失败回调不得打断本次邀请。 */
+    radio_event_t other = {.kind=R_MTU,.conn=conn+1,.status=1};
+    if (node) b_enqueue(&other); else a_enqueue(&other);
+    if (radio_client_matches(1, 0)) post(node,(radio_event_t){.kind=R_MTU,.argument=256});
+    post(node,(radio_event_t){.kind=R_MTU,.status=1});
+    return true;
 }
 bool radio_sdk_discover(uint16_t conn)
 {
     (void)conn;
+    ++discoveries;
     post(node,(radio_event_t){.kind=R_SERVICE_RANGE,.handle=70,.argument=75});
     post(node,(radio_event_t){.kind=R_SERVICES_DONE});
     return true;
@@ -149,7 +156,13 @@ bool radio_sdk_reply(const radio_event_t *e, bool ok, card_frame_t *f)
     if (!connected) return false;
     if (no_final_ack && e->kind==R_SERVER_WRITE && e->frame.bytes[1]==CARD_COMMIT) return true;
     radio_event_t result={.kind=awaiting,.handle=e->handle,.status=ok ? 0 : 1};
-    if (f && ok) result.frame=*f;
+    if (f && ok) {
+        result.frame=*f;
+        /* 发起方 A 模拟 WS53 缺省句柄，B 保留显式句柄。 */
+        if (node == 1) result.handle=0;
+        if (wrong_read_handle) result.handle=73;
+        if (stale_invite) result.frame.bytes[2] ^= 1;
+    }
     post(1-node,result);
     return true;
 }
@@ -308,13 +321,33 @@ static void check_nearby(void)
 
 int main(void)
 {
+    assert(radio_client_matches(1, 1) && radio_client_matches(1, 0));
+    assert(!radio_client_matches(1, 2) && !radio_client_matches(0, 1));
     check_wire();
     check_invalid_frames();
     ticks(5200);
     check_nearby();
-    invite(0); ticks(2000);
+    invite(0);
+    assert(discoveries == 1);
+    /* 等待接收方确认时，双方按同一邀请号循环四次亮灯，不能提前发图。 */
+    unsigned lit = 0, edges = 0;
+    for (unsigned i = 0; i < 360; ++i) {
+        unsigned color = a_led(now);
+        assert(color == b_led(now));
+        if (color) {
+            ++lit;
+            if (!a_led(now - 10)) ++edges;
+        }
+        ticks(10);
+    }
+    assert(edges == 4 && lit == 140);
+    puts("PASS  邀请待确认时双方颜色一致，每 3.6 秒亮四次");
     assert(data_writes==0 && saves[0]==0 && saves[1]==0);
     command(1,RADIO_B); done(0,0);
+    invite(0); wrong_read_handle=true; done(0,0); wrong_read_handle=false;
+    invite(0); stale_invite=true; done(0,0); stale_invite=false;
+    assert(!data_writes);
+    puts("PASS  SSAP 客户端编号 0、缺省读句柄、错句柄与旧邀请号隔离");
     invite(0); command(0,RADIO_B); done(0,0);
     invite(0); ticks(61000); done(0,0);
     busy_room=true; invite(0); command(1,RADIO_A); done(1,1); busy_room=false;
