@@ -4,9 +4,27 @@
 
 当前版本为 **PH3，20 板试点**。WS53 工作坊应用已通过主机测试和目标编译打包。实板功能、射频和续航按[验证计划](docs/validation.md)分别验收。
 
+## 一条命令安装工作坊
+
+先按[搭建指南](firmware/badge-workshop/docs/environment.md)准备系统工具。无需下载仓库。安装器会获取并校验工程和对应平台的工具，自动安装 FBB、WS53 SDK 和 PH3 版 hsflash，生成名片并编译固件。不会自动烧录。
+
+**Windows 11 x64 · PowerShell**
+
+```powershell
+irm https://raw.gitcode.com/sanchuanhehe/HiSpark-Badge/raw/main/install.ps1 | iex
+```
+
+**macOS Apple Silicon / Linux x86-64**
+
+```sh
+curl -fsSL https://raw.gitcode.com/sanchuanhehe/HiSpark-Badge/raw/main/install.sh | sh
+```
+
+工作目录在用户主目录下的 `HiSpark-PH3/badge-workshop`。编辑 `main/card.json` 后，执行 `.\setup.cmd` 或 `bash setup.command` 重新构建。Intel Mac 和 Linux ARM64 只安装烧录工具。可先查看 [Shell 脚本](install.sh) 或 [PowerShell 脚本](install.ps1)。
+
 ## 从这里开始
 
-- **开发固件**　[工程入口与代码导航](firmware/README.md) · [应用入口](firmware/badge-workshop/main/app.c) · [板级引脚](firmware/badge-workshop/boards/hispark_badge/io.c) · [编译与双板练习](firmware/badge-workshop/README.md)
+- **开发固件**　[三平台搭建指南](firmware/badge-workshop/docs/environment.md) · [工程入口与代码导航](firmware/README.md) · [应用入口](firmware/badge-workshop/main/app.c) · [板级引脚](firmware/badge-workshop/boards/hispark_badge/io.c) · [编译与双板练习](firmware/badge-workshop/README.md)
 - **首次上电**　[PH3 供电与串口排查](docs/ph3-quick-start.md) · [正反面测点和 R112 补焊图](docs/HiSpark-PH3-USB快速上手与测点图.pdf) · [首件验收](hardware/design/first-article.md)
 - **烧录排障**　[Windows 串口自动复位测试](docs/ph3-windows-reset.md) · [COM 口能打开但烧录握手失败](docs/ph3-uart-troubleshooting.md)
 - **查看主板**　[KiCad 工程](hardware/design/HiSpark-Badge.kicad_pro) · [当前原理图](hardware/design/reports/domestic-pilot/原理图.pdf) · [供电与 USB](hardware/design/domestic-pilot.md) · [模组 44 脚](hardware/core/module-pinmap.csv)
