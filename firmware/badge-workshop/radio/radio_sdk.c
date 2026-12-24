@@ -12,6 +12,7 @@
 #include "sle_ssap_server.h"
 #include "sle_errcode.h"
 #include "soc_osal.h"
+#include "mac_addr.h"
 #include <string.h>
 
 enum { ADV_HANDLE = 1, CLASSROOM_MTU = 256 };
@@ -83,15 +84,45 @@ static void terminated(uint32_t id)
 static void scan_on(errcode_t status) { signal_event(R_SCAN_ON, status, 0, 0); }
 static void scan_off(errcode_t status) { signal_event(R_SCAN_OFF, status, 0, 0); }
 
+/** 扫描诊断仅统计数量，不保留邻居的原始载荷和地址。 */
+typedef struct {
+    unsigned total, incomplete, other, card, presence, same, last_len, last_status;
+} scan_stats_t;
+static scan_stats_t stats;
+
+void radio_sdk_scan_report(void)
+{
+    unsigned long flags = osal_irq_lock();
+    scan_stats_t s = stats;
+    osal_irq_restore(flags);
+    osal_printk("[seek] total=%u incomplete=%u other=%u card=%u valid=%u same=%u len=%u status=%u\r\n",
+                s.total, s.incomplete, s.other, s.card, s.presence, s.same, s.last_len, s.last_status);
+}
+
 static void found(sle_seek_result_info_t *r)
 {
-    if (!r || !r->data || r->data_status) return;
+    if (!r) return;
+    bool complete = r->data && !r->data_status;
+    uint8_t state = 0;
+    bool valid = complete && presence_decode(r->data, r->data_length, &state);
+    bool card = complete && !valid && card_ad_matches(r->data, r->data_length);
+    bool same = valid && r->addr.type == local_addr.type &&
+                !memcmp(r->addr.addr, local_addr.addr, sizeof(local_addr.addr));
+    unsigned long flags = osal_irq_lock();
+    ++stats.total;
+    if (!complete) ++stats.incomplete;
+    else if (valid) { ++stats.presence; if (same) ++stats.same; }
+    else if (card) ++stats.card;
+    else ++stats.other;
+    stats.last_len = r->data_length;
+    stats.last_status = r->data_status;
+    osal_irq_restore(flags);
+    if (!valid && !card) return;
     radio_event_t e = {.kind = R_FOUND, .addr = address(&r->addr)};
-    uint8_t state;
-    if (presence_decode(r->data, r->data_length, &state)) {
+    if (valid) {
         e.kind = R_PRESENCE;
         e.argument = state;
-    } else if (!card_ad_matches(r->data, r->data_length)) return;
+    }
     radio_enqueue(&e);
 }
 
@@ -196,6 +227,36 @@ bool radio_sdk_enable(void)
     return SDK_OK(sle_dev_manager_register_callbacks(&callbacks)) && SDK_OK(enable_sle());
 }
 
+/** @brief PH3 多块实板曾返回相同的初始公开地址，不能据此判断自己和对端。 */
+static bool needs_sle_address(const sle_addr_t *a)
+{
+    static const uint8_t unset[SLE_ADDR_LEN] = {0}, erased[SLE_ADDR_LEN] = {255,255,255,255,255,255};
+    static const uint8_t shared[SLE_ADDR_LEN] = {0xee, 0xef, 0x33, 0x9b, 0x8d, 0x5c};
+    return !memcmp(a->addr, unset, sizeof(unset)) || !memcmp(a->addr, erased, sizeof(erased)) ||
+           (a->type == SLE_ADDRESS_TYPE_PUBLIC && !memcmp(a->addr, shared, sizeof(shared)));
+}
+
+/** @brief 在注册广播和扫描前对齐协议栈地址与 WS53 启动时读取的专用 SLE 地址。 */
+static bool init_sle_address(void)
+{
+    if (!SDK_OK(sle_get_local_addr(&local_addr))) return false;
+    if (needs_sle_address(&local_addr)) {
+        sle_addr_t configured = {.type = SLE_ADDRESS_TYPE_PUBLIC};
+        if (!SDK_OK(get_dev_addr(configured.addr, SLE_ADDR_LEN, IFTYPE_SLE)) || needs_sle_address(&configured)) {
+            osal_printk("[sle] missing or shared SLE address; check module provisioning\r\n");
+            return false;
+        }
+        if (!SDK_OK(sle_set_local_addr(&configured)) || !SDK_OK(sle_get_local_addr(&local_addr)) ||
+            local_addr.type != configured.type || memcmp(local_addr.addr, configured.addr, SLE_ADDR_LEN)) {
+            osal_printk("[sle] SLE address not applied\r\n");
+            return false;
+        }
+        osal_printk("[sle] applied module SLE address\r\n");
+    }
+    radio_address = address(&local_addr);
+    return true;
+}
+
 bool radio_sdk_service(void)
 {
     static sle_announce_seek_callbacks_t discovery = {.announce_enable_cb = advertised, .announce_disable_cb = advert_off,
@@ -212,13 +273,7 @@ bool radio_sdk_service(void)
         SSAP_PERMISSION_AUTHORIZATION_NEED, .operate_indication = SSAP_OPERATE_INDICATION_BIT_READ |
         SSAP_OPERATE_INDICATION_BIT_WRITE, .value = empty, .value_len = sizeof(empty), .uuid = uuid(3)};
     ssap_exchange_info_t info = {.mtu_size = CLASSROOM_MTU, .version = 1};
-    if (!SDK_OK(sle_get_local_addr(&local_addr))) return false;
-    static const uint8_t unset[6] = {0}, erased[6] = {255,255,255,255,255,255};
-    if (!memcmp(unset, local_addr.addr, sizeof(unset)) || !memcmp(erased, local_addr.addr, sizeof(erased))) {
-        osal_printk("[sle] invalid local address; check module address provisioning\r\n");
-        return false;
-    }
-    radio_address = address(&local_addr);
+    if (!init_sle_address()) return false;
     osal_printk("[sle] local address type=%u\r\n", (unsigned)local_addr.type);
     return SDK_OK(sle_announce_seek_register_callbacks(&discovery)) && SDK_OK(sle_connection_register_callbacks(&link)) &&
            SDK_OK(ssapc_register_callbacks(&c)) && SDK_OK(ssaps_register_callbacks(&s)) &&

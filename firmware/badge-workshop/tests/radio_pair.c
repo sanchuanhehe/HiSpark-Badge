@@ -242,6 +242,19 @@ static void check_nearby(void)
     assert(a_people()->unavailable && !sharing[0]);
     fail_start=false; b_browse(true); ticks(3100);
     assert(!a_people()->unavailable && !b_people()->count);
+    /* 复现实板同址。只改扫描端为独立地址，同一旧版广播即可正常入表。 */
+    badge_address_t original_a = a_address, original_b = b_address;
+    a_address = b_address = (badge_address_t){.addr={0xee,0xef,0x33,0x9b,0x8d,0x5c}};
+    assert(b_people()->self == 0xe1c9e8e1u);
+    receive();
+    assert(!b_people()->count);
+    b_address = original_b;
+    receive();
+    assert(b_people()->count == 1 && b_people()->people[0].id == 0xe1c9e8e1u);
+    assert(b_people()->people[0].id != b_people()->self);
+    b_browse(false); b_browse(true);
+    a_address = original_a;
+    puts("PASS  同址过滤、仅升级扫描端后识别原广播");
     receive();
     unsigned rev = b_people()->revision;
     receive();

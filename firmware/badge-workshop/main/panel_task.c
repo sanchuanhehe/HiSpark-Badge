@@ -9,6 +9,7 @@
 #include "keys.h"
 #include "epd.h"
 #include "radio.h"
+#include "radio_sdk.h"
 #include "gauge.h"
 #include "soc_osal.h"
 #include "tcxo.h"
@@ -191,7 +192,10 @@ static int panel_loop(void *arg)
                 case DIAG_ACCEPT: radio_command(RADIO_ACCEPT, now); break;
                 case DIAG_CANCEL: radio_command(RADIO_B, now); break;
                 case DIAG_NEXT: radio_command(RADIO_NEXT, now); break;
-                case DIAG_STATUS: radio_command(RADIO_STATUS, now); break;
+                case DIAG_STATUS:
+                    radio_command(RADIO_STATUS, now);
+                    radio_sdk_scan_report();
+                    break;
                 case DIAG_PEER: radio_command(RADIO_PEER, now); break;
                 case DIAG_SAO: {
                     bool first = false, second = false;

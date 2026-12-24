@@ -56,6 +56,8 @@ bool radio_sdk_advertise(void);
  * @return 扫描请求是否受理。
  */
 bool radio_sdk_scan(bool nearby);
+/** @brief 从任务上下文报告本次启动以来的扫描回调计数。 */
+void radio_sdk_scan_report(void);
 /** @brief 不可连接、不可查询的状态广播，复用名片广播句柄。
  * @param state 交流状态。
  * @return 请求是否受理。
