@@ -1,4 +1,5 @@
-"""从锁定提交取出 SDK 私有副本，再用官方 fbb 构建本工程。"""
+"""为原生 FBB CLI 准备 PH3 工程专属 SDK，也可一键构建和校验。"""
+import argparse
 import os
 import re
 from pathlib import Path
@@ -48,7 +49,8 @@ def configure_badge(sdk):
         target.write_text(text, encoding="utf-8")
 
 
-def main():
+def prepare_sdk():
+    """保留共享 SDK，在私有副本应用板级配置并准备开发签名。"""
     original = os.environ.get("FBB_SDK_DIR")
     if not original:
         raise SystemExit("请将 FBB_SDK_DIR 设为 fbb_ws53 检出目录下的 src。")
@@ -91,11 +93,11 @@ def main():
                 name.replace(key)
             finally:
                 name.unlink(missing_ok=True)
-    fbb = shutil.which("fbb")
-    if not fbb:
-        raise SystemExit("请先安装官方 FBB CLI，课程验证版本为 1.3.0。")
-    subprocess.run([fbb, "build", TARGET, "-j8"], cwd=ROOT, check=True,
-                   env=dict(os.environ, FBB_SDK_DIR=str(sdk)))
+    return sdk
+
+
+def verify_package():
+    """供 fbb build 和一键构建共用的产物检查。"""
     package = ROOT / "output/ws53/fwpkg/pack_all_core" / TARGET / (TARGET + "_all_in_one.fwpkg")
     if not package.is_file() or not package.stat().st_size:
         raise SystemExit("构建结束，但找不到课程目标的固件包。")
@@ -113,6 +115,27 @@ def main():
     if signed not in images.values() or len(signed) <= 768 or signed[0x128:0x148] != sha256(signed[768:]).digest():
         raise SystemExit("固件包中的应用与本次目标镜像不一致")
     print(package.relative_to(ROOT))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--prepare-only", action="store_true",
+                      help="仅准备离树工程，标准输出为 FBB_SDK_DIR 的绝对路径")
+    mode.add_argument("--verify-only", action="store_true", help="仅检查已生成的固件包")
+    args = parser.parse_args()
+    if args.verify_only:
+        return verify_package()
+    sdk = prepare_sdk()
+    if args.prepare_only:
+        print(sdk)
+        return
+    fbb = shutil.which("fbb")
+    if not fbb:
+        raise SystemExit("请先安装官方 FBB CLI，课程验证版本为 1.3.0。")
+    subprocess.run([fbb, "build", TARGET, "-j8"], cwd=ROOT, check=True,
+                   env=dict(os.environ, FBB_SDK_DIR=str(sdk)))
+    verify_package()
 
 
 if __name__ == "__main__":

@@ -251,7 +251,47 @@ export WS53_OPENSSL="$(brew --prefix openssl@3)/bin/openssl"
 
 ## 5　编译并确认产物
 
-在能看到 `fbb-project.toml` 的目录执行。首次构建会创建工程专属 SDK 副本，后续直接复用。
+### 直接使用 FBB CLI
+
+安装新版 Windows 局域网套件后，打开安装目录中的 `fbb-shell.cmd`。默认路径下可以在 PowerShell 中执行以下命令。
+
+```powershell
+& "$HOME\PH3\fbb-shell.cmd"
+```
+
+新终端会进入 `badge-workshop`，加载工程自带的工具和独立 SDK。关闭此终端即可退出环境。手工搭建环境的用户先完成第 4 节，在能看到 `fbb-project.toml` 的目录执行一次以下准备命令。
+
+Windows PowerShell
+
+```powershell
+$sdk = uv run --no-project --python 3.12 tools/firmware.py --prepare-only
+if ($LASTEXITCODE -ne 0 -or !$sdk) { throw "PH3 SDK 准备失败" }
+$env:FBB_SDK_DIR = $sdk
+```
+
+macOS 和 Linux
+
+```bash
+sdk=$(uv run --no-project --python 3.12 tools/firmware.py --prepare-only) && export FBB_SDK_DIR="$sdk"
+```
+
+准备过程将锁定的 SDK 展开到 `build/sdk/3602c850a69e`，应用胸牌 UART 和 SPI 配置，按第 4 节设置的 OpenSSL 准备开发签名。重新打开终端、修改板级配置或删除私有 SDK 后需重新准备。普通应用代码和名片修改直接重新构建即可。
+
+```sh
+fbb build
+fbb run python tools/firmware.py --verify-only
+```
+
+`fbb-project.toml` 已声明芯片 `ws53` 和默认目标 `ws53_liteos_app`。可用 `fbb build -j 8` 指定并行度。烧录会覆盖板上固件，请关闭占用串口的程序，将 COM5 换成实际端口。FBB 1.3.0 的 `flash` 子命令没有 `--board` 选项，使用 `fbb run` 调用工程的 PH3 烧录入口，保留 `hispark_badge` 自动复位时序。
+
+```sh
+fbb run python tools/setup_ph3.py --flash COM5
+fbb monitor --port COM5 --baud 115200
+```
+
+### 一键构建和校验
+
+也可以在项目根目录运行以下命令，脚本会自动完成上述 SDK 准备、编译和固件校验。
 
 ```sh
 fbb --version
@@ -272,7 +312,7 @@ badge-workshop/
     └── fwpkg/pack_all_core/ws53_liteos_app/ws53_liteos_app_all_in_one.fwpkg
 ```
 
-- 用 [tools/firmware.py](../tools/firmware.py) 编译。它将板型的 UART、SPI 配置写入私有副本，再调用 `fbb build ws53_liteos_app -j8`。首次直接执行 `fbb build` 会跳过这些准备工作。
+- 始终让 `FBB_SDK_DIR` 指向已应用胸牌配置的私有副本后再直接执行 `fbb build`。一键构建会自行选择该副本。
 - 只改名片时，保存 `main/card.json` 后重新执行上面的编译命令。重开终端后先恢复第 1 节的 PATH 和 `work`，再恢复第 4 节的环境变量。无需重装工具。
 - 按第 4 节设置 `WS53_OPENSSL` 后，脚本只在工程私有 SDK 缺开发密钥时创建一份。首次构建应看到 `root_pubk.bin generate successfully!!!`。若出现 `generate fill root_pubk.bin`，说明 SDK 使用了占位数据，请先核对 OpenSSL 路径并重新构建，勿将此包用于实板验收。课堂包将源码和烧录工具分目录存放，排除 `build/`、`output/`、`.fbb/`、缓存和私钥。每台电脑独立生成的整包摘要可能不同。
 

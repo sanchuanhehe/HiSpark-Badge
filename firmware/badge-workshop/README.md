@@ -4,6 +4,8 @@
 
 **第一次搭建**　[Windows、macOS 和 Linux 环境指南](docs/environment.md) · [编译脚本](tools/firmware.py)
 
+**直接使用 FBB CLI**　新版 Windows 局域网套件可双击安装目录的 `fbb-shell.cmd`，在打开的工程终端执行 `fbb build`。其他安装方式见[准备工程专属 SDK 和直接构建](docs/environment.md#直接使用-fbb-cli)。修改 `main/card.json` 后再执行 `fbb build` 即可。
+
 **一键安装并编译**　按[系统准备](docs/environment.md)装好依赖后，Windows 双击 `setup.cmd`，Mac 使用含 HCC 的课堂包并双击 `setup.command`，Linux 运行 `bash setup.command`。自动准备 FBB、课程 SDK 和 PH3 版 hsflash，生成名片并校验固件。默认不烧录。追加 `--check` 离线检查，`--install-flasher` 只装烧录工具。
 
 **实板操作**　先用 `--connect 端口` 检测握手，再用 `--flash 端口` 写入已编译的整包。两个命令均启用 PH3 自动复位。共享 FBB 的备份、替换与还原见[烧录指南](docs/environment.md)。
