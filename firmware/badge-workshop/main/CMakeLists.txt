@@ -10,11 +10,14 @@ execute_process(COMMAND "${Python3_EXECUTABLE}" "${BADGE_ROOT}/tools/lvgl_source
 if(NOT LV_STATUS EQUAL 0)
     message(FATAL_ERROR "LVGL source verification failed")
 endif()
-# 仅放宽上游缓存清理分支的 GCC 跨初始化警告。
-set_source_files_properties(${LV_ROOT}/src/misc/cache/class/lv_cache_lru_rb.c
-    PROPERTIES COMPILE_OPTIONS "-Wno-error=jump-misses-init")
-set_source_files_properties(${LV_ROOT}/src/stdlib/builtin/lv_tlsf.c
-    PROPERTIES COMPILE_OPTIONS "-Wno-error=unused-parameter")
+# Windows 上 FBB 使用映射盘符，Python 返回物理路径。按源列表原路径设置单文件选项。
+foreach(lv_source IN LISTS LV_SOURCES)
+    if(lv_source MATCHES "/src/misc/cache/class/lv_cache_lru_rb[.]c$")
+        set_source_files_properties("${lv_source}" PROPERTIES COMPILE_OPTIONS "-Wno-error=jump-misses-init")
+    elseif(lv_source MATCHES "/src/stdlib/builtin/lv_tlsf[.]c$")
+        set_source_files_properties("${lv_source}" PROPERTIES COMPILE_OPTIONS "-Wno-error=unused-parameter")
+    endif()
+endforeach()
 set(UI_SOURCE ${CMAKE_CURRENT_BINARY_DIR}/ui_data.c)
 add_custom_command(OUTPUT "${UI_SOURCE}"
     COMMAND "${Python3_EXECUTABLE}" "${BADGE_ROOT}/tools/ui_assets.py" "${UI_SOURCE}"
