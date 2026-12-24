@@ -82,6 +82,44 @@ __HASHES__
     & $exe @argv
     if ($LASTEXITCODE -ne 0) { throw "$exe failed with exit code $LASTEXITCODE" }
   }
+  function Add-Ph3Path([string]$pathValue, [string]$bin) {
+    if (!$pathValue) { return $bin }
+    $parts = foreach ($part in $pathValue.Split(';')) {
+      $expanded = [Environment]::ExpandEnvironmentVariables($part.Trim().Trim('"'))
+      if ($expanded.TrimEnd('\') -ine $bin) { $part }
+    }
+    return (@($bin) + @($parts) -join ';')
+  }
+  function Register-Ph3Cli([string]$bin) {
+    # Preserve unexpanded tokens and the registry type. Never copy the machine PATH into HKCU.
+    $key = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey('Environment')
+    try {
+      $raw = $key.GetValue('Path',$null,[Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+      $kind = [Microsoft.Win32.RegistryValueKind]::ExpandString
+      if ($null -ne $raw) {
+        $kind = $key.GetValueKind('Path')
+        if ($kind -notin @('String','ExpandString')) { throw 'Unexpected user PATH type. User PATH unchanged.' }
+      }
+      $next = Add-Ph3Path $raw $bin
+      if ($next.Length -ge 32767) { throw 'User PATH too long. User PATH unchanged.' }
+      if ($next -cne $raw) { $key.SetValue('Path',$next,$kind) }
+      if ($key.GetValue('Path',$null,[Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames) -cne $next) {
+        throw 'Could not verify user PATH.'
+      }
+    } finally { $key.Dispose() }
+    try {
+      if (!('Ph3.EnvironmentChange' -as [type])) {
+        Add-Type -Namespace Ph3 -Name EnvironmentChange -MemberDefinition @'
+[System.Runtime.InteropServices.DllImport("user32.dll", CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
+public static extern System.IntPtr SendMessageTimeout(System.IntPtr window, uint msg, System.UIntPtr wParam, string name, uint flags, uint timeout, out System.UIntPtr result);
+'@
+      }
+      $result = [UIntPtr]::Zero
+      if ([Ph3.EnvironmentChange]::SendMessageTimeout([IntPtr]65535,26,[UIntPtr]::Zero,'Environment',2,2000,[ref]$result) -eq [IntPtr]::Zero) {
+        throw 'Notification timed out.'
+      }
+    } catch { Write-Warning 'User PATH saved. Sign out and back in if new terminals do not see fbb.' }
+  }
   $tar = "$env:SystemRoot\System32\tar.exe"
   if (!(Test-Path -LiteralPath $tar)) { throw 'Windows tar.exe required (Windows 10 1803 or later).' }
   function Unpack([string]$name, [string]$dest, [string]$expected) {
@@ -166,11 +204,28 @@ __HASHES__
       Run $uv @('--no-config','venv','--python',"$root\python\python.exe",$venv)
     }
     Run $uv @('--no-config','pip','install','--offline','--no-index','--no-deps','--find-links',"$root\wheels",'--python',"$venv\Scripts\python.exe",'-r',"$root\wheels\requirements.txt")
+    $envCmd = @'
+__ENV_CMD__
+'@
+    $cliCmd = @'
+__FBB_CMD__
+'@
     $cmd = @'
 __CMD__
 '@
     $cmdPath = if ($gitCmd -match '^[A-Za-z]:\\[A-Za-z0-9_ .()\\-]+$') { $gitCmd } else { '%ProgramFiles%\Git\cmd;%LOCALAPPDATA%\Programs\Git\cmd' }
-    $cmd = $cmd.Replace('__GIT_CMD__',$cmdPath)
+    $envCmd = $envCmd.Replace('__GIT_CMD__',$cmdPath)
+    $bin = Join-Path $root 'ph3-cli'
+    $entry = Join-Path $bin 'fbb.cmd'
+    [void][IO.Directory]::CreateDirectory($bin)
+    if (Get-ChildItem -LiteralPath $bin -Force | Where-Object { $_.Name -ne 'fbb.cmd' }) {
+      throw "Unexpected files in $bin. User PATH unchanged."
+    }
+    if ((Test-Path -LiteralPath $entry) -and !(Select-String -LiteralPath $entry -SimpleMatch 'rem HiSpark PH3 user CLI' -Quiet)) {
+      throw "Existing file kept intact: $entry"
+    }
+    [IO.File]::WriteAllText($entry, ($cliCmd -replace '\r?\n', [Environment]::NewLine) + [Environment]::NewLine, [Text.Encoding]::ASCII)
+    [IO.File]::WriteAllText("$root\ph3-env.cmd", ($envCmd -replace '\r?\n', [Environment]::NewLine) + [Environment]::NewLine, [Text.Encoding]::ASCII)
     [IO.File]::WriteAllText("$root\ph3.cmd", ($cmd -replace '\r?\n', [Environment]::NewLine) + [Environment]::NewLine, [Text.Encoding]::ASCII)
     $shell = @'
 @echo off
@@ -192,12 +247,41 @@ if errorlevel 1 pause
       [IO.File]::Delete("$probe.o")
     }
     Run "$root\ph3.cmd" @('--card')
-    Write-Host "PH3 ready: $root\badge-workshop" -ForegroundColor Green
-    Write-Host "Preview: $root\badge-workshop\build\card.png"
-    Write-Host "Open:    $root\fbb-shell.cmd"
-    Write-Host "Build:   fbb build"
-    Write-Host "Flash:   fbb run python tools/setup_ph3.py --flash COM5  (replace COM5)"
   } finally {
     foreach ($key in $old.Keys) { [Environment]::SetEnvironmentVariable($key,$old[$key],'Process') }
   }
+  # Test the normal terminal entry after restoring the caller's environment.
+  $previousPath = $env:Path
+  $env:Path = Add-Ph3Path $previousPath $bin
+  try {
+    Push-Location -LiteralPath "$root\badge-workshop"
+    try {
+      $resolved = (Get-Command fbb -CommandType Application -ErrorAction Stop).Source
+      if ($resolved -ine $entry) { throw "Unexpected FBB command: $resolved" }
+      Run $resolved @('--version')
+      [IO.File]::WriteAllText("$probe.py", @'
+import os
+from pathlib import Path
+sdk = Path(os.environ["FBB_SDK_DIR"]).resolve()
+if sdk.parent != (Path.cwd() / "build/sdk").resolve() or not (sdk / "build.py").is_file():
+    raise SystemExit("Unexpected PH3 SDK: " + str(sdk))
+print("PH3 project SDK OK:", sdk)
+'@, [Text.Encoding]::ASCII)
+      Run $resolved @('run','python',"$probe.py")
+    } finally {
+      Pop-Location
+      [IO.File]::Delete("$probe.py")
+    }
+    Register-Ph3Cli $bin
+  } catch {
+    $env:Path = $previousPath
+    throw
+  }
+  Write-Host "PH3 ready: $root\badge-workshop" -ForegroundColor Green
+  Write-Host "Preview: $root\badge-workshop\build\card.png"
+  Write-Host "User PATH: $bin (restart existing terminals and VS Code)"
+  Write-Host "Set-Location '$root\badge-workshop'"
+  Write-Host "fbb build"
+  Write-Host "Flash: fbb run python tools/setup_ph3.py --flash COM5  (replace COM5)"
+  Write-Host "Fallback: $root\fbb-shell.cmd"
 }

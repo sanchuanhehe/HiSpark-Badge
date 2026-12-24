@@ -25,7 +25,8 @@ span{white-space:nowrap;color:#a51f2c;font-size:14px}summary{cursor:pointer}summ
 </section>
 <section><div class="bar"><h2>完整离线包</h2><a class="btn" href="__ZIP__" download>下载 __SIZE__ MiB ↓</a></div><p>可复制到 U 盘。完整解压后双击 <code>Install.cmd</code>，已包含官方 Git 安装程序、OpenSSL 3 和串口驱动。</p>
 <details open><summary><b>安装后直接使用 FBB CLI</b></summary><ol>
-<li>双击安装目录中的 <code>fbb-shell.cmd</code>，终端会自动进入 <code>badge-workshop</code>。</li>
+<li>新版会将 <code>fbb</code> 加入当前用户 PATH。旧版用户请在原安装目录重跑上方命令。已打开的 VS Code 请完全退出再启动。</li>
+<li>打开 PowerShell，执行 <code>Set-Location "$HOME\PH3\badge-workshop"</code>，自定义目录请换成实际路径。用 <code>fbb --version</code> 检查版本。若有命令冲突，可双击安装目录中的 <code>fbb-shell.cmd</code>。</li>
 <li>修改 <code>main\card.json</code>，运行 <code>fbb build</code> 构建。</li>
 <li>运行 <code>fbb run python tools/firmware.py --verify-only</code> 校验固件。</li>
 <li>连接胸牌，确认设备管理器里的端口，关闭串口工具。将 COM5 换为实际端口，运行 <code>fbb run python tools/setup_ph3.py --flash COM5</code> 才会烧录。</li></ol></details>

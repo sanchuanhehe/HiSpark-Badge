@@ -28,7 +28,18 @@
 
 ### 直接使用官方 FBB CLI
 
-双击安装目录里的 fbb-shell.cmd，或在 PowerShell 运行 `& "$HOME\PH3\fbb-shell.cmd"`。终端自动进入 badge-workshop，首次启动会准备独立 SDK、UART、SPI 和开发签名。命令仅影响这个子终端。关闭后若再次开发，重新打开此终端即可。
+在执行安装命令的 PowerShell 或新开的终端中运行以下命令。已打开的 VS Code 请完全退出再启动。自定义安装目录时，把第二行换成实际工程路径。
+
+```powershell
+Get-Command fbb | Select-Object -ExpandProperty Source
+Set-Location "$HOME\PH3\badge-workshop"
+fbb --version
+fbb build
+```
+
+默认入口是 `%USERPROFILE%\PH3\ph3-cli\fbb.cmd`。安装程序仅将这个专用目录加入当前用户 PATH，保留原有条目。其他项目仍可在原目录调用 FBB。仅在安装的 `badge-workshop` 根目录运行时，入口会为该次命令准备项目 SDK、UART、SPI、开发签名、OpenSSL 和 GCC 运行库。不会全局替换 Python 或指定系统 SDK。
+
+若找不到命令，请注销后重新登录。若系统 PATH 中已有其他 FBB 或终端配置了同名别名，请核对上面第一行的结果。可执行 `& "$HOME\PH3\fbb-shell.cmd"` 进入专用终端，或在工程目录用 `..\ph3-cli\fbb.cmd build`。如需停用用户入口，在 Windows 的用户环境变量 Path 中仅移除安装目录下的 `ph3-cli` 条目。
 
 | 命令 | 用途 |
 |---|---|
@@ -37,7 +48,7 @@
 | fbb run python tools/setup_ph3.py --flash COM5 | 使用 PH3 板型自动复位和烧录，替换实际端口 |
 | fbb monitor --port COM5 --baud 115200 | 在烧录完成后查看串口，下一次烧录前先关闭 |
 
-原有安装请重新运行局域网安装命令。升级只更新原版 tools/firmware.py。自定义的构建脚本需要手工合并。安装脚本保留 main/card.json 和应用源码。若修改了 UART 或 SPI 配置，请重新打开 FBB 终端。
+原有安装请在同一安装目录重新运行最新版局域网安装命令。升级会更新启动脚本，登记用户 PATH，并按需更新未修改的原版 tools/firmware.py。自定义的构建脚本需要手工合并。安装脚本保留 main/card.json 和应用源码。
 
 ### 兼容入口
 

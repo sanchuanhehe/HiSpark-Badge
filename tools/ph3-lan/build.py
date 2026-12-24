@@ -97,6 +97,8 @@ script = (
     Path("installer.in")
     .read_text()
     .replace("__HELPER_HASH__", helper_hash)
+    .replace("__ENV_CMD__", Path("ph3-env.cmd").read_text().rstrip())
+    .replace("__FBB_CMD__", Path("fbb.cmd").read_text().rstrip())
     .replace("__CMD__", Path("ph3.cmd").read_text().rstrip())
     .replace("__HASHES__", block)
     .replace("__VERSION__", hashlib.sha256(block.encode()).hexdigest()[:16])
@@ -119,7 +121,12 @@ guide = """HiSpark PH3  |  Windows 10/11 x64
 $env:PH3_HOME='D:\\PH3'
 .\\Install.cmd
 请改成实际有权限的空文件夹。保留至少 5 GB 可用空间。
-成功后双击安装目录的 fbb-shell.cmd 进入工程。执行 fbb build 构建，执行 fbb run python tools/firmware.py --verify-only 校验。烧录使用 fbb run python tools/setup_ph3.py --flash COM5，替换实际端口。
+安装成功后，在新开的 PowerShell 中执行以下命令。已打开的 VS Code 请完全退出后重开。自定义安装目录时替换第一行路径。
+Set-Location "$HOME\\PH3\\badge-workshop"
+fbb --version
+fbb build
+fbb run python tools/firmware.py --verify-only
+烧录使用 fbb run python tools/setup_ph3.py --flash COM5，替换实际端口。
 也可以在安装目录打开 PowerShell。修改 badge-workshop\\main\\card.json 后执行
 .\\ph3.cmd --card      预览 badge-workshop\\build\\card.png
 .\\ph3.cmd --check     检查环境
@@ -130,7 +137,7 @@ $env:PH3_HOME='D:\\PH3'
 复用已安装且含 LFS 的 Git for Windows，缺失时调用官方安装程序。OpenSSL 3.5.10 和 32 位 GCC 运行库由工程独立提供。若旧版报错 3221225781，请在同一安装目录重跑新版安装脚本。
 若设备管理器已出现串口，可跳过驱动。缺驱动时解压 CH343SER-CH9102.zip，
 在设备管理器对该设备更新驱动，选择解压后的 CH343SER\\Driver 并包含子文件夹。
-Git 安装程序可能更新 PATH。脚本不会自动烧录。请用 ph3.cmd 启动此环境。
+脚本将安装目录的 ph3-cli 加入当前用户 PATH，只在本工程中自动配置胸牌 SDK。若其他 FBB 优先，双击 fbb-shell.cmd。Git 安装程序也可能更新 PATH。脚本不会自动烧录。
 """
 with zipfile.ZipFile(p / zipname, "w", compression=zipfile.ZIP_STORED) as z:
     for key in [*packages, "install.ps1"]:
