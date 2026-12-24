@@ -22,18 +22,33 @@ __HASHES__
   }
   $cache = Join-Path $root 'packages'
   $previousCache = Join-Path $HOME 'PH3\packages'
-  $stamp = Join-Path $root '.ph3-lan'
-  $version = '__VERSION__'
-  if (Test-Path -LiteralPath $root) {
-    if (!(Test-Path -LiteralPath $stamp) -and (Get-ChildItem -LiteralPath $root -Force | Select-Object -First 1)) {
+  function Initialize-Ph3Root([string]$root) {
+    # This identifies the directory layout. Package contents are checked separately.
+    $layout = 'ph3-lan-windows-x64-v1'
+    $stamp = Join-Path $root '.ph3-lan'
+    $legacy = @(
+      '2573bd172512ddf3','9f9037b7d80a10ee','3319c5ea098bfff6','d558dfb4dc2763a1',
+      '0cfeb8aed8d702d8','4766c6774c64ed61','648f97788b688bb6','6cc988f9d7315d55','3c2af184d54b3c10'
+    )
+    if (Test-Path -LiteralPath $stamp) {
+      $item = Get-Item -LiteralPath $stamp -Force
+      if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw "Invalid PH3 marker, folder left intact: $stamp"
+      }
+      $installed = [IO.File]::ReadAllText($stamp).Trim()
+      if ($installed -eq $layout) { return }
+      if ($installed -notin $legacy) {
+        throw "Unrecognized PH3 kit, folder left intact: $root. Check $stamp or choose another PH3_HOME."
+      }
+      Write-Host "Upgrading PH3 classroom kit $installed in $root"
+    } elseif ((Test-Path -LiteralPath $root) -and (Get-ChildItem -LiteralPath $root -Force | Select-Object -First 1)) {
       throw "Existing folder kept intact. Set PH3_HOME to an empty path: $root"
     }
-    if ((Test-Path -LiteralPath $stamp) -and (Get-Content -LiteralPath $stamp -Raw).Trim() -notin @($version,'2573bd172512ddf3','9f9037b7d80a10ee','3319c5ea098bfff6','d558dfb4dc2763a1','0cfeb8aed8d702d8','4766c6774c64ed61','648f97788b688bb6')) {
-      throw 'A different kit is installed here. Choose a new PH3_HOME.'
-    }
+    [void][IO.Directory]::CreateDirectory($root)
+    Set-Content -LiteralPath $stamp -Value $layout -Encoding ASCII
   }
+  Initialize-Ph3Root $root
   [void][IO.Directory]::CreateDirectory($cache)
-  Set-Content -LiteralPath $stamp -Value $version -Encoding ASCII
   $localSource = if ($ph3Local) { $ph3Local } elseif ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot 'badge-workshop.zip'))) { $PSScriptRoot } else { $null }
   function IsValid($file,$digest) {
     return ((Test-Path -LiteralPath $file -PathType Leaf) -and ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $digest))

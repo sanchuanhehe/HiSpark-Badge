@@ -135,7 +135,6 @@ script = (
     .replace("__FBB_CMD__", Path("fbb.cmd").read_text().rstrip())
     .replace("__CMD__", Path("ph3.cmd").read_text().rstrip())
     .replace("__HASHES__", block)
-    .replace("__VERSION__", hashlib.sha256(block.encode()).hexdigest()[:16])
 )
 (p / "install.ps1").write_bytes(script.encode("ascii"))
 digest = sha(p / "install.ps1")

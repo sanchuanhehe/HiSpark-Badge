@@ -63,7 +63,7 @@ $resolveAst = $ast.Find({
         }
     }
 }
-foreach ($name in 'Run','Install-Ph3Project') {
+foreach ($name in 'Run','Initialize-Ph3Root','Install-Ph3Project') {
     $fn = $ast.Find({
         param($node)
         $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name
@@ -76,7 +76,30 @@ $git = (Get-Command git -CommandType Application | Select-Object -First 1).Path
 $tar = (Get-Command tar -CommandType Application | Select-Object -First 1).Path
 $archive = Join-Path $PSScriptRoot 'public/badge-workshop.zip'
 try {
-    [void][IO.Directory]::CreateDirectory($temp)
+    Initialize-Ph3Root $temp
+    $stamp = Join-Path $temp '.ph3-lan'
+    $layout = 'ph3-lan-windows-x64-v1'
+    if ([IO.File]::ReadAllText($stamp).Trim() -ne $layout) { throw 'Unexpected initial layout' }
+    $other = Join-Path $temp 'other'
+    [void][IO.Directory]::CreateDirectory($other)
+    [IO.File]::WriteAllText((Join-Path $other 'keep.txt'),'keep')
+    try { Initialize-Ph3Root $other; throw 'Accepted unmarked folder' }
+    catch { if ($_.Exception.Message -notlike 'Existing folder kept intact*') { throw } }
+    if (Test-Path (Join-Path $other '.ph3-lan')) { throw 'Unmarked folder modified' }
+    foreach ($unknown in 'ffffffffffffffff','ph3-lan-windows-x64-v2','') {
+        [IO.File]::WriteAllText($stamp,$unknown)
+        try { Initialize-Ph3Root $temp; throw 'Accepted unknown stamp' }
+        catch { if ($_.Exception.Message -notlike 'Unrecognized PH3 kit*') { throw } }
+        if ([IO.File]::ReadAllText($stamp) -cne $unknown) { throw 'Unknown marker modified' }
+    }
+    foreach ($legacy in '2573bd172512ddf3','9f9037b7d80a10ee','3319c5ea098bfff6','d558dfb4dc2763a1',
+             '0cfeb8aed8d702d8','4766c6774c64ed61','648f97788b688bb6','3c2af184d54b3c10','6cc988f9d7315d55') {
+        Set-Content -LiteralPath $stamp -Value $legacy -Encoding ASCII
+        Initialize-Ph3Root $temp
+        Initialize-Ph3Root $temp
+        if ([IO.File]::ReadAllText($stamp).Trim() -ne $layout) { throw "Migration failed: $legacy" }
+    }
+    Write-Host 'PASS PH3 layout, legacy migrations, rerun, unrelated folders and unknown markers'
     # Linux GNU tar needs a tar fixture. Windows and macOS support ZIP directly.
     if ($IsLinux) {
         Expand-Archive -LiteralPath $archive -DestinationPath "$temp/fixture"
@@ -101,6 +124,8 @@ try {
     try { Install-Ph3Project $temp $bad $git $tar; throw 'Invalid source accepted' }
     catch { if ($_.Exception.Message -notlike 'Unexpected project archive*') { throw } }
     if ([IO.File]::ReadAllText($card) -ne 'class edit') { throw 'Failed install touched project' }
+    Set-Content -LiteralPath $stamp -Value '6cc988f9d7315d55' -Encoding ASCII
+    Initialize-Ph3Root $temp
     Install-Ph3Project $temp $archive $git $tar
     $backups = @(Get-ChildItem -LiteralPath $temp -Directory -Filter 'old-*')
     if ($backups.Count -ne 1 -or (& $git -C $backups[0].FullName rev-list --count HEAD) -ne '2' -or
