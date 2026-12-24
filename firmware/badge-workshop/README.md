@@ -2,9 +2,17 @@
 
 给自己做一张 200×200 的墨水屏名片，再和同桌试一次邀请、婉拒与接受。这是一个独立的 FBB 工程。解压后直接打开本目录，板型为 `hispark_badge`，FBB 芯片和构建目标分别为 `ws53`、`ws53_liteos_app`。
 
+**第一次搭建**　[Windows、macOS 和 Linux 环境指南](docs/environment.md) · [编译脚本](tools/firmware.py)
+
+**一键安装并编译**　按[系统准备](docs/environment.md)装好依赖后，Windows 双击 `setup.cmd`，Mac 使用含 HCC 的课堂包并双击 `setup.command`，Linux 运行 `bash setup.command`。自动准备 FBB、课程 SDK 和 PH3 版 hsflash，生成名片并校验固件。默认不烧录。追加 `--check` 离线检查，`--install-flasher` 只装烧录工具。
+
+**实板操作**　先用 `--connect 端口` 检测握手，再用 `--flash 端口` 写入已编译的整包。两个命令均启用 PH3 自动复位。共享 FBB 的备份、替换与还原见[烧录指南](docs/environment.md)。
+
 ## 学员上手
 
-准备 uv、Python 3.11+、系统 C 编译器和中文字体。macOS 可使用命令行工具自带的 Clang；Linux 可使用 GCC 与 Noto Sans CJK。自选字体用 `BADGE_FONT_PATH` 指向一个字体文件。首次运行时 uv 会安装 Pillow 11.3.0，讲师应在课前预热。
+**只看名片**　修改 `main/card.json` 后运行 `uv run --python 3.12 workshop.py card`，打开 `build/card.png`。这一步只需 uv 和中文字体，uv 会按需安装 Python 和 Pillow。自选字体用 `BADGE_FONT_PATH` 指向字体文件。
+
+**可选的交互练习**　以下浏览器模拟和完整自检需要本机 C 编译器。Windows 可用 MinGW-w64，macOS 可用命令行工具自带的 Clang，Linux 可用 GCC。编译胸牌固件和烧录可以跳过这组练习。
 
 1. 用 AI 编程工具打开 `main/card.json`。把 `name`、`tag`、`topic` 改成自己的昵称、代号和话题。图标 `icon` 有七行，1 涂黑、0 留白。
 2. 在工程根目录运行 `uv run workshop.py`，在浏览器打开终端显示的本地网址。给同桌看图三秒，再点「保存名片 PNG」。改过 JSON 后停止预览并重新启动。浏览器与固件共用同一个位图生成器。
@@ -39,23 +47,13 @@
 
 ## 编译目标固件
 
-先运行 `fbb --version`。本工程锁定的 SDK 要求 FBB CLI 至少为 1.1.0。
+先按[三平台搭建指南](docs/environment.md)用官方脚本一键安装 FBB，再用 `fbb sdk install` 指定课程分支。脚本会安装 uv、Python、FBB 和构建依赖。请另备 Git LFS 和对应平台的工具链。工程锁定 SDK 提交 `3602c850a69e67a7670db00e91223da47622e2df`，`FBB_SDK_DIR` 指向 SDK Git 检出目录的 `src`。
 
-本机已验证 Apple Silicon、FBB CLI 1.3.0、Python 3.12、CMake 3.31.10、本地构建的 HiSpark HCC 7.3.0 和 OpenSSL 3。SDK 和交叉编译器分别准备。首次构建需要 Git、tar、make、FBB 已激活的构建环境和存放 SDK 副本的空间。在 FBB 自己的构建 Python 环境安装 Pillow 11.3.0，用于 CMake 生成中文位图。
+在当前目录执行。脚本按提交导出 SDK 私有副本，应用板型的 UART、SPI 配置，调用 `fbb build ws53_liteos_app -j8`，最后校验分区和应用摘要。每个工作坊独立使用自己的 `build/` 和 `output/`，不要分发开发私钥和构建缓存。
 
 ```sh
-git clone --single-branch -b codex/ws53-macos-toolchain https://github.com/sanchuanhehe/fbb_ws53.git
-export FBB_SDK_DIR="$PWD/fbb_ws53/src"
-# 此处换成自己的 hispark/gcc 检出路径
-export WS53_HCC_ROOT="/path/to/hispark/gcc/outputs/ws63-hcc-7.3.0-macos-arm64/cc_riscv32_musl"
-# Apple Silicon + Homebrew OpenSSL 3
-export WS53_OPENSSL="$(brew --prefix openssl@3)/bin/openssl"
-# 进入解压出来的 badge-workshop 目录
-cd /path/to/badge-workshop
-uv run tools/firmware.py
+uv run --no-project --python 3.12 tools/firmware.py
 ```
-
-脚本从锁定的 SDK 提交 `3602c850a69e67a7670db00e91223da47622e2df` 生成私有副本。供应商的打包流程会在 SDK 内生成临时参数、引导文件和中间库，副本使并行授课的不同工程互不干扰。Mac 教学构建在该副本中生成独立的临时开发根密钥。勿将 `build/` 作为课堂资料分发。工程的 FBB 原生入口仍是 `fbb build ws53_liteos_app`，在已配好编译器、字体、构建 Python 和签名配置的专用 SDK 工作副本中可以直接使用。
 
 固件包在 `output/ws53/fwpkg/pack_all_core/ws53_liteos_app/ws53_liteos_app_all_in_one.fwpkg`。脚本核对包头、长度、应用分区及应用正文摘要。默认 SDK 使用 SignSuite=4 摘要封装。课堂源码、主机预览和目标构建均可独立于 CAD 仓库使用。真机烧录和上电结果请按[板级驱动与首件记录](boards/hispark_badge/README.md)核对。
 

@@ -4,6 +4,7 @@
 
 | 要做什么 | 从这里开始 |
 | --- | --- |
+| 安装工具、跑预览、编译与烧录 | [Windows、macOS 和 Linux 环境搭建](badge-workshop/docs/environment.md) |
 | 看应用入口和 AT 命令 | [main/app.c](badge-workshop/main/app.c) |
 | 改昵称、话题和图标 | [main/card.json](badge-workshop/main/card.json) |
 | 查引脚、RGB 和串口 | [板型说明](badge-workshop/boards/hispark_badge/README.md) · [io.c](badge-workshop/boards/hispark_badge/io.c) · [uart.config](badge-workshop/boards/hispark_badge/uart.config) |

@@ -2,12 +2,12 @@
 # requires-python = ">=3.11"
 # dependencies = ["pillow==11.3.0"]
 # ///
-"""编译课堂 C 代码，然后运行本机预览或验收。只使用 Python 标准库。"""
+"""直接生成名片 PNG，或编译课堂 C 代码运行交互预览与自检。"""
 import argparse
 import ctypes
 import json
 import io
-from tools.card_image import generate
+from tools.card_image import card_image, generate
 import os
 from pathlib import Path
 import re
@@ -29,7 +29,7 @@ class Workshop:
         compiler = os.environ.get("CC") or next(
             (path for name in ("cc", "gcc", "clang") if (path := shutil.which(name))), None)
         if not compiler:
-            raise SystemExit("请安装系统 C 编译器（macOS 命令行工具、Linux gcc 或 Windows MinGW-w64）。")
+            raise SystemExit("交互预览和自检需要本机 C 编译器。只看名片请运行 uv run workshop.py card。")
         suffix = ".dll" if os.name == "nt" else ".dylib" if sys.platform == "darwin" else ".so"
         lib = Path(folder) / ("workshop" + suffix)
         mode = ["-dynamiclib"] if sys.platform == "darwin" else ["-shared"]
@@ -259,12 +259,20 @@ def serve(demo, port):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", nargs="?", default="preview", choices=("preview", "check", "check-lesson"))
+    parser.add_argument("action", nargs="?", default="preview", choices=("card", "preview", "check", "check-lesson"),
+                        help="card 直接生成名片 PNG，preview 和 check 等操作需要本机 C 编译器")
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
     # Windows 进程退出前不能删除已加载的 DLL；放入工程自己的 build 目录。
     cache = ROOT / "build"
     cache.mkdir(exist_ok=True)
+    if args.action == "card":
+        # 直接复用固件的位图生成器，在加载本机 C 动态库之前返回。
+        _, page = card_image()
+        destination = cache / "card.png"
+        page.save(destination)
+        print(destination.relative_to(ROOT))
+        return
     with tempfile.TemporaryDirectory(dir=cache, ignore_cleanup_errors=True) as folder:
         demo = Workshop(folder)
         if args.action == "preview":

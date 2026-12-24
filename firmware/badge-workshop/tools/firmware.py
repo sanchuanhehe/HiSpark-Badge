@@ -14,6 +14,21 @@ SDK_REVISION = "3602c850a69e67a7670db00e91223da47622e2df"
 TARGET = "ws53_liteos_app"
 
 
+def check_compiler(sdk):
+    """拒绝把 Git LFS 指针当成 Windows/Linux 交叉编译器。"""
+    if sys.platform == "darwin":
+        return
+    windows = sys.platform == "win32"
+    folder = "cc_riscv32_musl_win" if windows else "cc_riscv32_musl"
+    compiler = (sdk / "tools/bin/compiler/riscv/cc_riscv32_musl_b010" / folder
+                / "libexec/gcc/riscv32-linux-musl/7.3.0")
+    for name in ("cc1", "cc1plus", "lto1"):
+        path = compiler / (name + ".exe" if windows else name)
+        if not path.is_file() or path.stat().st_size < 1024:
+            raise SystemExit(f"SDK 编译器未展开：{path}。请在 SDK 仓库执行 git lfs install 和 git lfs pull，"
+                             f"如有旧缓存，将 build/sdk/{SDK_REVISION[:12]} 移出工程后重试。")
+
+
 def configure_badge(sdk):
     target = sdk / "build/config/target_config/ws53/menuconfig/acore" / (TARGET + ".config")
     text = target.read_text(encoding="utf-8")
@@ -48,18 +63,23 @@ def main():
             tmp = Path(folder)
             archive = tmp / "sdk.tar"
             stage = tmp / "src"
-            stage.mkdir()
+            # 从提交根目录归档，保留仓库根 .gitattributes 对 src/ 下 LFS 文件的匹配。
             subprocess.run(["git", "-C", str(original.parent), "archive", "--format=tar",
-                            "-o", str(archive), SDK_REVISION + ":src"], check=True)
-            subprocess.run(["tar", "-xf", str(archive), "-C", str(stage)], check=True)
+                            "-o", str(archive), SDK_REVISION, "src"], check=True)
+            subprocess.run(["tar", "-xf", str(archive), "-C", str(tmp)], check=True)
             if not (stage / "build/cmake/project.cmake").is_file():
                 raise SystemExit("SDK 不含离树入口")
+            check_compiler(stage)
             stage.rename(sdk)
+    else:
+        check_compiler(sdk)
     configure_badge(sdk)
     if sys.platform == "darwin":
         hcc = Path(os.environ.get("WS53_HCC_ROOT", "")) / "bin/riscv32-linux-musl-gcc"
         if not hcc.is_file():
             raise SystemExit("请设置 WS53_HCC_ROOT，指向本机 HCC 的 cc_riscv32_musl。")
+    # Linux 和 Windows 显式指定 OpenSSL 时也准备开发密钥，避免 SDK 回退到填充数据。
+    if sys.platform == "darwin" or os.environ.get("WS53_OPENSSL"):
         # 此专用副本只用于课堂测试。私钥保存在被忽略的 build 目录。
         key = sdk / "build/config/target_config/ws53/sign_config/ec_bp256_oem_root_private_key.pem"
         if not key.exists():
