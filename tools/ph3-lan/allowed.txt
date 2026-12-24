@@ -15,3 +15,5 @@ SHA256SUMS.txt
 setup.ps1
 PH3-Install.cmd
 deepseek-harness-0.3.0-rc.5-win-x64.exe
+ninja-win.zip
+ninja-LICENSE.txt

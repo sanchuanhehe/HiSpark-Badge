@@ -4,7 +4,7 @@
 
 本目录保存安装站源码和校验清单。需要一套已有的 Windows 课堂资源才能构建。仓库不包含安装程序、SDK 二进制、缓存或签名私钥。
 
-1. 在本目录创建 `public/`。按 [inputs.sha256](inputs.sha256) 从讲师资源目录复制 10 个文件，保持文件名和内容一致。除 DSH 外，也可以从匹配的完整课堂包解出这些资源。DSH 单独提供。
+1. 在本目录创建 `public/`。按 [inputs.sha256](inputs.sha256) 从讲师资源目录复制 12 个文件，保持文件名和内容一致。除 DSH 外，也可以从匹配的完整课堂包解出这些资源。DSH 单独提供。
 2. 在本目录用 `uv run --no-project --python 3.12 python build.py` 生成站点和完整离线包。需要支持 `git archive --mtime` 的 Git。构建器会检查输入摘要，并从当前提交的 `firmware/badge-workshop` 生成项目包。
 3. 在 macOS 双击 `Start.command`。如有其他课堂站点已在运行，请先在原站点执行 `Stop.command`。同一用户只运行一个课堂服务。
 
@@ -24,7 +24,9 @@
 
 两个入口都由服务按当前网络地址生成，校验主脚本 install.ps1 和所需资源。自动复用带 LFS 的正式版 Git，未检测到时调用 Git for Windows 官方安装程序，可能出现系统授权提示。不自动烧录。地址变化后重新获取入口。仅在可信网络使用。
 
-打开 Mac 显示的地址，复制首页命令到 64 位 PowerShell。也可以完整解压离线包，双击 Install.cmd。默认安装目录是 %USERPROFILE%\PH3。路径含空格、中文或过长时请先设置 $env:PH3_HOME='D:\PH3'，选用可写的短路径空目录。预留 5 GB 空间。
+打开 Mac 显示的地址，复制首页命令到 64 位 PowerShell。也可以完整解压离线包，双击 Install.cmd。默认安装目录是 D:\PH3。没有可写的 D 盘时请先设置 $env:PH3_HOME='E:\PH3'，选用可写的短路径空目录。预留 5 GB 空间。
+
+首次从旧版升级会在 D 盘新建工程，复用经过 SHA-256 校验的下载文件。此前在 C 盘编辑的代码和名片仍在原处，不会自动合并。已有 Git for Windows 继续复用。缺少 Git 时，官方安装程序默认目标为 D:\Git。课堂环境的临时目录为 D:\PH3\tmp，只在构建及安装工具进程中生效。
 
 ### 直接使用官方 FBB CLI
 
@@ -32,14 +34,14 @@
 
 ```powershell
 Get-Command fbb | Select-Object -ExpandProperty Source
-Set-Location "$HOME\PH3\badge-workshop"
+Set-Location "D:\PH3\badge-workshop"
 fbb --version
 fbb build
 ```
 
-默认入口是 `%USERPROFILE%\PH3\ph3-cli\fbb.cmd`。安装程序仅将这个专用目录加入当前用户 PATH，保留原有条目。其他项目仍可在原目录调用 FBB。仅在安装的 `badge-workshop` 根目录运行时，入口会为该次命令准备项目 SDK、UART、SPI、开发签名、OpenSSL 和 GCC 运行库。不会全局替换 Python 或指定系统 SDK。
+默认入口是 `D:\PH3\ph3-cli\fbb.cmd`。安装程序仅将这个专用目录加入当前用户 PATH，保留原有条目。其他项目仍可在原目录调用 FBB。仅在安装的 `badge-workshop` 根目录运行时，入口会为该次命令准备项目 SDK、UART、SPI、开发签名、OpenSSL 和 GCC 运行库。不会全局替换 Python 或指定系统 SDK。
 
-若找不到命令，请注销后重新登录。若系统 PATH 中已有其他 FBB 或终端配置了同名别名，请核对上面第一行的结果。可执行 `& "$HOME\PH3\fbb-shell.cmd"` 进入专用终端，或在工程目录用 `..\ph3-cli\fbb.cmd build`。如需停用用户入口，在 Windows 的用户环境变量 Path 中仅移除安装目录下的 `ph3-cli` 条目。
+若找不到命令，请注销后重新登录。若系统 PATH 中已有其他 FBB 或终端配置了同名别名，请核对上面第一行的结果。可执行 `& "D:\PH3\fbb-shell.cmd"` 进入专用终端，或在工程目录用 `..\ph3-cli\fbb.cmd build`。如需停用用户入口，在 Windows 的用户环境变量 Path 中仅移除安装目录下的 `ph3-cli` 条目。
 
 | 命令 | 用途 |
 |---|---|
@@ -48,7 +50,16 @@ fbb build
 | fbb run python tools/setup_ph3.py --flash COM5 | 使用 PH3 板型自动复位和烧录，替换实际端口 |
 | fbb monitor --port COM5 --baud 115200 | 在烧录完成后查看串口，下一次烧录前先关闭 |
 
-原有安装请在同一安装目录重新运行最新版局域网安装命令。升级会更新启动脚本，登记用户 PATH，并按需更新未修改的原版 tools/firmware.py。自定义的构建脚本需要手工合并。安装脚本保留 main/card.json 和应用源码。
+在同一安装目录重装时，脚本会更新启动入口，登记用户 PATH，并按需更新未修改的原版 tools/firmware.py 和 main/CMakeLists.txt。自定义的构建脚本需要手工合并。安装脚本保留 main/card.json 和应用源码。
+
+### 干净工程和构建缓存
+
+- 新装时只解压 Git 中的源码。打包时拒绝构建目录、CMake 缓存、开发私钥和固件产物。安装预览在 `D:\PH3\ph3-preview.png`。安装和查看版本不提前生成工程的 `build` 或 `output`。
+- 需要一份未经修改的原始工程，可在首页单独下载 `badge-workshop.zip` 检查。需要开箱即用的全新环境，请在一键安装前指定新的短路径空目录，例如 `$env:PH3_HOME='D:\PH3-fresh'`，并用实际可写的路径。
+- 重装前先停止编译。在原安装目录重跑时，旧 `output`、`interim_binary`、`.fbb/state`、`.fbb/generated` 移到同级的 `old-xxxxxxxx` 下。已有 `build/sdk` 和开发密钥留在原位。重装后重新编译再烧录，日常再次编译仍可增量构建。
+- Windows FBB 1.3.0 构建时用 `subst` 将 SDK 和工程的父目录映射到空闲盘符，优先从 Z 向前选择。构建结束后映射会解除，CMake 缓存仍可记录这些盘符。只有出现实际的路径不匹配错误才需要处理缓存。不要手动占用或删除映射盘。
+- 请选择支持目录联接的本地 NTFS 分区。首次构建会在工程的 build\sdk 下建立短路径 s，指向同一目录下的课程 SDK 副本，避免 Wi-Fi 编译命令过长。每次构建前会核对联接目标。LVGL 的单文件编译选项使用源列表中的实际路径。
+- 使用 [Ninja 1.13.2 上游发行版](https://github.com/ninja-build/ninja/releases/tag/v1.13.2) 的 `ninja-win.zip` 和 [COPYING](https://github.com/ninja-build/ninja/blob/v1.13.2/COPYING)（保存为 ninja-LICENSE.txt）。安装时先在工程外运行一条非交互构建规则并检查输出，限时 15 秒。通过后优先使用 `fbb\bin\ninja.exe`，保留 wheel 自带文件。验证时在工程目录运行 `fbb run where.exe ninja`，第一项应为课堂安装目录下的 `fbb\bin\ninja.exe`。
 
 ### 兼容入口
 
@@ -68,7 +79,7 @@ CH343SER 驱动和 DeepSeek Harness 0.3.0-rc.5 是单独下载项，不自动安
 
 - 课堂源码来自仓库当前提交的 firmware/badge-workshop。SDK 取自 github.com/sanchuanhehe/fbb_ws53 提交 3602c850a69e67a7670db00e91223da47622e2df，保留单提交和 7 个 LFS 对象，无原始远端配置。开发时通过脚本恢复 SDK。
 - Git for Windows 2.56.1.2 来自 git-for-windows/git，Python 3.12.16 来自 astral-sh/python-build-standalone 20261215。uv、FBB CLI 1.3.0、组件管理器来自海思工具源，另有 Windows x64 的 PyPI wheel。hsflash 使用 PH3 26.12.24-ph3.1 构建包。驱动取自 HiSpark/hi_aiot_solution_cv610_ev_board，驱动文件提交 a86c7848e214f477b40a39d694a851cf9541d0c8。
-- 已完成 Mac PowerShell 下载校验、离线读取校验、SDK 还原和归档、Win x64 的 21 项 wheel 离线目标目录安装、Ubuntu 虚拟机整包下载校验。未在 Windows 实机执行安装、固件编译或烧录。
+- 已完成 Mac PowerShell 下载校验、离线读取校验、SDK 还原和归档、Win x64 的 21 项 wheel 离线目标目录安装、Ubuntu 虚拟机整包下载校验。Windows x64 实机已验证 D:\PH3 安装、FBB CLI 构建及固件包与应用镜像一致性。该机复用已有 Git，未测试全新安装 Git 或烧录。
 
 
 ## OpenSSL 3 报错与升级

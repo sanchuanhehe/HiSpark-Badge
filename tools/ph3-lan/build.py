@@ -26,7 +26,9 @@ packages = {
         "CH9102 串口驱动",
         "缺少串口时解压，在设备管理器选择 Driver 文件夹并包含子文件夹",
     ),
-    "badge-workshop.zip": ("胸牌软件工程", "含 LVGL 9.3 与 FBB CLI 环境准备功能"),
+    "badge-workshop.zip": ("胸牌纯源码工程", "含 LVGL 9.3 与 FBB CLI 环境准备功能，不含构建缓存"),
+    "ninja-win.zip": ("Ninja 1.13.2 · Windows x64", "上游发行版，安装时执行非交互构建测试"),
+    "ninja-LICENSE.txt": ("Ninja 许可", "Apache License 2.0"),
     "ws53-gcc-runtime-x86.zip": (
         "WS53 交叉编译器运行库 · x86",
         "补齐 32 位 GCC 依赖，已包含在安装脚本中",
@@ -86,10 +88,35 @@ subprocess.run(
     ],
     check=True,
 )
+
+
+def validate_sources(workshop):
+    """阻止误提交的构建目录、开发密钥和本机中间文件进入学员包。"""
+    blocked = {
+        "build", "output", ".fbb", ".cache", "interim_binary", "logs",
+        "__pycache__", ".tools", ".venv", ".git", "cmakefiles",
+        "cmakecache.txt", "build.ninja", ".ninja_log", ".ninja_deps",
+        "compile_commands.json", "cmake_install.cmake", ".ds_store",
+    }
+    for name in workshop.namelist():
+        parts = name.lower().replace("\\", "/").rstrip("/").split("/")
+        if (
+            parts[0] != "badge-workshop"
+            or {"..", ""}.intersection(parts)
+            or blocked.intersection(parts)
+            or parts[-1].endswith((".pyc", ".pyo", ".o", ".obj", ".elf", ".fwpkg", ".pem"))
+        ):
+            raise SystemExit(f"工程包包含非源码文件或非法路径: {name}")
+    for name in ("main/card.json", "fbb-project.toml", "tools/setup_ph3.py"):
+        workshop.getinfo("badge-workshop/" + name)
+
+
 with zipfile.ZipFile(p / "badge-workshop.zip") as workshop:
+    validate_sources(workshop)
     helper_hash = hashlib.sha256(
         workshop.read("badge-workshop/tools/firmware.py")
     ).hexdigest()
+    cmake_hash = hashlib.sha256(workshop.read("badge-workshop/main/CMakeLists.txt")).hexdigest()
 hashes = {key: sha(p / key) for key in packages}
 main = [k for k in packages if k != "CH343SER-CH9102.zip"]
 block = "\n".join(f"    '{name}' = '{hashes[name]}'" for name in main)
@@ -97,6 +124,8 @@ script = (
     Path("installer.in")
     .read_text()
     .replace("__HELPER_HASH__", helper_hash)
+    .replace("__CMAKE_HASH__", cmake_hash)
+    .replace("__NINJA_CHECK__", Path("check_ninja.py").read_text().rstrip())
     .replace("__ENV_CMD__", Path("ph3-env.cmd").read_text().rstrip())
     .replace("__FBB_CMD__", Path("fbb.cmd").read_text().rstrip())
     .replace("__CMD__", Path("ph3.cmd").read_text().rstrip())
@@ -117,12 +146,13 @@ exit /b %result%
 zipname = "PH3-Windows-x64.zip"
 guide = """HiSpark PH3  |  Windows 10/11 x64
 先将完整压缩包解压到短路径，双击 Install.cmd。无需联网，不需要预装 Git。
-默认安装在 %USERPROFILE%\\PH3。如果用户路径有中文、空格或太长，打开 PowerShell，在解压目录执行
-$env:PH3_HOME='D:\\PH3'
+默认安装在 D:\\PH3。如果没有可写的 D 盘，打开 PowerShell，在解压目录执行
+$env:PH3_HOME='E:\\PH3'
 .\\Install.cmd
 请改成实际有权限的空文件夹。保留至少 5 GB 可用空间。
+重装前请停止构建。重装会将工程的旧 output 等构建结果移到安装根目录 old-xxxxxxxx，保留源码和私有 SDK。首次构建前不会创建 build 或 output。需要全新原版源码时请另选空目录。
 安装成功后，在新开的 PowerShell 中执行以下命令。已打开的 VS Code 请完全退出后重开。自定义安装目录时替换第一行路径。
-Set-Location "$HOME\\PH3\\badge-workshop"
+Set-Location "D:\\PH3\\badge-workshop"
 fbb --version
 fbb build
 fbb run python tools/firmware.py --verify-only
